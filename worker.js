@@ -318,6 +318,10 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
 }
 /* शाळेचे डीफॉल्ट माध्यम: फक्त कन्नड → kn, अन्यथा mr */
 async function schMed(env,u){try{await schCols(env);const x=await env.DB.prepare('SELECT med FROM schools WHERE udise=?').bind(u).first();const m=String(x&&x.med||'');return /कन्नड/.test(m)&&!/मराठी/.test(m)?'kn':'mr'}catch(e){return 'mr'}}
+
+/* पाठ्यपुस्तक प्राप्त संख्या (शाळा भरते; गरज = पटसंख्या): माध्यम mr/kn/ur */
+let BKOK=false;async function bkEns(env){if(BKOK)return;try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS bk_recv(udise TEXT, med TEXT, cls TEXT, subj TEXT, got INTEGER, upd TEXT, PRIMARY KEY(udise,med,cls,subj))").run();BKOK=true}catch(e){}}
+function bkNeed(rows,ur){const m={};for(const x of rows){const md=ur(x.u||'')?'ur':(x.med==='kn'?'kn':'mr'),k=(x.u||'')+'|'+md+'|'+x.cls;m[k]=(m[k]||0)+x.n}return Object.keys(m).map(k=>{const q=k.split('|');return [q[0],q[2],q[1],m[k]]})}
 let GEOC=null;async function geoJson(env,r){if(GEOC)return GEOC;const x=await env.ASSETS.fetch(new Request(new URL('/geo.json',r.url)));GEOC=await x.json();return GEOC}
 // geo.json मध्ये केंद्र कोड शोधा → {dn,dc,name,tn}; तालुका = क्लायंटने निवडलेला (त्या केंद्राचा असेल तर) नाहीतर पहिला
 async function cluAdd(env,r,code){
@@ -885,6 +889,11 @@ async function offApi(p,r,env){
     return J({ok:1,yr:d.yr,rate:d.rate,rate2:d.rate2,cpm:await snaCp(env),rows:ss.map(x=>{const v=d.rows[x.udise];return [x.udise,x.code,x.name||'',v?v[0]:'',v?v[1]:null,(FL[x.udise]||[]).includes('boot')?1:0,v?(v[3]||0):null,(FL[x.udise]||[]).join(','),v?(v[5]||0):null,v?(v[6]||0):null,v?(v[7]||0):null,v?(v[8]||0):null,v?(v[9]||0):null,v?(v[10]||0):null,v?(v[11]||0):null,v?(v[12]||0):null,v?(v[13]||0):null]})})}
   if(p==='/api/o/crcsum'){if(kp)return J({e:'beo'},403);const M={};((await env.DB.prepare("SELECT k,v FROM cfg WHERE k LIKE 'crc:%'").all()).results||[]).forEach(x=>{try{const f=JSON.parse(x.v);M[x.k.slice(4)]=(f.it||[]).reduce((s,r)=>s+(+r[2]||0),0)}catch(e){}});
     return J({ok:1,rows:Object.keys(CEN).sort((a,b)=>String(CEN[a]).localeCompare(String(CEN[b]))).map(c=>[c,CEN[c],c in M?1:0,M[c]||0])})}
+  if(p==='/api/o/bkrep'){await bkEns(env);await schCols(env);
+    const [nd,gt,ur]=await Promise.all([env.DB.prepare("SELECT r.udise u,r.cls,COALESCE(r.med,'') med,COUNT(*) n FROM roster r WHERE r.udise "+SW+" GROUP BY r.udise,r.cls,COALESCE(r.med,'')").bind(...SA).all(),env.DB.prepare('SELECT udise u,med,cls,subj,got FROM bk_recv WHERE udise '+SW).bind(...SA).all(),env.DB.prepare("SELECT udise u FROM schools WHERE med LIKE '%उर्दू%'").all()]);
+    const us=new Set((ur.results||[]).map(x=>x.u));
+    return J({ok:1,schools:ss.map(x=>[x.udise,x.name||'',x.code]),need:bkNeed((nd.results||[]).filter(x=>ok.has(x.u)),u=>us.has(u)),got:(gt.results||[]).filter(x=>ok.has(x.u)).map(x=>[x.u,x.med,x.cls,x.subj,x.got])});
+  }
   if(p==='/api/o/crc'){const c=kp?t.uname:cl(b.c,20);if(!CEN[c])return J({e:'na'},403);const q=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('crc:'+c).first();let f=null;try{f=q?JSON.parse(q.v):null}catch(e){}return J({ok:1,c,cn:CEN[c],mh:CRCMH[c]||'',f})}
   if(p==='/api/o/crcsave'){if(!kp||!CEN[t.uname])return J({e:'kp'},403);const f=b.f||{},o={nm:cl(f.nm,80),ks:cl(f.ks,120),no:cl(f.no,40),dt:/^\d{4}-\d\d-\d\d$/.test(f.dt||'')?f.dt:'',it:(Array.isArray(f.it)?f.it:[]).slice(0,20).map(r=>[cl(r&&r[0],120),r&&r[1]==='m'?'m':'s',Math.max(0,Math.min(2000,Math.round(+(r&&r[2])||0)))])},T={s:0,m:0};o.it.forEach(r=>T[r[1]]+=r[2]);if(T.s>2000||T.m>2000)return J({e:'lim'},400);
     await cfgUp(env,'crc:'+t.uname,JSON.stringify(o)).run();return J({ok:1})}
@@ -1093,6 +1102,19 @@ async function schoolApi(p,r,env){
     if(!nm.length)await env.DB.prepare('DELETE FROM sch_books WHERE udise=? AND cls=?').bind(t.udise,c).run();
     else await env.DB.prepare('INSERT INTO sch_books(udise,cls,names) VALUES(?,?,?) ON CONFLICT(udise,cls) DO UPDATE SET names=excluded.names').bind(t.udise,c,JSON.stringify(nm)).run();
     return J({ok:1});
+  }
+  if(p==='/api/s/bkrecv'){await bkEns(env);await schCols(env);
+    const [nd,gt,sm]=await Promise.all([env.DB.prepare("SELECT udise u,cls,COALESCE(med,'') med,COUNT(*) n FROM roster WHERE udise=? GROUP BY cls,COALESCE(med,'')").bind(t.udise).all(),env.DB.prepare('SELECT med,cls,subj,got FROM bk_recv WHERE udise=?').bind(t.udise).all(),env.DB.prepare('SELECT med FROM schools WHERE udise=?').bind(t.udise).first()]);
+    const ur=/उर्दू/.test(String(sm&&sm.med||''));
+    return J({ok:1,need:bkNeed(nd.results||[],()=>ur).map(x=>({cls:x[1],med:x[2],n:x[3]})),got:gt.results||[]});
+  }
+  if(p==='/api/s/bkrecvsave'){await bkEns(env);
+    const rs=Array.isArray(b.rows)?b.rows.slice(0,400):[],ts=new Date().toISOString(),st=[];
+    for(const x of rs){const md=['mr','kn','ur'].includes(x.med)?x.med:'',c=cl(x.cls,3).replace(/\D/g,''),sj=cl(x.subj,60);if(!md||!c||!sj)continue;
+      if(x.got===''||x.got==null)st.push(env.DB.prepare('DELETE FROM bk_recv WHERE udise=? AND med=? AND cls=? AND subj=?').bind(t.udise,md,c,sj));
+      else st.push(env.DB.prepare('INSERT INTO bk_recv(udise,med,cls,subj,got,upd) VALUES(?,?,?,?,?,?) ON CONFLICT(udise,med,cls,subj) DO UPDATE SET got=excluded.got,upd=excluded.upd').bind(t.udise,md,c,sj,Math.max(0,Math.min(9999,parseInt(x.got)||0)),ts))}
+    if(st.length)await env.DB.batch(st);
+    return J({ok:1,n:st.length});
   }
   if(p==='/api/s/bank'){
     const g=async(q,...a)=>{try{return await env.DB.prepare(q).bind(...a).first()}catch(e){return null}};

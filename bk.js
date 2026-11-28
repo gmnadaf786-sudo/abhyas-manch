@@ -1,0 +1,52 @@
+/* पाठ्यपुस्तक: प्राप्त संख्या (शाळा भरते) + कमी/जास्त अहवाल (KP / BEO / AEO). गरज = विद्यार्थी पटसंख्या */
+var BKB={},BKM={mr:'मराठी',kn:'कन्नड',ur:'उर्दू'},BKS={need:[],got:{}},BKR=null,BKV={lv:'',c:'',u:'',med:'',cls:''};
+function bkO(){return typeof ROLE!=='undefined'}
+function bkN(v){return String(v).replace(/\d/g,function(d){return '०१२३४५६७८९'[d]})}
+function bkLoad(cb){if(BKB&&BKB['1']){cb();return}fetch('data/books.json').then(function(x){return x.json()}).catch(function(){return {}}).then(function(d){BKB=d||{};cb()})}
+function bkBack(){if(bkO()){TAB='H';draw()}else home()}
+function bkH(){return bkO()&&typeof hdr==='function'?hdr():''}
+function bkDiff(n,g){if(g==null||g==='')return '';var d=n-g;return d>0?'<b style="color:#dc2626">कमी '+d+'</b>':d<0?'<b style="color:#2563eb">जास्त '+(-d)+'</b>':'<b style="color:#16a34a">✔ बरोबर</b>'}
+
+/* ---------- शाळा: प्राप्त संख्या भरा ---------- */
+function bkSUi(){X.innerHTML='<p class="m">⏳ लोड होत आहे…</p>';bkLoad(function(){api('/api/s/bkrecv',{}).then(function(j){if(!j||!j.ok){X.innerHTML='<div class="card"><p class="er">लोड झाले नाही.</p><button onclick="home()">मागे</button></div>';return}BKS.need=(j.need||[]).sort(function(a,b){return a.cls-b.cls||(a.med<b.med?-1:1)});BKS.got={};(j.got||[]).forEach(function(x){BKS.got[x.med+'|'+x.cls+'|'+x.subj]=x.got});bkSDraw('')})})}
+function bkSDraw(msg){var h='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📚 पाठ्यपुस्तके – प्राप्त संख्या</h2><p class="m" style="font-size:13px">प्रत्येक इयत्ता/विषयाची तुम्हाला <b>मिळालेली</b> पुस्तक संख्या भरा. गरज विद्यार्थी पटसंख्येवरून आपोआप काढली जाते. रिकामे सोडले तर "भरलेले नाही" धरले जाईल.</p></div>';
+ if(!BKS.need.length)h+='<div class="card"><p class="er">शाळेची विद्यार्थी यादी (पटसंख्या) नाही. आधी "विद्यार्थी यादी अपलोड" करा.</p></div>';
+ BKS.need.forEach(function(x,i){var L=(BKB[x.cls]||{})[x.med]||[];if(!L.length)return;h+='<div class="card"><b>इ. '+bkN(x.cls)+' · '+BKM[x.med]+' माध्यम · पटसंख्या '+bkN(x.n)+'</b><button class="g" style="width:auto;margin:6px 0;padding:6px 10px;font-size:12px" onclick="bkSAll('+i+')">सर्व पुस्तके = '+x.n+' (पटाइतकी)</button>'+L.map(function(sj,k){var key=x.med+'|'+x.cls+'|'+sj,g=BKS.got[key];return '<div style="border-top:1px solid var(--l);padding:7px 0;display:flex;align-items:center;gap:8px"><span style="flex:1;font-size:14px">'+esc(sj)+'<br><small id="bkd'+i+'_'+k+'">'+bkDiff(x.n,g)+'</small></span><input type="number" min="0" inputmode="numeric" style="width:72px;margin:0" id="bki'+i+'_'+k+'" value="'+(g==null?'':g)+'" placeholder="प्राप्त" oninput="bkSChg('+i+','+k+')"></div>'}).join('')+'</div>'});
+ if(BKS.need.length)h+='<button onclick="bkSSave()">💾 जतन करा</button><p id="bkm" class="'+(msg&&msg[0]==='✓'?'':'er')+'">'+esc(msg)+'</p>';X.innerHTML=h}
+function bkSChg(i,k){var x=BKS.need[i],L=(BKB[x.cls]||{})[x.med]||[],v=document.getElementById('bki'+i+'_'+k).value;document.getElementById('bkd'+i+'_'+k).innerHTML=bkDiff(x.n,v===''?null:parseInt(v))}
+function bkSAll(i){var x=BKS.need[i],L=(BKB[x.cls]||{})[x.med]||[];L.forEach(function(sj,k){document.getElementById('bki'+i+'_'+k).value=x.n;bkSChg(i,k)})}
+function bkSSave(){var rows=[];BKS.need.forEach(function(x,i){((BKB[x.cls]||{})[x.med]||[]).forEach(function(sj,k){var v=document.getElementById('bki'+i+'_'+k).value,key=x.med+'|'+x.cls+'|'+sj,old=BKS.got[key];if((v===''?null:parseInt(v))!==(old==null?null:old))rows.push({med:x.med,cls:x.cls,subj:sj,got:v})})});if(!rows.length){bkSDraw('✓ बदल नाही');return}
+ api('/api/s/bkrecvsave',{rows:rows}).then(function(j){if(!j||!j.ok){var m=document.getElementById('bkm');if(m){m.className='er';m.textContent='जतन झाले नाही, पुन्हा प्रयत्न करा.'}return}rows.forEach(function(r){var key=r.med+'|'+r.cls+'|'+r.subj;if(r.got==='')delete BKS.got[key];else BKS.got[key]=parseInt(r.got)});bkSDraw('✓ जतन झाले ('+rows.length+' नोंदी)')})}
+
+/* ---------- कार्यालय (KP / BEO / AEO): कमी/जास्त अहवाल ---------- */
+function bkOUi(){X.innerHTML=bkH()+'<div class="card"><p class="m">⏳ अहवाल तयार होत आहे…</p></div>';bkLoad(function(){api('/api/o/bkrep',{}).then(function(j){if(!j||!j.ok){X.innerHTML=bkH()+'<button class="g" onclick="bkBack()">← मागे</button><div class="card"><p class="er">लोड झाले नाही.</p></div>';return}bkBuild(j);BKV={lv:ROLE==='KP'?'s':'c',c:'',u:'',med:'',cls:''};bkODraw()})})}
+function bkBuild(j){var S={},rows=[];j.schools.forEach(function(s){S[s[0]]={u:s[0],n:s[1],c:s[2]}});var G={};j.got.forEach(function(x){G[x[0]+'|'+x[1]+'|'+x[2]+'|'+x[3]]=x[4]});
+ j.need.forEach(function(q){var s=S[q[0]];if(!s)return;((BKB[q[1]]||{})[q[2]]||[]).forEach(function(sj){var g=G[q[0]+'|'+q[2]+'|'+q[1]+'|'+sj];rows.push({u:q[0],sn:s.n,c:s.c,cls:q[1],med:q[2],sj:sj,n:q[3],g:g==null?null:g})})});
+ BKR={S:S,rows:rows,ns:Object.keys(S).length}}
+function bkAgg(list,keyf,namef){var m={},o=[];list.forEach(function(r){var k=keyf(r),a=m[k];if(!a){a=m[k]={k:k,nm:namef(r),n:0,g:0,sh:0,sp:0,pe:0,us:{},ue:{}};o.push(a)}a.n+=r.n;a.us[r.u]=1;if(r.g==null)a.pe+=r.n;else{a.g+=r.g;a.ue[r.u]=1;if(r.n>r.g)a.sh+=r.n-r.g;else a.sp+=r.g-r.n}});return o}
+function bkFil(){return BKR.rows.filter(function(r){return(!BKV.med||r.med===BKV.med)&&(!BKV.cls||r.cls===BKV.cls)&&(!BKV.c||r.c===BKV.c)&&(!BKV.u||r.u===BKV.u)})}
+function bkODraw(){var L=bkFil(),cen=typeof CEN!=='undefined'?CEN:{},h=bkH()+'<button class="g" onclick="bkOBack()">← मागे</button><div class="card"><h2>📚 पाठ्यपुस्तक कमी / जास्त अहवाल</h2>',tot=bkAgg(L,function(){return 't'},function(){return 'एकूण'})[0]||{n:0,g:0,sh:0,sp:0,pe:0,us:{},ue:{}};
+ h+='<p class="m" style="font-size:12px">गरज = विद्यार्थी पटसंख्या. "कमी/जास्त" फक्त शाळेने संख्या भरलेल्या विषयांचीच. न भरलेल्यांची गरज वेगळी दिसते.</p>';
+ h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><select style="width:auto;margin:0" onchange="BKV.med=this.value;bkODraw()"><option value="">सर्व माध्यम</option>'+['mr','kn','ur'].map(function(m){return '<option value="'+m+'"'+(BKV.med===m?' selected':'')+'>'+BKM[m]+'</option>'}).join('')+'</select><select style="width:auto;margin:0" onchange="BKV.cls=this.value;bkODraw()"><option value="">सर्व इयत्ता</option>'+[1,2,3,4,5,6,7,8].map(function(c){return '<option value="'+c+'"'+(BKV.cls===String(c)?' selected':'')+'>इ. '+c+'</option>'}).join('')+'</select></div>';
+ h+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center;font-size:12px"><div style="background:#eef2ff;border-radius:8px;padding:6px">गरज<br><b style="font-size:16px">'+tot.n+'</b></div><div style="background:#ecfdf5;border-radius:8px;padding:6px">प्राप्त<br><b style="font-size:16px">'+tot.g+'</b></div><div style="background:#fef2f2;border-radius:8px;padding:6px">कमी<br><b style="font-size:16px;color:#dc2626">'+tot.sh+'</b></div><div style="background:#eff6ff;border-radius:8px;padding:6px">जास्त<br><b style="font-size:16px;color:#2563eb">'+tot.sp+'</b></div></div>';
+ h+='<p class="m" style="font-size:12px">न भरलेली गरज: <b>'+tot.pe+'</b> पुस्तके</p>';
+ var tabs=(ROLE!=='KP'?[['c','केंद्रनिहाय']]:[]).concat([['s','शाळानिहाय'],['b','पुस्तकनिहाय']]);
+ h+='<div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap">'+tabs.map(function(t){return '<button class="g" style="width:auto;margin:0;padding:6px 12px;'+(BKV.lv===t[0]?'background:var(--p,#2563eb);color:#fff':'')+'" onclick="BKV.lv=\''+t[0]+'\';BKV.u=\'\';if(\''+t[0]+'\'===\'c\')BKV.c=\'\';bkODraw()">'+t[1]+'</button>'}).join('')+'</div>';
+ if(BKV.c)h+='<p class="m" style="font-size:12px">केंद्र: <b>'+esc(cen[BKV.c]||BKV.c)+'</b> <a href="#" onclick="BKV.c=\'\';BKV.lv=\'c\';bkODraw();return false">✖</a></p>';
+ var A,hd,fn;
+ if(BKV.u){var sc=BKR.S[BKV.u]||{};h+='<p class="m"><b>'+esc(sc.n||BKV.u)+'</b> ('+BKV.u+')</p>';A=bkAgg(L,function(r){return r.med+'|'+r.cls+'|'+r.sj},function(r){return 'इ.'+r.cls+' '+BKM[r.med]+' · '+r.sj});hd=['इ./माध्यम/विषय','गरज','प्राप्त','कमी/जास्त'];BKV.cur={hd:hd,A:A,detail:1}}
+ else if(BKV.lv==='c'){A=bkAgg(L,function(r){return r.c},function(r){return cen[r.c]||r.c});hd=['केंद्र','शाळा','गरज','प्राप्त','कमी','जास्त','न भरलेले'];BKV.cur={hd:hd,A:A,go:'c'}}
+ else if(BKV.lv==='b'){A=bkAgg(L,function(r){return r.med+'|'+r.cls+'|'+r.sj},function(r){return 'इ.'+r.cls+' '+BKM[r.med]+' · '+r.sj});hd=['इ./माध्यम/विषय','शाळा','गरज','प्राप्त','कमी','जास्त','न भरलेले'];A.sort(function(a,b){return a.k<b.k?-1:1});BKV.cur={hd:hd,A:A}}
+ else{A=bkAgg(L,function(r){return r.u},function(r){return r.sn||r.u});hd=['शाळा','गरज','प्राप्त','कमी','जास्त','न भरलेले'];BKV.cur={hd:hd,A:A,go:'s'}}
+ h+=bkTbl(BKV.cur)+'<button class="g" style="margin-top:10px" onclick="bkCsv()">⬇ CSV (Excel)</button></div>';X.innerHTML=h}
+function bkTbl(c){var h='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr>'+c.hd.map(function(x){return '<th style="text-align:left;padding:5px;border-bottom:2px solid var(--l)">'+x+'</th>'}).join('')+'</tr>';
+ c.A.forEach(function(a,i){var oc=c.go?' onclick="bkGo(\''+c.go+'\','+i+')" style="cursor:pointer"':'',td=function(v,x){return '<td style="padding:5px;border-bottom:1px solid var(--l);'+(x||'')+'">'+v+'</td>'};
+  if(c.detail){var done=a.pe===0;h+='<tr>'+td(esc(a.nm))+td(a.n)+td(done?a.g:'—')+td(done?bkDiff(a.n,a.g):'<small class="m">भरलेले नाही</small>')+'</tr>'}
+  else if(c.go==='s')h+='<tr'+oc+'>'+td('<u>'+esc(a.nm)+'</u>')+td(a.n)+td(a.g)+td(a.sh?'<b style="color:#dc2626">'+a.sh+'</b>':'0')+td(a.sp?'<b style="color:#2563eb">'+a.sp+'</b>':'0')+td(a.pe)+'</tr>';
+  else h+='<tr'+oc+'>'+td(c.go?'<u>'+esc(a.nm)+'</u>':esc(a.nm))+td(Object.keys(a.us).length)+td(a.n)+td(a.g)+td(a.sh?'<b style="color:#dc2626">'+a.sh+'</b>':'0')+td(a.sp?'<b style="color:#2563eb">'+a.sp+'</b>':'0')+td(a.pe)+'</tr>'});
+ return h+'</table></div>'}
+function bkGo(t,i){var a=BKV.cur.A[i];if(!a)return;if(t==='c'){BKV.c=a.k;BKV.lv='s'}else{BKV.u=a.k}bkODraw()}
+function bkOBack(){if(BKV.u){BKV.u='';bkODraw()}else if(BKV.c&&ROLE!=='KP'){BKV.c='';BKV.lv='c';bkODraw()}else bkBack()}
+function bkCsv(){var c=BKV.cur,cen=typeof CEN!=='undefined'?CEN:{},rows=[];if(BKV.u){rows.push(['इयत्ता','माध्यम','विषय','गरज','प्राप्त','कमी','जास्त']);bkFil().forEach(function(r){rows.push([r.cls,BKM[r.med],r.sj,r.n,r.g==null?'भरलेले नाही':r.g,r.g==null?'':Math.max(0,r.n-r.g),r.g==null?'':Math.max(0,r.g-r.n)])})}
+ else{rows.push(c.hd.map(function(x){return x}));c.A.forEach(function(a){rows.push(c.go==='s'?[a.nm,a.n,a.g,a.sh,a.sp,a.pe]:[a.nm,Object.keys(a.us).length,a.n,a.g,a.sh,a.sp,a.pe])})}
+ save('pustak_kami_jasta.csv',rows)}
