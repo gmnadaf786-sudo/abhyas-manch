@@ -1083,7 +1083,7 @@ async function schoolApi(p,r,env){
     return J({ok:1,rows:rs});
   }
   if(p==='/api/s/rsget'||p==='/api/s/rssave'){await rsEns(env);const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase(),yr=cl(b.yr,7);if(k<9||k>10||!/^[A-Z]{1,2}$/.test(dv)||!/^20\d\d-\d\d$/.test(yr))return J({e:'args'});
-    const rs=(await env.DB.prepare('SELECT r.pen p,r.name n,i.gender g,i.cat k FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls=? AND r.div=? ORDER BY r.name').bind(t.udise,k,dv).all()).results||[];
+    const rs=(await env.DB.prepare('SELECT r.pen p,r.name n,i.gender g,i.cat k,i.mother mo,i.dob b,i.addr a,i.mobile mb,i.roll rl,i.gr gr FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls=? AND r.div=? ORDER BY r.name').bind(t.udise,k,dv).all()).results||[];
     if(p==='/api/s/rssave'){const sj=cl(b.subj,12);if(!/^[a-z_]{2,12}$/.test(sj))return J({e:'args'});const ok=new Set(rs.map(x=>x.p));ok.add('');const rows=(Array.isArray(b.rows)?b.rows:[]).slice(0,150);const ops=[];
       for(const x of rows){const pen=cl(x&&x.pen,20);if(!ok.has(pen))continue;const d=JSON.stringify(x.d&&typeof x.d==='object'?x.d:{});if(d.length>600)continue;ops.push(env.DB.prepare('INSERT INTO rs_marks(udise,yr,cls,dv,subj,pen,d,upd) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(udise,yr,cls,dv,subj,pen) DO UPDATE SET d=excluded.d,upd=excluded.upd').bind(t.udise,yr,k,dv,sj,pen,d,Date.now()))}
       for(let i=0;i<ops.length;i+=50)await env.DB.batch(ops.slice(i,i+50));return J({ok:1,n:ops.length})}

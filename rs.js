@@ -42,7 +42,7 @@ function rsOpen(c,d){RSC.yr=document.getElementById('rsy')?document.getElementBy
   RSC.ST=j.st;RSC.M={};j.m.forEach(function(r){var d;try{d=JSON.parse(r.d)}catch(e){d={}}(RSC.M[r.s]=RSC.M[r.s]||{})[r.p]=d});rsMenu()})}
 function rsMenu(){var h='<button class="g" onclick="rsPick()">← मागे</button>'+shPgt('📝','इयत्ता '+RSC.cls+' · '+esc(RSC.dv)+' · '+RSC.yr)+'<div class="card"><div style="font-weight:700;margin-bottom:8px">✍️ विषयनिहाय गुण भरा ('+RSC.ST.length+' विद्यार्थी)</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">'
  +RSS.map(function(s){var m=RSC.M[s.k]||{},n=0;for(var p in m)if(rsHas(m[p]))n++;return'<button class="g" onclick="rsGrid(\''+s.k+'\')" style="margin:0;padding:10px 6px">'+esc(s.n)+'<br><small class="m">'+n+'/'+RSC.ST.length+' भरले</small></button>'}).join('')+'</div></div>'
- +'<div class="card"><div style="font-weight:700;margin-bottom:8px">📊 निकाल</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="rsRes(1)" style="margin:0">प्रथम सत्र निकाल</button><button onclick="rsRes(0)" style="margin:0">वार्षिक निकाल</button></div></div>';X.innerHTML=h}
+ +'<div class="card"><div style="font-weight:700;margin-bottom:8px">📊 निकाल</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="rsRes(1)" style="margin:0">प्रथम सत्र निकाल</button><button onclick="rsRes(0)" style="margin:0">वार्षिक निकाल</button></div></div>'+(window.rsMenu2?rsMenu2():'');X.innerHTML=h}
 /* ---------- गुण भरणे ---------- */
 var RSG={k:'',dirty:false};
 function rsGrid(k){var s=rsSub(k);RSG.k=k;RSG.dirty=false;var h='<button class="g" onclick="rsBack()">← मागे</button>'+shPgt('✍️',esc(s.n)+' – इयत्ता '+RSC.cls+esc(RSC.dv))+'<p class="m" style="font-size:12px;margin:0 0 6px">गुण टाका. गैरहजर असल्यास रिकामे सोडा. बेरीज/पात्रता आपोआप होते.</p>';
@@ -72,7 +72,7 @@ function rsRows(sem){var main=RSS.slice(0,6),rows=RSC.ST.map(function(st,i){var 
   else res=(m[0]+m[1]+m[2]>=105&&m[0]>=25&&m[1]>=25&&m[2]>=25&&m[3]>=25&&m[4]>=25&&m[3]+m[4]>=70&&m[5]>=35)?'पात्र':'अपात्र';
   var act=RSS.slice(6).map(function(s){var c=rsCalc(s,rsMD(s.k,st.p));return rsHas(rsMD(s.k,st.p))?c.gr:''});
   return{i:i,st:st,m:m,tot:tot,pc:pc,res:res,gr:(st0||!any)?(st0||''):rsGr(pc),act:act,any:any}});
- var ok=rows.filter(function(r){return r.any&&!r.st0&&r.res}).map(function(r){return r.pc}).sort(function(a,b){return b-a});
+ var ok=rows.filter(function(r){return r.res==='पात्र'||r.res==='अपात्र'}).map(function(r){return r.pc}).sort(function(a,b){return b-a});
  rows.forEach(function(r){r.rank=(r.any&&!rsStat(r.st.p))?ok.indexOf(r.pc)+1:''});return rows}
 function rsRes(sem){RSR.sem=sem;var rows=rsRows(sem),h='<button class="g" onclick="rsMenu()">← मागे</button>'+shPgt('📊',(sem?'प्रथम सत्र':'वार्षिक')+' निकाल – '+RSC.cls+esc(RSC.dv));
  h+='<div class="w"><table style="font-size:12px"><tr><th>#</th><th style="min-width:130px">नाव</th>'+RSS.slice(0,6).map(function(s){return'<th>'+esc(s.n)+'</th>'}).join('')+'<th>एकूण</th><th>%</th>'+(sem?'':RSS.slice(6).map(function(s){return'<th>'+esc(s.n.split(' ')[0])+'</th>'}).join(''))+'<th>निकाल</th><th>श्रेणी</th><th>क्र.</th><th>स्थिती</th></tr>';
