@@ -2123,7 +2123,8 @@ async function ext(p,r,env){
     await env.DB.prepare('UPDATE roster SET pw=pw0,salt=salt0,fails=0,changed=0 WHERE pen=?').bind(pen).run();
     return J({ok:1});
   }
-  if(p==='/api/admin/pdfput'){const bad=await adminKey(env,{key:r.headers.get('x-admin-key')||''});if(bad)return bad;if(!env.BOOKS)return J({e:'noimg'},400);
+  if(p==='/api/admin/pdfsess'){const b=await body(r),bad=await adminKey(env,b);if(bad)return bad;const t=rnd(24);await env.DB.prepare("INSERT OR REPLACE INTO settings(k,v) VALUES('pdfsess',?)").bind(t+'|'+(Date.now()+3*3600e3)).run();return J({ok:1,t})}
+  if(p==='/api/admin/pdfput'){const tk=r.headers.get('x-pdf-token')||'',se=await env.DB.prepare("SELECT v FROM settings WHERE k='pdfsess'").first().catch(()=>null),sp=se?String(se.v).split('|'):[];if(!tk||tk.length<20||sp[0]!==tk||Date.now()>+sp[1])return J({e:'auth'},401);if(!env.BOOKS)return J({e:'noimg'},400);
     let path='';try{path=decodeURIComponent(new URL(r.url).searchParams.get('path')||'').normalize('NFC')}catch(e){}
     if(!/^mr-lessons\/class-(9|10)\/[^\/\0]+\/[^\/\0]+\.pdf$/.test(path)||path.includes('..'))return J({e:'path'},400);
     const buf=await r.arrayBuffer();if(buf.byteLength<1000||buf.byteLength>25e6)return J({e:'size'},400);
