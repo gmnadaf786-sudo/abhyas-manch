@@ -61,7 +61,8 @@ input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--lin
 <p id="lfgw" style="text-align:center;margin:10px 0 0;display:none"><a href="#" onclick="pwReqUi();return false" style="color:#c2410c;font-size:13px;font-weight:700">🔑 पासवर्ड विसरलात? रीसेट विनंती पाठवा</a></p><p style="text-align:center;margin:10px 0 0"><a href="#" onclick="openHelp();return false" style="color:#0f766e;font-size:13px;font-weight:700">ℹ लॉगिनबाबत मदत</a></p>
 </form>
 <button type="button" onclick="openHelp()" style="position:fixed;top:10px;right:12px;z-index:42;background:rgba(255,255,255,.92);color:#0f172a;border:2px solid #0f172a;border-radius:12px;padding:6px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer">ℹ मदत</button>
-<p style="text-align:center;margin:12px 0 0"><a href="#" onclick="ab.style.display='flex';return false" style="color:#fff;font-size:14px;font-weight:700;text-decoration:underline">👨‍💻 विकसकाबद्दल (About Developer)</a></p></div></div>
+<p style="text-align:center;margin:12px 0 0"><a href="#" onclick="ab.style.display='flex';return false" style="color:#fff;font-size:14px;font-weight:700;text-decoration:underline">👨‍💻 विकसकाबद्दल (About Developer)</a></p>
+<div id="vcn" style="text-align:center;margin:8px 0 0;color:#fff;font-size:13px;font-weight:700;opacity:.95"></div></div></div>
 <div id="lhp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:61;align-items:center;justify-content:center;padding:14px" onclick="if(event.target===this)this.style.display='none'"><div style="width:100%;max-width:420px;max-height:92vh;overflow:auto;background:#fff;color:#0f172a;border-radius:20px;padding:16px 16px 18px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.3)">
 <button type="button" onclick="lhp.style.display='none'" style="position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:#f1f5f9;font-weight:900;color:#b91c1c;cursor:pointer;margin:0;padding:0">✕</button>
 <b style="font-size:19px">ℹ लॉगिनबाबत मदत</b><p style="font-size:13px;color:#475569;margin:4px 0 10px;padding-right:30px">आपली भूमिका निवडा आणि तिचा आयडी व पासवर्ड कसा मिळतो ते पाहा.</p>
@@ -554,4 +555,8 @@ function audInit(){clearInterval(AUDT);var k=0,p=cur&&cur.p,l=curL;AUDL='';AUDT=
 fr.addEventListener('load',function(){if(view.style.display==='flex'){injUser();injCards();audInit();if(AUDON)setTimeout(function(){audSpeak(true)},900)}});
 try{if(location.hash==='#regk'){history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){try{openRg(0);rgKind('k')}catch(e){}},300)}}catch(e){}
 try{if(location.hash==='#login'){history.replaceState(null,'',location.pathname+location.search);showLogin('')}}catch(e){}
-</script></body></html>
+</script><script>(function(){try{var td=new Date().toISOString().slice(0,10),nw=0;try{nw=localStorage.getItem('am_vd')!==td;localStorage.setItem('am_vd',td)}catch(e){}
+var first=!sessionStorage.getItem('am_vs');try{sessionStorage.setItem('am_vs','1')}catch(e){}
+function show(j){var e=document.getElementById('vcn');if(e&&j&&j.ok)e.innerHTML='👁 एकूण भेटी: <b>'+Number(j.total).toLocaleString('en-IN')+'</b> &nbsp;·&nbsp; आज: <b>'+j.today+'</b> &nbsp;·&nbsp; ७ दिवस: <b>'+j.week+'</b>'}
+fetch(first?'/api/hit':'/api/visits',first?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:nw?1:0})}:{}).then(function(r){return r.json()}).then(show).catch(function(){})}catch(e){}})()</script>
+</body></html>
