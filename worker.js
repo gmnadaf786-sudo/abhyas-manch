@@ -802,15 +802,31 @@ async function offApi(p,r,env){
     if(!kp)return J({e:'kp'},403);await tCols(env);const sh=cl(b.sh,20).toUpperCase(),x=await env.DB.prepare("SELECT lfu FROM teachers WHERE shalarth=? AND COALESCE(udise,'')=''").bind(sh).first();
     if(!x||!ok.has(x.lfu))return J({e:'na'},403);await env.DB.prepare("UPDATE teachers SET udise=lfu,lft='keep',lfd=NULL,conf=1 WHERE shalarth=?").bind(sh).run();await dcClr(env);return J({ok:1});
   }
+  /* शिक्षक शाळा बदल: मंजुरी (गंतव्य शाळेचे KP / AEO / BEO), शाळा हलवणे, शालार्थ ID ने शोधून जोडणे */
+  if(p==='/api/o/tpdo'){await tCols(env);const sh=cl(b.sh,20).toUpperCase(),x=await env.DB.prepare("SELECT id,udise,lfu,status FROM teachers WHERE shalarth=? AND status<>'ok'").bind(sh).first();
+    if(!x||!ok.has(x.udise))return J({e:'na'},403);
+    if(b.act==='no'){if(!x.lfu||x.lfu===x.udise)return J({e:'new'},400);await env.DB.batch([env.DB.prepare("UPDATE teachers SET udise=?,lfu='',status='ok',conf=1,fails=0 WHERE id=?").bind(x.lfu,x.id),env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(x.id,x.lfu)]);await dcClr(env);return J({ok:1,back:1})}
+    await env.DB.prepare("UPDATE teachers SET status='ok',fails=0 WHERE id=?").bind(x.id).run();await dcClr(env);return J({ok:1})}
+  if(p==='/api/o/tmove'){await tCols(env);const sh=cl(b.sh,20).toUpperCase(),to=cl(b.to,11).replace(/\D/g,''),x=await env.DB.prepare("SELECT id,udise FROM teachers WHERE shalarth=? AND COALESCE(udise,'')<>''").bind(sh).first();
+    if(!x||!ok.has(x.udise))return J({e:'na'},403);if(to.length!==11||!ok.has(to))return J({e:'dest'},403);if(to===x.udise)return J({e:'same'},400);
+    await env.DB.batch([env.DB.prepare("UPDATE teachers SET lfu=udise,udise=?,conf=1 WHERE id=?").bind(to,x.id),env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(x.id,to)]);await dcClr(env);return J({ok:1})}
+  if(p==='/api/o/tfind'){await tCols(env);const sh=cl(b.sh,20).toUpperCase();if(sh.length<3)return J({e:'arg'},400);
+    const x=await env.DB.prepare("SELECT shalarth sh,name n,mobile m,udise cur,lfu fu,lft why,lfd dt FROM teachers WHERE shalarth=?").bind(sh).first();if(!x)return J({e:'nf'},404);
+    const nm=async u=>{if(!u)return '';const q=await env.DB.prepare('SELECT s.name n,c.code c FROM schools s LEFT JOIN sch_center c ON c.udise=s.udise WHERE s.udise=?').bind(u).first();return q?(q.n||u)+(q.c&&CEN[q.c]?' ('+CEN[q.c]+')':''):u};
+    if(x.cur)return J({ok:1,st:'in',n:x.n,sh:x.sh,sc:await nm(x.cur),mine:ok.has(x.cur)?1:0});
+    const tr=/^बदली/.test(x.why||'');return J({ok:1,st:tr?'free':'no',n:x.n,m:x.m,sh:x.sh,fs:await nm(x.fu),why:x.why&&x.why!=='keep'?x.why:'',dt:x.dt||''})}
+  if(p==='/api/o/tjoin'){await tCols(env);const sh=cl(b.sh,20).toUpperCase(),to=cl(b.to,11).replace(/\D/g,''),x=await env.DB.prepare("SELECT id,lft FROM teachers WHERE shalarth=? AND COALESCE(udise,'')=''").bind(sh).first();
+    if(!x||!/^बदली/.test(x.lft||''))return J({e:'na'},403);if(to.length!==11||!ok.has(to))return J({e:'dest'},403);
+    await env.DB.batch([env.DB.prepare("UPDATE teachers SET udise=?,lft='keep',lfd=NULL,conf=1,status='ok',fails=0 WHERE id=?").bind(to,x.id),env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(x.id,to)]);await dcClr(env);return J({ok:1})}
   if(p==='/api/o/tleftlist'){
     await tCols(env);const rs=(await env.DB.prepare("SELECT shalarth sh,name n,mobile m,lfu u,lft why,lfd dt FROM teachers WHERE COALESCE(udise,'')='' AND lfu "+SW+" ORDER BY lfd DESC").bind(...SA).all()).results||[];
     return J({ok:1,rows:rs.filter(x=>ok.has(x.u)&&x.why!=='keep')});
   }
   if(p==='/api/o/teachers'){
     const ck='tch:'+SK;{const dh=await dcGet(env,ck,b.fr);if(dh)return J(dh)}
-    await slEnsure(env);await tCols(env);const rs=(await env.DB.prepare('SELECT t.id,t.shalarth,t.name,t.mobile,t.udise,t.status,t.conf,t.tmpid,t.nw,s.name sc,(SELECT status FROM tch_edit e WHERE e.shalarth=t.shalarth) es FROM teachers t LEFT JOIN schools s ON s.udise=t.udise WHERE t.udise '+SW+' ORDER BY t.udise,t.name').bind(...SA).all()).results;
+    await slEnsure(env);await tCols(env);const rs=(await env.DB.prepare('SELECT t.id,t.shalarth,t.name,t.mobile,t.udise,t.status,t.conf,t.tmpid,t.nw,t.lfu,s.name sc,(SELECT status FROM tch_edit e WHERE e.shalarth=t.shalarth) es FROM teachers t LEFT JOIN schools s ON s.udise=t.udise WHERE t.udise '+SW+' ORDER BY t.udise,t.name').bind(...SA).all()).results;
     const cm={};ss.forEach(x=>cm[x.udise]=x.code);
-    const out={ok:1,rows:rs.filter(x=>ok.has(x.udise)).map(x=>({id:x.id,sh:x.shalarth,n:x.name,m:x.mobile,u:x.udise,sc:x.sc||'',c:cm[x.udise],st:x.status,cf:x.conf?1:0,es:x.es||'',tp:x.tmpid?1:0,nw:x.nw?1:0}))};await dcPut(env,ck,out,600000);return J(out);
+    const out={ok:1,rows:rs.filter(x=>ok.has(x.udise)).map(x=>({id:x.id,sh:x.shalarth,n:x.name,m:x.mobile,u:x.udise,sc:x.sc||'',c:cm[x.udise],st:x.status,cf:x.conf?1:0,es:x.es||'',tp:x.tmpid?1:0,nw:x.nw?1:0,fu:x.status==='ok'?'':(x.lfu||'')}))};await dcPut(env,ck,out,600000);return J(out);
   }
   if(p==='/api/o/tinfo'){
     const sh=cl(b.sh,20).toUpperCase().replace(/\s/g,''),t=await env.DB.prepare('SELECT t.name,t.mobile,t.udise,s.name sc FROM teachers t LEFT JOIN schools s ON s.udise=t.udise WHERE t.shalarth=?').bind(sh).first();
@@ -1619,8 +1635,8 @@ async function ext(p,r,env){
     const u=cl(b.udise,11).replace(/\D/g,'');
     if(u.length!==11)return J({e:'nf'},404);
     if(!await env.DB.prepare('SELECT 1 x FROM schools WHERE udise=?').bind(u).first()){if(!b.nolist)return J({e:'nf'},404)}
-    const mv=u!==t.udise;
-    const ops=[mv?env.DB.prepare("UPDATE teachers SET udise=?,conf=1,status='pending' WHERE id=?").bind(u,t.id):env.DB.prepare('UPDATE teachers SET udise=?,conf=1 WHERE id=?').bind(u,t.id)];
+    const mv=u!==t.udise;await tCols(env);
+    const ops=[mv?env.DB.prepare("UPDATE teachers SET lfu=CASE WHEN COALESCE(udise,'')<>'' THEN udise ELSE lfu END,udise=?,conf=1,status='pending' WHERE id=?").bind(u,t.id):env.DB.prepare('UPDATE teachers SET udise=?,conf=1 WHERE id=?').bind(u,t.id)];
     if(mv)ops.push(env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(t.id,u));
     await env.DB.batch(ops);
     return J({ok:1,pending:mv?1:0});
