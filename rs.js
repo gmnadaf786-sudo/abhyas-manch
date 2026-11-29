@@ -44,24 +44,29 @@ function rsMenu(){var h='<button class="g" onclick="rsPick()">← मागे</
  +RSS.map(function(s){var m=RSC.M[s.k]||{},n=0;for(var p in m)if(rsHas(m[p]))n++;return'<button class="g" onclick="rsGrid(\''+s.k+'\')" style="margin:0;padding:10px 6px">'+esc(s.n)+'<br><small class="m">'+n+'/'+RSC.ST.length+' भरले</small></button>'}).join('')+'</div></div>'
  +'<div class="card"><div style="font-weight:700;margin-bottom:8px">📊 निकाल</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="rsRes(1)" style="margin:0">प्रथम सत्र निकाल</button><button onclick="rsRes(0)" style="margin:0">वार्षिक निकाल</button></div></div>'+(window.rsMenu2?rsMenu2():'');X.innerHTML=h}
 /* ---------- गुण भरणे ---------- */
-var RSG={k:'',dirty:false};
-function rsGrid(k){var s=rsSub(k);RSG.k=k;RSG.dirty=false;var h='<button class="g" onclick="rsBack()">← मागे</button>'+shPgt('✍️',esc(s.n)+' – इयत्ता '+RSC.cls+esc(RSC.dv))+'<p class="m" style="font-size:12px;margin:0 0 6px">गुण टाका. गैरहजर असल्यास रिकामे सोडा. बेरीज/पात्रता आपोआप होते.</p>';
- var gs=[],tf=rsTF(s);if(tf.length)gs.push(['',tf]);gs.push(['अ',rsSF(s,1)]);gs.push(['ब',rsSF(s,2)]);
- var cols=[];tf.forEach(function(f){cols.push({k:f[0],l:'चाचणी – '+f[1],m:f[2]})});
- rsSF(s,1).forEach(function(f){cols.push({k:'a'+f[0],l:'प्रथम सत्र – '+f[1],m:f[2]})});rsSF(s,2).forEach(function(f){cols.push({k:'b'+f[0],l:'द्वितीय सत्र – '+f[1],m:f[2]})});RSG.cols=cols;
- h+='<div class="w"><table style="font-size:12px"><tr><th>#</th><th style="min-width:130px">नाव</th>'+cols.map(function(c){return'<th style="min-width:54px">'+esc(c.l)+'<br><small>/'+c.m+'</small></th>'}).join('')+'<th>अ</th><th>ब</th><th>एकूण</th><th>श्रेणी</th><th>निकाल</th></tr>';
- RSC.ST.forEach(function(st,i){var d=rsMD(k,st.p);h+='<tr data-p="'+esc(st.p)+'"><td>'+(i+1)+'</td><td style="text-align:left">'+esc(st.n)+'</td>'+cols.map(function(c){var v=d[c.k];return'<td><input inputmode="decimal" data-k="'+c.k+'" data-m="'+c.m+'" value="'+(v==null?'':esc(v))+'" oninput="rsIn(this)" style="width:52px;margin:0;padding:4px;text-align:center"></td>'}).join('')+'<td class="ra"></td><td class="rb"></td><td class="rt"></td><td class="rg"></td><td class="rp"></td></tr>'});
- h+='</table></div><button onclick="rsSave()" style="width:100%;margin-top:10px">💾 जतन करा</button><p id="rse" class="m"></p>';X.innerHTML=h;
- var rs=X.querySelectorAll('tr[data-p]');for(var i=0;i<rs.length;i++)rsRow(rs[i])}
-function rsBack(){if(RSG.dirty&&!confirm('जतन न केलेले बदल जातील. मागे जायचे?'))return;rsMenu()}
-function rsVal(tr){var d={};var ins=tr.querySelectorAll('input');for(var i=0;i<ins.length;i++){var v=ins[i].value.trim();if(v!=='')d[ins[i].dataset.k]=v}return d}
-function rsRow(tr){var s=rsSub(RSG.k),d=rsVal(tr),c=rsCalc(s,d),has=rsHas(d),q=function(x){return tr.querySelector(x)};
- var ins=tr.querySelectorAll('input');for(var i=0;i<ins.length;i++){var m=+ins[i].dataset.m,v=rsN(ins[i].value);ins[i].style.background=(ins[i].value.trim()!==''&&(isNaN(parseFloat(ins[i].value))||v>m||v<0))?'#fecaca':''}
- q('.ra').textContent=has?c.a:'';q('.rb').textContent=has?c.b:'';q('.rt').textContent=has?(s.t==='W'?c.tot:c.tot+' → '+c.avg):'';q('.rg').textContent=has?c.gr:'';var p=q('.rp');p.textContent=has?c.pt:'';p.style.color=c.pt==='पात्र'?'#15803d':'#b91c1c'}
-function rsIn(el){RSG.dirty=true;rsRow(el.closest('tr'))}
-function rsSave(){var bad=X.querySelectorAll('input[style*="254, 202, 202"],input[style*="#fecaca"]');if(bad.length){alert('लाल रंगाच्या रकान्यात चुकीचे/जास्त गुण आहेत. दुरुस्त करा.');return}
- var rows=[],trs=X.querySelectorAll('tr[data-p]');for(var i=0;i<trs.length;i++)rows.push({pen:trs[i].dataset.p,d:rsVal(trs[i])});var e=document.getElementById('rse');e.textContent='जतन होत आहे…';
- api('/api/s/rssave',{cls:RSC.cls,div:RSC.dv,yr:RSC.yr,subj:RSG.k,rows:rows}).then(function(j){if(j&&j.ok){RSC.M[RSG.k]={};rows.forEach(function(r){RSC.M[RSG.k][r.pen]=r.d});RSG.dirty=false;e.textContent='✔ जतन झाले ('+j.n+')'}else e.textContent='जतन झाले नाही. पुन्हा प्रयत्न करा.'})}
+var RSG={k:'',ci:'',data:{},dirty:false,cols:[]};
+function rsCols(s){var tf=rsTF(s),cols=[];tf.forEach(function(f,i){cols.push({k:f[0],l:'चाचणी '+(i+1),m:f[2],g:'चाचणी'})});
+ rsSF(s,1).forEach(function(f){cols.push({k:'a'+f[0],l:'अ · '+f[1],m:f[2],g:'प्रथम सत्र (अ)'})});rsSF(s,2).forEach(function(f){cols.push({k:'b'+f[0],l:'ब · '+f[1],m:f[2],g:'द्वितीय सत्र (ब)'})});return cols}
+function rsGrid(k,ci){var s=rsSub(k);if(RSG.k!==k||!RSG.cols.length){RSG.k=k;RSG.dirty=false;RSG.cols=rsCols(s);RSG.data={};RSC.ST.forEach(function(st){RSG.data[st.p]=JSON.parse(JSON.stringify(rsMD(k,st.p)))})}
+ var cols=RSG.cols,c=null;cols.forEach(function(x){if(x.k===(ci||RSG.ci))c=x});if(!c)c=cols[0];RSG.ci=c.k;
+ var idx=cols.indexOf(c),filled=0;RSC.ST.forEach(function(st){var v=RSG.data[st.p][c.k];if(v!==undefined&&v!=='')filled++});
+ var h='<button class="g" onclick="rsBack()">← मागे</button><div style="position:sticky;top:0;z-index:20;background:var(--bg,#f8fafc);padding:4px 0 6px;border-bottom:1px solid #cbd5e1;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">'+esc(s.n)+' · '+RSC.cls+esc(RSC.dv)+'</b><button onclick="rsSave()" style="margin:0;padding:8px 14px">💾 जतन</button></div>'
+ +'<div style="display:flex;gap:6px;overflow-x:auto;padding:6px 0">'+cols.map(function(x){return'<button class="'+(x===c?'':'g')+'" onclick="rsGrid(\''+k+'\',\''+x.k+'\')" style="margin:0;white-space:nowrap;padding:7px 11px;font-size:13px">'+esc(x.l)+'</button>'}).join('')+'</div>'
+ +'<small><b>'+esc(c.g)+' · '+esc(c.l)+' · कमाल गुण '+c.m+'</b> · भरले '+filled+'/'+RSC.ST.length+'</small></div>'
+ +'<div class="card" style="padding:6px 10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;padding:2px 0 6px"><span>विद्यार्थी</span><span>गुण &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; विषय एकूण</span></div>';
+ RSC.ST.forEach(function(st,n){var v=RSG.data[st.p][c.k];h+='<div class="rsr" data-p="'+esc(st.p)+'" style="display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #e2e8f0"><span style="flex:1;font-size:13.5px;line-height:1.25"><small style="color:#94a3b8">'+(n+1)+'.</small> '+esc(st.n)+'</span><input inputmode="decimal" data-m="'+c.m+'" value="'+(v==null?'':esc(v))+'" oninput="rsIn(this)" enterkeyhint="next" onkeydown="if(event.key===\'Enter\'){var q=document.querySelectorAll(\'.rsr input\')['+(n+1)+'];if(q){q.focus();event.preventDefault()}}" style="width:64px;margin:0;padding:8px 4px;text-align:center;font-size:16px"><small class="rsx" style="width:74px;text-align:right"></small></div>'});
+ h+='</div><div style="display:flex;gap:8px;margin-bottom:12px"><button onclick="rsSave()" style="flex:1">💾 जतन करा</button>'+(idx<cols.length-1?'<button class="g" onclick="rsNext()" style="flex:1">पुढील: '+esc(cols[idx+1].l)+' ›</button>':'')+'</div><p id="rse" class="m"></p>';X.innerHTML=h;
+ var rs=X.querySelectorAll('.rsr');for(var i=0;i<rs.length;i++)rsSum(rs[i])}
+function rsNext(){if(RSG.dirty){rsSave(function(){rsGoNext()});return}rsGoNext()}
+function rsGoNext(){var i=0;RSG.cols.forEach(function(x,n){if(x.k===RSG.ci)i=n});if(i<RSG.cols.length-1)rsGrid(RSG.k,RSG.cols[i+1].k)}
+function rsBack(){if(RSG.dirty&&!confirm('जतन न केलेले बदल जातील. मागे जायचे?'))return;RSG.k='';RSG.cols=[];RSG.dirty=false;rsMenu()}
+function rsSum(row){var s=rsSub(RSG.k),pen=row.dataset.p,d=RSG.data[pen]||{},has=rsHas(d),c=rsCalc(s,d),x=row.querySelector('.rsx'),inp=row.querySelector('input'),m=+inp.dataset.m,t=inp.value.trim(),v=parseFloat(t);
+ inp.style.background=(t!==''&&(isNaN(v)||v<0||v>m))?'#fecaca':'';
+ x.textContent=has?(s.t==='W'?c.tot:c.tot+' → '+c.avg):'';x.style.color=has?(c.pt==='पात्र'?'#15803d':'#b91c1c'):''}
+function rsIn(el){var row=el.closest('.rsr'),pen=row.dataset.p,t=el.value.trim();RSG.dirty=true;if(t==='')delete RSG.data[pen][RSG.ci];else RSG.data[pen][RSG.ci]=t;rsSum(row)}
+function rsSave(cb){var bad=X.querySelectorAll('.rsr input[style*="254, 202, 202"],.rsr input[style*="#fecaca"]');if(bad.length){alert('लाल रंगाच्या रकान्यात चुकीचे/जास्त गुण आहेत. दुरुस्त करा.');return}
+ var rows=RSC.ST.map(function(st){return{pen:st.p,d:RSG.data[st.p]||{}}}),e=document.getElementById('rse');if(e)e.textContent='जतन होत आहे…';
+ api('/api/s/rssave',{cls:RSC.cls,div:RSC.dv,yr:RSC.yr,subj:RSG.k,rows:rows}).then(function(j){if(j&&j.ok){RSC.M[RSG.k]={};rows.forEach(function(r){RSC.M[RSG.k][r.pen]=JSON.parse(JSON.stringify(r.d))});RSG.dirty=false;var e2=document.getElementById('rse');if(e2)e2.textContent='✔ जतन झाले';if(typeof cb==='function')cb()}else{var e3=document.getElementById('rse');if(e3)e3.textContent='जतन झाले नाही. पुन्हा प्रयत्न करा.'}})}
 /* ---------- निकाल ---------- */
 var RSR={sem:0};
 function rsStat(pen){return(RSC.M._st&&RSC.M._st[pen]&&RSC.M._st[pen].s)||''}
