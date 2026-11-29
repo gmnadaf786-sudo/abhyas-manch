@@ -320,6 +320,7 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
 async function schMed(env,u){try{await schCols(env);const x=await env.DB.prepare('SELECT med FROM schools WHERE udise=?').bind(u).first();const m=String(x&&x.med||'');return /कन्नड/.test(m)&&!/मराठी/.test(m)?'kn':'mr'}catch(e){return 'mr'}}
 
 /* पाठ्यपुस्तक प्राप्त संख्या (शाळा भरते; गरज = पटसंख्या): माध्यम mr/kn/ur */
+let RSOK=false;async function rsEns(env){if(RSOK)return;try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS rs_marks(udise TEXT, yr TEXT, cls INTEGER, dv TEXT, subj TEXT, pen TEXT, d TEXT, upd INTEGER, PRIMARY KEY(udise,yr,cls,dv,subj,pen))").run();RSOK=true}catch(e){}}
 let BKOK=false;async function bkEns(env){if(BKOK)return;try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS bk_recv(udise TEXT, med TEXT, cls TEXT, subj TEXT, got INTEGER, upd TEXT, PRIMARY KEY(udise,med,cls,subj))").run();BKOK=true}catch(e){}}
 function bkSM(m){m=String(m||'');return /उर्दू/.test(m)?'ur':/कन्नड/.test(m)&&!/मराठी/.test(m)?'kn':/मराठी/.test(m)&&!/कन्नड/.test(m)?'mr':''}
 function bkNeed(rows,mf){const m={};for(const x of rows){const md=mf(x.u||'')||(x.med==='kn'?'kn':'mr'),k=(x.u||'')+'|'+md+'|'+x.cls;m[k]=(m[k]||0)+x.n}return Object.keys(m).map(k=>{const q=k.split('|');return [q[0],q[2],q[1],m[k]]})}
@@ -1081,6 +1082,14 @@ async function schoolApi(p,r,env){
     const rs=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g,i.cat k FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? ORDER BY r.cls,r.div,r.name').bind(t.udise).all()).results||[];
     return J({ok:1,rows:rs});
   }
+  if(p==='/api/s/rsget'||p==='/api/s/rssave'){await rsEns(env);const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase(),yr=cl(b.yr,7);if(k<9||k>10||!/^[A-Z]{1,2}$/.test(dv)||!/^20\d\d-\d\d$/.test(yr))return J({e:'args'});
+    const rs=(await env.DB.prepare('SELECT r.pen p,r.name n,i.gender g,i.cat k FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls=? AND r.div=? ORDER BY r.name').bind(t.udise,k,dv).all()).results||[];
+    if(p==='/api/s/rssave'){const sj=cl(b.subj,12);if(!/^[a-z_]{2,12}$/.test(sj))return J({e:'args'});const ok=new Set(rs.map(x=>x.p));ok.add('');const rows=(Array.isArray(b.rows)?b.rows:[]).slice(0,150);const ops=[];
+      for(const x of rows){const pen=cl(x&&x.pen,20);if(!ok.has(pen))continue;const d=JSON.stringify(x.d&&typeof x.d==='object'?x.d:{});if(d.length>600)continue;ops.push(env.DB.prepare('INSERT INTO rs_marks(udise,yr,cls,dv,subj,pen,d,upd) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(udise,yr,cls,dv,subj,pen) DO UPDATE SET d=excluded.d,upd=excluded.upd').bind(t.udise,yr,k,dv,sj,pen,d,Date.now()))}
+      for(let i=0;i<ops.length;i+=50)await env.DB.batch(ops.slice(i,i+50));return J({ok:1,n:ops.length})}
+    const ms=(await env.DB.prepare('SELECT subj s,pen p,d FROM rs_marks WHERE udise=? AND yr=? AND cls=? AND dv=?').bind(t.udise,yr,k,dv).all()).results||[];
+    return J({ok:1,st:rs,m:ms})}
+  if(p==='/api/s/rsdv'){const rs=(await env.DB.prepare('SELECT cls c,div d,COUNT(*) n FROM roster WHERE udise=? AND cls>=9 AND cls<=10 GROUP BY cls,div ORDER BY cls,div').bind(t.udise).all()).results||[];return J({ok:1,rows:rs})}
   if(p==='/api/s/dash'){ // शाळा मुख्य पान: आजचा आढावा (फक्त या शाळेचे, कमी वाचन)
     const u=t.udise,td=istD(),mon=td.slice(0,7),pm=(()=>{const d=new Date(td+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7)})(),q1=(s,...a)=>env.DB.prepare(s).bind(...a).first().catch(()=>null);
     await Promise.all([tCols(env),tcEns(env)]).catch(()=>{});
