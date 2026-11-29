@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 7 · भिंगे व त्यांचे उपयोग</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 7 · भिंगे व त्यांचे उपयोग</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">भिंगाने प्रतिमा कशी बनते? किरणांचे आलेख स्वतः हलवून पाहा, डोळ्याचे कार्य समजून घ्या आणि चष्मा लावून दृष्टिदोष दूर करा. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+function lensInit(p,type){const {x,w,h}=mk(p+'c');const cx=w/2,cy=h/2,s=(cx-22)/62,cv=type=='convex',ho=3;
+ const f=()=>{const u=-(+$('#'+p+'u').value),F=(cv?1:-1)*(+$('#'+p+'f').value),fa=Math.abs(F);let v=null,m=null;const inf=Math.abs(u+F)<1e-6;if(!inf){v=1/(1/F+1/u);m=v/u}
+  x.clearRect(0,0,w,h);x.strokeStyle='#cbd5e1';x.lineWidth=1;x.beginPath();x.moveTo(0,cy);x.lineTo(w,cy);x.stroke();
+  x.strokeStyle='#0284c7';x.lineWidth=3;x.fillStyle='rgba(186,230,253,.5)';x.beginPath();if(cv){x.moveTo(cx,cy-80);x.quadraticCurveTo(cx+14,cy,cx,cy+80);x.quadraticCurveTo(cx-14,cy,cx,cy-80)}else{x.moveTo(cx-10,cy-80);x.quadraticCurveTo(cx,cy,cx-10,cy+80);x.lineTo(cx+10,cy+80);x.quadraticCurveTo(cx,cy,cx+10,cy-80);x.closePath()}x.fill();x.stroke();
+  x.fillStyle='#64748b';x.font='11px sans-serif';x.textAlign='center';[[-fa,'F'],[fa,'F′'],[-2*fa,'2F'],[2*fa,'2F′']].forEach(a=>{const px=cx+a[0]*s;x.beginPath();x.arc(px,cy,3,0,7);x.fill();x.fillText(a[1],px,cy+16)});
+  const ox=cx+u*s,oy=cy-ho*s*2;x.strokeStyle='#16a34a';x.fillStyle='#16a34a';x.lineWidth=4;x.beginPath();x.moveTo(ox,cy);x.lineTo(ox,oy);x.stroke();x.beginPath();x.moveTo(ox,oy-6);x.lineTo(ox-5,oy+4);x.lineTo(ox+5,oy+4);x.fill();x.fillText('वस्तू',ox,cy+30);
+  const line=(a,b,c,d,col,dash)=>{x.strokeStyle=col;x.lineWidth=1.8;x.setLineDash(dash?[5,4]:[]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])};const ext=(a,b,c,d)=>{const dx=c-a,dy=d-b,t=(w-a)/dx;return[w,b+dy*t]};
+  const Fp=cx+(cv?-1:1)*fa*s;const sl=(oy-cy)/(ox-Fp),y3=cy+sl*(cx-Fp);
+  if(inf&&cv){line(ox,oy,cx,y3,'#ef4444');line(cx,y3,w,y3,'#ef4444');{const e2=ext(ox,oy,cx,cy);line(ox,oy,e2[0],e2[1],'#2563eb')}x.fillStyle='#b91c1c';x.textAlign='left';x.fillText('प्रतिमा अनंतावर',10,20)}
+  else{const xi=cx+v*s,yi=cy-m*ho*s*2;const real=v>0,ok=xi>-200&&xi<w+200&&Math.abs(yi-cy)<400;
+   // ray1: parallel then through image
+   line(ox,oy,cx,oy,'#ef4444');if(real){const e=ext(cx,oy,xi,yi);line(cx,oy,e[0],e[1],'#ef4444')}else{const e=ext(xi,yi,cx,oy);line(cx,oy,e[0],e[1],'#ef4444');line(cx,oy,xi,yi,'#ef4444',1)}
+   // ray2 central
+   const e2=ext(ox,oy,cx,cy);line(ox,oy,e2[0],e2[1]+(0),'#2563eb');
+   // ray3 via focus
+   line(ox,oy,cx,y3,'#a855f7');line(cx,y3,w,y3,'#a855f7');if(!real)line(cx,y3,xi,y3,'#a855f7',1);
+   if(ok){x.strokeStyle=real?'#dc2626':'#f59e0b';x.fillStyle=x.strokeStyle;x.lineWidth=4;x.setLineDash(real?[]:[4,3]);x.beginPath();x.moveTo(xi,cy);x.lineTo(xi,yi);x.stroke();x.setLineDash([]);const sg=yi<cy?-1:1;x.beginPath();x.moveTo(xi,yi+sg*6);x.lineTo(xi-5,yi-sg*4);x.lineTo(xi+5,yi-sg*4);x.fill();x.fillText('प्रतिमा',xi,cy+(sg>0?-8:30))}}
+  let txt;if(inf)txt='वस्तू मुख्य नाभीवर : प्रतिमा अनंतावर, वास्तव, उलटी, खूप मोठी.';else{const nat=v>0?'वास्तव':'आभासी',ori=m<0?'उलटी':'सुलटी',sz=Math.abs(m)>1.02?'मोठी':Math.abs(m)<.98?'लहान':'वस्तूच्या आकाराची';txt=`u = −${(-u).toFixed(1)} cm · v = ${v.toFixed(1)} cm · m = ${m.toFixed(2)}<br><b>प्रतिमा : ${nat}, ${ori}, ${sz}</b>`}$('#'+p+'o').innerHTML=txt};bindCtl([p+'u',p+'f'],f)}
+const lensCtl=(p,type,u,f)=>`<canvas id="${p}c" class="lt" data-h="250"></canvas>${ctl('वस्तूचे अंतर |u|',p+'u',3,60,1,u,'cm')}${ctl('नाभीय अंतर |f|',p+'f',5,20,1,f,'cm')}<div class="key" id="${p}o"></div>`;
+STEPS.push({t:'भिंग म्हणजे काय? बहिर्गोल आणि अंतर्गोल',s:'दोन गोलीय पृष्ठभागांनी मर्यादित असलेल्या पारदर्शक माध्यमाला भिंग म्हणतात. बहिर्गोल भिंग मध्यभागी जाड असते आणि प्रकाशकिरणांना एकत्र आणते, म्हणून ते अभिसारी असते. अंतर्गोल भिंग मध्यभागी पातळ असते आणि किरणांना पसरवते, म्हणून ते अपसारी असते.',
+h:()=>`<p>समांतर किरण भिंगावर पडले की काय होते ते पाहा.</p><div class="row"><button class="btn sm cy" id="a0">बहिर्गोल (अभिसारी)</button><button class="btn sm or" id="b0">अंतर्गोल (अपसारी)</button></div><canvas id="c0" class="lt" data-h="210"></canvas><div class="key" id="o0"></div>${chip('प्रकाशीय केंद्र (O)','भिंगाचा मध्यबिंदू. यातून जाणारा किरण वळत नाही.')}${chip('मुख्य अक्ष','दोन्ही वक्रताकेंद्रांतून जाणारी रेषा.')}${chip('मुख्य नाभी (F)','समांतर किरण जिथे एकत्र येतात (किंवा तिथून आल्यासारखे वाटतात).')}${chip('नाभीय अंतर (f)','O पासून F पर्यंतचे अंतर.')}${mini('बहिर्गोल भिंग किरणांना —',['एकत्र आणते','पसरवते','परावर्तित करते','शोषून घेते'],0,'अभिसारी भिंग.')}${mini('मध्यभागी पातळ असलेले भिंग —',['अंतर्गोल','बहिर्गोल','द्विनाभीय','सपाट'],0,'अपसारी भिंग.')}`,
+i:()=>{const {x,w,h}=mk('c0');let cv=true;$('#a0').onclick=()=>{cv=true};$('#b0').onclick=()=>{cv=false;addStar(1)};loop(dt=>{x.clearRect(0,0,w,h);const cx=w/2,cy=h/2,fa=70;x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(0,cy);x.lineTo(w,cy);x.stroke();x.strokeStyle='#0284c7';x.lineWidth=3;x.fillStyle='rgba(186,230,253,.5)';x.beginPath();if(cv){x.moveTo(cx,cy-70);x.quadraticCurveTo(cx+14,cy,cx,cy+70);x.quadraticCurveTo(cx-14,cy,cx,cy-70)}else{x.moveTo(cx-10,cy-70);x.quadraticCurveTo(cx,cy,cx-10,cy+70);x.lineTo(cx+10,cy+70);x.quadraticCurveTo(cx,cy,cx+10,cy-70);x.closePath()}x.fill();x.stroke();[-45,-25,25,45].forEach(y=>{x.strokeStyle='#f59e0b';x.lineWidth=2;x.beginPath();x.moveTo(10,cy+y);x.lineTo(cx,cy+y);x.stroke();if(cv){x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx+fa*2.2,cy+y*(1-2.2));x.stroke()}else{const t=1.9;x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx+fa*t,cy+y*(1+t*.9));x.stroke();x.setLineDash([4,4]);x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx-fa,cy+y*.0+0);x.stroke();x.setLineDash([])}});x.fillStyle='#dc2626';x.beginPath();x.arc(cx+(cv?fa:-fa),cy,4,0,7);x.fill();x.fillStyle='#334155';x.font='12px sans-serif';x.textAlign='center';x.fillText(cv?'F′ (वास्तव नाभी)':'F (आभासी नाभी)',cx+(cv?fa:-fa),cy+20);$('#o0').innerHTML=cv?'बहिर्गोल : समांतर किरण F′ वर एकत्र येतात.':'अंतर्गोल : किरण पसरतात, मागे वाढवल्यास F मधून आल्यासारखे दिसतात.'})}});
+STEPS.push({t:'बहिर्गोल भिंग : किरणांचे रेखन',s:'बहिर्गोल भिंगासाठी तीन किरण काढतात. मुख्य अक्षाला समांतर किरण नाभीतून जातो. प्रकाशीय केंद्रातून जाणारा किरण सरळ जातो. नाभीतून येणारा किरण भिंगानंतर अक्षाला समांतर होतो. वस्तू नाभीच्या आत असल्यास प्रतिमा आभासी, सुलटी आणि मोठी असते.',
+h:()=>`<p>वस्तूचे अंतर बदला आणि प्रतिमा कशी बदलते ते पाहा.</p>${lensCtl('l1','convex',30,10)}<table class="t"><tr><th>वस्तूचे स्थान</th><th>प्रतिमा</th></tr><tr><td>2F च्या पलीकडे</td><td>F व 2F मध्ये, वास्तव, उलटी, लहान</td></tr><tr><td>2F वर</td><td>2F वर, वास्तव, उलटी, समान</td></tr><tr><td>F व 2F मध्ये</td><td>2F च्या पलीकडे, वास्तव, उलटी, मोठी</td></tr><tr><td>F वर</td><td>अनंतावर</td></tr><tr><td>F च्या आत</td><td>आभासी, सुलटी, मोठी (भिंग वापरल्यासारखे)</td></tr></table>`,
+i:()=>lensInit('l1','convex')});
+STEPS.push({t:'वास्तव आणि वस्तूच्या आकाराची प्रतिमा : कुठे?',s:'बहिर्गोल भिंगासमोर वस्तू वक्रताकेंद्रावर, म्हणजे नाभीय अंतराच्या दुप्पट अंतरावर ठेवल्यास वास्तव आणि वस्तूच्या आकाराइतकी प्रतिमा मिळते. आता स्वतः प्रयत्न करून पाहा.',
+h:()=>`<p>नाभीय अंतर 10 cm आहे. वास्तव, उलटी आणि वस्तूच्या आकाराची प्रतिमा मिळवण्यासाठी वस्तू कुठे ठेवाल?</p>${lensCtl('l2','convex',40,10)}<div class="q"><b>वस्तू भिंगापासून किती cm वर ठेवावी?</b><div style="margin-top:6px">${numq('n2',20,.01,'cm')}</div><div class="ex">उत्तर : 2f = 20 cm, प्रतिमाही 20 cm वर.</div></div>${chip('प्रोजेक्टर','वस्तू F व 2F मध्ये : पडद्यावर मोठी वास्तव उलटी प्रतिमा.')}${chip('कॅमेरा','वस्तू 2F च्या पलीकडे : लहान वास्तव उलटी प्रतिमा.')}${chip('साधे सूक्ष्मदर्शक (भिंग)','वस्तू F च्या आत : मोठी आभासी सुलटी प्रतिमा.')}${mini('वस्तू F व 2F दरम्यान असेल तर प्रतिमा —',['2F च्या पलीकडे, मोठी, वास्तव','F च्या आत','आभासी','लहान'],0,'प्रोजेक्टरचे तत्त्व.')}`,
+i:()=>lensInit('l2','convex')});
+STEPS.push({t:'अंतर्गोल भिंग : किरणांचे रेखन',s:'अंतर्गोल भिंगाने वस्तू कुठेही ठेवली तरी प्रतिमा नेहमी आभासी, सुलटी आणि लहान असते आणि ती भिंगाच्या वस्तूच्या बाजूलाच तयार होते. वस्तू भिंगाजवळ आणल्यास प्रतिमाही जवळ येते आणि थोडी मोठी होते.',
+h:()=>`${lensCtl('l3','concave',25,10)}<div class="key">अंतर्गोल भिंग : प्रतिमा नेहमी आभासी, सुलटी, लहान आणि F व O दरम्यान.</div>${mini('अंतर्गोल भिंगाची प्रतिमा —',['नेहमी आभासी, सुलटी, लहान','वास्तव, उलटी','मोठी, वास्तव','नाहीशी'],0,'वस्तू कुठेही असली तरी.')}${mini('अंतर्गोल भिंगाचा उपयोग —',['निकटदृष्टिता निवारणाचा चष्मा','प्रोजेक्टर','साधे सूक्ष्मदर्शक','कॅमेरा'],0,'किरण पसरवून अंतर वाढवते.')}`,
+i:()=>lensInit('l3','concave')});
+STEPS.push({t:'चिन्ह संकेत आणि भिंग सूत्र',s:'कार्टेशिअन चिन्ह संकेतात भिंगाचे प्रकाशीय केंद्र उगम मानतात. प्रकाश डावीकडून येतो असे मानतात. डावीकडील अंतरे ऋण आणि उजवीकडील अंतरे धन असतात. भिंग सूत्र एक भागिले v वजा एक भागिले u बरोबर एक भागिले f. आवर्धन m बरोबर v भागिले u.',
+h:()=>`<div class="key"><b>1/v − 1/u = 1/f</b> · <b>m = v / u</b> = प्रतिमेची उंची ÷ वस्तूची उंची<br>बहिर्गोल : f धन · अंतर्गोल : f ऋण · वस्तू डावीकडे : u ऋण</div><p>मूल्ये टाका आणि प्रतिमा काढा.</p>${ctl('u (वस्तू)','u4',-60,-3,1,-25,'cm')}${ctl('f','f4',-20,20,1,10,'cm')}<div class="key" id="o4"></div>
+<div class="q"><b>5 cm उंच वस्तू, 10 cm नाभीय अंतराचे अभिसारी भिंग, वस्तू 25 cm वर. प्रतिमेचे अंतर v?</b><div style="margin-top:6px">${numq('n4',16.67,.02,'cm')}</div></div><div class="q"><b>प्रतिमेची उंची? (cm, चिन्हासह उत्तर द्या)</b><div style="margin-top:6px">${numq('n4b',-3.33,.03,'cm')}</div><div class="ex">उत्तर −3.3 cm : उलटी आणि लहान.</div></div><div class="q"><b>वस्तू भिंगापासून 60 cm वर, प्रतिमा त्याच बाजूला 20 cm वर. f?</b><div style="margin-top:6px">${numq('n4c',-30,.02,'cm')}</div><div class="ex">1/f = 1/v − 1/u = −1/20 + 1/60 → f = −30 cm : अपसारी भिंग.</div></div>${mini('f ऋण असलेले भिंग —',['अंतर्गोल (अपसारी)','बहिर्गोल','सपाट','द्विनाभीय'],0,'चिन्ह संकेतानुसार.')}`,
+i:()=>{const f=()=>{const u=+$('#u4').value,F=+$('#f4').value;if(F==0){$('#o4').innerHTML='f शून्य असू शकत नाही.';return}const d=1/F+1/u;if(Math.abs(d)<1e-9){$('#o4').innerHTML='प्रतिमा अनंतावर.';return}const v=1/d,m=v/u;$('#o4').innerHTML=`1/v = 1/${F} + 1/(${u}) → <b>v = ${v.toFixed(2)} cm</b> · m = ${m.toFixed(2)} · ${v>0?'वास्तव':'आभासी'}, ${m<0?'उलटी':'सुलटी'}, ${Math.abs(m)>1?'मोठी':'लहान'}`};bindCtl(['u4','f4'],f)}});
+STEPS.push({t:'भिंगाची शक्ती आणि जोडणी',s:'भिंगाची शक्ती म्हणजे नाभीय अंतराचा व्यस्तांक. नाभीय अंतर मीटरमध्ये घेतल्यास शक्तीचे एकक डायऑप्टर. बहिर्गोल भिंगाची शक्ती धन आणि अंतर्गोल भिंगाची ऋण असते. अनेक भिंगे जवळ ठेवल्यास एकूण शक्ती त्यांच्या शक्तींची बेरीज असते.',
+h:()=>`<div class="key"><b>P = 1 / f (मीटरमध्ये)</b> · एकक D · P = P₁ + P₂ + P₃</div>${ctl('f','f5',-100,100,5,50,'cm')}<div class="key" id="o5"></div><div class="q"><b>डॉक्टरांनी +1.5 D चे भिंग सुचवले. नाभीय अंतर किती m?</b><div style="margin-top:6px">${numq('n5',.667,.02,'m')}</div><div class="ex">f = 1/1.5 = 0.67 m : बहिर्गोल, म्हणून दूरदृष्टिता.</div></div><div class="q"><b>2 D, 2.5 D आणि 1.7 D ची भिंगे जवळ ठेवली. एकूण शक्ती?</b><div style="margin-top:6px">${numq('n5b',6.2,.02,'D')}</div></div>${mini('+1.5 D शक्तीच्या भिंगाचा प्रकार आणि दोष —',['बहिर्गोल, दूरदृष्टिता','अंतर्गोल, निकटदृष्टिता','बहिर्गोल, निकटदृष्टिता','अंतर्गोल, दूरदृष्टिता'],0,'धन शक्ती = बहिर्गोल, दूरदृष्टिता निवारण.')}${mini('−2 D चे भिंग —',['अंतर्गोल, f = −0.5 m','बहिर्गोल','f = +0.5 m','सपाट'],0,'f = 1/−2.')}`,
+i:()=>bindCtl(['f5'],()=>{const f=+$('#f5').value;$('#o5').innerHTML=f==0?'f = 0 अशक्य':`f = ${f} cm = ${f/100} m → P = <b>${(100/f).toFixed(2)} D</b> (${f>0?'बहिर्गोल':'अंतर्गोल'})`})});
+STEPS.push({t:'मानवी डोळा आणि भिंगाचे कार्य',s:'डोळ्यातील नेत्रभिंग बहिर्गोल असते आणि दृष्टिपटलावर वास्तव उलटी प्रतिमा तयार करते. जवळची वस्तू पाहताना सिलिअरी स्नायू आकुंचन पावून भिंग जाड करतात आणि दूरची वस्तू पाहताना स्नायू शिथिल होऊन भिंग पातळ होते. बुबुळ बाहुलीचा आकार बदलून डोळ्यात येणारा प्रकाश नियंत्रित करते.',
+h:()=>`<p>वस्तू जवळ किंवा दूर न्या. भिंगाची जाडी कशी बदलते?</p><canvas id="c6" class="lt" data-h="220"></canvas>${ctl('वस्तूचे अंतर','d6',10,300,5,300,'cm')}<div class="key" id="o6"></div>${chip('कॉर्निया','डोळ्याचा पारदर्शक पुढचा भाग, बहुतेक अपवर्तन येथे.')}${chip('बुबुळ (आयरिस)','बाहुलीचा आकार बदलून प्रकाश नियंत्रित करते.')}${chip('सिलिअरी स्नायू','भिंगाची जाडी बदलतात.')}${chip('दृष्टिपटल (रेटिना)','प्रतिमा तयार होते, प्रकाशसंवेदी पेशी (दंडपेशी, शंकुपेशी).')}${mini('जवळची वस्तू पाहताना भिंग —',['जाड होते','पातळ होते','तसेच राहते','काढले जाते'],0,'नाभीय अंतर कमी होते.')}${mini('निरोगी डोळ्याचे निकट बिंदू अंतर —',['25 cm','10 cm','1 m','अनंत'],0,'25 cm पेक्षा जवळ स्पष्ट दिसत नाही.')}`,
+i:()=>{const {x,w,h}=mk('c6');const f=()=>{const d=+$('#d6').value,vr=2.3;const fl=1/(1/vr+1/d);const th=Math.min(1,Math.max(0,(2.285-fl)/0.17)),thick=6+th*16;x.clearRect(0,0,w,h);const ex=w*.62,cy=h/2;x.fillStyle='#f8fafc';x.strokeStyle='#334155';x.lineWidth=3;x.beginPath();x.ellipse(ex,cy,100,80,0,0,7);x.fill();x.stroke();x.strokeStyle='#dc2626';x.lineWidth=5;x.beginPath();x.arc(ex,cy,80,-1,1);x.stroke();x.fillStyle='rgba(125,211,252,.8)';x.strokeStyle='#0284c7';x.lineWidth=2;x.beginPath();x.ellipse(ex-45,cy,thick,32,0,0,7);x.fill();x.stroke();x.fillStyle='#fde68a';x.fillRect(ex-62,cy-52,8,18);x.fillRect(ex-62,cy+34,8,18);
+  const near=d<80;x.strokeStyle='#f59e0b';x.lineWidth=2;[-30,0,30].forEach(y=>{x.beginPath();x.moveTo(10,cy+(near?y*.3:y*.9));x.lineTo(ex-45,cy+y*.9);x.lineTo(ex+78,cy);x.stroke()});x.fillStyle='#16a34a';x.font='22px sans-serif';x.textAlign='left';x.fillText('🌳',6,cy-20);x.fillStyle='#334155';x.font='12px sans-serif';x.fillText('सिलिअरी स्नायू',ex-90,cy-60);x.fillText('दृष्टिपटल',ex+30,cy+98);
+  $('#o6').innerHTML=`वस्तू ${d} cm वर → भिंगाचे नाभीय अंतर ≈ <b>${(fl*10).toFixed(1)} mm</b> · स्नायू : <b>${th>.5?'आकुंचन पावतात, भिंग जाड':'शिथिल, भिंग पातळ'}</b>${d<25?'<br>⚠ 25 cm पेक्षा जवळ : स्पष्ट दिसणार नाही.':''}`};bindCtl(['d6'],f)}});
+STEPS.push({t:'दृष्टिदोष आणि त्यांचे उपाय',s:'निकटदृष्टिता असलेल्या डोळ्याला जवळच्या वस्तू स्पष्ट दिसतात पण दूरच्या दिसत नाहीत. प्रतिमा दृष्टिपटलासमोर तयार होते, म्हणून अंतर्गोल भिंगाचा चष्मा वापरतात. दूरदृष्टिता असलेल्या डोळ्याला दूरच्या वस्तू स्पष्ट पण जवळच्या वस्तू अस्पष्ट दिसतात. प्रतिमा दृष्टिपटलामागे तयार होते, म्हणून बहिर्गोल भिंगाचा चष्मा वापरतात. वृद्धदृष्टिता ही वयोमानाने भिंगाची लवचिकता कमी झाल्यामुळे होते.',
+h:()=>`<div class="row"><button class="btn sm gr" data-k="0">सामान्य डोळा</button><button class="btn sm cy" data-k="1">निकटदृष्टिता</button><button class="btn sm or" data-k="2">दूरदृष्टिता</button></div><canvas id="c7" class="lt" data-h="220"></canvas><div class="row"><button class="btn sm pk" id="k7">चष्मा : नाही</button></div><div class="key" id="o7"></div><table class="t"><tr><th>दोष</th><th>दिसते</th><th>उपाय</th></tr><tr><td>निकटदृष्टिता</td><td>जवळचे</td><td>अंतर्गोल भिंग</td></tr><tr><td>दूरदृष्टिता</td><td>दूरचे</td><td>बहिर्गोल भिंग</td></tr><tr><td>वृद्धदृष्टिता</td><td>—</td><td>द्विनाभीय (बायफोकल)</td></tr></table>${mini('निकटदृष्टिता निवारणासाठी —',['अंतर्गोल भिंग','बहिर्गोल भिंग','द्विनाभीय','सपाट काच'],0,'किरण थोडे पसरवते.')}${mini('प्रतिमा दृष्टिपटलामागे तयार होते —',['दूरदृष्टिता','निकटदृष्टिता','सामान्य','अंधत्व'],0,'जवळच्या वस्तूंची.')}`,
+i:()=>{const {x,w,h}=mk('c7');let k=0,fix=false;$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fix=false;$('#k7').textContent='चष्मा : नाही';addStar(1)});$('#k7').onclick=()=>{if(k==0)return;fix=!fix;$('#k7').textContent='चष्मा : '+(fix?(k==1?'अंतर्गोल':'बहिर्गोल'):'नाही')};
+ loop(dt=>{x.clearRect(0,0,w,h);const ex=w*.6,cy=h/2;x.fillStyle='#f8fafc';x.strokeStyle='#334155';x.lineWidth=3;x.beginPath();x.ellipse(ex,cy,95,75,0,0,7);x.fill();x.stroke();x.strokeStyle='#dc2626';x.lineWidth=5;x.beginPath();x.arc(ex,cy,75,-1,1);x.stroke();const ls=ex-50;x.fillStyle='rgba(125,211,252,.8)';x.beginPath();x.ellipse(ls,cy,12,30,0,0,7);x.fill();
+  const ret=ex+72;let fp=ret;if(!fix){if(k==1)fp=ret-40;if(k==2)fp=ret+36}const src=k==2?[w*.08,cy]:null;x.strokeStyle='#f59e0b';x.lineWidth=2;[-26,0,26].forEach(y=>{const sx=10,sy=src?cy+y*.15:cy+y;x.beginPath();x.moveTo(sx,sy);if(fix){const gx=w*.28;x.lineTo(gx,sy+(src?y*.6:y)*.0);x.stroke();x.fillStyle=k==1?'rgba(186,230,253,.7)':'rgba(186,230,253,.7)';x.beginPath();x.ellipse(gx,cy,k==1?6:14,40,0,0,7);x.fill();x.strokeStyle='#0284c7';x.stroke();x.strokeStyle='#f59e0b';x.beginPath();x.moveTo(gx,sy);x.lineTo(ls,cy+y*.8);x.lineTo(fp,cy);x.stroke()}else{x.lineTo(ls,cy+y*.8);x.lineTo(fp,cy);x.stroke()}});
+  x.fillStyle=Math.abs(fp-ret)<2?'#16a34a':'#dc2626';x.beginPath();x.arc(fp,cy,6,0,7);x.fill();x.fillStyle='#334155';x.font='12px sans-serif';x.textAlign='center';x.fillText('दृष्टिपटल',ret,cy+95);const msg=['सामान्य : प्रतिमा दृष्टिपटलावर. स्पष्ट दिसते.',fix?'अंतर्गोल चष्मा : प्रतिमा आता दृष्टिपटलावर ✔':'निकटदृष्टिता : प्रतिमा दृष्टिपटलासमोर, दूरचे अस्पष्ट.',fix?'बहिर्गोल चष्मा : प्रतिमा आता दृष्टिपटलावर ✔':'दूरदृष्टिता : प्रतिमा दृष्टिपटलामागे, जवळचे अस्पष्ट.'];$('#o7').innerHTML=msg[k]})}});
+STEPS.push({t:'सूक्ष्मदर्शक आणि दुर्बीण',s:'साधे सूक्ष्मदर्शक म्हणजे कमी नाभीय अंतराचे बहिर्गोल भिंग. वस्तू नाभीच्या आत ठेवल्यास मोठी आभासी प्रतिमा मिळते. संयुक्त सूक्ष्मदर्शकात वस्तुभिंग आणि नेत्रभिंग असे दोन भिंगे असतात. खगोलीय दुर्बिणीत मोठ्या नाभीय अंतराचे वस्तुभिंग आणि लहान नाभीय अंतराचे नेत्रभिंग असते.',
+h:()=>`<div class="key"><b>साधे सूक्ष्मदर्शक :</b> m ≈ 1 + 25/f (f cm मध्ये) · घड्याळ दुरुस्तीत वापर.<br><b>खगोलीय दुर्बीण :</b> M = f<sub>o</sub> / f<sub>e</sub></div>${ctl('वस्तुभिंगाचे f₀','fo8',20,200,10,100,'cm')}${ctl('नेत्रभिंगाचे fₑ','fe8',2,10,1,5,'cm')}<div class="key" id="o8"></div>${chip('संयुक्त सूक्ष्मदर्शक','वस्तुभिंगाने वस्तूची मोठी वास्तव उलटी प्रतिमा, नेत्रभिंग तिला भिंगासारखे पाहते : अंतिम प्रतिमा आभासी, मोठी, उलटी.')}${chip('दुर्बिणीत वस्तुभिंग मोठे का?','जास्त प्रकाश गोळा करण्यासाठी आणि दूरच्या वस्तूची प्रतिमा नाभीतल्या प्रतलात तयार होण्यासाठी.')}${mini('घड्याळ दुरुस्तीत कोणते उपकरण?',['साधे सूक्ष्मदर्शक','दुर्बीण','प्रोजेक्टर','कॅमेरा'],0,'लहान भागांचे आभासी मोठे दर्शन.')}${mini('दुर्बिणीची आवर्धन क्षमता वाढवण्यासाठी —',['f₀ वाढवा किंवा fₑ कमी करा','f₀ कमी करा','दोन्ही सारखे','काही नाही'],0,'M = f₀/fₑ.')}`,
+i:()=>bindCtl(['fo8','fe8'],()=>{$('#o8').innerHTML=`M = ${$('#fo8').value} / ${$('#fe8').value} = <b>${($('#fo8').value/$('#fe8').value).toFixed(1)}</b> पट`})});
+STEPS.push({t:'कोणते भिंग कुठे? खेळ आणि कारणे',s:'वाचनाचा चष्मा, प्रोजेक्टर, कॅमेरा आणि साधे सूक्ष्मदर्शक यात बहिर्गोल भिंग वापरतात. दरवाजातील नेत्रगोल आणि निकटदृष्टिता निवारणासाठी अंतर्गोल भिंग वापरतात. रंगांची संवेदना प्रकाशातच होते कारण रंग ओळखणाऱ्या शंकुपेशी प्रकाशातच कार्य करतात.',
+h:()=>`<h3>🎮 कोणते भिंग?</h3>${cg([['वृद्धांचा वाचनाचा चष्मा',0],['निकटदृष्टिता निवारण चष्मा',1],['दूरदृष्टिता निवारण चष्मा',0],['प्रोजेक्टर',0],['दरवाजातील नेत्रगोल',1],['साधे सूक्ष्मदर्शक',0],['कॅमेऱ्याचे भिंग',0]],['बहिर्गोल','अंतर्गोल'])}${chip('रंग फक्त प्रकाशातच का दिसतात?','डोळ्यात दंडपेशी (मंद प्रकाश) आणि शंकुपेशी (रंग) असतात. शंकुपेशींना पुरेसा प्रकाश लागतो; अंधारात फक्त दंडपेशी कार्य करतात, त्यामुळे रंग ओळखता येत नाहीत.')}${chip('25 cm पेक्षा जवळ वस्तू का दिसत नाही?','भिंगाला जाडी वाढवण्याची मर्यादा असते. 25 cm पेक्षा जवळ प्रतिमा दृष्टिपटलावर तयार होत नाही.')}`});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['बहिर्गोल भिंग','अभिसारी'],['अंतर्गोल भिंग','अपसारी, प्रतिमा नेहमी आभासी'],['1/v − 1/u','1/f'],['m','v / u'],['P','1/f (मीटर), एकक D'],['निकटदृष्टिता','अंतर्गोल भिंगाचा चष्मा'],['दूरदृष्टिता','बहिर्गोल भिंगाचा चष्मा'],['सिलिअरी स्नायू','भिंगाची जाडी बदलतात']]));
+STEPS.push(checkStep(['बहिर्गोल आणि अंतर्गोल भिंगाचे प्रकार व संज्ञा सांगता येतात','किरणांचे रेखन करून प्रतिमा ओळखता येते','चिन्ह संकेत वापरून भिंग सूत्र सोडवता येते','भिंगाची शक्ती आणि जोडणी सांगता येते','मानवी डोळ्याची रचना व कार्य सांगता येते','दृष्टिदोष आणि उपाय सांगता येतात','सूक्ष्मदर्शक व दुर्बिणीचे कार्य सांगता येते']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 7 : भिंगे व त्यांचे उपयोग';
+const MR=[
+['दोन गोलीय पृष्ठभागांनी मर्यादित असलेल्या पारदर्शक माध्यमाला —','भिंग','आरसा','लोलक','पडदा','lens.'],
+['मध्यभागी जाड असलेले भिंग —','बहिर्गोल','अंतर्गोल','सपाट','द्विनाभीय','अभिसारी.'],
+['मध्यभागी पातळ असलेले भिंग —','अंतर्गोल','बहिर्गोल','द्विनाभीय','सपाट','अपसारी.'],
+['बहिर्गोल भिंग किरणांना —','एकत्र आणते (अभिसारी)','पसरवते','शोषते','परावर्तित करते','अभिसारी भिंग.'],
+['अंतर्गोल भिंगाला काय म्हणतात?','अपसारी भिंग','अभिसारी भिंग','दर्पण','लोलक','किरण पसरवते.'],
+['भिंगाच्या मध्यबिंदूला —','प्रकाशीय केंद्र','मुख्य नाभी','वक्रताकेंद्र','ध्रुव','यातून गेलेला किरण वळत नाही.'],
+['प्रकाशीय केंद्रातून जाणारा किरण —','वळत नाही','नाभीतून जातो','अक्षाला समांतर होतो','परत येतो','दिशा बदलत नाही.'],
+['अक्षाला समांतर किरण बहिर्गोल भिंगानंतर —','नाभीतून जातो','वळत नाही','पसरतो','परत येतो','F′ मधून.'],
+['नाभीय अंतर म्हणजे —','प्रकाशीय केंद्र ते मुख्य नाभीपर्यंतचे अंतर','वस्तूचे अंतर','प्रतिमेचे अंतर','भिंगाची जाडी','f = OF.'],
+['वस्तू 2F वर असल्यास बहिर्गोल भिंगाची प्रतिमा —','2F वर, वास्तव, उलटी, समान','F वर','अनंतावर','आभासी','वस्तूच्या आकाराची.'],
+['वस्तू F च्या आत असल्यास बहिर्गोल भिंगाची प्रतिमा —','आभासी, सुलटी, मोठी','वास्तव, उलटी','लहान, वास्तव','अनंतावर','साधे सूक्ष्मदर्शक.'],
+['वस्तू F वर असल्यास प्रतिमा —','अनंतावर','2F वर','F च्या आत','वस्तूजवळ','किरण समांतर.'],
+['वस्तू F व 2F दरम्यान असल्यास प्रतिमा —','2F च्या पलीकडे, मोठी, वास्तव','F च्या आत','लहान, आभासी','2F वर','प्रोजेक्टर.'],
+['अंतर्गोल भिंगाची प्रतिमा —','नेहमी आभासी, सुलटी, लहान','वास्तव उलटी','मोठी वास्तव','कधी नाही','वस्तू कुठेही असली तरी.'],
+['प्रोजेक्टरमध्ये कोणते भिंग?','बहिर्गोल','अंतर्गोल','सपाट','प्रिझम','मोठी वास्तव प्रतिमा.'],
+['कार्टेशिअन संकेतात वस्तूचे अंतर u —','ऋण','धन','शून्य','अनंत','वस्तू भिंगाच्या डावीकडे.'],
+['बहिर्गोल भिंगाचे f —','धन','ऋण','शून्य','अनंत','चिन्ह संकेतानुसार.'],
+['अंतर्गोल भिंगाचे f —','ऋण','धन','शून्य','अनंत','चिन्ह संकेतानुसार.'],
+['भिंग सूत्र —','1/v − 1/u = 1/f','1/v + 1/u = 1/f','v − u = f','vu = f','कार्टेशिअन संकेत.'],
+['आवर्धन m = ?','v / u','u / v','v × u','f / u','प्रतिमा उंची ÷ वस्तू उंची.'],
+['m ऋण असल्यास प्रतिमा —','उलटी','सुलटी','आभासी','अनंतावर','ऋण = उलटी.'],
+['u = −25 cm, f = +10 cm. v = ?','16.7 cm','−16.7 cm','10 cm','25 cm','1/v = 1/10 − 1/25 = 3/50.'],
+['वस्तू 60 cm वर, प्रतिमा त्याच बाजूला 20 cm वर. भिंग —','अपसारी (f = −30 cm)','अभिसारी','सपाट','दर्पण','v = −20, u = −60.'],
+['भिंगाच्या शक्तीचे एकक —','डायऑप्टर','वॅट','जूल','मीटर','D.'],
+['P = ?','1/f (m मध्ये)','f','f²','1/f²','शक्ती = नाभीय अंतराचा व्यस्तांक.'],
+['+1.5 D भिंगाचे f —','0.67 m','1.5 m','−0.67 m','15 m','1/1.5.'],
+['2 D, 2.5 D, 1.7 D जवळ ठेवल्यास एकूण शक्ती —','6.2 D','2.5 D','1 D','4 D','बेरीज.'],
+['+1.5 D भिंग बहुधा कोणता दोष सुधारते?','दूरदृष्टिता','निकटदृष्टिता','वृद्धदृष्टिता','रंगांधळेपणा','धन शक्ती = बहिर्गोल.'],
+['डोळ्यात प्रतिमा कुठे तयार होते?','दृष्टिपटल','बुबुळ','कॉर्निया','सिलिअरी स्नायू','रेटिना.'],
+['भिंगाची जाडी कोण बदलते?','सिलिअरी स्नायू','बुबुळ','कॉर्निया','दृष्टिपटल','स्नायू.'],
+['दूरची वस्तू पाहताना भिंग —','पातळ होते','जाड होते','तेच','काढले जाते','स्नायू शिथिल.'],
+['निरोगी डोळ्याचे निकट बिंदू —','25 cm','5 cm','1 m','अनंत','स्पष्ट दृष्टीचे किमान अंतर.'],
+['बाहुलीचा आकार कोण बदलते?','बुबुळ (आयरिस)','कॉर्निया','भिंग','दृष्टिपटल','प्रकाश नियंत्रित करते.'],
+['निकटदृष्टिता निवारणासाठी भिंग —','अंतर्गोल','बहिर्गोल','सपाट','द्विनाभीय','किरण पसरवते.'],
+['दूरदृष्टिता निवारणासाठी भिंग —','बहिर्गोल','अंतर्गोल','सपाट','द्विनाभीय','किरण एकत्र करते.'],
+['निकटदृष्टिता असलेल्याला काय स्पष्ट दिसते?','जवळच्या वस्तू','दूरच्या वस्तू','काहीही नाही','सर्व','प्रतिमा दृष्टिपटलासमोर.'],
+['वयोमानाने भिंगाची लवचिकता कमी होऊन होणारा दोष —','वृद्धदृष्टिता','निकटदृष्टिता','दूरदृष्टिता','रंगांधळेपणा','presbyopia.'],
+['घड्याळ दुरुस्त करताना वापरतात —','साधे सूक्ष्मदर्शक','दुर्बीण','प्रोजेक्टर','आरसा','आभासी मोठी प्रतिमा.'],
+['दुर्बिणीची आवर्धन क्षमता —','f₀ / fₑ','fₑ / f₀','f₀ × fₑ','f₀ − fₑ','M.']
+];
+const S1=[['','खालील तक्त्यातील स्तंभ जुळवा : दूरदृष्टिता — ?',['जवळच्या वस्तू अस्पष्ट, बहिर्गोल भिंग','दूरच्या वस्तू अस्पष्ट, अंतर्गोल भिंग','वृद्धावस्था, द्विनाभीय भिंग','सर्व स्पष्ट'],0,'दूरचे स्पष्ट, जवळचे अस्पष्ट, उपाय बहिर्गोल.'],['','निकटदृष्टिता — ?',['दूरच्या वस्तू अस्पष्ट, अंतर्गोल भिंग','जवळच्या अस्पष्ट, बहिर्गोल','द्विनाभीय','काही नाही'],0,'जवळचे स्पष्ट, दूरचे अस्पष्ट.'],['','वृद्धदृष्टिता — ?',['द्विनाभीय भिंग, वृद्धावस्थेची समस्या','अंतर्गोल, जन्मतः','बहिर्गोल, मुलांमध्ये','सर्व स्पष्ट'],0,'वयानुसार लवचिकता कमी.']];
+const S3=[['','बहिर्गोल भिंगासमोर वस्तू कुठे ठेवल्यास वास्तव आणि वस्तूच्या आकाराची प्रतिमा मिळेल?',['2F वर (वक्रताकेंद्रावर)','F वर','F च्या आत','अनंतावर'],0,'u = 2f, v = 2f, m = −1.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(7)+`
+<div class="card"><h2>प्र. 1) स्तंभ जुळवा आणि स्पष्टीकरण लिहा</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 2) भिंगाविषयीच्या संज्ञा स्पष्ट करणारी आकृती काढा</h2>${rv('','आकृतीत : प्रकाशीय केंद्र O, मुख्य अक्ष, मुख्य नाभी F व F′, नाभीय अंतर f, वक्रताकेंद्रे 2F व 2F′ नावांसहित दाखवा.','x2')}</div>
+<div class="card"><h2>प्र. 3) बहिर्गोल भिंग : वास्तव, वस्तूच्या आकाराची प्रतिमा</h2>${mc(S3)}${rv('आकृती काढा.','वस्तू 2F वर, भिंगाच्या दुसऱ्या बाजूला 2F′ वर उलटी प्रतिमा. तीन किरण: अक्षाला समांतर → F′ मधून; O मधून सरळ; F मधून → अक्षाला समांतर.','x3')}</div>
+<div class="card"><h2>प्र. 4) शास्त्रीय कारणे</h2>${rv('<span class="qn">अ)</span> घड्याळ दुरुस्तीत साधे सूक्ष्मदर्शक वापरतात.','साधे सूक्ष्मदर्शक म्हणजे कमी नाभीय अंतराचे बहिर्गोल भिंग. वस्तू F च्या आत ठेवल्याने सुलटी, मोठी, आभासी प्रतिमा दिसते, त्यामुळे घड्याळातील लहान भाग स्पष्ट दिसतात.','x4a')}${rv('<span class="qn">आ)</span> रंगांची संवेदना व जाण फक्त प्रकाशातच होते.','डोळ्यात रंग ओळखणाऱ्या शंकुपेशी असतात. त्या फक्त पुरेशा प्रकाशातच कार्य करतात. अंधारात दंडपेशी कार्य करतात पण त्या रंग ओळखू शकत नाहीत.','x4b')}${rv('<span class="qn">इ)</span> 25 cm पेक्षा कमी अंतरावर ठेवलेली वस्तू निरोगी डोळा स्पष्ट पाहू शकत नाही.','भिंगाची जाडी वाढवण्याला मर्यादा आहे. 25 cm पेक्षा जवळच्या वस्तूची प्रतिमा दृष्टिपटलावर तयार करता येत नाही, म्हणून ती अस्पष्ट दिसते.','x4c')}</div>
+<div class="card"><h2>प्र. 5) खगोलीय दूरदर्शकाचे कार्य अपवर्तनावरून स्पष्ट करा</h2>${rv('','दूरच्या वस्तूपासून येणारे किरण जवळजवळ समांतर असतात. वस्तुभिंग (मोठे f) त्यांचे अपवर्तन करून नाभीतल्या प्रतलात लहान वास्तव उलटी प्रतिमा तयार करते. नेत्रभिंग (लहान f) साध्या भिंगाप्रमाणे त्या प्रतिमेला मोठी आभासी प्रतिमा बनवते. M = f₀ / fₑ.','x5')}</div>
+<div class="card"><h2>प्र. 6) फरक स्पष्ट करा</h2>${rv('<span class="qn">अ)</span> दूरदृष्टिता आणि निकटदृष्टिता','निकटदृष्टिता : जवळचे दिसते, दूरचे अस्पष्ट, प्रतिमा दृष्टिपटलासमोर, अंतर्गोल भिंग. दूरदृष्टिता : दूरचे दिसते, जवळचे अस्पष्ट, प्रतिमा दृष्टिपटलामागे, बहिर्गोल भिंग.','x6a')}${rv('<span class="qn">आ)</span> अंतर्गोल आणि बहिर्गोल भिंग','बहिर्गोल : मध्यभागी जाड, अभिसारी, f धन, वास्तव/आभासी प्रतिमा. अंतर्गोल : मध्यभागी पातळ, अपसारी, f ऋण, प्रतिमा नेहमी आभासी, सुलटी, लहान.','x6b')}</div>
+<div class="card"><h2>प्र. 7) बुबुळ आणि भिंगाला जोडलेल्या स्नायूचे कार्य</h2>${rv('','बुबुळ बाहुलीचा आकार बदलून डोळ्यात येणारा प्रकाश नियंत्रित करते. सिलिअरी स्नायू भिंगाची जाडी बदलून नाभीय अंतर बदलतात, त्यामुळे जवळची आणि दूरची वस्तू स्पष्ट दिसते.','x7')}</div>
+<div class="card"><h2>प्र. 8) उदाहरणे सोडवा</h2><div class="q"><b>अ)</b> +1.5 D भिंगाचे नाभीय अंतर? भिंगाचा प्रकार व दोष?<div style="margin-top:6px">${numq('n8a',.667,.02,'m')}</div><div class="ex">बहिर्गोल, दूरदृष्टिता.</div></div><div class="q"><b>आ)</b> 5 cm उंच वस्तू, f = 10 cm अभिसारी, u = 25 cm. प्रतिमेचे स्थान v?<div style="margin-top:6px">${numq('n8b',16.67,.02,'cm')}</div></div><div class="q"><b>आ-2)</b> प्रतिमेची उंची?<div style="margin-top:6px">${numq('n8c',3.33,.03,'cm')}</div><div class="ex">वास्तव, उलटी, लहान.</div></div><div class="q"><b>इ)</b> 2 D, 2.5 D, 1.7 D भिंगांची एकूण शक्ती?<div style="margin-top:6px">${numq('n8d',6.2,.02,'D')}</div></div><div class="q"><b>ई)</b> u = −60 cm, प्रतिमा त्याच बाजूला 20 cm वर. f?<div style="margin-top:6px">${numq('n8e',-30,.02,'cm')}</div><div class="ex">अपसारी भिंग.</div></div></div>
+<div class="card"><h2>उपक्रम</h2><p>द्विनेत्रीची रचना व कार्य याबद्दल संगणकीय सादरीकरण तयार करा.</p></div>`}
+function SWPDF(){return mkPdf(['1) जुळवा : दूरदृष्टिता, वृद्धदृष्टिता, निकटदृष्टिता ↔ (जवळची/दूरची वस्तू स्पष्ट, द्विनाभीय, अंतर्वक्र, बहिर्वक्र) व स्पष्टीकरण.','2) भिंगाविषयीच्या संज्ञा स्पष्ट करणारी आकृती काढा.','3) बहिर्गोल भिंगासमोर वस्तू कुठे ठेवल्यास वास्तव आणि वस्तूच्या आकाराची प्रतिमा मिळेल? आकृती काढा.','4) कारणे : अ) घड्याळ दुरुस्तीत साधे सूक्ष्मदर्शक आ) रंगांची जाण फक्त प्रकाशात इ) 25 cm पेक्षा जवळची वस्तू दिसत नाही','5) खगोलीय दूरदर्शकाचे कार्य अपवर्तनावरून स्पष्ट करा.','6) फरक : अ) दूरदृष्टिता व निकटदृष्टिता आ) अंतर्गोल व बहिर्गोल भिंग','7) बुबुळ आणि भिंगाला जोडलेल्या स्नायूचे कार्य काय?','8) अ) +1.5 D चे f आ) 5 cm वस्तू, f = 10 cm, u = 25 cm इ) 2 D + 2.5 D + 1.7 D ई) u = −60 cm, v = −20 cm, f?'],['<b>3)</b> 2F वर','<b>8)</b> अ) 0.67 m, बहिर्गोल, दूरदृष्टिता; आ) v = 16.7 cm, उंची 3.3 cm, वास्तव उलटी; इ) 6.2 D; ई) −30 cm, अपसारी'])}
+const HO=[
+['बहिर्गोल भिंगाने सूर्याचे किरण कागदावर एकत्र आणल्यास कागद का पेटतो?','सूर्यकिरण समांतर असल्याने ते भिंगाच्या नाभीवर एकत्र येतात. उर्जा एका बिंदूवर केंद्रित होऊन तापमान वाढते.'],
+['अंतर्गोल भिंगाने सूर्यकिरण कागदावर एकत्र करता येतात का?','नाही. अंतर्गोल भिंग किरण पसरवते, त्यांची वास्तव प्रतिमा तयार होत नाही.'],
+['f = 20 cm च्या भिंगाची शक्ती किती?','P = 1/0.2 = +5 D.'],
+['एखाद्या वस्तूची प्रतिमा 3 पट मोठी हवी आणि वास्तव. वस्तू कुठे ठेवाल?','F आणि 2F दरम्यान. m = −3 साठी v = 3u... f = 10 cm असल्यास u = −13.3 cm.'],
+['−3 D चा चष्मा वापरणाऱ्या व्यक्तीला कोणता दोष आहे?','निकटदृष्टिता. ऋण शक्ती म्हणजे अंतर्गोल भिंग; f = −33 cm.'],
+['नेत्रभिंग कायमचे जाड राहिले तर काय होईल?','दूरच्या वस्तूंची प्रतिमा दृष्टिपटलासमोर तयार होईल. निकटदृष्टिता निर्माण होईल.'],
+['माशाच्या डोळ्याचे भिंग गोलाकार का असते?','पाण्यातून येणाऱ्या किरणांचा अपवर्तनांक भिंगाशी जवळचा असतो. जास्त अपवर्तनासाठी भिंग जास्त वक्र हवे.'],
+['चष्म्याचा नंबर वाढत गेला तर नाभीय अंतर कसे बदलते?','P = 1/f. शक्ती वाढल्यास f कमी होते.'],
+['दुर्बिणीचे वस्तुभिंग मोठ्या व्यासाचे का ठेवतात?','जास्त प्रकाश गोळा होतो, त्यामुळे अंधुक तारेही स्पष्ट दिसतात.'],
+['पेरिस्कोप किंवा द्विनेत्रीत प्रतिमा सुलटी कशी करतात?','त्यात प्रिझम वापरून पूर्ण आंतरिक परावर्तनाने प्रतिमा सुलटी करतात.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

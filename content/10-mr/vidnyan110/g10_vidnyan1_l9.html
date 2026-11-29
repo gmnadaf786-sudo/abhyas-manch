@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 9 · कार्बनी संयुगे</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 9 · कार्बनी संयुगे</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">कार्बनचे बंध, हायड्रोकार्बन, समघटक, IUPAC नामकरण आणि अभिक्रिया यांचे आकर्षक प्रयोग</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">62 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const U=44,EL={C:['#334155','#fff'],H:['#e2e8f0','#1e293b'],O:['#ef4444','#fff'],N:['#2563eb','#fff']};
+function drawMol(x,w,h,m,mode){x.clearRect(0,0,w,h);const cx=w/2,cy=h/2,P=m.a.map(a=>[cx+a[1]*U,cy+a[2]*U]);
+ m.b.forEach(([i,j,o])=>{const [x1,y1]=P[i],[x2,y2]=P[j],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  if(mode=='line'){x.strokeStyle='#475569';x.lineWidth=3;for(let k=0;k<o;k++){const off=(k-(o-1)/2)*7;x.beginPath();x.moveTo(x1+nx*off,y1+ny*off);x.lineTo(x2+nx*off,y2+ny*off);x.stroke()}}
+  else{for(let k=0;k<o;k++){const off=(k-(o-1)/2)*12;const mx=(x1+x2)/2+nx*off,my=(y1+y2)/2+ny*off;x.fillStyle=k%2?'#2563eb':'#ef4444';[-4,4].forEach(d=>{x.beginPath();x.arc(mx+dx/L*d,my+dy/L*d,3,0,7);x.fill()})}}});
+ m.a.forEach((a,i)=>{const [bg,fg]=EL[a[0]]||['#64748b','#fff'],r=m.sk?9:15;x.fillStyle=bg;x.beginPath();x.arc(P[i][0],P[i][1],r,0,7);x.fill();x.strokeStyle='#475569';x.lineWidth=1;x.stroke();if(!m.sk){x.fillStyle=fg;x.font='bold 15px sans-serif';x.textAlign='center';x.fillText(a[0],P[i][0],P[i][1]+5)}
+  if(mode=='dot'&&a[3]){for(let k=0;k<a[3];k++){const ang=-Math.PI/2+(k?Math.PI*.9:-Math.PI*.1)+(a[4]||0);[-.3,.3].forEach(d=>{x.fillStyle='#16a34a';x.beginPath();x.arc(P[i][0]+Math.cos(ang+d)*25,P[i][1]+Math.sin(ang+d)*25,3,0,7);x.fill()})}}})}
+const MOL={
+CH4:{n:'मिथेन CH₄',a:[['C',0,0],['H',0,-1.2],['H',0,1.2],['H',-1.4,0],['H',1.4,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+C2H6:{n:'ईथेन C₂H₆',a:[['C',-.7,0],['C',.7,0],['H',-.7,-1.2],['H',-.7,1.2],['H',-1.9,0],['H',.7,-1.2],['H',.7,1.2],['H',1.9,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]},
+C2H4:{n:'एथीन C₂H₄',a:[['C',-.6,0],['C',.6,0],['H',-1.4,-1],['H',-1.4,1],['H',1.4,-1],['H',1.4,1]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+C2H2:{n:'एथाइन C₂H₂',a:[['H',-1.9,0],['C',-.6,0],['C',.6,0],['H',1.9,0]],b:[[0,1,1],[1,2,3],[2,3,1]]},
+CH3OH:{n:'मिथेनॉल CH₃OH',a:[['C',-.9,0],['O',.7,0,2],['H',-.9,-1.2],['H',-.9,1.2],['H',-2.1,0],['H',1.5,-1]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1]]},
+H2O:{n:'पाणी H₂O',a:[['O',0,0,2],['H',-1,1],['H',1,1]],b:[[0,1,1],[0,2,1]]},
+nB:{sk:1,n:'n-ब्युटेन (सरळ शृंखला)',a:[['C',-1.5,.5],['C',-.5,-.5],['C',.5,.5],['C',1.5,-.5]],b:[[0,1,1],[1,2,1],[2,3,1]]},
+iB:{sk:1,n:'आय-ब्युटेन (शाखीय)',a:[['C',0,0],['C',0,-1.1],['C',-1.1,.8],['C',1.1,.8]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+nP:{sk:1,n:'n-पेंटेन',a:[['C',-2,.5],['C',-1,-.5],['C',0,.5],['C',1,-.5],['C',2,.5]],b:[[0,1,1],[1,2,1],[2,3,1],[3,4,1]]},
+iP:{sk:1,n:'आय-पेंटेन (2-मिथाइलब्युटेन)',a:[['C',-1.5,.5],['C',-.5,-.5],['C',.5,.5],['C',1.5,-.5],['C',-.5,-1.7]],b:[[0,1,1],[1,2,1],[2,3,1],[1,4,1]]},
+neoP:{sk:1,n:'निओ-पेंटेन (2,2-डायमिथाइलप्रोपेन)',a:[['C',0,0],['C',0,-1.2],['C',0,1.2],['C',-1.3,0],['C',1.3,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}};
+const ST=['मेथ','एथ','प्रोप','ब्यूट','पेंट','हेक्झ','हेप्ट','ऑक्ट','नॉन','डेक'],SE=['meth','eth','prop','but','pent','hex','hept','oct','non','dec'];
+function condF(n,g){const mid=k=>'CH₂-'.repeat(Math.max(0,k));switch(g){case 'ane':return n==1?'CH₄':'CH₃-'+mid(n-2)+'CH₃';case 'ene':return n==2?'CH₂=CH₂':'CH₂=CH-'+mid(n-3)+'CH₃';case 'yne':return n==2?'CH≡CH':'CH≡C-'+mid(n-3)+'CH₃';case 'ol':return n==1?'CH₃-OH':'CH₃-'+mid(n-2)+'CH₂-OH';case 'al':return n==1?'H-CHO':'CH₃-'+mid(n-2)+'CHO';case 'one':return 'CH₃-CO-'+mid(n-3)+'CH₃';case 'oic':return n==1?'H-COOH':'CH₃-'+mid(n-2)+'COOH';case 'amine':return n==1?'CH₃-NH₂':'CH₃-'+mid(n-2)+'CH₂-NH₂'}}
+function nameF(n,g){const s=SE[n-1];switch(g){case 'ane':return s+'ane';case 'ene':return n==2?'ethene':s+'-1-ene';case 'yne':return n==2?'ethyne':s+'-1-yne';case 'ol':return n==1?'methanol':(n==2?'ethanol':s+'an-1-ol');case 'al':return s+'anal';case 'one':return s+'an-2-one';case 'oic':return s+'anoic acid';case 'amine':return n==1?'methanamine':s+'anamine'}}
+function hc(n,t){return t=='ane'?[n,2*n+2]:t=='ene'?[n,2*n]:[n,2*n-2]}
+function fmx(c,h){return 'C'+(c>1?String(c).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]):'')+'H'+String(h).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])}
+STEPS.push({t:'कार्बन : एक आगळेवेगळे मूलद्रव्य',s:'कार्बनची संयुजा चार आहे आणि तो इतर अणूंशी सहसंयुज बंध तयार करतो. कार्बनचे अणू एकमेकांशी जोडले जाऊन लांब साखळ्या, फांद्या आणि वलये बनवू शकतात, याला शृंखलन म्हणतात. म्हणूनच कार्बनची लक्षावधी संयुगे ज्ञात आहेत. कार्बनी संयुगांचे द्रवणांक आणि उत्कलनांक कमी असतात.',
+h:()=>`<p>संयुग निवडा आणि कार्बनचे 4 बंध पाहा.</p><div class="row"><button class="btn sm" data-m="CH4">मिथेन</button><button class="btn sm cy" data-m="C2H6">ईथेन</button><button class="btn sm or" data-m="C2H4">एथीन</button><button class="btn sm gr" data-m="C2H2">एथाइन</button><button class="btn sm pk" data-m="CH3OH">मिथेनॉल</button><button class="btn sm" data-m="H2O">पाणी</button></div><div class="row"><button class="btn sm" id="ml">रेषा संरचना</button><button class="btn sm or" id="md">इलेक्ट्रॉन-ठिपका</button></div><canvas id="c1" class="lt" data-h="210"></canvas><div class="key" id="o1"></div>${chip('कार्बन अणू एकमेकांना का जोडतात?','शृंखलन : C–C बंध खूप स्थिर असतात. त्यामुळे सरळ, शाखीय आणि वलयाकार संयुगे बनतात.')}${chip('कार्बनी संयुगांचे गुणधर्म','आंतररेण्वीय आकर्षण कमी, म्हणून द्रवणांक/उत्कलनांक कमी. बहुतेक विद्युतरोधक, ज्वलनशील.')}${mini('कार्बनची संयुजा —',['4','2','1','8'],0,'कार्बनचे संरूपण 2,4. 4 इलेक्ट्रॉन वाटून तो राजवायूसारखा स्थिर होतो.')}${mini('कार्बनी संयुगांमध्ये बंध —',['सहसंयुज','आयनिक','धात्विक','हायड्रोजन'],0,'इलेक्ट्रॉन वाटून घेतले जातात.')}${mini('खालीलपैकी कार्बनी संयुग नाही —',['CO₂','CH₄','C₂H₅OH','CH₃COOH'],0,'CO₂ हे अपवाद; ते असेंद्रिय मानतात.')}`,
+i:()=>{const {x,w,h}=mk('c1');let cur='CH4',mode='line';const go=()=>{drawMol(x,w,h,MOL[cur],mode);$('#o1').innerHTML=MOL[cur].n+' : '+(mode=='line'?'प्रत्येक रेषा = एक सहसंयुज बंध':'प्रत्येक जोडी ठिपके = एक सामायिक इलेक्ट्रॉन जोडी; हिरवे ठिपके = एकाकी जोडी')};$$('[data-m]').forEach(b=>b.onclick=()=>{cur=b.dataset.m;go();addStar(1)});$('#ml').onclick=()=>{mode='line';go()};$('#md').onclick=()=>{mode='dot';go()};go()}});
+STEPS.push({t:'एकेरी, दुहेरी आणि तिहेरी बंध',s:'दोन अणू एक इलेक्ट्रॉन जोडी वाटून घेतात तेव्हा एकेरी बंध तयार होतो. दोन जोड्या वाटल्यास दुहेरी आणि तीन जोड्या वाटल्यास तिहेरी बंध. इथेनमध्ये एकेरी बंध, एथीनमध्ये दुहेरी आणि एथाइनमध्ये तिहेरी बंध असतो.',
+h:()=>`<table class="t"><tr><th>संयुग</th><th>C–C बंध</th><th>हायड्रोकार्बन</th></tr><tr><td>ईथेन C₂H₆</td><td>एकेरी</td><td>संपृक्त</td></tr><tr><td>एथीन C₂H₄</td><td>दुहेरी</td><td>असंपृक्त</td></tr><tr><td>एथाइन C₂H₂</td><td>तिहेरी</td><td>असंपृक्त</td></tr></table><h3>🎮 बंध ओळखा</h3>${cg([['C₂H₆',0],['C₂H₄',1],['C₂H₂',2],['CH₄ (C–H)',0],['प्रोपीन C₃H₆ मधील C=C',1],['प्रोपाइन C₃H₄ मधील C≡C',2]],['एकेरी','दुहेरी','तिहेरी'])}${chip('संपृक्त म्हणजे?','सर्व कार्बन-कार्बन बंध एकेरी. यापेक्षा जास्त हायड्रोजन जोडता येत नाही.')}${chip('असंपृक्त म्हणजे?','दुहेरी किंवा तिहेरी बंध असलेले; हायड्रोजन/ब्रोमिनसारखे अणू जोडता येतात.')}${mini('एथाइनमधील बंध —',['तिहेरी','दुहेरी','एकेरी','आयनिक'],0,'H–C≡C–H.')}${mini('असंपृक्त हायड्रोकार्बन —',['C₂H₄','C₂H₆','CH₄','C₃H₈'],0,'C₂H₄ मध्ये दुहेरी बंध.')}`});
+STEPS.push({t:'हायड्रोकार्बन : सूत्रांचे सामान्य रूप',s:'फक्त कार्बन आणि हायड्रोजन असलेल्या संयुगांना हायड्रोकार्बन म्हणतात. अल्केनचे सामान्य सूत्र CₙH₂ₙ₊₂, अल्कीनचे CₙH₂ₙ आणि अल्काइनचे CₙH₂ₙ₋₂. एका सदस्याकडून पुढच्या सदस्याकडे जाताना CH₂ वाढतो आणि रेणुवस्तुमान 14 u ने वाढते.',
+h:()=>`${ctl('कार्बन अणू (n)','n3',1,10,1,4,'')}<table class="t" id="t3"></table><div class="key" id="o3"></div><h3>🧮 तुम्ही सांगा</h3><div class="q"><b>अल्केनच्या 8 व्या सदस्याचे सूत्र? C₈ मध्ये H किती?</b><div style="margin-top:6px">${numq('n3a',18,.01,'H')}</div></div><div class="q"><b>अल्केनच्या 12 व्या सदस्यात H किती?</b><div style="margin-top:6px">${numq('n3b',26,.01,'H')}</div></div>${mini('अल्कीनचे सामान्य सूत्र —',['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],0,'C₃H₆ प्रोपीन.')}${mini('समजातीय श्रेणीत रेणुवस्तुमानातील फरक —',['14 u','12 u','16 u','28 u'],0,'एक CH₂ = 12 + 2 = 14.')}`,
+i:()=>{bindCtl(['n3'],()=>{const n=+$('#n3').value;const rows=[['अल्केन','ane'],['अल्कीन','ene'],['अल्काइन','yne']].map(([l,t])=>{if(t!='ane'&&n<2)return `<tr><td>${l}</td><td>—</td><td>—</td></tr>`;const [c,hh]=hc(n,t);return `<tr><td>${l}</td><td>${fmx(c,hh)}</td><td>${12*c+hh} u</td></tr>`}).join('');$('#t3').innerHTML='<tr><th>श्रेणी</th><th>सूत्र</th><th>वस्तुमान</th></tr>'+rows;$('#o3').innerHTML=`नाव : ${SE[n-1]}ane / ${SE[n-1]}ene / ${SE[n-1]}yne`})}});
+STEPS.push({t:'समघटकता : एकच सूत्र, वेगळी रचना',s:'ज्या संयुगांचे रेणुसूत्र एकच पण रचनासूत्र वेगळे असते त्यांना समघटक म्हणतात आणि या गुणधर्माला संरचना-समघटकता म्हणतात. C₄H₁₀ चे दोन आणि C₅H₁₂ चे तीन समघटक असतात. कार्बनी संयुगांची संख्या अतिशय मोठी असण्याचे हे एक कारण आहे.',
+h:()=>`<div class="row"><button class="btn sm" data-s="nB">n-ब्युटेन</button><button class="btn sm cy" data-s="iB">आय-ब्युटेन</button><button class="btn sm or" data-s="nP">n-पेंटेन</button><button class="btn sm gr" data-s="iP">आय-पेंटेन</button><button class="btn sm pk" data-s="neoP">निओ-पेंटेन</button></div><canvas id="c4" class="lt" data-h="170"></canvas><div class="key" id="o4"></div>${chip('कार्बन मोजा','प्रत्येक आकृतीत 4 किंवा 5 कार्बन; हायड्रोजन आपोआप जोडले जातात (C₄H₁₀ आणि C₅H₁₂).')}${mini('C₄H₁₀ चे किती समघटक?',['2','1','3','4'],0,'n-ब्युटेन आणि आय-ब्युटेन.')}${mini('C₅H₁₂ चे किती समघटक?',['3','2','4','5'],0,'n-पेंटेन, आय-पेंटेन, निओ-पेंटेन.')}${mini('C₆H₁₄ चे किती समघटक?',['5','3','4','6'],0,'एकूण 5 रचना शक्य आहेत.')}`,
+i:()=>{const {x,w,h}=mk('c4');const show=k=>{drawMol(x,w,h,MOL[k],'line');$('#o4').innerHTML=MOL[k].n;addStar(1)};$$('[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));show('nB')}});
+STEPS.push({t:'शृंखलेचे प्रकार',s:'कार्बनी संयुगांच्या शृंखला सरळ, शाखीय किंवा वलयाकार असतात. वलयाकार संयुगांचे उदाहरण सायक्लोहेक्झेन C₆H₁₂ आणि बेंझीन C₆H₆. शृंखला संपृक्त किंवा असंपृक्त असू शकते.',
+h:()=>`<h3>🎮 कोणत्या प्रकारची शृंखला?</h3>${cg([['n-ब्युटेन',0],['आय-ब्युटेन (मिथाइल फांदी)',1],['सायक्लोहेक्झेन',2],['n-पेंटेन',0],['निओ-पेंटेन',1],['बेंझीन',2]],['सरळ शृंखला','शाखीय शृंखला','वलयाकार'])}${chip('सायक्लोहेक्झेन','C₆H₁₂. सहा कार्बन वलयात, सर्व एकेरी बंध. सामान्य अल्केनपेक्षा 2 H कमी.')}${mini('सायक्लोहेक्झेनचे रेणुसूत्र —',['C₆H₁₂','C₆H₁₄','C₆H₆','C₆H₁₀'],0,'वलय बनल्यावर 2 H कमी.')}`});
+STEPS.push({t:'क्रियात्मक गट आणि समजातीय श्रेणी',s:'कार्बन आणि हायड्रोजनशिवाय इतर अणूला (विषम अणू) किंवा अणूंच्या गटाला क्रियात्मक गट म्हणतात. तो संयुगाचे रासायनिक गुणधर्म ठरवतो. अल्कोहोलमध्ये –OH, अल्डिहाइडमध्ये –CHO, कीटोनमध्ये >C=O, आम्लात –COOH आणि अमीनमध्ये –NH₂. एकाच क्रियात्मक गटाची संयुगे समजातीय श्रेणी तयार करतात.',
+h:()=>`<table class="t"><tr><th>गट</th><th>वर्ग</th><th>उदाहरण</th></tr><tr><td>–OH</td><td>अल्कोहोल</td><td>CH₃OH</td></tr><tr><td>–CHO</td><td>अल्डिहाइड</td><td>CH₃CHO</td></tr><tr><td>&gt;C=O</td><td>कीटोन</td><td>CH₃COCH₃</td></tr><tr><td>–COOH</td><td>कार्बॉक्सिलिक आम्ल</td><td>CH₃COOH</td></tr><tr><td>–NH₂</td><td>अमीन</td><td>CH₃NH₂</td></tr></table><h3>🎮 कोणता वर्ग?</h3>${cg([['CH₃CH₂OH',0],['CH₃CHO',1],['CH₃COCH₃',2],['CH₃COOH',3],['CH₃CH₂NH₂',4],['CH₃OH',0],['HCOOH',3],['CH₃CH₂CHO',1]],['अल्कोहोल','अल्डिहाइड','कीटोन','आम्ल','अमीन'])}${chip('तीन वेगवेगळे विषम अणू','O (अल्कोहोल, आम्ल), N (अमीन), हॅलोजन Cl/Br (हॅलोअल्केन, उदा. CH₃Cl).')}${mini('–COOH हा गट कोणत्या संयुगात?',['कार्बॉक्सिलिक आम्ल','अल्कोहोल','अमीन','कीटोन'],0,'ॲसेटिक आम्ल CH₃COOH.')}${mini('समजातीय श्रेणीचे वैशिष्ट्य —',['सामान्य सूत्र एकच, गुणधर्मात क्रमशः बदल','सर्व सारखे','अणुसंख्या सारखी','विद्युतवाहक'],0,'एका CH₂ चा फरक.')}`});
+STEPS.push({t:'IUPAC नामकरण : तुमचे संयुग तयार करा',s:'IUPAC नावाचे तीन भाग असतात : उपसर्ग, जनक आणि प्रत्यय. जनक नाव कार्बन संख्येवरून ठरते : मेथ, एथ, प्रोप, ब्यूट, पेंट, हेक्झ. प्रत्यय क्रियात्मक गटावरून : –ol अल्कोहोल, –al अल्डिहाइड, –one कीटोन, –oic acid आम्ल, –amine अमीन. दुहेरी बंधासाठी –ene, तिहेरीसाठी –yne.',
+h:()=>`${ctl('कार्बन संख्या','n7',1,8,1,3,'')}<div class="row"><select id="g7"><option value="ane">अल्केन</option><option value="ene">अल्कीन</option><option value="yne">अल्काइन</option><option value="ol">अल्कोहोल</option><option value="al">अल्डिहाइड</option><option value="one">कीटोन</option><option value="oic">कार्बॉक्सिलिक आम्ल</option><option value="amine">अमीन</option></select></div><div class="key" id="o7"></div><h3>🧪 स्वाध्यायातील संयुगांची नावे</h3>${mini('CH₃-CH₂-CH₂-CH₃',['ब्यूटेन','प्रोपेन','पेंटेन','ब्यूटॅनॉल'],0,'4 कार्बन, एकेरी बंध.')}${mini('CH₃-CHOH-CH₃',['प्रोपेन-2-ऑल','प्रोपेन-1-ऑल','प्रोपॅनॉन','इथेनॉल'],0,'3 कार्बन, मधल्या कार्बनवर –OH.')}${mini('CH₃-CH₂-COOH',['प्रोपेनॉइक आम्ल','ब्यूटेनॉइक आम्ल','ईथेनॉइक आम्ल','प्रोपेनाल'],0,'3 कार्बन (COOH सह).')}${mini('CH₃-CH₂-NH₂',['इथेनामिन','प्रोपेनामिन','मिथेनामिन','इथेनॉल'],0,'2 कार्बन + –NH₂.')}${mini('CH₃-CHO',['इथेनाल','मिथेनाल','प्रोपेनाल','इथेनॉल'],0,'2 कार्बन + –CHO.')}${mini('CH₃-CO-CH₂-CH₃',['ब्यूटॅनोन','प्रोपेनोन','पेंटॅनोन','ब्यूटेनाल'],0,'4 कार्बन, –CO– मधेच.')}`,
+i:()=>{const f=()=>{const n=+$('#n7').value,g=$('#g7').value;let ok=true,msg='';if((g=='ene'||g=='yne')&&n<2)ok=false;if(g=='one'&&n<3)ok=false;if(!ok){$('#o7').innerHTML='या गटासाठी जास्त कार्बन आवश्यक (अल्कीन/अल्काइनसाठी किमान 2, कीटोनसाठी किमान 3).';return}$('#o7').innerHTML=`<b>नाव (IUPAC) :</b> ${nameF(n,g)}<br><b>रचनासूत्र :</b> ${condF(n,g)}`;addStar(1)};bindCtl(['n7'],f);$('#g7').onchange=f;f()}});
+STEPS.push({t:'कार्बनी संयुगांच्या रासायनिक अभिक्रिया',s:'ज्वलन, ऑक्सिडीकरण, योगशील, प्रतिस्थापन, विलोपन, उदासिनीकरण आणि ईस्टरीभवन हे अभिक्रियांचे प्रमुख प्रकार आहेत. संपृक्त संयुगे स्वच्छ निळ्या ज्योतीने जळतात आणि असंपृक्त संयुगे पिवळ्या ज्योतीने काळा धूर देऊन जळतात. असंपृक्त संयुग ब्रोमिन पाण्याचा रंग घालवते.',
+h:()=>`<div class="row"><button class="btn sm" data-c="0">ईथेन जाळा</button><button class="btn sm or" data-c="1">एथीन जाळा</button><button class="btn sm pk" data-c="2">ब्रोमिन पाणी + ईथेन</button><button class="btn sm gr" data-c="3">ब्रोमिन पाणी + एथीन</button></div><canvas id="c8" class="lt" data-h="200"></canvas><div class="key" id="o8"></div><h3>🧪 स्वाध्याय 6 : अभिक्रियेचा प्रकार</h3>${mini('CH₃CH₂CH₂OH → CH₃CH₂COOH',['ऑक्सिडीकरण','ज्वलन','योगशील','प्रतिस्थापन'],0,'ऑक्सिजन जोडला जातो.')}${mini('C₃H₈ + O₂ → 3CO₂ + 4H₂O',['ज्वलन','योगशील','विलोपन','उदासिनीकरण'],0,'पूर्ण ज्वलन.')}${mini('CH₃CH=CHCH₃ + Br₂ → CH₃CHBrCHBrCH₃',['योगशील','प्रतिस्थापन','विलोपन','ज्वलन'],0,'दुहेरी बंध तुटतो, Br जोडले जातात.')}${mini('CH₃CH₃ + Cl₂ → CH₃CH₂Cl + HCl',['प्रतिस्थापन','योगशील','विलोपन','ऑक्सिडीकरण'],0,'H ची जागा Cl घेतो.')}${mini('CH₃CH₂CH₂CH₂OH → CH₃CH₂CH=CH₂ + H₂O',['विलोपन (निर्जलीकरण)','योगशील','प्रतिस्थापन','ज्वलन'],0,'पाण्याचा रेणू निघतो.')}${mini('CH₃CH₂COOH + NaOH → CH₃CH₂COONa + H₂O',['उदासिनीकरण','योगशील','ज्वलन','विलोपन'],0,'आम्ल + क्षारक = क्षार + पाणी.')}${mini('CH₃COOH + CH₃OH → CH₃COOCH₃ + H₂O',['ईस्टरीभवन','योगशील','विलोपन','ज्वलन'],0,'आम्ल + अल्कोहोल = ईस्टर + पाणी.')}`,
+i:()=>{const {x,w,h}=mk('c8');let c=-1,t=0;const T=['ईथेन : स्वच्छ निळी ज्योत, धूर नाही (संपृक्त).','एथीन : पिवळी ज्योत आणि काळा धूर (असंपृक्त, कार्बनचे प्रमाण जास्त).','ईथेन : ब्रोमिन पाण्याचा नारिंगी रंग तसाच राहतो.','एथीन : दुहेरी बंधावर Br₂ जोडला जातो आणि नारिंगी रंग नाहीसा होतो.'];$$('[data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;t=0;$('#o8').innerHTML=T[c];addStar(1)});$('#o8').innerHTML='एक प्रयोग निवडा.';
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(c<0)return;if(c<2){x.fillStyle='#64748b';x.fillRect(w/2-8,150,16,40);const fl=c==0?'#38bdf8':'#fb923c';x.fillStyle=fl;x.beginPath();x.ellipse(w/2,125+Math.sin(t*12)*2,16,30,0,0,7);x.fill();if(c==1){for(let i=0;i<14;i++){const yy=((t*40+i*17)%110);x.fillStyle=`rgba(30,41,59,${1-yy/110})`;x.beginPath();x.arc(w/2+Math.sin(t*3+i)*(10+yy/4),95-yy,4+yy/20,0,7);x.fill()}}}else{x.strokeStyle='#334155';x.lineWidth=3;x.strokeRect(w/2-45,50,90,130);const k=c==3?Math.max(0,1-t/3):1;x.fillStyle=`rgba(251,146,60,${.15+.7*k})`;x.fillRect(w/2-44,90,88,89);x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('ब्रोमिन पाणी',w/2,40)}})}});
+STEPS.push({t:'इथेनॉल आणि ईथेनॉइक आम्ल (ॲसेटिक आम्ल)',s:'इथेनॉल हे अल्कोहोल आहे आणि पेट्रोलमध्ये मिसळून गॅसोहोल बनवतात. ईथेनॉइक आम्लाचे 5 ते 8% जलीय द्रावण म्हणजे व्हिनेगार. आम्ल कार्बोनेटबरोबर अभिक्रिया करून CO₂ वायू देते. आम्ल आणि अल्कोहोलपासून सुगंधी ईस्टर बनतो, ही ईस्टरीभवन अभिक्रिया; संहत H₂SO₄ उत्प्रेरक म्हणून वापरतात.',
+h:()=>`<p>व्हिनेगारमध्ये खायचा सोडा टाका.</p><canvas id="c9" class="lt" data-h="190"></canvas><div class="row"><button class="btn sm gr" id="a9">सोडा टाका</button><button class="btn sm or" id="r9">पुन्हा</button></div><div class="key" id="o9">CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑</div>${chip('गॅसोहोल','पेट्रोल + इथेनॉल. प्रदूषण कमी आणि अक्षय स्रोतापासून मिळते.')}${chip('उत्प्रेरक','स्वतः न बदलता अभिक्रियेचा वेग वाढवणारा पदार्थ (उदा. ईस्टरीभवनात संहत H₂SO₄).')}${chip('ईस्टरीभवन','CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. फळांसारखा सुगंध.')}${mini('व्हिनेगार म्हणजे —',['ॲसेटिक आम्लाचे जलीय द्रावण','इथेनॉल','मीठाचे पाणी','साखरेचे द्रावण'],0,'सुमारे 5–8% ईथेनॉइक आम्ल.')}${mini('गॅसोहोल म्हणजे —',['पेट्रोल + इथेनॉल','डिझेल + पाणी','CNG','LPG'],0,'जैविक इंधन मिश्रण.')}${mini('उत्प्रेरक —',['अभिक्रियेचा वेग बदलतो, स्वतः बदलत नाही','अभिक्रियेत संपतो','नवीन पदार्थ बनवतो','वायू देतो'],0,'अभिक्रियेनंतर तसाच राहतो.')}`,
+i:()=>{const {x,w,h}=mk('c9');let go=false,t=0,b=[];$('#a9').onclick=()=>{go=true;t=0;addStar(1)};$('#r9').onclick=()=>{go=false;b=[]};loop(dt=>{x.clearRect(0,0,w,h);x.strokeStyle='#334155';x.lineWidth=3;x.fillStyle='rgba(254,243,199,.8)';x.fillRect(w/2-50,60,100,110);x.strokeRect(w/2-50,40,100,130);if(go){t+=dt;if(t<6&&Math.random()<.8)b.push({x:w/2-40+Math.random()*80,y:165,v:25+Math.random()*40})}b.forEach(q=>{q.y-=q.v*dt;x.fillStyle='rgba(255,255,255,.95)';x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.arc(q.x,q.y,3+Math.random(),0,7);x.fill();x.stroke()});b=b.filter(q=>q.y>35);x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('व्हिनेगार',w/2,28)})}});
+STEPS.push({t:'महारेणू आणि बहुवारिके',s:'अनेक लहान एकवारिक रेणू जोडले जाऊन बनलेल्या मोठ्या रेणूला बहुवारिक म्हणतात. एथीनपासून पॉलिएथिलीन तयार होते. स्टार्च, प्रथिने, सेल्युलोज, रबर आणि DNA हे नैसर्गिक बहुवारिके आहेत. पॉलिएथिलीन, PVC, नायलॉन ही कृत्रिम बहुवारिके आहेत.',
+h:()=>`<p>एथीन रेणू एकामागून एक जोडा.</p><canvas id="c10" class="lt" data-h="120"></canvas><div class="row"><button class="btn sm gr" id="a10">+ एथीन जोडा</button><button class="btn sm or" id="r10">पुन्हा</button></div><div class="key" id="o10"></div><table class="t"><tr><th>बहुवारिक</th><th>एकवारिक</th><th>आढळ</th></tr><tr><td>स्टार्च</td><td>ग्लुकोज</td><td>धान्य, बटाटा</td></tr><tr><td>प्रथिने</td><td>अमिनो आम्ले</td><td>स्नायू, अंडी</td></tr><tr><td>सेल्युलोज</td><td>ग्लुकोज</td><td>लाकूड, कापूस</td></tr><tr><td>नैसर्गिक रबर</td><td>आयसोप्रिन</td><td>रबर झाड</td></tr></table><h3>🎮 नैसर्गिक की कृत्रिम?</h3>${cg([['स्टार्च',0],['नायलॉन',1],['प्रथिने',0],['पॉलिएथिलीन',1],['सेल्युलोज',0],['PVC',1]],['नैसर्गिक','कृत्रिम'])}${mini('पॉलिएथिलीनचा एकवारिक —',['एथीन','मिथेन','इथेन','प्रोपीन'],0,'n C₂H₄ → (–CH₂–CH₂–)ₙ.')}${mini('स्टार्चचा एकवारिक —',['ग्लुकोज','अमिनो आम्ल','एथीन','आयसोप्रिन'],0,'अनेक ग्लुकोज जोडून.')}`,
+i:()=>{const {x,w,h}=mk('c10');let n=1;const go=()=>{x.clearRect(0,0,w,h);const k=Math.min(n,10),sp=Math.min(36,(w-30)/Math.max(1,k));for(let i=0;i<k;i++){const px=20+i*sp,py=60;x.fillStyle='#334155';x.beginPath();x.arc(px,py,9,0,7);x.arc(px+sp*.5,py,9,0,7);x.fill();x.strokeStyle='#ef4444';x.lineWidth=3;x.beginPath();x.moveTo(px,py);x.lineTo(px+sp*.5,py);x.stroke();if(i<k-1){x.strokeStyle='#16a34a';x.beginPath();x.moveTo(px+sp*.5,py);x.lineTo(px+sp,py);x.stroke()}}$('#o10').innerHTML=`n = ${n} · रेणुवस्तुमान = 28 × ${n} = ${28*n} u${n>=10?' (मोठी साखळी, आकृती 10 एककांपर्यंत)':''}`};$('#a10').onclick=()=>{n++;go();addStar(1)};$('#r10').onclick=()=>{n=1;go()};go()}});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['C₂H₆','संपृक्त (एकेरी बंध)'],['C₂H₄','दुहेरी बंध'],['C₂H₂','तिहेरी बंध'],['–OH','अल्कोहोल'],['–COOH','कार्बॉक्सिलिक आम्ल'],['CₙH₂ₙ₊₂','अल्केन'],['व्हिनेगार','ॲसेटिक आम्लाचे द्रावण'],['गॅसोहोल','पेट्रोल + इथेनॉल']]));
+STEPS.push(checkStep(['कार्बनचे शृंखलन व संयुजा सांगता येते','एकेरी, दुहेरी, तिहेरी बंधाच्या रचना काढता येतात','अल्केन, अल्कीन, अल्काइनची सूत्रे सांगता येतात','समघटक ओळखता येतात','क्रियात्मक गट ओळखता येतात','IUPAC नाव देता येते','अभिक्रियांचे प्रकार सांगता येतात','बहुवारिकांचे एकवारिक सांगता येतात']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 9 : कार्बनी संयुगे';
+const MR=[
+['कार्बनची संयुजा —','4','2','3','1','2,4 संरूपण; 4 इलेक्ट्रॉन वाटतो.'],
+['कार्बनी संयुगांतील बंध —','सहसंयुज','आयनिक','धात्विक','हायड्रोजन','इलेक्ट्रॉन वाटले जातात.'],
+['कार्बनच्या अणूंनी एकमेकांना जोडून साखळी बनवण्याच्या गुणधर्माला —','शृंखलन','समघटकता','बहुवारीकरण','उत्प्रेरण','Catenation.'],
+['कार्बनी संयुगांचे उत्कलनांक सामान्यतः —','कमी (300°C पेक्षा कमी)','खूप उच्च','शून्य','नाहीत','आंतररेण्वीय आकर्षण क्षीण.'],
+['कार्बनी संयुगे बहुधा विद्युत —','वाहत नाहीत','वाहतात','निर्माण करतात','शोषतात','आयन नसतात.'],
+['खालीलपैकी असेंद्रिय मानले जाणारे —','CO₂','CH₄','C₂H₅OH','CH₃COOH','कार्बन ऑक्साइड, कार्बोनेट अपवाद.'],
+['युरिआचे प्रयोगशाळेत संश्लेषण करणारे —','वोहलर','न्यूटन','डाल्टन','मेंडेलीव','अकार्बनी पासून कार्बनी संयुग.'],
+['फक्त कार्बन व हायड्रोजन असलेली संयुगे —','हायड्रोकार्बन','कार्बोहायड्रेट','आम्ल','अल्कोहोल','Hydrocarbon.'],
+['अल्केनचे सामान्य सूत्र —','CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ','संपृक्त.'],
+['अल्कीनचे सामान्य सूत्र —','CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁','दुहेरी बंध.'],
+['अल्काइनचे सामान्य सूत्र —','CₙH₂ₙ₋₂','CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₊₁','तिहेरी बंध.'],
+['मिथेनचे सूत्र —','CH₄','C₂H₆','C₂H₄','CH₃OH','सर्वात साधे हायड्रोकार्बन.'],
+['ईथेनचे सूत्र —','C₂H₆','C₂H₄','C₂H₂','CH₄','2 कार्बन, एकेरी बंध.'],
+['एथीनचे सूत्र —','C₂H₄','C₂H₆','C₂H₂','CH₄','CH₂=CH₂.'],
+['एथाइनचे सूत्र —','C₂H₂','C₂H₄','C₂H₆','CH₄','CH≡CH.'],
+['प्रोपेनचे सूत्र —','C₃H₈','C₃H₆','C₃H₄','C₂H₆','n=3: 2n+2 = 8.'],
+['ब्युटेनचे सूत्र —','C₄H₁₀','C₄H₈','C₄H₆','C₃H₈','n=4.'],
+['संपृक्त हायड्रोकार्बनमध्ये सर्व C–C बंध —','एकेरी','दुहेरी','तिहेरी','आयनिक','एकेरी.'],
+['असंपृक्त हायड्रोकार्बन —','C₂H₄','C₂H₆','CH₄','C₃H₈','दुहेरी बंध.'],
+['एथाइनमधील कार्बनमधील बंध —','तिहेरी','एकेरी','दुहेरी','आयनिक','C≡C.'],
+['एका सामान्य सूत्रासाठी रचना वेगळ्या असण्याला —','समघटकता','समस्थानिकता','समजातीयता','क्षरण','Isomerism.'],
+['C₄H₁₀ चे समघटक —','2','1','3','4','n-ब्युटेन, आय-ब्युटेन.'],
+['C₅H₁₂ चे समघटक —','3','2','4','5','n, iso, neo.'],
+['C₆H₁₄ चे समघटक —','5','3','4','6','पाच.'],
+['सायक्लोहेक्झेनचे सूत्र —','C₆H₁₂','C₆H₁₄','C₆H₆','C₆H₁₀','वलय.'],
+['बेंझीनचे सूत्र —','C₆H₆','C₆H₁₂','C₆H₁₄','C₆H₁₀','वलयाकार.'],
+['क्रियात्मक गट म्हणजे —','संयुगाचे रासायनिक गुणधर्म ठरवणारा अणू/गट','फक्त C','फक्त H','धातू','Functional group.'],
+['–OH गट असलेले संयुग —','अल्कोहोल','अल्डिहाइड','आम्ल','कीटोन','CH₃OH.'],
+['–CHO गट —','अल्डिहाइड','कीटोन','अल्कोहोल','अमीन','CH₃CHO.'],
+['–COOH गट —','कार्बॉक्सिलिक आम्ल','अल्कोहोल','ईस्टर','अमीन','CH₃COOH.'],
+['–NH₂ गट —','अमीन','आम्ल','अल्कोहोल','ईथर','CH₃NH₂.'],
+['>C=O (मध्यभागी) असलेले —','कीटोन','अल्डिहाइड','आम्ल','अल्कोहोल','CH₃COCH₃.'],
+['समजातीय श्रेणीत सदस्यांमधील वस्तुमानाचा फरक —','14 u','12 u','16 u','28 u','एक CH₂.'],
+['समजातीय श्रेणीत सदस्यांमधील फरक —','CH₂','CH₃','C','H','मेथिलिन.'],
+['IUPAC नावाचे तीन भाग —','उपसर्ग, जनक, प्रत्यय','सुरुवात, मध्य, शेवट','आम्ल, क्षार, पाणी','C, H, O','Prefix, parent, suffix.'],
+['3 कार्बनच्या अल्केनचे जनक नाव —','प्रोपेन','ब्युटेन','ईथेन','पेंटेन','prop-.'],
+['5 कार्बन साठी जनक नाव —','पेंट','ब्यूट','प्रोप','हेक्झ','pent-.'],
+['अल्कोहोलचा प्रत्यय —','–ऑल (–ol)','–अल','–ओन','–अमीन','CH₃CH₂OH = ethanol.'],
+['अल्डिहाइडचा प्रत्यय —','–अल (–al)','–ऑल','–ओन','–ऑइक आम्ल','CH₃CHO = ethanal.'],
+['कीटोनचा प्रत्यय —','–ओन (–one)','–अल','–ऑल','–अमीन','CH₃COCH₃ = propanone.'],
+['आम्लाचा प्रत्यय —','–ऑइक आम्ल','–ऑल','–अल','–ओन','CH₃COOH = ethanoic acid.'],
+['CH₃CHO चे नाव —','इथेनाल','इथेनॉल','प्रोपेनाल','इथेनॉइक आम्ल','2 कार्बन + –CHO.'],
+['CH₃CH₂OH चे नाव —','इथेनॉल','इथेनाल','प्रोपेनॉल','मिथेनॉल','ethanol.'],
+['CH₃COOH चे नाव —','इथेनॉइक आम्ल','इथेनॉल','इथेनाल','प्रोपेनॉइक आम्ल','ॲसेटिक आम्ल.'],
+['संपृक्त संयुगांची ज्योत —','स्वच्छ निळी','पिवळी काळ्या धुरासह','हिरवी','जांभळी','पूर्ण ज्वलन.'],
+['असंपृक्त संयुगांची ज्योत —','पिवळी, काळा धूर','स्वच्छ निळी','हिरवी','धूर नाही','कार्बनचे प्रमाण जास्त.'],
+['असंपृक्त संयुग ब्रोमिन पाण्याचा रंग —','घालवते','गडद करते','तसाच ठेवते','निळा करते','योगशील अभिक्रिया.'],
+['CH₄ + 2O₂ → CO₂ + 2H₂O कोणती अभिक्रिया?','ज्वलन','योगशील','विलोपन','प्रतिस्थापन','ज्वलन.'],
+['C₂H₄ + Br₂ → C₂H₄Br₂ कोणती?','योगशील','प्रतिस्थापन','विलोपन','ज्वलन','दुहेरी बंधावर जोडणी.'],
+['CH₄ + Cl₂ → CH₃Cl + HCl कोणती?','प्रतिस्थापन','योगशील','विलोपन','ज्वलन','H च्या जागी Cl.'],
+['आम्ल + अल्कोहोल → ईस्टर + पाणी याला —','ईस्टरीभवन','उदासिनीकरण','विलोपन','योगशील','सुगंधी ईस्टर.'],
+['आम्ल + क्षारक → क्षार + पाणी याला —','उदासिनीकरण','ईस्टरीभवन','विलोपन','योगशील','Neutralisation.'],
+['ईथेनॉलचे ईथेनॉइक आम्लात रूपांतर —','ऑक्सिडीकरण','क्षपण','योगशील','विलोपन','ऑक्सिजन जोडला जातो.'],
+['सोडा आणि व्हिनेगार यांच्या अभिक्रियेत निघणारा वायू —','CO₂','H₂','O₂','N₂','CO₂ बुडबुडे.'],
+['व्हिनेगार म्हणजे —','ॲसेटिक आम्लाचे जलीय द्रावण','इथेनॉल','साखर पाणी','मीठ पाणी','5–8%.'],
+['गॅसोहोल —','पेट्रोल + इथेनॉल','डिझेल + पाणी','LPG','CNG','जैविक इंधन.'],
+['उत्प्रेरक —','स्वतः न बदलता वेग बदलतो','अभिक्रियेत संपतो','वायू आहे','आम्ल आहे','Catalyst.'],
+['पॉलिएथिलीनचा एकवारिक —','एथीन','मिथेन','प्रोपीन','ग्लुकोज','C₂H₄.'],
+['नैसर्गिक बहुवारिक —','स्टार्च','नायलॉन','PVC','पॉलिएथिलीन','ग्लुकोज एकक.'],
+['प्रथिनाचा एकवारिक —','अमिनो आम्ल','ग्लुकोज','एथीन','आयसोप्रिन','अमिनो आम्ले.'],
+['स्टार्चचा एकवारिक —','ग्लुकोज','अमिनो आम्ल','एथीन','आयसोप्रिन','ग्लुकोज.'],
+['अनेक एकवारिक जोडून बनलेला मोठा रेणू —','बहुवारिक','समघटक','उत्प्रेरक','अल्केन','Polymer.']
+];
+const S1=[['अ','C₂H₆ —',['संपृक्त हायड्रोकार्बन','असंपृक्त हायड्रोकार्बन','अल्कोहोलचे सूत्र','तिहेरी बंध'],0,'अल्केन.'],['आ','C₂H₂ —',['तिहेरी बंध','संपृक्त हायड्रोकार्बन','अल्कोहोलचे सूत्र','असंपृक्त हायड्रोकार्बन फक्त'],0,'H–C≡C–H.'],['इ','CH₄O —',['अल्कोहोलचे सूत्र (मिथेनॉल)','असंपृक्त हायड्रोकार्बन','तिहेरी बंध','संपृक्त हायड्रोकार्बन'],0,'CH₃OH.'],['ई','C₃H₆ —',['असंपृक्त हायड्रोकार्बन','संपृक्त हायड्रोकार्बन','तिहेरी बंध','अल्कोहोलचे सूत्र'],0,'प्रोपीन.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(9)+`
+<div class="card"><h2>प्र. 1) जोड्या लावा</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 2) इलेक्ट्रॉन-ठिपका संरचना काढा</h2>${rv('<span class="qn">अ)</span> मिथेन','C मध्यभागी; चार H शी चार सामायिक जोड्या (प्रत्येकी 2 ठिपके).','z2a')}${rv('<span class="qn">आ)</span> एथीन','दोन C मध्ये दोन सामायिक जोड्या; प्रत्येक C ला 2 H शी प्रत्येकी एक जोडी.','z2b')}${rv('<span class="qn">इ)</span> मिथेनॉल','C–H तीन जोड्या; C–O एक जोडी; O–H एक जोडी; O वर 2 एकाकी जोड्या.','z2c')}${rv('<span class="qn">ई)</span> पाणी','O वर 2 एकाकी जोड्या आणि 2 O–H सामायिक जोड्या.','z2d')}</div>
+<div class="card"><h2>प्र. 3) संभाव्य रचनासूत्रे काढा</h2>${rv('<span class="qn">अ)</span> C₃H₈','CH₃–CH₂–CH₃ (एकच).','z3a')}${rv('<span class="qn">आ)</span> C₄H₁₀','CH₃–CH₂–CH₂–CH₃ आणि CH₃–CH(CH₃)–CH₃.','z3b')}${rv('<span class="qn">इ)</span> C₃H₄','CH₃–C≡CH (प्रोपाइन) आणि CH₂=C=CH₂ (प्रोपाडाईन).','z3c')}</div>
+<div class="card"><h2>प्र. 4) संज्ञा उदाहरणासह स्पष्ट करा</h2>${rv('<span class="qn">अ)</span> संरचना-समघटकता','समान रेणुसूत्र पण वेगळी रचना. उदा. C₄H₁₀ : n-ब्युटेन आणि आय-ब्युटेन.','z4a')}${rv('<span class="qn">आ)</span> सहसंयुज बंध','अणूंनी इलेक्ट्रॉन वाटून घेऊन बनणारा बंध. उदा. H₂, CH₄.','z4b')}${rv('<span class="qn">इ)</span> विषम अणू','सेंद्रिय संयुगातील C आणि H व्यतिरिक्त अणू. उदा. O, N, Cl.','z4c')}${rv('<span class="qn">ई)</span> क्रियात्मक गट','संयुगाचे रासायनिक गुणधर्म ठरवणारा अणू/गट. उदा. –OH.','z4d')}${rv('<span class="qn">उ)</span> अल्केन','संपृक्त हायड्रोकार्बन, CₙH₂ₙ₊₂. उदा. मिथेन, ईथेन.','z4e')}${rv('<span class="qn">ऊ)</span> संपृक्त हायड्रोकार्बन','फक्त एकेरी बंध असलेले. उदा. ईथेन.','z4f')}${rv('<span class="qn">ए)</span> समबहुवारिक / एकवारिक','एकवारिक : बहुवारिकाचे लहान एकक (एथीन). बहुवारिक : अनेक एकवारिक जोडून बनलेला मोठा रेणू.','z4g')}${rv('<span class="qn">ओ)</span> क्षपण','ऑक्सिजन कमी होणे किंवा हायड्रोजन मिळणे.','z4h')}${rv('<span class="qn">औ)</span> ऑक्सिडक','ऑक्सिजन देऊन दुसऱ्याचे ऑक्सिडीकरण करणारा पदार्थ.','z4i')}</div>
+<div class="card"><h2>प्र. 5) IUPAC नावे</h2>${rv('<span class="qn">अ)</span> CH₃-CH₂-CH₂-CH₃','ब्यूटेन (butane).','z5a')}${rv('<span class="qn">आ)</span> CH₃-CHOH-CH₃','प्रोपेन-2-ऑल.','z5b')}${rv('<span class="qn">इ)</span> CH₃-CH₂-COOH','प्रोपेनॉइक आम्ल.','z5c')}${rv('<span class="qn">ई)</span> CH₃-CH₂-NH₂','इथेनामिन.','z5d')}${rv('<span class="qn">उ)</span> CH₃-CHO','इथेनाल.','z5e')}${rv('<span class="qn">ऊ)</span> CH₃-CO-CH₂-CH₃','ब्यूटॅनोन.','z5f')}</div>
+<div class="card"><h2>प्र. 6) अभिक्रियांचे प्रकार</h2>${rv('<span class="qn">अ)</span> अल्कोहोल → आम्ल','ऑक्सिडीकरण.','z6a')}${rv('<span class="qn">आ)</span> प्रोपेन → CO₂ + H₂O','ज्वलन.','z6b')}${rv('<span class="qn">इ)</span> अल्कीन + Br₂','योगशील.','z6c')}${rv('<span class="qn">ई)</span> ईथेन + Cl₂','प्रतिस्थापन.','z6d')}${rv('<span class="qn">उ)</span> ब्यूटेनॉल → ब्यूटीन + H₂O','विलोपन (निर्जलीकरण).','z6e')}${rv('<span class="qn">ऊ)</span> आम्ल + NaOH','उदासिनीकरण.','z6f')}${rv('<span class="qn">ए)</span> CH₃COOH + CH₃OH','ईस्टरीभवन.','z6g')}</div>
+<div class="card"><h2>प्र. 7) रचनासूत्रे लिहा</h2>${rv('<span class="qn">अ)</span> पेंटेन-2-ओन','CH₃–CO–CH₂–CH₂–CH₃','z7a')}${rv('<span class="qn">आ)</span> 2-क्लोरोब्यूटेन','CH₃–CHCl–CH₂–CH₃','z7b')}${rv('<span class="qn">इ)</span> प्रोपेन-2-ऑल','CH₃–CHOH–CH₃','z7c')}${rv('<span class="qn">ई)</span> मिथेनाल','H–CHO','z7d')}${rv('<span class="qn">उ)</span> ब्यूटेनॉइक आम्ल','CH₃–CH₂–CH₂–COOH','z7e')}${rv('<span class="qn">ऊ)</span> 1-ब्रोमोप्रोपेन','CH₃–CH₂–CH₂–Br','z7f')}${rv('<span class="qn">ए)</span> इथेनामिन','CH₃–CH₂–NH₂','z7g')}${rv('<span class="qn">ऐ)</span> ब्यूटॅनोन','CH₃–CO–CH₂–CH₃','z7h')}</div>
+<div class="card"><h2>प्र. 8) प्रश्नांची उत्तरे</h2>${rv('<span class="qn">अ)</span> कार्बनी संयुगांची संख्या खूप मोठी का?','कार्बनची संयुजा 4, शृंखलन, एकेरी/दुहेरी/तिहेरी बंध, शाखा, वलये, समघटकता, आणि O, N, हॅलोजन अशा अणूंशी बंध.','z8a')}${rv('<span class="qn">आ)</span> संपृक्त हायड्रोकार्बनांचे प्रकार','सरळ शृंखला (n-ब्युटेन), शाखीय शृंखला (आय-ब्युटेन), वलयाकार (सायक्लोहेक्झेन).','z8b')}${rv('<span class="qn">इ)</span> ऑक्सिजन असलेले चार क्रियात्मक गट','–OH (ईथेनॉल), –CHO (ईथेनाल), >C=O (प्रोपेनोन), –COOH (ईथेनॉइक आम्ल).','z8c')}${rv('<span class="qn">ई)</span> तीन विषम अणू असलेले गट','O : –OH (मिथेनॉल), N : –NH₂ (इथेनामिन), Cl : –Cl (क्लोरोईथेन).','z8d')}${rv('<span class="qn">उ)</span> तीन नैसर्गिक बहुवारिके','स्टार्च (धान्य, ग्लुकोज), प्रथिने (अंडी, अमिनो आम्ल), सेल्युलोज (कापूस, ग्लुकोज).','z8e')}${rv('<span class="qn">ऊ)</span> व्हिनेगार व गॅसोहोल','व्हिनेगार : ॲसेटिक आम्लाचे जलीय द्रावण (अन्न टिकवणे, चव). गॅसोहोल : पेट्रोल + इथेनॉल (इंधन).','z8f')}${rv('<span class="qn">ए)</span> उत्प्रेरक','अभिक्रियेचा वेग बदलणारा पण स्वतः न बदलणारा पदार्थ. उदा. ईस्टरीभवनात संहत H₂SO₄.','z8g')}</div>
+<div class="card"><h2>उपक्रम</h2><p>दैनंदिन वापरातील विविध कार्बनी संयुगांची माहिती देणारा तक्ता तयार करून त्यावर चर्चा करा.</p></div>`}
+function SWPDF(){return mkPdf(['1) जोड्या : C₂H₆, C₂H₂, CH₄O, C₃H₆ ↔ असंपृक्त, अल्कोहोल, संपृक्त, तिहेरी बंध.','2) इलेक्ट्रॉन-ठिपका संरचना : मिथेन, एथीन, मिथेनॉल, पाणी.','3) रचनासूत्रे : C₃H₈, C₄H₁₀, C₃H₄.','4) संज्ञा : संरचना-समघटकता, सहसंयुज बंध, विषम अणू, क्रियात्मक गट, अल्केन, संपृक्त हायड्रोकार्बन, एकवारिक, क्षपण, ऑक्सिडक.','5) IUPAC नावे : ब्यूटेन, 2-प्रोपेनॉल, प्रोपेनॉइक आम्ल, इथेनामिन, इथेनाल, ब्यूटॅनोन.','6) अभिक्रियांचे प्रकार (अ ते ए).','7) रचनासूत्रे : पेंटेन-2-ओन, 2-क्लोरोब्यूटेन, प्रोपेन-2-ऑल, मिथेनाल, ब्यूटेनॉइक आम्ल, 1-ब्रोमोप्रोपेन, इथेनामिन, ब्यूटॅनोन.','8) उत्तरे लिहा (अ ते ए).'],['1) C₂H₆-संपृक्त; C₂H₂-तिहेरी बंध; CH₄O-अल्कोहोल; C₃H₆-असंपृक्त.','2) मिथेन : 4 जोड्या C–H. एथीन : C=C 2 जोड्या. मिथेनॉल : O वर 2 एकाकी जोड्या. पाणी : O वर 2 एकाकी जोड्या.','3) C₃H₈ : CH₃CH₂CH₃. C₄H₁₀ : n-ब्यूटेन, आय-ब्यूटेन. C₃H₄ : प्रोपाइन, प्रोपाडाईन.','4) उत्तरे पाठानुसार.','5) ब्यूटेन; प्रोपेन-2-ऑल; प्रोपेनॉइक आम्ल; इथेनामिन; इथेनाल; ब्यूटॅनोन.','6) ऑक्सिडीकरण; ज्वलन; योगशील; प्रतिस्थापन; विलोपन; उदासिनीकरण; ईस्टरीभवन.','7) CH₃COCH₂CH₂CH₃; CH₃CHClCH₂CH₃; CH₃CHOHCH₃; HCHO; CH₃CH₂CH₂COOH; CH₃CH₂CH₂Br; CH₃CH₂NH₂; CH₃COCH₂CH₃.','8) उत्तरे पाठानुसार.'])}
+const HO=[
+['मिथेन आणि कार्बन टेट्राक्लोराइडच्या रचना एकसारख्या का दिसतात?','दोन्हीत C ला 4 सहसंयुज बंध आहेत. मिथेनमध्ये H आणि CCl₄ मध्ये Cl.'],
+['हिरा आणि ग्रॅफाईट दोन्ही कार्बन असताना गुणधर्म वेगळे का?','त्यांची अणूंची मांडणी वेगळी आहे. हिऱ्यात प्रत्येक C चार C शी जोडलेला, ग्रॅफाईटमध्ये थर.'],
+['LPG ला वास का असतो?','गळती ओळखता यावी म्हणून मर्कॅप्टन मिसळतात.'],
+['मेणबत्ती जळताना काळी काजळी का येते?','मेणात कार्बनचे प्रमाण जास्त; पूर्ण ज्वलन न झाल्याने कार्बन कण राहतात.'],
+['साबण कार्बनी संयुग आहे का?','हो. ते मेदाम्लाचे क्षार असून कार्बन साखळी असते.'],
+['इथेनॉल आणि ईथर यांचे रेणुसूत्र C₂H₆O असले तरी गुणधर्म वेगळे का?','क्रियात्मक गट वेगळा (–OH आणि –O–), ते समघटक आहेत.'],
+['प्लास्टिकचा वापर कमी का करावा?','बहुवारिके जैविक विघटन होत नाहीत, प्रदूषण वाढते.'],
+['व्हिनेगार धातूच्या भांड्यात ठेवू नये, का?','त्यातील आम्ल धातूबरोबर अभिक्रिया करते.'],
+['CH₃Cl मध्ये Cl हा विषम अणू आहे का?','हो. C आणि H शिवाय असल्याने विषम अणू; हॅलोअल्केन.'],
+['C₁₀H₂₂ हे अल्केन आहे का? कशावरून?','हो. n = 10 साठी 2n + 2 = 22.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

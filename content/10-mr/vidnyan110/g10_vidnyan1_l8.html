@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 8 · धातुविज्ञान</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 8 · धातुविज्ञान</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">धातू, अभिक्रियाशीलता श्रेणी, निष्कर्षण, ॲल्युमिनिअम आणि क्षरण यांचे आकर्षक प्रयोग</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">58 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${['','or','gr','cy'][i]}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const RS=[['K','पोटॅशिअम',0],['Na','सोडिअम',0],['Li','लिथिअम',0],['Ca','कॅल्शिअम',0],['Mg','मॅग्नेशिअम',0],['Al','ॲल्युमिनिअम',0],['Zn','जस्त',1],['Fe','लोह',1],['Sn','कथिल',1],['Pb','शिसे',1],['Cu','तांबे',2],['Hg','पारा',2],['Ag','चांदी',2],['Au','सोने',2]];
+const GC=['#dc2626','#f59e0b','#16a34a'],GN=['अधिक क्रियाशील','मध्यम क्रियाशील','कमी क्रियाशील'];
+const ORE={Na:['सोडिअम','खनिज मीठ NaCl','विद्युत अपघटन'],Al:['ॲल्युमिनिअम','बॉक्साईट Al₂O₃·2H₂O','विद्युत अपघटन (हॉल पद्धत)'],Zn:['जस्त','झिंक ब्लेंड ZnS','भाजणे + कार्बनने क्षपण'],Fe:['लोह','हेमॅटाइट Fe₂O₃','कार्बनने क्षपण (भट्टी)'],Cu:['तांबे','कॉपर पायराईट CuFeS₂ / क्युप्राइट Cu₂O','भाजणे'],Hg:['पारा','सिनाबार HgS','फक्त उष्णता (भाजणे)'],Sn:['कथिल','कॅसिटराईट SnO₂','कार्बनने क्षपण'],Pb:['शिसे','गॅलेना PbS','भाजणे + क्षपण']};
+STEPS.push({t:'धातू आणि अधातू : गुणधर्मांचा खेळ',s:'धातू चकचकीत, तन्य, वर्धनीय आणि उष्णता व विजेचे सुवाहक असतात. अधातू बहुधा ठिसूळ आणि दुर्वाहक असतात. आयोडीन चकचकीत अधातू आणि ग्रॅफाईट विद्युतसुवाहक अधातू हे अपवाद आहेत. पारा द्रव धातू आहे.',
+h:()=>`<p>गुणधर्म वाचून धातू की अधातू ओळखा.</p>${cg([['चकचकीतपणा, पत्रे बनवता येतात',0],['ठिसूळ, आघाताने तुटतो',1],['विजेचा सुवाहक (ग्रॅफाईट सोडून)',0],['तारा काढता येतात (तन्यता)',0],['विजेचा दुर्वाहक',1],['खणखणीत आवाज येतो (नादमयता)',0],['पारा : खोलीच्या तापमानाला द्रव',0,'हा एकमेव सामान्य द्रव धातू.'],['ग्रॅफाईट : विद्युतसुवाहक',1,'हा अधातू असूनही सुवाहक आहे.']],['धातू','अधातू'])}${chip('अपवाद कोणते?','पारा (द्रव धातू), ग्रॅफाईट (सुवाहक अधातू), आयोडीन (चकचकीत अधातू), सोडिअम/पोटॅशिअम (मऊ धातू, चाकूने कापता येतात).')}${mini('सर्वाधिक तन्य धातू —',['सोने','लोह','शिसे','जस्त'],0,'सोन्याचे अतिशय पातळ तारे/पत्रे बनतात.')}`});
+STEPS.push({t:'धातूंची अभिक्रिया : हवा, पाणी, आम्ल',s:'धातू ऑक्सिजनशी संयोग पावून ऑक्साइड बनवतात. पोटॅशिअम आणि सोडिअम थंड पाण्याशी जोरदार अभिक्रिया करतात, मॅग्नेशिअम गरम पाण्याशी. जस्त आणि लोह वाफेशी अभिक्रिया करतात. तांबे, चांदी आणि सोने पाणी किंवा विरल आम्लाशी अभिक्रिया करत नाहीत.',
+h:()=>`<p>धातू निवडा आणि विरल HCl मधील अभिक्रिया पाहा.</p><div class="row" id="b1"></div><canvas id="c1" class="lt" data-h="200"></canvas><div class="key" id="o1"></div>${chip('सोडिअम केरोसीनमध्ये का ठेवतात?','हवेतील O₂ आणि पाण्याशी अतिशय जोरात अभिक्रिया होऊन आग लागू शकते. केरोसीन हवा व पाण्यापासून दूर ठेवते.')}${mini('कोणता धातू विरल HCl शी अभिक्रिया करत नाही?',['तांबे','जस्त','लोह','मॅग्नेशिअम'],0,'तांबे H पेक्षा कमी क्रियाशील.')}${mini('सोडिअमची पाण्याशी अभिक्रिया — हा वायू निघतो :',['हायड्रोजन','ऑक्सिजन','कार्बन डायऑक्साइड','नायट्रोजन'],0,'2Na + 2H₂O → 2NaOH + H₂↑.')}`,
+i:()=>{const {x,w,h}=mk('c1');const R={K:[10,'स्फोटक अभिक्रिया, H₂ पेट घेतो'],Na:[9,'जोरदार, H₂ निघतो'],Li:[8,'वेगाने'],Ca:[7,'चांगली, फेस'],Mg:[5,'मध्यम (गरम पाणी/आम्ल)'],Al:[4,'हळू, ऑक्साइड थर आडवा'],Zn:[3,'हळू बुडबुडे'],Fe:[2,'फार हळू'],Sn:[1,'अतिहळू'],Pb:[.7,'अतिहळू'],Cu:[0,'अभिक्रिया नाही'],Hg:[0,'अभिक्रिया नाही'],Ag:[0,'अभिक्रिया नाही'],Au:[0,'अभिक्रिया नाही']};let cur='Na',bub=[];$('#b1').innerHTML=RS.map(m=>`<button class="btn sm" style="background:${GC[m[2]]}" data-m="${m[0]}">${m[0]}</button>`).join('');$$('#b1 button').forEach(b=>b.onclick=()=>{cur=b.dataset.m;bub=[];const m=RS.find(r=>r[0]==cur);$('#o1').innerHTML=`${m[1]} (${cur}) : ${R[cur][1]}`;addStar(1)});
+ loop(dt=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(186,230,253,.55)';x.fillRect(w/2-60,40,120,150);x.strokeStyle='#334155';x.lineWidth=3;x.strokeRect(w/2-60,40,120,150);x.fillStyle='#64748b';x.fillRect(w/2-14,150,28,28);x.fillStyle='#fff';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText(cur,w/2,169);const r=R[cur][0];if(Math.random()<r/10)bub.push({x:w/2-12+Math.random()*24,y:148,v:30+Math.random()*50});bub.forEach(b=>{b.y-=b.v*dt;x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(b.x,b.y,3,0,7);x.fill()});bub=bub.filter(b=>b.y>42);x.fillStyle='#1e293b';x.fillText('विरल HCl',w/2,28)})}});
+STEPS.push({t:'अभिक्रियाशीलता श्रेणी : विस्थापन ओळखा',s:'धातूंना त्यांच्या अभिक्रियाशीलतेच्या उतरत्या क्रमाने मांडलेल्या मांडणीला अभिक्रियाशीलता श्रेणी म्हणतात. जास्त क्रियाशील धातू कमी क्रियाशील धातूला त्याच्या क्षाराच्या द्रावणातून विस्थापित करतो. श्रेणीवरून कोणती अभिक्रिया होईल ते सांगता येते.',
+h:()=>`<div id="s2"></div><div class="key">K &gt; Na &gt; Li &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Sn &gt; Pb &gt; (H) &gt; Cu &gt; Hg &gt; Ag &gt; Au</div><h3>🔬 विस्थापन होईल का?</h3><div class="row"><select id="pa"></select><select id="pb"></select><button class="btn sm gr" id="pg">तपासा</button></div><div class="key" id="o2"></div>${mini('तांब्याचे नाणे AgNO₃ द्रावणात बुडवल्यावर काय होते?',['चांदीचा थर जमतो','काहीच नाही','वायू निघतो','नाणे वितळते'],0,'Cu &gt; Ag : Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.')}${mini('Zn + FeSO₄ → ?',['ZnSO₄ + Fe','काहीच नाही','Fe₂O₃','ZnFe'],0,'Zn अधिक क्रियाशील.')}`,
+i:()=>{$('#s2').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:4px">'+RS.map(m=>`<span style="background:${GC[m[2]]};color:#fff;padding:6px 8px;border-radius:8px;font-weight:700" title="${m[1]}">${m[0]}</span>`).join('')+'</div><div class="ex">🔴 अधिक क्रियाशील · 🟠 मध्यम · 🟢 कमी</div>';const S=['Zn','Fe','Cu','Mg','Ag','Pb'],M=['Zn','Fe','Cu','Mg','Ag','Pb','Al'];$('#pa').innerHTML=S.map(m=>`<option>${m}</option>`).join('');$('#pb').innerHTML=M.map(m=>`<option>${m}</option>`).join('');$('#pg').onclick=()=>{const a=$('#pa').value,b=$('#pb').value;if(a==b){$('#o2').innerHTML='धातू आणि क्षाराचा धातू एकच.';return}const ia=RS.findIndex(m=>m[0]==a),ib=RS.findIndex(m=>m[0]==b);$('#o2').innerHTML=ia<ib?`✔ ${a} अधिक क्रियाशील : ${a} + ${b} क्षाराचे द्रावण → ${a} क्षार + ${b} (विस्थापन)`:`✘ ${a} कमी क्रियाशील : अभिक्रिया होत नाही`;addStar(1)}}});
+STEPS.push({t:'आयनिक संयुगांचे गुणधर्म',s:'आयनिक संयुगे स्फटिकमय आणि कठीण असतात. त्यांचे द्रवणांक आणि उत्कलनांक उच्च असतात कारण आयनांमधील आकर्षण प्रबळ असते. स्थायू अवस्थेत ते विद्युतरोधक असतात, पण द्रावणात किंवा वितळलेल्या अवस्थेत विद्युतवाहक असतात. बहुतेक आयनिक संयुगे पाण्यात विद्राव्य असतात.',
+h:()=>`<p>सोडिअम क्लोराइड (मीठ) आणि साखर यांची विद्युतवाहकता तपासा.</p><div class="row"><button class="btn sm" data-s="0">मीठ : स्थायू</button><button class="btn sm cy" data-s="1">मीठ : द्रावण</button><button class="btn sm or" data-s="2">मीठ : वितळलेले</button><button class="btn sm pk" data-s="3">साखर : द्रावण</button></div><canvas id="c3" class="lt" data-h="190"></canvas><div class="key" id="o3"></div><table class="t"><tr><th>संयुग</th><th>द्रवणांक °C</th></tr><tr><td>NaCl</td><td>801</td></tr><tr><td>MgCl₂</td><td>714</td></tr><tr><td>KBr</td><td>734</td></tr></table>${mini('स्थायू NaCl विजेचा —',['दुर्वाहक','सुवाहक','अर्धवाहक','प्रकाश देतो'],0,'आयन जागी बद्ध असतात.')}${mini('आयनिक संयुगाचा द्रवणांक उच्च का?',['आयनांमधील प्रबळ आकर्षण','रेणू मोठे','वायू','धातू'],0,'आयनिक बंध तोडायला जास्त ऊर्जा लागते.')}`,
+i:()=>{const {x,w,h}=mk('c3');let s=0;const T=['स्थायू NaCl : आयन जागी बद्ध, मुक्त आयन नाहीत. बल्ब बंद.','NaCl द्रावण : आयन मुक्त, विद्युतवाहक. बल्ब चालू.','वितळलेले NaCl : आयन मुक्त, विद्युतवाहक. बल्ब चालू.','साखर द्रावण : रेणू तटस्थ, आयन नाहीत. बल्ब बंद.'];$$('[data-s]').forEach(b=>b.onclick=()=>{s=+b.dataset.s;$('#o3').innerHTML=T[s];addStar(1)});$('#o3').innerHTML=T[0];const P=[];for(let i=0;i<24;i++)P.push([Math.random(),Math.random(),Math.random()*6]);
+ loop(dt=>{x.clearRect(0,0,w,h);const on=s==1||s==2;x.fillStyle=on?'#fde047':'#e2e8f0';x.beginPath();x.arc(w/2,28,18,0,7);x.fill();x.strokeStyle='#334155';x.lineWidth=3;x.stroke();x.fillStyle='#e0f2fe';x.fillRect(40,70,w-80,100);x.strokeRect(40,70,w-80,100);x.beginPath();x.moveTo(60,70);x.lineTo(60,40);x.lineTo(w/2-18,28);x.moveTo(w-60,70);x.lineTo(w-60,40);x.lineTo(w/2+18,28);x.stroke();
+  P.forEach((p,i)=>{let px,py;if(s==0){px=60+(i%6)*((w-120)/6)+20;py=85+Math.floor(i/6)*22}else if(s==3){px=60+((p[0]*(w-120)+Math.sin(performance.now()/500+p[2])*14));py=80+p[1]*80;x.fillStyle='#a855f7';x.fillRect(px-4,py-4,8,8);return}else{px=60+((p[0]*(w-120)+performance.now()*.03*(i%2?1:-1))%(w-120)+(w-120))%(w-120);py=80+p[1]*80+Math.sin(performance.now()/400+p[2])*4}x.fillStyle=i%2?'#ef4444':'#2563eb';x.beginPath();x.arc(px,py,6,0,7);x.fill();x.fillStyle='#fff';x.font='9px sans-serif';x.textAlign='center';x.fillText(i%2?'Cl⁻':'Na⁺',px,py+3)})})}});
+STEPS.push({t:'धातुविज्ञान : खनिज, धातुक आणि मृदा अशुद्धी',s:'निसर्गात धातू खनिजांच्या स्वरूपात मिळतात. ज्या खनिजापासून धातू फायदेशीर आणि स्वस्त मिळवता येतो त्या खनिजाला धातुक म्हणतात. धातुकासोबतच्या माती, वाळूसारख्या अशुद्धींना मृदा अशुद्धी म्हणतात. धातुकापासून शुद्ध धातू मिळवण्याच्या प्रक्रियेस धातुविज्ञान म्हणतात.',
+h:()=>`<p>धातू मिळवण्याचा प्रवास टप्प्याटप्प्याने पाहा.</p>${chip('1. खनिज उत्खनन','खाणीतून धातुकाचे खडे.')}${chip('2. भरडणे व चुरा करणे','जॉ क्रशर, बॉल मिल वापरून.')}${chip('3. धातुकाचे संहतीकरण','मृदा अशुद्धी वेगळ्या करणे (अपक्षालन, चुंबकीय, फेनतरण, निक्षालन).')}${chip('4. धातुनिष्कर्षण','अभिक्रियाशीलतेनुसार : विद्युत अपघटन, क्षपण, भाजणे.')}${chip('5. धातूचे शुद्धीकरण','विद्युत शुद्धीकरण इ.')}
+<h3>🎮 धातुक की मृदा अशुद्धी?</h3>${cg([['बॉक्साईट',0],['वाळू व माती',1],['हेमॅटाइट',0],['सिनाबार',0],['कॅसिटराईट',0],['खडकाचे तुकडे (गँग)',1]],['धातुक','मृदा अशुद्धी'])}${mini('धातुक म्हणजे —',['ज्यापासून धातू फायदेशीर मिळतो ते खनिज','कोणतेही खनिज','मृदा','धातूचे तुकडे'],0,'आर्थिकदृष्ट्या परवडणारे खनिज.')}${mini('बॉक्साईट हे कोणत्या धातूचे धातुक?',['ॲल्युमिनिअम','लोह','पारा','कथिल'],0,'Al₂O₃·2H₂O.')}${mini('सिनाबार कोणत्या धातूचे धातुक?',['पारा','तांबे','जस्त','कथिल'],0,'HgS.')}`});
+STEPS.push({t:'धातुकाचे संहतीकरण : चार पद्धती',s:'धातुकातील मृदा अशुद्धी काढण्यासाठी चार पद्धती वापरतात. जलशक्तीवर आधारित विलगीकरणात जड धातुकाचे कण खाली बसतात. चुंबकीय विलगीकरणात चुंबकीय धातुक चुंबकाकडे आकर्षित होते. फेनतरणात सल्फाइड धातुक फेसाबरोबर वर येते. निक्षालनात धातुक रसायनात विरघळवतात.',
+h:()=>`<div class="row"><button class="btn sm cy" data-k="0">जलशक्ती</button><button class="btn sm or" data-k="1">चुंबकीय</button><button class="btn sm gr" data-k="2">फेनतरण</button><button class="btn sm pk" data-k="3">निक्षालन</button></div><canvas id="c5" class="lt" data-h="230"></canvas><div class="key" id="o5"></div>${mini('फेनतरणात कोणत्या धातुकाचे विलगीकरण होते?',['सल्फाइड धातुक','ऑक्साइड धातुक','मीठ','वाळू'],0,'पाइन तेल धातुकाचे कण फेसाला चिकटवते.')}${mini('चुंबकीय विलगीकरण कोणत्या धातुकासाठी?',['चुंबकीय (उदा. लोह धातुक)','सर्व','अचुंबकीय','प्लास्टिक'],0,'अचुंबकीय अशुद्धी खाली पडते.')}${mini('बॉक्साईटचे संहतीकरण —',['निक्षालन (संहत NaOH)','चुंबकीय','फेनतरण','जलशक्ती'],0,'Al₂O₃ NaOH मध्ये विरघळतो.')}`,
+i:()=>{const {x,w,h}=mk('c5');let k=0,t=0;const T=['जलशक्ती : जड धातुकाचे कण पाण्याच्या प्रवाहात खाली बसतात, हलक्या मृदा अशुद्धी वाहून जातात.','चुंबकीय : चुंबकीय धातुकाचे कण चुंबकाकडे वळतात, अचुंबकीय अशुद्धी सरळ खाली पडते.','फेनतरण : पाइन तेल, पाणी आणि हवेचे बुडबुडे. सल्फाइड धातुक फेसासोबत वर येते, मृदा अशुद्धी तळाशी.','निक्षालन : धातुक योग्य रसायनात (उदा. NaOH) विरघळते, अशुद्धी न विरघळता राहतात.'];$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;t=0;$('#o5').innerHTML=T[k];addStar(1)});$('#o5').innerHTML=T[0];const P=Array.from({length:30},(_,i)=>({o:i%2==0,r:Math.random(),r2:Math.random()}));
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(k==0){x.fillStyle='rgba(186,230,253,.5)';x.fillRect(20,60,w-40,120);P.forEach((p,i)=>{const px=30+((p.r*(w-60)+t*(p.o?25:70))%(w-60)),py=p.o?Math.min(170,70+t*30*(1+p.r2)):80+p.r2*40;x.fillStyle=p.o?'#b45309':'#d6d3d1';x.beginPath();x.arc(px,Math.min(py,170),5,0,7);x.fill()})}
+  else if(k==1){x.fillStyle='#dc2626';x.fillRect(w/2-50,20,40,30);x.fillStyle='#2563eb';x.fillRect(w/2-10,20,40,30);x.fillStyle='#fff';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText('चुंबक',w/2,40);P.forEach((p,i)=>{const prog=Math.min(1,t/3+(i%5)*.05);const px=p.o?w/2-60-(40*(1-prog))+(i%7)*3:w/2+30+prog*(i%7)*8,py=60+prog*140*(p.o?.4:1)+(i%5)*4;x.fillStyle=p.o?'#b45309':'#a8a29e';x.beginPath();x.arc(px,py,5,0,7);x.fill()})}
+  else if(k==2){x.fillStyle='rgba(186,230,253,.5)';x.fillRect(20,80,w-40,120);x.fillStyle='#fef3c7';x.fillRect(20,50,w-40,30);P.forEach((p,i)=>{if(p.o){const py=Math.max(60,190-t*20*(1+p.r2));x.fillStyle='#b45309';x.beginPath();x.arc(30+p.r*(w-60),py,5,0,7);x.fill();x.strokeStyle='#fff';x.beginPath();x.arc(30+p.r*(w-60),py,9,0,7);x.stroke()}else{x.fillStyle='#d6d3d1';x.beginPath();x.arc(30+p.r*(w-60),195-p.r2*10,5,0,7);x.fill()}})}
+  else{x.fillStyle='rgba(253,224,71,.35)';x.fillRect(40,60,w-80,130);P.forEach(p=>{if(p.o){x.fillStyle=`rgba(180,83,9,${Math.max(0,1-t/4)})`;x.beginPath();x.arc(60+p.r*(w-120),80+p.r2*80,5,0,7);x.fill()}else{x.fillStyle='#a8a29e';x.beginPath();x.arc(60+p.r*(w-120),175,5,0,7);x.fill()}});x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('संहत NaOH (विरघळवणारे)',w/2,50)}})}});
+STEPS.push({t:'निष्कर्षणाची पद्धत : धातूच्या क्रियाशीलतेवर अवलंबून',s:'अधिक क्रियाशील धातू विद्युत अपघटनाने मिळवतात. मध्यम क्रियाशील धातू धातुकाचे ऑक्साइडमध्ये रूपांतर करून कार्बनने क्षपण करून मिळवतात. कमी क्रियाशील धातू फक्त भाजून म्हणजे उष्णतेने मिळतात.',
+h:()=>`<p>धातूवर टॅप करा.</p><div id="t6" style="display:flex;flex-wrap:wrap;gap:4px"></div><div class="key" id="o6">एक धातू निवडा.</div><table class="t"><tr><th>गट</th><th>पद्धत</th></tr><tr><td style="color:#dc2626">अधिक क्रियाशील (K ते Al)</td><td>वितळलेल्या संयुगाचे विद्युत अपघटन</td></tr><tr><td style="color:#d97706">मध्यम (Zn ते Pb)</td><td>ऑक्साइड + कार्बनने क्षपण</td></tr><tr><td style="color:#16a34a">कमी (Cu, Hg, Ag, Au)</td><td>भाजणे / नैसर्गिक</td></tr></table><h3>🎮 कोणती पद्धत?</h3>${cg([['सोडिअम',0],['ॲल्युमिनिअम',0],['लोह',1],['जस्त',1],['शिसे',1],['पारा',2],['सोने (नैसर्गिक)',2],['चांदी',2]],['विद्युत अपघटन','कार्बनने क्षपण','भाजणे/नैसर्गिक'])}`,
+i:()=>{$('#t6').innerHTML=RS.map(m=>`<span data-m="${m[0]}" style="background:${GC[m[2]]};color:#fff;padding:6px 9px;border-radius:8px;font-weight:700;cursor:pointer">${m[0]}</span>`).join('');$$('#t6 span').forEach(s=>s.onclick=()=>{const m=RS.find(r=>r[0]==s.dataset.m),o=ORE[m[0]];$('#o6').innerHTML=`<b>${m[1]} (${m[0]})</b> · ${GN[m[2]]}<br>`+(o?`धातुक : ${o[1]}<br>पद्धत : ${o[2]}`:'निसर्गात मुक्त किंवा भाजून मिळतो.');addStar(1)})}});
+STEPS.push({t:'ॲल्युमिनिअमचे निष्कर्षण (हॉल पद्धत)',s:'बॉक्साईटपासून संहत सोडिअम हायड्रॉक्साइडच्या साहाय्याने शुद्ध ॲल्युमिना मिळवतात. नंतर क्रायोलाइटमध्ये मिसळलेल्या वितळलेल्या ॲल्युमिनाचे विद्युत अपघटन करतात. ऋणाग्रावर ॲल्युमिनिअम जमा होतो आणि धनाग्रावर ऑक्सिजन तयार होऊन ग्रॅफाईट धनाग्र जळते, म्हणून ते बदलावे लागते.',
+h:()=>`<canvas id="c8" class="lt" data-h="250"></canvas>${ctl('विद्युत दाब','v8',0,6,1,3,'V')}<div class="key" id="o8"></div>${chip('पायरी 1 : संहतीकरण','बॉक्साईट + संहत NaOH (उष्णता) → सोडिअम ॲल्युमिनेट; शुद्ध Al₂O₃ मिळते.')}${chip('पायरी 2 : क्रायोलाइट का?','Al₂O₃ चा द्रवणांक ≈ 2000°C. क्रायोलाइट मिसळल्यास तो ≈ 950°C ला वितळतो, ऊर्जा बचत.')}${chip('अभिक्रिया','ऋणाग्र : Al³⁺ + 3e⁻ → Al. धनाग्र : 2O²⁻ → O₂ + 4e⁻. C + O₂ → CO₂ म्हणून धनाग्र जळते.')}${mini('विद्युत अपघटनात Al कुठे जमा होतो?',['ऋणाग्र','धनाग्र','द्रावणात','बाहेर'],0,'Al³⁺ इलेक्ट्रॉन घेऊन ऋणाग्रावर.')}${mini('धनाग्र वारंवार का बदलतात?',['तयार ऑक्सिजनने कार्बन धनाग्र जळतो','वितळते','वाकते','गळते'],0,'C + O₂ → CO₂.')}`,
+i:()=>{const {x,w,h}=mk('c8');bindCtl(['v8'],()=>{});let t=0,bub=[];loop(dt=>{const V=+$('#v8').value;t+=dt*V;x.clearRect(0,0,w,h);x.fillStyle='#78716c';x.fillRect(30,60,w-60,160);x.fillStyle='#fb923c';x.fillRect(40,70,w-80,130);x.fillStyle='#94a3b8';const al=Math.min(40,t*1.5);x.fillRect(40,200-al,w-80,al);x.fillStyle='#334155';x.fillRect(w*.25,26,24,86);x.fillRect(w*.7,26,24,86);x.font='12px sans-serif';x.textAlign='center';x.fillStyle='#1e293b';x.fillText('धनाग्र (C)',w*.25+12,18);x.fillText('ऋणाग्र (−)',w*.7+12,18);x.fillStyle='#fef3c7';x.fillText('वितळलेले Al₂O₃ + क्रायोलाइट',w/2,95);if(V>0&&Math.random()<V/6)bub.push({x:w*.25+4+Math.random()*16,y:112});bub.forEach(b=>{b.y-=40*dt;x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(b.x,b.y,3,0,7);x.fill()});bub=bub.filter(b=>b.y>75);x.fillStyle='#fff';x.fillText('Al (ऋणाग्राजवळ तळाशी)',w/2,200-al/2+4);$('#o8').innerHTML=V==0?'विद्युत दाब चालू करा.':`धनाग्रावर O₂ बुडबुडे, तळाशी वितळलेला Al जमा होतो (${al.toFixed(0)} एकके).`})}});
+STEPS.push({t:'मिश्रधातू, थर्मिट वेल्डिंग आणि क्षरण',s:'दोन किंवा अधिक धातू वितळवून केलेल्या मिश्रणाला मिश्रधातू म्हणतात. पाऱ्याबरोबरच्या मिश्रधातूला संमिश्र म्हणतात. थर्मिट वेल्डिंगमध्ये लोखंडाचे ऑक्साइड आणि ॲल्युमिनिअम पावडर पेटवून वितळलेले लोह मिळते. हवा-पाण्याने होणाऱ्या धातूच्या हळूहळू नाशाला क्षरण म्हणतात.',
+h:()=>`<p>थर्मिट अभिक्रिया : <b>Fe₂O₃ + 2Al → Al₂O₃ + 2Fe + उष्णता</b></p><canvas id="c9" class="lt" data-h="190"></canvas><div class="row"><button class="btn sm or" id="g9">पेटवा 🔥</button></div>${chip('मिश्रधातू का?','शुद्ध धातूपेक्षा अधिक कठीण, गंजरोधक, उच्च रोधकता (उदा. नायक्रोम, पितळ, स्टेनलेस स्टील).')}${chip('क्षरणाचे परिणाम','लोखंडाला गंज, तांब्यावर हिरवा थर, चांदी काळवंडते.')}${chip('हिरवी भांडी स्वच्छ करण्यास लिंबू/चिंच का?','हिरवा थर क्षारकधर्मी कॉपर कार्बोनेट असतो. लिंबू/चिंचेतील आम्ल त्याच्याशी अभिक्रिया करून तो काढते.')}${chip('धनाग्रीकरण','ॲल्युमिनिअमवर विद्युत प्रक्रियेने जाड ऑक्साइड थर निर्माण करून गंजापासून संरक्षण.')}${mini('थर्मिट वेल्डिंग कशासाठी?',['रेल्वे रुळ जोडण्यासाठी','काच कापण्यासाठी','पाणी गरम करण्यासाठी','रंग देण्यासाठी'],0,'वितळलेले लोह फटीत भरते.')}${mini('सोडिअमचे पाऱ्यासोबतचे मिश्रण —',['संमिश्र','मिश्रधातू नाही','धातुक','मृदा'],0,'पाऱ्याबरोबरचा मिश्रधातू संमिश्र (amalgam).')}`,
+i:()=>{const {x,w,h}=mk('c9');let go=false,t=0;$('#g9').onclick=()=>{go=true;t=0;addStar(1)};loop(dt=>{if(go)t+=dt;x.clearRect(0,0,w,h);x.fillStyle='#78716c';x.beginPath();x.moveTo(w/2-60,50);x.lineTo(w/2+60,50);x.lineTo(w/2+35,130);x.lineTo(w/2-35,130);x.closePath();x.fill();x.fillStyle=go?'#fb923c':'#a16207';x.beginPath();x.moveTo(w/2-56,56);x.lineTo(w/2+56,56);x.lineTo(w/2+34,126);x.lineTo(w/2-34,126);x.closePath();x.fill();x.fillStyle='#334155';x.fillRect(w/2-90,150,180,16);x.fillRect(w/2-90,150,76,16);if(go&&t>1){x.fillStyle='#f97316';const fl=Math.min(1,(t-1)/2);x.fillRect(w/2-14,130,28,20*fl);x.fillStyle='#fde047';x.fillRect(w/2-14,150,28,16)}if(go){for(let i=0;i<8;i++){x.fillStyle='#fde047';x.fillRect(w/2+Math.sin(t*9+i)*50,40-Math.abs(Math.sin(t*7+i*2))*30,3,3)}}x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText(go?(t>1?'वितळलेले लोह रुळाच्या फटीत':'अभिक्रिया सुरू'):'Fe₂O₃ + Al चूर्ण',w/2,28)})}});
+STEPS.push({t:'क्रियाशील, मध्यम आणि कमी क्रियाशील : खेळ',s:'आता धातूंचे क्रियाशीलतेनुसार वर्गीकरण करून पाहा. स्वाध्यायात विचारलेले धातू तांबे, जस्त, कॅल्शिअम, मॅग्नेशिअम, लोह, सोडिअम आणि लिथिअम.',
+h:()=>`<h3>🎮 वर्गीकरण करा</h3>${cg([['Cu',2],['Zn',1],['Ca',0],['Mg',0],['Fe',1],['Na',0],['Li',0]],['क्रियाशील','मध्यम क्रियाशील','कमी क्रियाशील'])}<h3>🧪 स्वाध्याय-प्रश्न</h3>${mini("धातू 'अ' चे संरूपण 2,8,1 (Na) आणि 'ब' चे 2,8,8,2 (Ca). अधिक क्रियाशील कोण?",['अ (Na)','ब (Ca)','दोन्ही सारखे','सांगता येत नाही'],0,'श्रेणीत Na हा Ca च्या वर आहे. 2Na + 2HCl → 2NaCl + H₂↑ ; Ca + 2HCl → CaCl₂ + H₂↑.')}<div class="warn">लक्षात ठेवा : श्रेणीत K, Na, Li, Ca, Mg वर असतात, म्हणून त्यांना सर्वाधिक क्रियाशील म्हणतात.</div>`});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['बॉक्साईट','ॲल्युमिनिअमचे धातुक'],['सिनाबार','पाऱ्याचे धातुक'],['कॅसिटराईट','कथिलाचे धातुक'],['फेनतरण','पाइन तेल, सल्फाइड धातुक'],['चुंबकीय विलगीकरण','चुंबकीय धातुकासाठी'],['विद्युत अपघटन','अधिक क्रियाशील धातूंचे निष्कर्षण'],['थर्मिट','Fe₂O₃ + Al'],['संमिश्र','पाऱ्याचा मिश्रधातू']]));
+STEPS.push(checkStep(['धातू-अधातूंचे गुणधर्म व अपवाद सांगता येतात','धातूंची हवा, पाणी, आम्लाशी अभिक्रिया सांगता येते','अभिक्रियाशीलता श्रेणीवरून विस्थापन ओळखता येते','आयनिक संयुगांचे गुणधर्म सांगता येतात','धातुक, खनिज, संहतीकरणाच्या पद्धती सांगता येतात','क्रियाशीलतेनुसार निष्कर्षण पद्धत सांगता येते','ॲल्युमिनिअमचे निष्कर्षण सांगता येते','मिश्रधातू, क्षरण, थर्मिट वेल्डिंग सांगता येतात']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 8 : धातुविज्ञान';
+const MR=[
+['खालीलपैकी कोणता द्रव धातू आहे?','पारा','ब्रोमीन','सोडिअम','जस्त','पारा खोलीच्या तापमानाला द्रव धातू आहे. ब्रोमीन द्रव अधातू.'],
+['खालीलपैकी चकचकीत अधातू कोणता?','आयोडीन','सल्फर','कार्बन (कोळसा)','फॉस्फरस','आयोडीन अधातू असूनही चकचकीत.'],
+['विद्युतसुवाहक अधातू —','ग्रॅफाईट','हिरा','गंधक','फॉस्फरस','ग्रॅफाईटमध्ये मुक्त इलेक्ट्रॉन असतात.'],
+['धातूंच्या तारा काढता येण्याच्या गुणधर्माला —','तन्यता','वर्धनीयता','नादमयता','विद्राव्यता','तन्यता = ductility.'],
+['धातूंचे पत्रे बनवता येण्याच्या गुणधर्माला —','वर्धनीयता','तन्यता','ठिसूळपणा','घनता','वर्धनीयता = malleability.'],
+['सर्वाधिक तन्य धातू —','सोने','लोह','शिसे','जस्त','सोन्याचे अतिशय पातळ तारे बनतात.'],
+['सोडिअम हा धातू कशात ठेवतात?','केरोसीन','पाणी','हवा','अल्कोहोल','हवा आणि पाण्याशी जोरदार अभिक्रिया टाळण्यासाठी.'],
+['सोडिअमचे हवेतील ज्वलन : 4Na + O₂ →','2Na₂O','2NaO','Na₂O₂','NaO₂','Na₂O सोडिअम ऑक्साइड.'],
+['धातूंचे ऑक्साइड बहुधा —','क्षारकधर्मी','आम्लधर्मी','उदासीन नेहमी','वायू','धातू ऑक्साइड मुख्यतः क्षारकधर्मी.'],
+['अधातूंचे ऑक्साइड बहुधा —','आम्लधर्मी','क्षारकधर्मी','नेहमी उदासीन','धातुरूप','CO₂ पाण्यात मिसळून कार्बनिक आम्ल.'],
+['आम्ल आणि आम्लारी दोन्हींबरोबर अभिक्रिया करणारे ऑक्साइड —','उभयधर्मी (Al₂O₃)','आम्लधर्मी','क्षारकधर्मी','उदासीन','Al₂O₃ आणि ZnO उभयधर्मी.'],
+['2Na + 2H₂O → 2NaOH + ?','H₂','O₂','CO₂','N₂','हायड्रोजन वायू निघतो.'],
+['थंड पाण्याशी जोरदार अभिक्रिया करणारा धातू —','पोटॅशिअम','तांबे','चांदी','सोने','K अतिशय क्रियाशील.'],
+['वाफेशी अभिक्रिया करणारा धातू —','जस्त','सोने','चांदी','तांबे','Zn वाफेशी ZnO + H₂.'],
+['विरल HCl शी अभिक्रिया न करणारा धातू —','तांबे','जस्त','लोह','मॅग्नेशिअम','Cu हायड्रोजनपेक्षा कमी क्रियाशील.'],
+['Mg + 2HCl → MgCl₂ + ?','H₂','O₂','Cl₂','H₂O','हायड्रोजन वायू निघतो.'],
+['धातूंची सापेक्ष क्रियाशीलता ठरवण्यासाठी कोणती अभिक्रिया वापरतात?','धातू व दुसऱ्या धातूच्या क्षाराच्या द्रावणाची विस्थापन अभिक्रिया','फक्त ज्वलन','फक्त पाणी','फक्त आम्ल','सर्व धातू सर्व अभिकर्मकांशी अभिक्रिया करत नाहीत.'],
+['Fe + CuSO₄ → ?','FeSO₄ + Cu','Fe₂O₃ + Cu','काहीच नाही','FeCu','लोह तांब्याला विस्थापित करतो.'],
+['तांब्याचे नाणे AgNO₃ मध्ये बुडवले असता —','चांदीचा चकचकीत थर जमतो','काहीच नाही','नाणे वितळते','H₂ निघतो','Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.'],
+['अभिक्रियाशीलता श्रेणीत सर्वात वर —','पोटॅशिअम','सोने','तांबे','लोह','K सर्वाधिक क्रियाशील.'],
+['खालीलपैकी सर्वात कमी क्रियाशील —','सोने','लोह','जस्त','सोडिअम','Au श्रेणीच्या तळाशी.'],
+['अधिक क्रियाशील धातू कमी क्रियाशील धातूला त्याच्या क्षाराच्या द्रावणातून —','विस्थापित करतो','शोषतो','विरघळवतो','गोठवतो','विस्थापन अभिक्रिया.'],
+['Zn + FeSO₄ →','ZnSO₄ + Fe','काहीच नाही','ZnO + Fe','Fe₂O₃','Zn > Fe.'],
+['धातू इलेक्ट्रॉन —','गमावतात','मिळवतात','वाटून घेतात','निर्माण करतात','धनायन बनतात.'],
+['अधातू इलेक्ट्रॉन —','मिळवतात','गमावतात','नष्ट करतात','काहीच नाही','ऋणायन बनतात.'],
+['NaCl हे —','आयनिक संयुग','सहसंयुज संयुग','धातू','मिश्रधातू','Na⁺ आणि Cl⁻.'],
+['आयनिक संयुगांचे द्रवणांक —','उच्च','अतिशय कमी','शून्य','नाहीत','आयनिक बंध प्रबळ.'],
+['स्थायू NaCl विद्युत —','वाहत नाही','वाहतो','अर्धवाहतो','निर्माण करतो','आयन जागी बद्ध.'],
+['वितळलेले NaCl —','विद्युतवाहक','विद्युतरोधक','चुंबकीय','वायू','आयन मुक्त होतात.'],
+['खालीलपैकी आयनिक संयुग —','KBr','साखर','अल्कोहोल','ग्लुकोज','K⁺ आणि Br⁻.'],
+['ज्या खनिजापासून धातू फायदेशीर काढता येतो त्याला —','धातुक','मृदा','संमिश्र','रेती','धातुक.'],
+['धातुकासोबतच्या माती, वाळूला —','मृदा अशुद्धी','धातुक','मिश्रधातू','संमिश्र','Gangue.'],
+['बॉक्साईट हे या धातूचे धातुक —','ॲल्युमिनिअम','लोह','कथिल','पारा','Al₂O₃·2H₂O.'],
+['कॅसिटराईट हे या धातूचे धातुक —','कथिल','पारा','तांबे','जस्त','SnO₂.'],
+['सिनाबार हे या धातूचे धातुक —','पारा','कथिल','लोह','ॲल्युमिनिअम','HgS.'],
+['धातुकाचे संहतीकरण म्हणजे —','मृदा अशुद्धी काढणे','धातू वितळवणे','धातू रंगवणे','धातू गाळणे','Ore dressing.'],
+['जड धातुक कण पाण्याच्या प्रवाहाने वेगळे करण्याची पद्धत —','जलशक्तीवर आधारित विलगीकरण (अपक्षालन)','चुंबकीय','फेनतरण','निक्षालन','गुरुत्वाकर्षण व प्रवाह.'],
+['चुंबकीय धातुक कोणत्या पद्धतीने वेगळे करतात?','चुंबकीय विलगीकरण','फेनतरण','निक्षालन','चाळणी','चुंबकाकडे आकर्षित होते.'],
+['फेनतरणात कोणते तेल वापरतात?','पाइनचे तेल','मोहरीचे तेल','केरोसीन','एरंडेल तेल','पाइन तेल कणांना फेसाला चिकटवते.'],
+['फेनतरण कोणत्या धातुकासाठी?','सल्फाइड धातुक','ऑक्साइड धातुक','कार्बोनेट','क्लोराइड','सल्फाइड धातुक उदा. गॅलेना.'],
+['बॉक्साईटच्या निक्षालनासाठी —','संहत NaOH','संहत HCl','पाणी','अल्कोहोल','Al₂O₃ NaOH मध्ये विरघळतो.'],
+['धातुक भरडण्यासाठी वापरतात —','जॉ क्रशर / बॉल मिल','चिमटा','हातोडा फक्त','चाळणी फक्त','धातुकाचा चुरा करण्यासाठी.'],
+['अधिक क्रियाशील धातू मिळवण्याची पद्धत —','विद्युत अपघटन','फक्त उष्णता','कार्बनने क्षपण','चाळणे','K ते Al.'],
+['मध्यम क्रियाशील धातू —','ऑक्साइड + कार्बनने क्षपण','विद्युत अपघटन','पाण्याने धुणे','चुंबकाने','Zn, Fe, Pb.'],
+['पारा सिनाबारपासून मिळवण्याची पद्धत —','भाजणे (उष्णता)','विद्युत अपघटन','फेनतरण','चुंबक','HgS + O₂ → Hg + SO₂.'],
+['ॲल्युमिनिअम निष्कर्षणाची पद्धत —','हॉल पद्धत','भाजणे','चुंबकीय','निक्षालन फक्त','Hall–Héroult.'],
+['ॲल्युमिनाच्या विद्युत अपघटनात Al जमा होतो —','ऋणाग्रावर','धनाग्रावर','द्रावणाच्या वर','कुठेच नाही','Al³⁺ + 3e⁻ → Al.'],
+['क्रायोलाइट मिसळण्याचे कारण —','द्रवणांक कमी होतो','रंग येतो','वेग कमी','आम्ल बनते','ऊर्जा बचत.'],
+['धनाग्र वेळोवेळी बदलावे लागते कारण —','कार्बन धनाग्र O₂ मुळे जळते','वितळते','गंजते','चोरीला जाते','C + O₂ → CO₂.'],
+['थर्मिट अभिक्रिया —','Fe₂O₃ + 2Al → Al₂O₃ + 2Fe','Fe + Al','Al + O₂','Fe₂O₃ + C','ॲल्युमिनिअम क्षपणकारी.'],
+['थर्मिट वेल्डिंग कशासाठी?','रेल्वे रूळ जोडण्यासाठी','कापड शिवण्यासाठी','काच कापण्यासाठी','रंगासाठी','वितळलेले लोह फटीत भरते.'],
+['दोन किंवा अधिक धातू वितळवून केलेल्या मिश्रणाला —','मिश्रधातू','धातुक','संमिश्र फक्त','अपद्रव्य','Alloy.'],
+['पाऱ्यासोबतच्या मिश्रधातूला —','संमिश्र','पितळ','ब्राँझ','स्टील','Amalgam.'],
+['हवा-पाण्याने धातूचा हळूहळू नाश होण्याला —','क्षरण','धनाग्रीकरण','निक्षालन','धातुविज्ञान','Corrosion.'],
+['तांब्याच्या भांड्यांवर हिरवा थर —','क्षारकधर्मी कॉपर कार्बोनेट','गंज','कॉपर ऑक्साइड फक्त','सोने','Cu क्षरण.'],
+['हिरवी भांडी लिंबू/चिंचेने साफ होतात, कारण —','त्यातील आम्ल हिरवा थर काढते','त्यात क्षार','त्यात पाणी','त्यात रंग','आम्ल + क्षारक.'],
+['धनाग्रीकरण कोणत्या धातूचे?','ॲल्युमिनिअम','सोने','चांदी','पारा','जाड ऑक्साइड थर.'],
+['लोखंडाचा चुरा CuSO₄ द्रावणात टाकल्यास द्रावणाचा निळा रंग —','फिकट होतो','गडद होतो','तसाच','काळा','Cu द्रावणातून कमी होते.']
+];
+const S1=[['','पदार्थ ↔ गुणधर्म : KBr —',['पाण्यात विद्राव्य','ज्वलनशील','रासायनिक अभिक्रिया नाही','उच्च तन्यता'],0,'आयनिक संयुग पाण्यात विरघळते.'],['','सोने —',['उच्च तन्यता','ज्वलनशील','पाण्यात विद्राव्य','रासायनिक अभिक्रिया नाही'],0,'सोन्याचे अतिशय पातळ तार बनतात.'],['','गंधक —',['ज्वलनशील','उच्च तन्यता','पाण्यात विद्राव्य','रासायनिक अभिक्रिया नाही'],0,'S + O₂ → SO₂.'],['','निऑन —',['रासायनिक अभिक्रिया नाही','ज्वलनशील','उच्च तन्यता','पाण्यात विद्राव्य'],0,'राजवायू निष्क्रिय.']];
+const S3=[['अ','बॉक्साईट —',['ॲल्युमिनिअम','पारा','कथिल','जस्त'],0,'Al₂O₃·2H₂O.'],['आ','कॅसिटराईट —',['कथिल','पारा','ॲल्युमिनिअम','लोह'],0,'SnO₂.'],['इ','सिनाबार —',['पारा','कथिल','ॲल्युमिनिअम','तांबे'],0,'HgS.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(8)+`
+<div class="card"><h2>प्र. 1) नावे लिहा</h2>${rv('<span class="qn">अ)</span> सोडिअमचे पाऱ्यासोबतचे संमिश्र पदार्थ','सोडिअम अमल्गम (संमिश्र).','y1a')}${rv('<span class="qn">आ)</span> ॲल्युमिनिअमच्या सामान्य धातुकाचे रेणूसूत्र','Al₂O₃·2H₂O (बॉक्साईट).','y1b')}${rv('<span class="qn">इ)</span> आम्ल आणि आम्लारी दोन्हींबरोबर अभिक्रिया करून क्षार आणि पाणी देणारे ऑक्साइड','उभयधर्मी ऑक्साइड, उदा. Al₂O₃.','y1c')}${rv('<span class="qn">ई)</span> धातुक भरडण्याचे साधन','जॉ क्रशर / बॉल मिल.','y1d')}${rv('<span class="qn">उ)</span> विद्युत सुवाहक अधातू','ग्रॅफाईट.','y1e')}${rv('<span class="qn">ऊ)</span> राजधातूंना विरघळवणारे अभिक्रियाकारक','अम्लराज (Aqua regia) : संहत HCl : संहत HNO₃ = 3 : 1.','y1f')}</div>
+<div class="card"><h2>प्र. 2) पदार्थ व गुणधर्मांच्या जोड्या लावा</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 3) धातू व धातुकांच्या जोड्या</h2>${mc(S3)}</div>
+<div class="card"><h2>प्र. 4) संज्ञा स्पष्ट करा</h2>${rv('<span class="qn">अ)</span> धातुविज्ञान','धातुकापासून शुद्ध धातू मिळवण्याच्या संपूर्ण प्रक्रियेला धातुविज्ञान म्हणतात.','y4a')}${rv('<span class="qn">आ)</span> खनिजे','निसर्गात आढळणारे धातूंचे नैसर्गिक संयुग/पदार्थ म्हणजे खनिजे.','y4b')}${rv('<span class="qn">इ)</span> धातुके','ज्या खनिजापासून धातू फायदेशीर आणि स्वस्त मिळवता येतो, ते धातुक.','y4c')}${rv('<span class="qn">ई)</span> मृदा अशुद्धी','धातुकासोबत असलेली माती, वाळू इ. अनावश्यक पदार्थ.','y4d')}</div>
+<div class="card"><h2>प्र. 5) शास्त्रीय कारणे</h2>${rv('<span class="qn">अ)</span> हिरवी तांब्याची भांडी स्वच्छ करण्यास लिंबू/चिंच वापरतात.','हिरवा थर क्षारकधर्मी असतो. लिंबू/चिंचेतील आम्लाशी अभिक्रिया होऊन तो निघून जातो.','y5a')}${rv('<span class="qn">आ)</span> आयनिक संयुगांचे द्रवणांक उच्च असतात.','आयनांमधील आकर्षण प्रबळ असते. ते तोडण्यास जास्त ऊर्जा लागते.','y5b')}${rv('<span class="qn">इ)</span> सोडिअम कायम रॉकेलमध्ये ठेवतात.','हवा आणि पाण्याशी जोरदार अभिक्रिया होऊन आग लागू शकते. रॉकेल त्यापासून वाचवते.','y5c')}${rv('<span class="qn">ई)</span> फेनतरणात पाइन तेल वापरतात.','पाइन तेल सल्फाइड धातुकाचे कण फेसाला चिकटवते, त्यामुळे ते वर येतात आणि अशुद्धी खाली राहते.','y5d')}${rv('<span class="qn">उ)</span> अॅल्युमिनाच्या विद्युत अपघटनात धनाग्र बदलावे लागते.','धनाग्रावर तयार होणारा O₂ कार्बन धनाग्राशी संयोग पावून CO₂ बनवतो. त्यामुळे धनाग्र झिजते.','y5e')}</div>
+<div class="card"><h2>प्र. 6) तांब्याचे नाणे AgNO₃ मध्ये बुडवल्यावर चकाकी का?</h2>${rv('','Cu अधिक क्रियाशील असल्याने Ag ला त्याच्या क्षारातून विस्थापित करतो. नाण्यावर चांदीचा थर जमतो. Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag','y6')}</div>
+<div class="card"><h2>प्र. 7) 'अ' (2,8,1) आणि 'ब' (2,8,8,2)</h2>${rv('अधिक क्रियाशील कोण? HCl शी अभिक्रिया लिहा.','अ = Na, ब = Ca. श्रेणीनुसार Na अधिक क्रियाशील. 2Na + 2HCl → 2NaCl + H₂↑ ; Ca + 2HCl → CaCl₂ + H₂↑.','y7')}</div>
+<div class="card"><h2>प्र. 8) आकृत्या काढा</h2>${rv('<span class="qn">अ)</span> चुंबकीय विलगीकरण','चुंबकाभोवती फिरणारा पट्टा, एका बाजूला चुंबकीय धातुक, दुसऱ्या बाजूला अशुद्धी, दोन ढीग नावांसह.','y8a')}${rv('<span class="qn">आ)</span> फेनतरण','पाणी + पाइन तेल, हवेचे बुडबुडे, वर फेस (धातुक), तळाला मृदा अशुद्धी.','y8b')}${rv('<span class="qn">इ)</span> ॲल्युमिनाचे विद्युत अपघटन','ग्रॅफाईट धनाग्र, पोलादी पात्र (ऋणाग्र), वितळलेला Al₂O₃ + क्रायोलाइट, तळाला Al.','y8c')}${rv('<span class="qn">ई)</span> जलशक्तीवर आधारित विलगीकरण','उतरत्या पृष्ठभागावरून पाण्याचा प्रवाह, जड धातुक कण आधी खाली, हलक्या अशुद्धी पुढे वाहतात.','y8d')}</div>
+<div class="card"><h2>प्र. 9) रासायनिक समीकरणे</h2>${rv('<span class="qn">अ)</span> ॲल्युमिनिअमचा हवेशी संपर्क','4Al + 3O₂ → 2Al₂O₃','y9a')}${rv('<span class="qn">आ)</span> लोखंडाचा चुरा CuSO₄ द्रावणात','Fe + CuSO₄ → FeSO₄ + Cu','y9b')}${rv('<span class="qn">इ)</span> Fe₂O₃ आणि Al ची अभिक्रिया','Fe₂O₃ + 2Al → Al₂O₃ + 2Fe','y9c')}${rv('<span class="qn">ई)</span> ॲल्युमिनाचे विद्युत अपघटन','2Al₂O₃ → 4Al + 3O₂ (विद्युत अपघटन)','y9d')}${rv('<span class="qn">उ)</span> ZnO विरल HCl मध्ये','ZnO + 2HCl → ZnCl₂ + H₂O','y9e')}</div>
+<div class="card"><h2>प्र. 10) विधान पूर्ण करा</h2>${rv('<span class="qn">अ)</span> बॉक्साईटमधील मृदा अशुद्धी','Fe₂O₃, SiO₂, TiO₂ इ.','y10a')}${rv('<span class="qn">आ)</span> संहतीकरणात अपक्षालनाचा उपयोग','जड धातुक कण आणि हलक्या अशुद्धी पाण्याच्या प्रवाहाने वेगळ्या करण्यासाठी.','y10b')}${rv('<span class="qn">इ)</span> बॉक्साईटचे Al₂O₃ मध्ये रूपांतर','Al₂O₃·2H₂O + 2NaOH → 2NaAlO₂ + 3H₂O ; नंतर NaAlO₂ पासून Al₂O₃ मिळवतात.','y10c')}${rv('<span class="qn">ई)</span> संहत NaOH सोबत उष्णता','धातुक संहत NaOH बरोबर तापवून सोडिअम ॲल्युमिनेट बनवतात; अशुद्धी वेगळ्या राहतात.','y10d')}</div>
+<div class="card"><h2>प्र. 11) Cu, Zn, Ca, Mg, Fe, Na, Li यांचे गट</h2>${rv('','क्रियाशील : Na, Li, Ca, Mg. मध्यम : Zn, Fe. कमी : Cu.','y11')}</div>
+<div class="card"><h2>उपक्रम</h2><p>धातूंची भांडी व वस्तू गोळा करा. शिक्षकांच्या मार्गदर्शनाखाली त्यांना चकाकी कशी देता येईल याची कृती लिहा.</p></div>`}
+function SWPDF(){return mkPdf(['1) नावे लिहा : सोडिअम-पाऱ्याचे संमिश्र; बॉक्साईटचे रेणूसूत्र; उभयधर्मी ऑक्साइड; धातुक भरडण्याचे साधन; विद्युतसुवाहक अधातू; राजधातू विरघळवणारा अभिक्रियाकारक.','2) जोड्या लावा : KBr, सोने, गंधक, निऑन ↔ ज्वलनशील, विद्राव्य, अभिक्रिया नाही, उच्च तन्यता.','3) बॉक्साईट, कॅसिटराईट, सिनाबार ↔ ॲल्युमिनिअम, कथिल, पारा.','4) संज्ञा : धातुविज्ञान, खनिजे, धातुके, मृदा अशुद्धी.','5) कारणे : अ) लिंबू/चिंचेने भांडी स्वच्छ आ) आयनिक संयुगांचे द्रवणांक उच्च इ) सोडिअम रॉकेलमध्ये ई) फेनतरणात पाइन तेल उ) धनाग्र बदलावे लागते.','6) तांब्याचे नाणे AgNO₃ मध्ये बुडवल्यास चकाकी का? समीकरण लिहा.','7) अ (2,8,1) आणि ब (2,8,8,2) : अधिक क्रियाशील कोण? HCl शी अभिक्रिया लिहा.','8) आकृत्या : चुंबकीय विलगीकरण, फेनतरण, ॲल्युमिनाचे विद्युत अपघटन, जलशक्तीवर आधारित विलगीकरण.','9) समीकरणे : अ) Al + हवा आ) Fe + CuSO₄ इ) Fe₂O₃ + Al ई) Al₂O₃ विद्युत अपघटन उ) ZnO + HCl.','10) विधाने पूर्ण करा : Al निष्कर्षणाशी संबंधित अ ते ई.','11) Cu, Zn, Ca, Mg, Fe, Na, Li चे क्रियाशीलतेनुसार तीन गट करा.'],['1) सोडिअम अमल्गम; Al₂O₃·2H₂O; उभयधर्मी ऑक्साइड; जॉ क्रशर/बॉल मिल; ग्रॅफाईट; अम्लराज.','2) KBr-विद्राव्य; सोने-उच्च तन्यता; गंधक-ज्वलनशील; निऑन-अभिक्रिया नाही.','3) बॉक्साईट-Al; कॅसिटराईट-कथिल; सिनाबार-पारा.','4) धातुविज्ञान : धातुकापासून शुद्ध धातू मिळवण्याची प्रक्रिया. खनिजे : निसर्गातील धातू संयुगे. धातुक : फायदेशीर खनिज. मृदा अशुद्धी : माती, वाळू.','5) अ) हिरवा थर क्षारकधर्मी, आम्लाने निघतो आ) आयनिक बंध प्रबळ इ) हवा-पाण्याशी जोरदार अभिक्रिया ई) कण फेसाला चिकटतात उ) O₂ ने कार्बन धनाग्र जळते.','6) Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (Cu > Ag).','7) अ = Na अधिक क्रियाशील. 2Na + 2HCl → 2NaCl + H₂ ; Ca + 2HCl → CaCl₂ + H₂.','8) आकृत्या पाठातील प्रमाणे.','9) अ) 4Al + 3O₂ → 2Al₂O₃ आ) Fe + CuSO₄ → FeSO₄ + Cu इ) Fe₂O₃ + 2Al → Al₂O₃ + 2Fe ई) 2Al₂O₃ → 4Al + 3O₂ उ) ZnO + 2HCl → ZnCl₂ + H₂O.','10) अ) Fe₂O₃, SiO₂, TiO₂ आ) जड कण वेगळे करणे इ) बॉक्साईट + NaOH → NaAlO₂ ई) संहत NaOH सोबत तापवून.','11) क्रियाशील : Na, Li, Ca, Mg. मध्यम : Zn, Fe. कमी : Cu.'])}
+const HO=[
+['सोने दागिन्यांसाठी आणि लोखंड इमारतींसाठी का वापरतात?','सोने क्षरणरोधक आणि तन्य आहे, म्हणून सुंदर दागिने बनतात. लोखंड मजबूत आणि स्वस्त आहे, म्हणून बांधकामात वापरतात.'],
+['लोखंडी खिळा CuSO₄ च्या द्रावणात ठेवल्यास काय बदल दिसतील?','खिळ्यावर लालसर तांब्याचा थर जमतो आणि निळा रंग फिकट होतो, कारण Fe हा Cu पेक्षा अधिक क्रियाशील आहे.'],
+['Na, Li, K यांना केरोसीनमध्ये ठेवावे का आणि का?','हो. हे अतिशय क्रियाशील धातू आहेत. हवा व पाण्याशी जोरदार अभिक्रिया करतात.'],
+['सोन्याचे दागिने अम्लराजाने का स्वच्छ करत नाहीत?','अम्लराज सोने विरघळवतो, म्हणून वापरले जात नाही.'],
+['ॲल्युमिनिअमच्या भांड्यांवर गंज का लागत नाही?','Al वर पातळ Al₂O₃ चा थर लगेच तयार होतो आणि आतील धातूचे संरक्षण करतो.'],
+['लोखंडाचा रूळ थर्मिट वेल्डिंगने का जोडतात?','अभिक्रियेत प्रचंड उष्णता मिळते. वितळलेले लोह फटीत भरते व रूळ घट्ट जोडतो.'],
+['मिश्रधातू का तयार करतात?','शुद्ध धातूपेक्षा जास्त कठीण, गंजरोधक आणि उपयुक्त गुणधर्म मिळतात (उदा. स्टील, पितळ).'],
+['स्टेनलेस स्टील आणि लोखंड यात फरक कोणता?','स्टेनलेस स्टील लोखंड, क्रोमिअम आणि निकेलचा मिश्रधातू आहे; तो गंजत नाही. लोखंड गंजते.'],
+['सोडिअम पाण्यात टाकल्यावर तयार झालेल्या द्रावणाने लाल लिटमस काय करेल?','निळे करेल, कारण NaOH हा आम्लारी (अल्क) आहे.'],
+['Cu, Ag, Au हे धातू निसर्गात मुक्त का सापडतात?','ते कमी क्रियाशील आहेत. हवा, पाणी, आम्लाशी ते सहज अभिक्रिया करत नाहीत.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

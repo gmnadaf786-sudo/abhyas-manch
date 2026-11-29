@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी गणित-1 · पाठ 3 · अंकगणित श्रेढी</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · गणित भाग-1 (इयत्ता दहावी)</div><h1>पाठ 3 · अंकगणित श्रेढी</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">स्तंभ, गॉसची युक्ती आणि सूत्रे</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">0 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+/* ---- math helpers ---- */
+const fr=(n,d)=>{const g=gcd(Math.abs(n),Math.abs(d))||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return d==1?String(n):n+'/'+d};
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f2=v=>(Math.round(v*100)/100).toString();
+function gAxes(g,sc,ox,oy){const x=g.x;x.clearRect(0,0,g.w,g.h);x.strokeStyle='#e5e7eb';x.lineWidth=1;x.font='10px sans-serif';x.fillStyle='#6b7280';
+for(let i=-Math.floor(ox/sc);i<=Math.floor((g.w-ox)/sc);i++){const px=ox+i*sc;x.beginPath();x.moveTo(px,0);x.lineTo(px,g.h);x.stroke();if(i%2==0&&i!=0)x.fillText(i,px+2,oy+11)}
+for(let j=-Math.floor((g.h-oy)/sc);j<=Math.floor(oy/sc);j++){const py=oy-j*sc;x.beginPath();x.moveTo(0,py);x.lineTo(g.w,py);x.stroke();if(j%2==0&&j!=0)x.fillText(j,ox+3,py-2)}
+x.strokeStyle='#111827';x.lineWidth=1.6;x.beginPath();x.moveTo(0,oy);x.lineTo(g.w,oy);x.moveTo(ox,0);x.lineTo(ox,g.h);x.stroke()}
+function gFn(g,sc,ox,oy,f,col){const x=g.x;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();let st=false;for(let px=0;px<=g.w;px+=2){const v=f((px-ox)/sc);if(!isFinite(v)||Math.abs(v)>100){st=false;continue}const py=oy-v*sc;if(!st){x.moveTo(px,py);st=true}else x.lineTo(px,py)}x.stroke()}
+function gVert(g,sc,ox,k,col){const x=g.x;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.moveTo(ox+k*sc,0);x.lineTo(ox+k*sc,g.h);x.stroke()}
+function gDot(g,sc,ox,oy,px,py,col,lab){const x=g.x;x.fillStyle=col;x.beginPath();x.arc(ox+px*sc,oy-py*sc,5,0,6.3);x.fill();if(lab){x.font='bold 11px sans-serif';x.fillStyle='#111827';x.fillText(lab,ox+px*sc+7,oy-py*sc-7)}}
+const sg=(v,first)=>v<0?'− '+Math.abs(v):(first?'':'+ ')+v;
+
+
+const APc=['#2563eb','#ea580c'];
+STEPS.push({t:'श्रेढी तयार करा : a, d आणि n',s:'अंकगणिती श्रेढीत पहिले पद a आणि सामाईक फरक d असतो. tₙ = a + (n − 1)d. स्लायडर हलवून पदे आणि त्यांचे स्तंभ पहा. d ऋण असेल तर स्तंभ उतरतात.',
+h:()=>`<canvas id="a1c" data-h="260" style="width:100%"></canvas>${ctl('a (पहिले पद)','aa',-10,20,1,3,'')}${ctl('d (सामाईक फरक)','ad',-6,8,1,2,'')}${ctl('n (पदांची संख्या)','an',2,15,1,8,'')}<div class="good" id="a1o"></div>`,i:()=>bindCtl(['aa','ad','an'],a1d)});
+function a1d(){const a=+$('#aa').value,d=+$('#ad').value,n=+$('#an').value,g=mk('a1c'),x=g.x;x.clearRect(0,0,g.w,g.h);const t=[...Array(n)].map((_,i)=>a+i*d),mx=Math.max(...t.map(Math.abs),1),bw=g.w/n,zy=g.h/2;x.strokeStyle='#111827';x.beginPath();x.moveTo(0,zy);x.lineTo(g.w,zy);x.stroke();
+t.forEach((v,i)=>{const h=v/mx*(g.h/2-22);x.fillStyle=v>=0?'#3b82f6':'#f97316';x.fillRect(i*bw+bw*.15,v>=0?zy-h:zy,bw*.7,Math.abs(h));x.fillStyle='#111827';x.font='11px sans-serif';x.fillText(v,i*bw+bw*.2,v>=0?zy-h-4:zy-h+Math.abs(h)*0+Math.abs(h)+12)});
+const S=n*(2*a+(n-1)*d)/2;$('#a1o').innerHTML=`श्रेढी : ${t.slice(0,6).join(', ')}${n>6?', ...':''}<br>tₙ = a + (n − 1)d = ${a} + ${n-1}×${d} = <b>${a+(n-1)*d}</b><br>Sₙ = n/2 [2a + (n − 1)d] = <b>${S}</b>`}
+STEPS.push({t:'गॉसची युक्ती : बेरीज जोड्यांनी',s:'1 ते 100 ची बेरीज गॉसने पहिले आणि शेवटचे पद, दुसरे आणि उपांत्य पद अशा जोड्या करून काढली. प्रत्येक जोडीची बेरीज समान असते. म्हणून Sₙ = n/2 (पहिले + शेवटचे).',
+h:()=>`<p>1 ते n ची बेरीज. n निवडा :</p>${ctl('n','gn',2,20,1,10,'')}<div class="good" id="gno"></div>`,i:()=>bindCtl(['gn'],()=>{const n=+$('#gn').value;let p='';for(let i=1;i<=Math.floor(n/2);i++)p+=`(${i} + ${n+1-i}) = ${n+1}<br>`;$('#gno').innerHTML=p+`${n%2?'मधले पद '+(n+1)/2+' एकटे राहते.<br>':''}बेरीज = n(n+1)/2 = ${n}×${n+1}/2 = <b>${n*(n+1)/2}</b>`})});
+function aq(){const a=rn(1,9),d=rn(2,6),n=rn(6,15);window.AQ={a,d,n};$('#aqp').innerHTML=`<div class="eq">a = ${a}, d = ${d}, n = ${n}</div><p>tₙ = ${numq('aqt',a+(n-1)*d,.001)}</p><p>Sₙ = ${numq('aqs',n*(2*a+(n-1)*d)/2,.001)}</p>`}
+STEPS.push({t:'स्वतः काढा : tₙ आणि Sₙ',s:'a, d, n दिलेले असताना सूत्रात किमती घालून tₙ आणि Sₙ काढा. उत्तर बरोबर असेल तर तारे मिळतात.',
+h:()=>`<div class="warn">tₙ = a + (n − 1)d &nbsp;|&nbsp; Sₙ = n/2 [2a + (n − 1)d]</div><div id="aqp"></div><button class="btn sm or" onclick="aq()">🎲 नवे उदाहरण</button>`,i:()=>aq()});
+STEPS.push({t:'श्रेढी ओळखा (खेळ)',s:'दिलेली संख्यामाला अंकगणिती श्रेढी आहे का ते ठरवा. फरक प्रत्येक वेळी सारखा असेल तरच ती श्रेढी असते.',
+h:()=>`${cg([['2, 5, 8, 11, ...',1,'d = 3'],['1, 2, 4, 8, ...',0,'फरक 1, 2, 4 वेगळे'],['10, 7, 4, 1, ...',1,'d = −3'],['1, 4, 9, 16, ...',0,'फरक 3, 5, 7'],['5, 5, 5, 5, ...',1,'d = 0'],['3, 6, 12, 24, ...',0,'फरक वेगळे']],['अंकगणिती श्रेढी नाही','अंकगणिती श्रेढी आहे'])}`});
+
+STEPS.push(matchStep("सारांश : जोड्या जुळवा","सूत्र / संज्ञा आणि अर्थ जोडा.",[["tₙ", "a + (n − 1)d"], ["Sₙ", "n/2 [2a + (n − 1)d]"], ["d", "t₂ − t₁"], ["1 + 2 + ... + n", "n(n + 1)/2"], ["पहिल्या n विषम संख्या", "n²"], ["शेवटचे पद l", "a + (n − 1)d"]]));
+STEPS.push(checkStep(["अंकगणिती श्रेढी ओळखता येते", "tₙ चे सूत्र वापरता येते", "Sₙ चे सूत्र वापरता येते", "गॉसची युक्ती समजली"]));
+
+const LT="गणित भाग-1 (इयत्ता दहावी) · पाठ 3 : अंकगणित श्रेढी";
+const MR=[
+["श्रेढीतील पहिले पद 3, शेवटचे पद 84, सामाईक फरक 3. पदांची संख्या n —","28","29","27","30","n = (l − a)/d + 1"],
+["a, b, c अंकगणिती श्रेढीत असतील तर —","2b = a + c","b = a + c","b² = ac","a = b + c","मधले पद = सरासरी."],
+["श्रेढी 10, 7, 4, 1, ... चा सामाईक फरक d —","−3","3","−2","10","d = t₂ − t₁"],
+["a = 4, l = 56, n = 14 असेल तर Sₙ = n/2 (a + l) —","420","840","784","434","Sₙ = n(a + l)/2"],
+["पहिल्या 20 नैसर्गिक संख्यांची बेरीज —","210","420","400","190","n(n + 1)/2"],
+["श्रेढी 11, 7, 3, −1, ... चे 11 वे पद tₙ —","−29","−33","−25","−28","tₙ = a + (n − 1)d"],
+["पहिल्या 15 विषम संख्यांची बेरीज —","225","240","210","30","1 + 3 + 5 + ... = n²"],
+["श्रेढी 11, 7, 3, −1, ... च्या पहिल्या 11 पदांची बेरीज —","−99","−181","−88","−110","Sₙ = n/2 [2a + (n − 1)d]"],
+["श्रेढी 10, 7, 4, 1, ... च्या पहिल्या 16 पदांची बेरीज —","−200","−304","−184","−216","Sₙ = n/2 [2a + (n − 1)d]"],
+["श्रेढी 4, 0, −4, −8, ... चे 21 वे पद tₙ —","−76","−80","−72","−75","tₙ = a + (n − 1)d"],
+["श्रेढी 7, 5, 3, 1, ... चे 21 वे पद tₙ —","−33","−35","−31","−32","tₙ = a + (n − 1)d"],
+["पहिल्या 20 विषम संख्यांची बेरीज —","400","420","380","40","1 + 3 + 5 + ... = n²"],
+["श्रेढी −3, 0, 3, 6, ... चा सामाईक फरक d —","3","−3","4","2","d = t₂ − t₁"],
+["a = 5, l = 37, n = 17 असेल तर Sₙ = n/2 (a + l) —","357","714","629","374","Sₙ = n(a + l)/2"],
+["4, 8, 12, ... या श्रेणीचे 10 वे पद —","40","44","36","41","tₙ = a + (n − 1)d"],
+["श्रेढी 3, −1, −5, −9, ... च्या पहिल्या 15 पदांची बेरीज —","−375","−427","−360","−390","Sₙ = n/2 [2a + (n − 1)d]"],
+["श्रेढी 7, 5, 3, 1, ... च्या पहिल्या 23 पदांची बेरीज —","−345","−448","−322","−368","Sₙ = n/2 [2a + (n − 1)d]"],
+["t₁ = a असल्यास t₂ =","a + d","a − d","2a","ad","d मिळवा."],
+["3, 6, 9, ... या श्रेणीचे 10 वे पद —","30","33","27","31","tₙ = a + (n − 1)d"],
+["श्रेढीतील पहिले पद 5, शेवटचे पद 37, सामाईक फरक 2. पदांची संख्या n —","17","18","16","19","n = (l − a)/d + 1"],
+["श्रेढी 4, 0, −4, −8, ... चा सामाईक फरक d —","−4","4","−3","−5","d = t₂ − t₁"],
+["a = 4, l = 38, n = 18 असेल तर Sₙ = n/2 (a + l) —","378","756","684","396","Sₙ = n(a + l)/2"],
+["श्रेढीतील पहिले पद 9, शेवटचे पद 109, सामाईक फरक 4. पदांची संख्या n —","26","27","25","28","n = (l − a)/d + 1"],
+["Sₙ चे सूत्र —","n/2 [2a + (n − 1)d]","n [2a + (n − 1)d]","n/2 [a + nd]","n/2 (a − l)","बेरजेचे सूत्र."],
+["a = 5, l = 65, n = 21 असेल तर Sₙ = n/2 (a + l) —","735","1470","1365","756","Sₙ = n(a + l)/2"],
+["a = 9, l = 109, n = 26 असेल तर Sₙ = n/2 (a + l) —","1534","3068","2834","1560","Sₙ = n(a + l)/2"],
+["श्रेढी 3, −1, −5, −9, ... चा सामाईक फरक d —","−4","4","−3","3","d = t₂ − t₁"],
+["श्रेढी −3, 0, 3, 6, ... च्या पहिल्या 24 पदांची बेरीज —","756","828","780","732","Sₙ = n/2 [2a + (n − 1)d]"],
+["4, 9, 14, ... या श्रेणीचे 10 वे पद —","49","54","44","40","tₙ = a + (n − 1)d"],
+["श्रेढी 3, −1, −5, −9, ... चे 15 वे पद tₙ —","−53","−57","−49","−52","tₙ = a + (n − 1)d"],
+["पहिल्या 30 नैसर्गिक संख्यांची बेरीज —","465","930","900","435","n(n + 1)/2"],
+["पहिल्या 5 विषम संख्यांची बेरीज —","25","30","20","10","1 + 3 + 5 + ... = n²"],
+["श्रेढीतील सर्व पदे समान असल्यास d —","0","1","−1","पदांइतका","3, 3, 3, ..."],
+["अंकगणिती श्रेढी म्हणजे —","प्रत्येक पद आधीच्या पदात स्थिर संख्या मिळवून मिळते","प्रत्येक पद आधीच्या पदाच्या दुप्पट","प्रत्येक पद वर्ग असते","फक्त सम संख्या","सामाईक फरक d."],
+["2, 4, 8, 16 ही —","अंकगणिती श्रेढी नाही","अंकगणिती श्रेढी आहे","d = 2","d = 4","फरक समान नाही (गुणोत्तर 2)."],
+["श्रेढीतील पहिले पद 5, शेवटचे पद 65, सामाईक फरक 3. पदांची संख्या n —","21","22","20","23","n = (l − a)/d + 1"],
+["पहिल्या 10 विषम संख्यांची बेरीज —","100","110","90","20","1 + 3 + 5 + ... = n²"],
+["4, 6, 8, ... या श्रेणीचे 10 वे पद —","22","24","20","40","tₙ = a + (n − 1)d"],
+["श्रेढीतील पहिले पद 4, शेवटचे पद 38, सामाईक फरक 2. पदांची संख्या n —","18","19","17","20","n = (l − a)/d + 1"],
+["पहिल्या 50 नैसर्गिक संख्यांची बेरीज —","1275","2550","2500","1225","n(n + 1)/2"],
+["श्रेढी −4, −2, 0, 2, ... चे 14 वे पद tₙ —","22","24","20","23","tₙ = a + (n − 1)d"],
+["श्रेढी 11, 7, 3, −1, ... चा सामाईक फरक d —","−4","4","−3","11","d = t₂ − t₁"],
+["श्रेढी 7, 5, 3, 1, ... चे 23 वे पद tₙ —","−37","−39","−35","−36","tₙ = a + (n − 1)d"],
+["tₙ चे सूत्र —","a + (n − 1)d","a + nd","a − (n − 1)d","(n − 1)d","सामान्य पद."],
+["श्रेढी 7, 5, 3, 1, ... च्या पहिल्या 21 पदांची बेरीज —","−273","−367","−252","−294","Sₙ = n/2 [2a + (n − 1)d]"],
+["d < 0 असेल तर श्रेढीतील पदे —","कमी होत जातात","वाढत जातात","समान राहतात","दुप्पट होतात","उतरती श्रेढी."],
+["श्रेढी 7, 5, 3, 1, ... चा सामाईक फरक d —","−2","2","−1","7","d = t₂ − t₁"],
+["श्रेढी −4, −2, 0, 2, ... चा सामाईक फरक d —","2","−2","3","−4","d = t₂ − t₁"],
+["a = 3, l = 84, n = 28 असेल तर Sₙ = n/2 (a + l) —","1218","2436","2352","1246","Sₙ = n(a + l)/2"],
+["3, 7, 11, 15 मध्ये d —","4","3","7","−4","7 − 3 = 4"],
+["श्रेढी −3, 0, 3, 6, ... चे 24 वे पद tₙ —","66","69","63","67","tₙ = a + (n − 1)d"],
+["कार्ल फ्रेडरिक गॉस यांनी लहानपणी 1 ते 100 बेरीज किती काढली?","5050","5000","5100","10100","100×101/2"],
+["3, 8, 13, ... या श्रेणीचे 10 वे पद —","48","53","43","30","tₙ = a + (n − 1)d"],
+["श्रेढी 10, 7, 4, 1, ... चे 16 वे पद tₙ —","−35","−38","−32","−34","tₙ = a + (n − 1)d"],
+["श्रेढी 7, 5, 3, 1, ... चा सामाईक फरक d —","−2","2","−1","7","d = t₂ − t₁"],
+["पहिल्या 100 नैसर्गिक संख्यांची बेरीज —","5050","10100","10000","4950","n(n + 1)/2"],
+["पहिल्या 10 नैसर्गिक संख्यांची बेरीज —","55","110","100","45","n(n + 1)/2"],
+["श्रेढी 4, 0, −4, −8, ... च्या पहिल्या 21 पदांची बेरीज —","−756","−840","−735","−777","Sₙ = n/2 [2a + (n − 1)d]"],
+["श्रेढी −4, −2, 0, 2, ... च्या पहिल्या 14 पदांची बेरीज —","126","168","140","112","Sₙ = n/2 [2a + (n − 1)d]"],
+["श्रेढीतील पहिले पद 4, शेवटचे पद 56, सामाईक फरक 4. पदांची संख्या n —","14","15","13","16","n = (l − a)/d + 1"],
+["Sₙ − Sₙ₋₁ =","tₙ","t₁","d","a","शेवटचे पद."]
+];
+function swa(){done.C=1;$('#vC').innerHTML=swHead(3)+`<div class="card"><h2>अंकगणिती श्रेढी म्हणजे काय? उदाहरण द्या.</h2>${rv("","प्रत्येक पद आधीच्या पदात स्थिर संख्या (d) मिळवून मिळते. उदा. 3, 7, 11, 15.",'d0')}</div><div class="card"><h2>tₙ आणि Sₙ ची सूत्रे लिहा.</h2>${rv("","tₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l).",'d1')}</div><div class="card"><h2>2, 5, 8, ... चे 20 वे पद काढा.</h2>${rv("","a = 2, d = 3 ⇒ t₂₀ = 2 + 19×3 = 59.",'d2')}</div><div class="card"><h2>3, 7, 11, ... च्या पहिल्या 15 पदांची बेरीज काढा.</h2>${rv("","S₁₅ = 15/2 [6 + 14×4] = 15/2 × 62 = 465.",'d3')}</div><div class="card"><h2>1 ते 50 ची बेरीज काढा.</h2>${rv("","50×51/2 = 1275.",'d4')}</div><div class="card"><h2>एका श्रेढीचे 4 थे पद 14 आणि 7 वे पद 23 आहे. श्रेढी शोधा.</h2>${rv("","3d = 9 ⇒ d = 3; a + 9 = 14 ⇒ a = 5; श्रेढी 5, 8, 11, 14, ...",'d5')}</div>`}
+function SWPDF(){return mkPdf(["अंकगणिती श्रेढी म्हणजे काय? उदाहरण द्या.", "tₙ आणि Sₙ ची सूत्रे लिहा.", "2, 5, 8, ... चे 20 वे पद काढा.", "3, 7, 11, ... च्या पहिल्या 15 पदांची बेरीज काढा.", "1 ते 50 ची बेरीज काढा.", "एका श्रेढीचे 4 थे पद 14 आणि 7 वे पद 23 आहे. श्रेढी शोधा."],["प्रत्येक पद आधीच्या पदात स्थिर संख्या (d) मिळवून मिळते. उदा. 3, 7, 11, 15.", "tₙ = a + (n − 1)d; Sₙ = n/2 [2a + (n − 1)d] = n/2 (a + l).", "a = 2, d = 3 ⇒ t₂₀ = 2 + 19×3 = 59.", "S₁₅ = 15/2 [6 + 14×4] = 15/2 × 62 = 465.", "50×51/2 = 1275.", "3d = 9 ⇒ d = 3; a + 9 = 14 ⇒ a = 5; श्रेढी 5, 8, 11, 14, ..."])}
+const HO=[["एका नाट्यगृहात पहिल्या रांगेत 20 व पुढील प्रत्येक रांगेत 2 जास्त खुर्च्या आहेत. 15 रांगांत एकूण किती खुर्च्या?", "a = 20, d = 2, n = 15 ⇒ S = 15/2 [40 + 28] = 510."], ["100 ते 200 मधील 7 ने भाग जाणाऱ्या संख्यांची बेरीज काढा.", "105, 112, ..., 196 ⇒ n = 14; S = 14/2 (105 + 196) = 2107."], ["एका श्रेढीचे Sₙ = 3n² + 2n असेल तर t₁ आणि d काढा.", "S₁ = 5 = t₁; S₂ = 16 ⇒ t₂ = 11 ⇒ d = 6."], ["कोणत्या क्रमांकाचे पद 100 आहे? श्रेढी : 4, 10, 16, ...", "a = 4, d = 6 ⇒ 4 + (n − 1)6 = 100 ⇒ n = 17."], ["पहिल्या n सम संख्यांची बेरीज काढा.", "2 + 4 + ... + 2n = n(n + 1)."], ["बचतीची योजना : पहिल्या महिन्यात ₹ 100, नंतर दर महिन्याला ₹ 50 जास्त. 12 महिन्यांची एकूण बचत किती?", "a = 100, d = 50, n = 12 ⇒ S = 6[200 + 550] = ₹ 4500."]];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

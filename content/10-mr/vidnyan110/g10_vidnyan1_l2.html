@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 2 · मूलद्रव्यांचे आवर्ती वर्गीकरण</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 2 · मूलद्रव्यांचे आवर्ती वर्गीकरण</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">118 मूलद्रव्यांना घरे कशी दिली? डोबरायनर, न्यूलँड्स, मेंडेलीव्ह आणि मोजले यांच्या प्रयत्नांतून आधुनिक आवर्तसारणी कशी तयार झाली ते खेळ, सिम्युलेशन आणि प्रयोगांतून समजून घ्या. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- data ---- */
+const SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const MN='हायड्रोजन हेलियम लिथियम बेरिलियम बोरॉन कार्बन नायट्रोजन ऑक्सिजन फ्ल्युओरीन निऑन सोडियम मॅग्नेशियम ॲल्युमिनियम सिलिकॉन फॉस्फरस सल्फर क्लोरीन अरगॉन पोटॅशियम कॅल्शियम स्कँडियम टायटॅनियम व्हॅनेडियम क्रोमियम मँगॅनीज लोह कोबाल्ट निकेल तांबे जस्त गॅलियम जर्मेनियम आर्सेनिक सेलेनियम ब्रोमीन क्रिप्टॉन'.split(' ');
+const AM=[1.0,4.0,6.9,9.0,10.8,12.0,14.0,16.0,19.0,20.2,23.0,24.3,27.0,28.1,31.0,32.1,35.5,39.9,39.1,40.1,45.0,47.9,50.9,52.0,54.9,55.8,58.9,58.7,63.5,65.4,69.7,72.6,74.9,79.0,79.9,83.8];
+function zpos(z){if(z<=2)return[1,z==1?1:18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=71)return['f',z-57,'L'];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return['f',z-89,'A'];return[7,z-100]}
+const METALLOID=[5,14,32,33,51,52,84],NONMET=[1,6,7,8,9,15,16,17,34,35,53];
+function ztype(z){const p=zpos(z);if(p[1]==18&&p[0]!='f')return'noble';if(METALLOID.includes(z))return'mtl';if(NONMET.includes(z))return'non';return'met'}
+function zblock(z){const p=zpos(z);if(p[0]=='f')return'f';const g=p[1];if(z==2)return'p';if(g<=2)return's';if(g<=12)return'd';return'p'}
+function cfg(z){if(z>20)return null;const sh=[2,8,8,2];const r=[];let n=z;for(const c of sh){if(n<=0)break;r.push(Math.min(c,n));n-=c}return r}
+const ZCOL={met:'#fde68a',non:'#7dd3fc',mtl:'#86efac',noble:'#c4b5fd'},BCOL={s:'#fca5a5',p:'#fde68a',d:'#93c5fd',f:'#86efac'};
+function valOf(z){const c=cfg(z);if(!c)return'—';const v=c[c.length-1];const full=(c.length==1&&c[0]==2)||v==8;return full?0:(v<=4?v:8-v)}
+const nm=z=>z<=36?MN[z-1]:SY[z-1];
+/* 0 */
+STEPS.push({t:'118 मूलद्रव्यांना घरे कशी द्यावीत?',s:'आज आपल्याला 118 मूलद्रव्ये माहीत आहेत. सन 1800 मध्ये फक्त 30 माहीत होती. मूलद्रव्यांचा अभ्यास सोपा व्हावा म्हणून शास्त्रज्ञांनी त्यांच्या गुणधर्मांमध्ये काही आकृतिबंध आहे का ते शोधले. डोबरायनर, न्यूलँड्स, मेंडेलीव्ह आणि मोजले यांच्या प्रयत्नांची ही गोष्ट आहे.',
+h:()=>`<p>एका मोठ्या दुकानात 118 वेगवेगळ्या वस्तू आहेत आणि सगळ्या कुठेही फेकलेल्या. त्यातून हवी ती वस्तू कशी शोधाल? मूलद्रव्यांचेही असेच होते. म्हणून शास्त्रज्ञांनी त्यांची <b>रांग आणि कप्पे</b> (आवर्तसारणी) बनवले.</p>
+<div class="g2"><div class="key"><b>इ.स. 1800</b><br>फक्त 30 मूलद्रव्ये ज्ञात</div><div class="good"><b>आज</b><br>118 मूलद्रव्ये ज्ञात</div></div>
+<h3>🕰 मांडणीचा प्रवास (टॅप करा)</h3>
+${chip('1817 · डोबरायनर','तीन-तीन मूलद्रव्यांचे गट (त्रिके). मधल्याचे अणुवस्तुमान = बाकी दोघांची सरासरी.')}${chip('1866 · न्यूलँड्स','अणुवस्तुमानानुसार मांडले आणि प्रत्येक आठव्या मूलद्रव्याचे गुणधर्म पहिल्यासारखे दिसले (अष्टकांचा नियम).')}${chip('1869 · मेंडेलीव्ह','63 मूलद्रव्ये अणुवस्तुमानानुसार मांडली आणि रिकाम्या जागा ठेवून नवीन मूलद्रव्यांचे भाकीत केले.')}${chip('1913 · मोजले','अणुअंक (प्रोटॉन संख्या) हा खरा आधार हे दाखवले. आधुनिक आवर्तसारणी तयार झाली.')}
+<h3>थोडे आठवा</h3>
+${chip('द्रव्याचे प्रकार','मूलद्रव्य, संयुग आणि मिश्रण.')}${chip('द्रव्याचे लहानात लहान कण','अणू आणि रेणू.')}${chip('मूलद्रव्य व संयुगाचे रेणू','मूलद्रव्याच्या रेणूत एकाच प्रकारचे अणू, संयुगाच्या रेणूत वेगवेगळ्या प्रकारचे अणू असतात.')}
+${mini('एका मूलद्रव्यातील सर्व अणू कसे असतात?',['एकाच प्रकारचे','वेगवेगळ्या प्रकारचे','धातू आणि अधातू दोन्ही','फक्त वायू'],0,'एका मूलद्रव्याचे सर्व अणू एकाच प्रकारचे असतात.')}`});
+/* 1 triads */
+const TR=[['Li, Na, K',['लिथियम',6.9],['सोडियम',23.0],['पोटॅशियम',39.1]],['Ca, Sr, Ba',['कॅल्शियम',40.1],['स्ट्रॉन्शियम',87.6],['बेरियम',137.3]],['Cl, Br, I',['क्लोरीन',35.5],['ब्रोमीन',79.9],['आयोडिन',126.9]]];
+const TT=[['Mg (24.3), Ca (40.1), Sr (87.6)',24.3,40.1,87.6],['S (32.1), Se (79.0), Te (127.6)',32.1,79.0,127.6],['Be (9.0), Mg (24.3), Ca (40.1)',9.0,24.3,40.1]];
+STEPS.push({t:'डोबरायनरची त्रिके (1817)',s:'डोबरायनरने सारखे गुणधर्म असलेल्या तीन मूलद्रव्यांचे गट केले. अणुवस्तुमानाच्या चढत्या क्रमाने मांडल्यावर मधल्या मूलद्रव्याचे अणुवस्तुमान बाकी दोघांच्या सरासरी इतके असते. पण सर्व मूलद्रव्ये त्रिकांमध्ये बसली नाहीत.',
+h:()=>`<p>जर्मन वैज्ञानिक डोबरायनरने सारख्या गुणधर्माची तीन मूलद्रव्ये एकत्र करून त्यांना <b>त्रिक</b> म्हटले. मधल्याचे अणुवस्तुमान = (पहिले + तिसरे) ÷ 2.</p>
+<div class="row">${TR.map((t,i)=>`<button class="btn sm cy" onclick="trk(${i})">${t[0]}</button>`).join('')}</div><div class="good" id="trb">एक त्रिक निवडा.</div>
+<h3>🎯 सांगा पाहू : हे त्रिक आहे का?</h3>
+${TT.map((t,i)=>`<div class="q"><b>${t[0]}</b><div class="row"><button class="btn sm gr" onclick="trq(${i},1)">हो, त्रिक</button><button class="btn sm or" onclick="trq(${i},0)">नाही</button></div><div class="ex" id="tq${i}"></div></div>`).join('')}
+<div class="warn">मर्यादा : सर्व ज्ञात मूलद्रव्ये त्रिकांमध्ये बसू शकली नाहीत.</div>`});
+function trk(i){const t=TR[i],a=t[1][1],c=t[3][1],m=(a+c)/2;$('#trb').innerHTML=`${t[1][0]} (${a}), ${t[2][0]} (${t[2][1]}), ${t[3][0]} (${c})<br>सरासरी = (${a} + ${c}) / 2 = <b>${m.toFixed(1)}</b> ≈ मधले ${t[2][1]} ✔`;addStar(1)}
+function trq(i,ans){const t=TT[i],m=(t[1]+t[3])/2,ok=Math.abs(m-t[2])/t[2]<.03;const e=$('#tq'+i);e.innerHTML=`सरासरी = (${t[1]} + ${t[3]})/2 = ${m.toFixed(2)}; मधले = ${t[2]}. फरक ${Math.abs(m-t[2]).toFixed(2)}. उत्तर : <b>${ok?'हो, हे त्रिक आहे':'नाही, हे त्रिक नाही'}</b>. `+((ans==1)==ok?'<b style="color:#16a34a">तुमचे उत्तर बरोबर ✔</b>':'<b style="color:#dc2626">तुमचे उत्तर चुकले</b>');if((ans==1)==ok)addStar(1)}
+/* 2 newlands */
+const NW='H Li Be B C N O F Na Mg Al Si P S Cl K Ca'.split(' ');
+STEPS.push({t:'न्यूलँड्सचा अष्टकांचा नियम (1866)',s:'न्यूलँड्सने मूलद्रव्ये अणुवस्तुमानाच्या चढत्या क्रमाने मांडली. त्याला दिसले की प्रत्येक आठव्या मूलद्रव्याचे गुणधर्म पहिल्यासारखे असतात. त्याने याची तुलना संगीतातील सप्तकाशी केली. हा नियम फक्त कॅल्शियमपर्यंत लागू झाला.',
+h:()=>`<p>अणुवस्तुमानाप्रमाणे रांगेत उभी केलेली मूलद्रव्ये पाहा. कोणत्याही मूलद्रव्यावर टॅप करा, त्यापासून <b>आठवे</b> मूलद्रव्य कोणते ते दिसेल.</p>
+<div id="nwr" style="display:flex;flex-wrap:wrap;gap:6px">${NW.map((s,i)=>`<div class="chip" style="min-width:42px;text-align:center" data-i="${i}" onclick="nw(${i})">${s}</div>`).join('')}</div><div class="good" id="nwo" style="margin-top:8px">मूलद्रव्य निवडा.</div>
+<h3>🎵 संगीतातील अष्टक ऐका</h3><div class="row"><button class="btn pk" onclick="octave()">▶ सा रे ग म प ध नी सा</button></div>
+<div class="g2"><div class="key"><b>भारतीय :</b> सा रे ग म प ध नी — पुन्हा दुप्पट वारंवारतेचा सा. यास सप्तक म्हणतात.</div><div class="key"><b>पाश्चात्य :</b> do re mi fa sol la ti — आठव्या स्थानी पुन्हा do (अष्टक).</div></div>
+<h3>⚠ नियमाच्या त्रुटी</h3>${chip('फक्त Ca पर्यंत','हा नियम फक्त कॅल्शियमपर्यंतच लागू झाला.')}${chip('दोन-दोन मूलद्रव्ये एका जागी','56 रकान्यांत सर्व बसवण्यासाठी Co व Ni, Ce व La अशी जोडी एका जागी ठेवावी लागली.')}${chip('वेगळे गुणधर्म एकत्र','Co व Ni या धातूंना Cl, Br या हॅलोजनांसोबत ठेवले, तर Fe ला O, S या अधातूंसोबत.')}${chip('नवीन मूलद्रव्यांना जागा नाही','नंतर शोधलेली मूलद्रव्ये या मांडणीत बसली नाहीत.')}
+${mini('न्यूलँड्सच्या नियमानुसार लिथियमपासून आठवे मूलद्रव्य कोणते?',['सोडियम','बेरिलियम','पोटॅशियम','फ्ल्युओरीन'],0,'Li, Be, B, C, N, O, F, Na : आठवे मूलद्रव्य सोडियम. त्याचे गुणधर्म Li सारखे आहेत.')}`});
+function nw(i){$$('#nwr .chip').forEach(c=>c.classList.remove('on'));const j=i+7,k=i-7;let t=`<b>${NW[i]}</b> `;$$('#nwr .chip')[i].classList.add('on');
+if(j<NW.length){$$('#nwr .chip')[j].classList.add('on');t+=`→ आठवे मूलद्रव्य <b>${NW[j]}</b>. ${NW[i]} आणि ${NW[j]} चे गुणधर्म सारखे आहेत.`}else if(k>=0){$$('#nwr .chip')[k].classList.add('on');t+=`← आधीचे सारखे मूलद्रव्य <b>${NW[k]}</b>.`}else t+='';$('#nwo').innerHTML=t;addStar(1)}
+function octave(){if(!audioOn)return;try{const C=new (window.AudioContext||window.webkitAudioContext)();const f=[261.6,293.7,329.6,349.2,392,440,493.9,523.3];f.forEach((q,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=q;o.connect(g);g.connect(C.destination);const t=C.currentTime+i*.4;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.38)})}catch(e){}}
+/* 3 mendeleev */
+const MG=[['Li',6.9],['C',12.0],['N',14.0],['O',16.0],['F',19.0],['Na',23.0],['Mg',24.3],['Al',27.0]];
+const MP=[['एका-बोरॉन',44,'स्कँडियम (Sc)'],['एका-ॲल्युमिनियम',68,'गॅलियम (Ga)'],['एका-सिलिकॉन',72,'जर्मेनियम (Ge)']];
+const OXH=[['Na',1],['Si',4],['Ca',2],['C',4],['Rb',1],['P',5],['Ba',2],['Cl',7],['Sn',4],['S',6],['Br',7],['As',5],['F',7],['O',6],['N',5]];
+const OXF={1:'R₂O',2:'RO',3:'R₂O₃',4:'RO₂',5:'R₂O₅',6:'RO₃',7:'R₂O₇'},HYF={4:'RH₄',5:'RH₃',6:'RH₂',7:'RH'};
+const SUBD={'₂':'2','₃':'3','₅':'5','₇':'7','₄':'4'};
+const sub=n=>n==1?'':String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+function oxf(s,g){if(s=='F'||s=='O')return'—';const n=g==1?'₂O':g==2?'O':g==3?'₂O₃':g==4?'O₂':g==5?'₂O₅':g==6?'O₃':'₂O₇';return s+n}
+function hyf(s,g){if(g<4)return'—';const h=8-g;if(g==7)return'H'+s;if(g==6)return'H₂'+s;return s+'H'+sub(h)}
+STEPS.push({t:'मेंडेलीव्हची आवर्तसारणी (1869)',s:'मेंडेलीव्हने त्या काळी ज्ञात असलेली 63 मूलद्रव्ये अणुवस्तुमानाच्या चढत्या क्रमाने मांडली आणि गुणधर्मांची पुनरावृत्ती पाहून आवर्तसारणी बनवली. त्याने काही जागा रिकाम्या सोडल्या आणि अज्ञात मूलद्रव्यांचे भाकीत केले.',
+h:()=>`<p>मेंडेलीव्हने प्रत्येक मूलद्रव्याचे एकेक <b>कार्ड</b> बनवले आणि कार्डे अणुवस्तुमान व गुणधर्मांनुसार जुळवली. तुम्हीही करून पाहा!</p>
+<h3>🃏 खेळ 1 : कार्डे अणुवस्तुमानाच्या चढत्या क्रमाने लावा</h3>
+<div id="mgc" class="row"></div><div class="good" id="mgo">सर्वात कमी अणुवस्तुमानापासून सुरू करा.</div><button class="btn sm ln" onclick="mgInit()">↺ पुन्हा</button>
+<div class="key" id="mgn" style="display:none"><b>शोध :</b> चढत्या क्रमाने Li, C, N, O, F, Na, Mg, Al... पाहा, F नंतर Na येते. Na चे गुणधर्म Li सारखे आहेत. म्हणजे ठराविक अवधीनंतर गुणधर्मांची <b>पुनरावृत्ती (आवर्ती)</b> होते.</div>
+<div class="formula" style="font-size:16px">आवर्ती नियम : मूलद्रव्यांचे गुणधर्म हे त्यांच्या अणुवस्तुमानांचे आवर्तीफल असतात.</div>
+<h3>🔮 रिकाम्या जागा आणि भाकीत (टॅप करा)</h3>
+${MP.map((m,i)=>`<div class="q"><b>${m[0]}</b>, अणुवस्तुमान सुमारे ${m[1]} <button class="btn sm gr" onclick="tg('mp${i}');addStar(1)">पुढे प्रत्यक्षात काय सापडले?</button><div class="rev good" id="mp${i}">शोध लागल्यावर नाव : <b>${m[2]}</b></div></div>`).join('')}
+<table class="t"><tr><th>गुणधर्म</th><th>एका-ॲल्युमिनियम (भाकीत)</th><th>गॅलियम (प्रत्यक्ष)</th></tr><tr><td>अणुवस्तुमान</td><td>68</td><td>69.7</td></tr><tr><td>घनता g/cm³</td><td>5.9</td><td>5.94</td></tr><tr><td>द्रवणांक</td><td>कमी</td><td>30.2 °C</td></tr><tr><td>क्लोराइड</td><td>ECl₃</td><td>GaCl₃</td></tr><tr><td>ऑक्साइड</td><td>E₂O₃ (उभयधर्मी)</td><td>Ga₂O₃ (उभयधर्मी)</td></tr></table>
+<h3>🧪 ऑक्साइड आणि हायड्राइडची सूत्रे शोधा</h3>
+<div class="row"><select id="oxs">${OXH.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('')}</select></div><div class="good" id="oxo"></div>
+<div class="key">मेंडेलीव्ह : गण I ते VII चे ऑक्साइड R₂O, RO, R₂O₃, RO₂, R₂O₅, RO₃, R₂O₇ आणि गण IV ते VII चे हायड्राइड RH₄, RH₃, RH₂, RH.</div>
+<h3>👍 गुण आणि 👎 त्रुटी</h3>
+${chip('गुण 1','काही मूलद्रव्यांचे अणुवस्तुमान दुरुस्त केले. उदा. Be चे 14.09 वरून 9.4.')}${chip('गुण 2','रिकाम्या जागा ठेवल्या आणि त्यांचे गुणधर्म भाकीत केले (Sc, Ga, Ge).')}${chip('गुण 3','राजवायू सापडल्यावर मूळ सारणीला धक्का न लावता "शून्य गण" जोडला.')}
+${chip('त्रुटी 1','Co (59) व Ni (59) चे अणुवस्तुमान समान, म्हणून क्रम कसा ठरवायचा?')}${chip('त्रुटी 2','समस्थानिकांना जागा देणे अवघड. त्यांचे रासायनिक गुणधर्म सारखे, अणुवस्तुमान वेगळे.')}${chip('त्रुटी 3','अणुवस्तुमानातील वाढ नियमित नाही, म्हणून दोन जड मूलद्रव्यांमध्ये किती मूलद्रव्ये असतील ते सांगता येत नाही.')}${chip('त्रुटी 4','हायड्रोजनचे स्थान ठरवता येत नाही : तो गण I (अल्क धातू) सारखा आणि गण VII (हॅलोजन) सारखाही वागतो.')}
+${mini('मेंडेलीव्हच्या सारणीतील उभ्या स्तंभांना काय म्हणतात?',['गण','आवर्त','श्रेणी','खंड'],0,'उभ्या स्तंभांना गण आणि आडव्या ओळींना आवर्त म्हणतात.')}`,
+i:()=>{let order=[],sel=[];const sh=a=>a.slice().sort(()=>Math.random()-.5);
+window.mgInit=()=>{sel=[];$('#mgn').style.display='none';$('#mgo').textContent='सर्वात कमी अणुवस्तुमानापासून सुरू करा.';$('#mgc').innerHTML=sh(MG).map(m=>`<button class="btn" style="background:#6366f1" data-s="${m[0]}" data-m="${m[1]}">${m[0]}<br><small>${m[1]}</small></button>`).join('');$$('#mgc .btn').forEach(b=>b.onclick=()=>{if(b.disabled)return;const want=MG[sel.length];if(b.dataset.s==want[0]){b.disabled=true;b.style.background='#16a34a';sel.push(want);$('#mgo').innerHTML='क्रम : '+sel.map(x=>x[0]).join(' → ');if(sel.length==MG.length){addStar(2);$('#mgn').style.display='block'}}else{b.style.background='#dc2626';setTimeout(()=>b.style.background='#6366f1',500)}})};mgInit();
+const o=()=>{const q=OXH[+$('#oxs').value];$('#oxo').innerHTML=`${q[0]} : गण <b>${['','I','II','III','IV','V','VI','VII'][q[1]]}</b> → ऑक्साइड <b>${oxf(q[0],q[1])}</b>${q[1]>=4?` · हायड्राइड <b>${hyf(q[0],q[1])}</b>`:' · (हायड्राइड सूत्र गण IV ते VII साठी)'}`};$('#oxs').onchange=o;o()}});
+/* 4 Moseley */
+const AZ=[['Ar',18,39.9],['K',19,39.1],['Co',27,58.9],['Ni',28,58.7],['Te',52,127.6],['I',53,126.9]];
+STEPS.push({t:'मोजले आणि आधुनिक आवर्ती नियम (1913)',s:'हेनरी मोजलेने एक्स-रे प्रयोगांतून दाखवले की मूलद्रव्याचा अणुअंक म्हणजे त्याची प्रोटॉन संख्या. अणुवस्तुमानापेक्षा अणुअंक हा अधिक मूलभूत गुणधर्म आहे. म्हणून आधुनिक आवर्ती नियम असा : मूलद्रव्यांचे गुणधर्म हे त्यांच्या अणुअंकांचे आवर्तीफल असतात.',
+h:()=>`<p>मेंडेलीव्हच्या काळी अणूच्या आतली रचना माहीत नव्हती. मोजलेने सिद्ध केले की अणुअंक Z = केंद्रकावरील धनप्रभार = प्रोटॉन संख्या.</p>
+<div class="formula" style="font-size:16px">आधुनिक आवर्ती नियम : गुणधर्म हे अणुअंकांचे आवर्तीफल असतात.</div>
+<h3>🔁 वस्तुमानाने की अणुअंकाने? (बटण दाबा)</h3>
+<div class="row"><button class="btn sm or" id="zm">अणुवस्तुमानाने मांडा</button><button class="btn sm gr" id="zz">अणुअंकाने मांडा</button></div>
+<div id="zv" class="row"></div><div class="good" id="zo"></div>
+${mini('अणुअंक म्हणजे काय?',['अणुकेंद्रकातील प्रोटॉन संख्या','न्यूट्रॉन संख्या','अणुवस्तुमान','कवचांची संख्या'],0,'अणुअंक = केंद्रकावरील धनप्रभार = प्रोटॉन संख्या (= उदासीन अणूतील इलेक्ट्रॉन संख्या).')}
+${mini('कोबाल्ट (⁵⁹Co) आणि निकेल (⁵⁹Ni) चा प्रश्न आधुनिक सारणीत कसा सुटला?',['अणुअंक 27 व 28 असल्याने क्रम निश्चित झाला','अणुवस्तुमान बदलले','दोघे एका जागी ठेवले','त्यांना वगळले'],0,'अणुअंक वेगळे (27, 28), म्हणून क्रम स्पष्ट झाला.')}
+${mini('³⁵Cl व ³⁷Cl या समस्थानिकांना आधुनिक सारणीत जागा कोणती?',['एकच जागा, कारण अणुअंक 17 समान','वेगवेगळ्या जागा','गण 1','जागा नाही'],0,'समस्थानिकांचा अणुअंक सारखा असतो, म्हणून दोघे एकाच चौकटीत येतात.')}
+${mini('क्रोमियम (⁵²Cr, Z = 24) आणि मँगॅनीज (⁵⁵Mn, Z = 25) यांच्यामध्ये 53 किंवा 54 अणुवस्तुमान असलेले नवे मूलद्रव्य असू शकते का?',['नाही, कारण Z 24 व 25 क्रमाने आहेत, मधे दुसरा पूर्ण अणुअंक नाही','हो, एक असू शकेल','हो, दोन असू शकतील','सांगता येत नाही'],0,'अणुअंक पूर्ण संख्या असतो. 24 आणि 25 मध्ये आणखी पूर्ण संख्या नाही, म्हणून नवे मूलद्रव्य बसत नाही.')}`,
+i:()=>{const draw=(by)=>{const a=AZ.slice().sort((x,y)=>by=='m'?x[2]-y[2]:x[1]-y[1]);$('#zv').innerHTML=a.map(e=>`<div class="chip" style="text-align:center"><b>${e[0]}</b><br><small>Z ${e[1]} · ${e[2]}</small></div>`).join('');const bad=by=='m';$('#zo').innerHTML=bad?'वस्तुमानाने : <b>K, Ar</b> आणि <b>Ni, Co</b> आणि <b>I, Te</b> असा उलटा क्रम येतो ✖. गुणधर्मानुसार ते चुकीचे आहे.':'अणुअंकाने : <b>Ar, K</b>, <b>Co, Ni</b>, <b>Te, I</b> असा योग्य क्रम येतो ✔';if(!bad)addStar(1)};$('#zm').onclick=()=>draw('m');$('#zz').onclick=()=>draw('z');draw('m')}});
+/* 5 explorer */
+STEPS.push({t:'आधुनिक आवर्तसारणी — चला फिरून पाहू',s:'आधुनिक आवर्तसारणीत 7 आवर्त, 18 गण आणि 118 चौकटी आहेत. सारणी s, p, d, f या चार खंडांत विभागली आहे. नागमोडी रेषेच्या डावीकडे धातू, उजवीकडे अधातू आणि किनारीने धातुसदृश मूलद्रव्ये आहेत.',
+h:()=>`<p>कोणत्याही चौकटीवर टॅप करा. खालील बटणांनी रंग बदला.</p>
+<div class="row"><button class="btn sm" id="pm1">धातू / अधातू</button><button class="btn sm cy" id="pm2">s, p, d, f खंड</button></div>
+<div id="ptw" style="overflow-x:auto"><div id="pt" style="display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px"></div></div>
+<div class="row" id="ptl" style="font-size:13px"></div>
+<div class="good" id="pto">एखादी चौकट निवडा.</div>
+<div class="g2"><div class="key">आवर्त = आडव्या 7 ओळी<br>गण = उभे 18 स्तंभ<br>एकूण चौकटी = 118</div><div class="key">s-खंड : गण 1, 2<br>p-खंड : गण 13 ते 18<br>d-खंड : गण 3 ते 12 (संक्रमक)<br>f-खंड : लॅन्थॅनाइड व ॲक्टिनाइड</div></div>
+<div class="warn">अणुअंक 93 ते 118 ही मूलद्रव्ये मानवनिर्मित, किरणोत्सारी आणि अस्थायी आहेत.</div>
+<h3>🎯 आव्हान</h3><div class="card" style="margin:0"><div id="chq"></div><div class="row"><button class="btn sm gr" id="chn">नवा प्रश्न</button></div></div>`,
+i:()=>{let mode='t',selz=0;const g=$('#pt');let H='';for(let z=1;z<=118;z++){const p=zpos(z);const r=p[0]=='f'?(p[2]=='L'?9:10):p[0],c=p[0]=='f'?p[1]+3:p[1];H+=`<div class="pc" data-z="${z}" style="grid-row:${r};grid-column:${c}">${SY[z-1]}</div>`}
+H+='<div style="grid-row:6;grid-column:3;font-size:11px;text-align:center">*</div><div style="grid-row:7;grid-column:3;font-size:11px;text-align:center">#</div>';g.innerHTML=H;
+const css=document.createElement('style');css.textContent='.pc{border-radius:5px;text-align:center;font-weight:700;font-size:10px;padding:5px 0;cursor:pointer;overflow:hidden;border:2px solid transparent}.pc.sel{border-color:#dc2626;transform:scale(1.3);z-index:2}';document.head.appendChild(css);
+const paint=()=>{$$('#pt .pc').forEach(e=>{const z=+e.dataset.z;e.style.background=mode=='t'?ZCOL[ztype(z)]:BCOL[zblock(z)]});$('#ptl').innerHTML=mode=='t'?[['met','धातू'],['non','अधातू'],['mtl','धातुसदृश'],['noble','राजवायू']].map(a=>`<span><i style="display:inline-block;width:12px;height:12px;background:${ZCOL[a[0]]}"></i> ${a[1]}</span>`).join(' '):['s','p','d','f'].map(a=>`<span><i style="display:inline-block;width:12px;height:12px;background:${BCOL[a]}"></i> ${a}-खंड</span>`).join(' ')};
+$('#pm1').onclick=()=>{mode='t';paint()};$('#pm2').onclick=()=>{mode='b';paint()};paint();
+$$('#pt .pc').forEach(e=>e.onclick=()=>{const z=+e.dataset.z;$$('#pt .pc').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');const p=zpos(z),c=cfg(z),T={met:'धातू',non:'अधातू',mtl:'धातुसदृश',noble:'राजवायू'}[ztype(z)];
+$('#pto').innerHTML=`<b>${SY[z-1]}</b> · ${nm(z)} · अणुअंक <b>${z}</b>${z<=36?` · अणुवस्तुमान ${AM[z-1]}`:''}<br>${p[0]=='f'?(p[2]=='L'?'लॅन्थॅनाइड श्रेणी (f-खंड)':'ॲक्टिनाइड श्रेणी (f-खंड)'):`आवर्त <b>${p[0]}</b>, गण <b>${p[1]}</b>`} · ${zblock(z)}-खंड · ${T}${c?`<br>इलेक्ट्रॉन संरूपण : <b>${c.join(', ')}</b> · संयुजा : <b>${valOf(z)}</b>`:''}`});
+let cur;const nq=()=>{const z=1+Math.floor(Math.random()*20),t=Math.floor(Math.random()*2);const p=zpos(z);cur={z,t};$('#chq').innerHTML=`<b>अणुअंक ${z} (${SY[z-1]}) कोणत्या ${t?'गणात':'आवर्तात'} आहे?</b><div class="row">${[1,2,3,4,13,14,15,16,17,18].filter(v=>t?true:v<=4).map(v=>`<button class="btn sm ln" data-v="${v}">${v}</button>`).join('')}</div><div id="chf"></div>`;$$('#chq [data-v]').forEach(b=>b.onclick=()=>{const ans=t?p[1]:p[0];$('#chf').innerHTML=+b.dataset.v==ans?'<b style="color:#16a34a">✔ बरोबर!</b>':`<b style="color:#dc2626">✖ बरोबर उत्तर ${ans}</b>`;if(+b.dataset.v==ans)addStar(1)})};$('#chn').onclick=nq;nq()}});
+/* 6 bohr */
+STEPS.push({t:'इलेक्ट्रॉन संरूपण — अणूची रचना स्वतः बनवा',s:'मूलद्रव्याचे इलेक्ट्रॉन संरूपण त्याच्या गणाचे आणि आवर्ताचे स्थान ठरवते. बाह्यतम कवचातील इलेक्ट्रॉन म्हणजे संयुजा इलेक्ट्रॉन. कवचांची संख्या म्हणजे आवर्त क्रमांक.',
+h:()=>`<p>अणुअंक निवडा किंवा <b>"इलेक्ट्रॉन टाका"</b> दाबून एकेक इलेक्ट्रॉन भरा. कवचाची धारकता 2n² आहे (K = 2, L = 8, M = 18), पण पहिल्या 20 मूलद्रव्यांमध्ये बाह्यतम कवच 8 पर्यंतच भरते.</p>
+<canvas id="cv6" data-h="270"></canvas>
+${ctl('अणुअंक Z','b6z',1,20,1,11,'')}
+<div class="row"><button class="btn gr" id="b6a">➕ इलेक्ट्रॉन टाका</button><button class="btn ln" id="b6r">↺ सुरुवातीला (Z = 1)</button></div>
+<div class="good" id="b6o"></div>
+<div class="g2"><div class="key"><b>आवर्त क्रमांक</b> = इलेक्ट्रॉन असलेल्या कवचांची संख्या</div><div class="key"><b>गण (1, 2, 13–18)</b> : संयुजा इलेक्ट्रॉन 1, 2 असल्यास तेवढाच गण; 3 ते 8 असल्यास 10 + संयुजा इलेक्ट्रॉन</div></div>
+${mini('संरूपण 2, 8, 2 असलेले मूलद्रव्य कोणत्या गणात आणि आवर्तात आहे?',['गण 2, आवर्त 3','गण 3, आवर्त 2','गण 12, आवर्त 3','गण 2, आवर्त 2'],0,'3 कवच = आवर्त 3. बाह्यतम 2 इलेक्ट्रॉन = गण 2. (हे Mg, अणुअंक 12.)')}
+${mini('गण 1 मधील सर्व मूलद्रव्यांमध्ये साम्य काय?',['बाह्यतम कवचात 1 इलेक्ट्रॉन','कवचांची संख्या सारखी','अणुअंक सारखा','अणुवस्तुमान सारखे'],0,'Li (2,1), Na (2,8,1), K (2,8,8,1) : सर्वांचे संयुजा इलेक्ट्रॉन 1.')}`,
+i:()=>{const{x,w,h}=mk('cv6');const f=()=>{const z=+$('#b6z').value,c=cfg(z),cx=w/2,cy=h/2;x.clearRect(0,0,w,h);x.fillStyle='#ef4444';x.beginPath();x.arc(cx,cy,14,0,7);x.fill();x.fillStyle='#fff';x.font='bold 11px sans-serif';x.fillText(z+'+',cx-9,cy+4);
+c.forEach((n,k)=>{const r=34+k*30;x.strokeStyle='#64748b';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();for(let i=0;i<n;i++){const a=i/n*6.283-1.57;x.fillStyle=k==c.length-1?'#fbbf24':'#38bdf8';x.beginPath();x.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),6,0,7);x.fill()}x.fillStyle='#94a3b8';x.font='11px sans-serif';x.fillText(['K','L','M','N'][k],cx+r-4,cy-r+0+2)});
+const p=zpos(z);$('#b6o').innerHTML=`<b>${SY[z-1]} · ${MN[z-1]}</b> : इलेक्ट्रॉन संरूपण <b>${c.join(', ')}</b><br>कवचे = ${c.length} → आवर्त <b>${p[0]}</b> · संयुजा इलेक्ट्रॉन = ${c[c.length-1]} → गण <b>${p[1]}</b> · संयुजा = <b>${valOf(z)}</b>`};
+$('#b6z').oninput=()=>{$('#b6zv').textContent=$('#b6z').value;f()};$('#b6a').onclick=()=>{const e=$('#b6z');if(+e.value<20){e.value=+e.value+1;$('#b6zv').textContent=e.value;f();addStar(0)}};$('#b6r').onclick=()=>{$('#b6z').value=1;$('#b6zv').textContent=1;f()};f()}});
+/* 7 valency */
+STEPS.push({t:'संयुजा — आवर्तात आणि गणात कल',s:'संयुजा बाह्यतम कवचातील इलेक्ट्रॉनांवरून ठरते. आवर्तात डावीकडून उजवीकडे संयुजा आधी एक ते चार वाढते आणि मग चार ते शून्य कमी होते. गणात वरून खाली संयुजा तीच राहते.',
+h:()=>`<p>पहिल्या 20 मूलद्रव्यांची संयुजा तक्त्यात पाहा. संयुजा = बाह्यतम इलेक्ट्रॉन (1 ते 4 असल्यास) किंवा 8 − बाह्यतम इलेक्ट्रॉन (5 ते 7 असल्यास).</p>
+<table class="t"><tr><th>Z</th><th>संज्ञा</th><th>संरूपण</th><th>गण</th><th>आवर्त</th><th>संयुजा</th></tr>${Array.from({length:20},(_,i)=>{const z=i+1,p=zpos(z);return`<tr><td>${z}</td><td><b>${SY[i]}</b></td><td>${cfg(z).join(',')}</td><td>${p[1]}</td><td>${p[0]}</td><td><b>${valOf(z)}</b></td></tr>`}).join('')}</table>
+<div class="g2"><div class="key"><b>आवर्तात</b> (Li → Ne) : 1, 2, 3, 4, 3, 2, 1, 0</div><div class="key"><b>गणात</b> (Li, Na, K) : सर्वांची संयुजा 1. (He, Ne, Ar) : 0</div></div>
+${mini('Be (Z=4) आणि O (Z=8) ची संयुजा किती?',['2 आणि 2','4 आणि 6','2 आणि 6','1 आणि 7'],0,'Be : 2,2 → संयुजा 2. O : 2,6 → 8 − 6 = 2.')}
+${mini('गण 18 (राजवायू) ची संयुजा किती?',['शून्य','1','2','8'],0,'त्यांचे बाह्यतम कवच पूर्ण असल्याने ते इलेक्ट्रॉन देत किंवा घेत नाहीत. संयुजा शून्य.')}
+${mini('तिसऱ्या कवचाची धारकता 18 असूनही तिसऱ्या आवर्तात फक्त 8 मूलद्रव्ये का?',['बाह्यतम कवचात 8 इलेक्ट्रॉन झाल्यावर अष्टक पूर्ण होते','आवर्तात 18 मूलद्रव्ये असतात','तिसरे कवच भरतच नाही','Na ते Ar जागा कमी आहे'],0,'इलेक्ट्रॉन अष्टकाच्या नियमानुसार पहिल्या तीन आवर्तांत बाह्यतम कवच 8 वर थांबते (K : 2, L : 8, M : 8).')}`});
+/* 8 radius */
+const R2=[['Li',152],['Be',111],['B',88],['C',77],['N',74],['O',66]],R1=[['Li',151],['Na',186],['K',231],['Rb',244],['Cs',262]];
+STEPS.push({t:'अणुत्रिज्या — कोण मोठा, कोण लहान?',s:'आवर्तात डावीकडून उजवीकडे अणुत्रिज्या कमी होते, कारण केंद्रकावरील धनप्रभार वाढतो पण कवच तेच राहते. गणात वरून खाली अणुत्रिज्या वाढते, कारण नवीन कवच जोडले जाते.',
+h:()=>`<div class="row"><button class="btn sm" id="r1">आवर्त 2 (डावीकडून उजवीकडे)</button><button class="btn sm cy" id="r2">गण 1 (वरून खाली)</button></div>
+<canvas id="cv8" class="lt" data-h="240"></canvas><div class="key" id="r8t"></div>
+<h3>🎮 क्रम लावा : आवर्त 2 चे अणू मोठ्यापासून लहानाकडे</h3><div id="r8g" class="row"></div><div class="good" id="r8o">मोठ्यात मोठ्यावर आधी टॅप करा.</div>
+<div class="warn">सर्वात लहान अणू हेलियम (He) आणि सर्वात मोठे अणू गण 1 मध्ये खाली (Cs) असतात. एका आवर्तात सर्वात मोठा अणू गण 1 चा आणि सर्वात लहान राजवायूचा.</div>
+${mini('Li, Be, B, C, N, O पैकी सर्वात मोठा अणू कोणता?',['Li','O','N','C'],0,'डावीकडे असलेल्या Li ची त्रिज्या सर्वाधिक (152 pm).')}`,
+i:()=>{const{x,w,h}=mk('cv8');let D=R2,T='';const draw=()=>{x.clearRect(0,0,w,h);const mx=300,bw=(w-40)/D.length;D.forEach((d,i)=>{const bh=d[1]/mx*(h-60);x.fillStyle=['#6366f1','#0891b2','#16a34a','#f59e0b','#ea580c','#db2777'][i%6];x.fillRect(20+i*bw+6,h-30-bh,bw-12,bh);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.fillText(d[0],20+i*bw+bw/2-8,h-12);x.fillText(d[1],20+i*bw+bw/2-12,h-34-bh)})};
+const set=k=>{D=k==1?R2:R1;$('#r8t').innerHTML=k==1?'<b>आवर्तात डावीकडून उजवीकडे :</b> अणुअंक वाढतो → केंद्रकीय धनप्रभार वाढतो, पण नवीन इलेक्ट्रॉन त्याच बाह्यतम कवचात जातो. वाढलेला धनप्रभार इलेक्ट्रॉनांना केंद्रकाकडे ओढतो → <b>अणुत्रिज्या कमी</b> (pm : Li 152 → O 66).':'<b>गणात वरून खाली :</b> प्रत्येक पायरीला नवीन कवच जोडले जाते, बाह्यतम इलेक्ट्रॉन केंद्रकापासून दूर जातो → धनप्रभार वाढूनही <b>अणुत्रिज्या वाढते</b> (pm : Li 151 → Cs 262).';draw()};$('#r1').onclick=()=>set(1);$('#r2').onclick=()=>set(2);set(1);
+const ord=R2.slice().sort((a,b)=>b[1]-a[1]);let k=0;const gi=()=>{k=0;$('#r8o').textContent='मोठ्यात मोठ्यावर आधी टॅप करा.';$('#r8g').innerHTML=R2.slice().sort(()=>Math.random()-.5).map(d=>`<button class="btn" style="background:#6366f1" data-s="${d[0]}">${d[0]}</button>`).join('')+'<button class="btn sm ln" id="r8r">↺</button>';$('#r8r').onclick=gi;$$('#r8g [data-s]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.s==ord[k][0]){b.disabled=true;b.style.background='#16a34a';k++;$('#r8o').innerHTML='क्रम : '+ord.slice(0,k).map(a=>a[0]+' ('+a[1]+')').join(' > ');if(k==ord.length)addStar(2)}else{b.style.background='#dc2626';setTimeout(()=>b.style.background='#6366f1',400)}})};gi()}});
+/* 9 metallic */
+const EN=[['Li',1.0],['Be',1.5],['B',2.0],['C',2.5],['N',3.0],['O',3.5],['F',4.0]];
+STEPS.push({t:'धातू-अधातू गुणधर्म, विद्युत धनता आणि ऋणता',s:'संयुजा इलेक्ट्रॉन गमावून धनायन बनण्याची प्रवृत्ती म्हणजे विद्युत धनता किंवा धातु-गुणधर्म. इलेक्ट्रॉन स्वीकारून ऋणायन बनण्याची प्रवृत्ती म्हणजे विद्युत ऋणता किंवा अधातु-गुणधर्म. आवर्तात डावीकडून उजवीकडे धातु-गुणधर्म कमी होतो आणि गणात वरून खाली वाढतो.',
+h:()=>`<p>सारणीत तीर पाहा : कोणत्या दिशेने कोणता गुणधर्म वाढतो? नकाशावर टॅप करून तपासा.</p>
+<div class="row"><button class="btn sm" id="t1">आवर्तात → (डावीकडून उजवीकडे)</button><button class="btn sm cy" id="t2">गणात ↓ (वरून खाली)</button></div>
+<canvas id="cv9" data-h="200" class="lt"></canvas><div class="key" id="t9"></div>
+<div class="g2"><div class="key"><b>आवर्तात डावीकडून उजवीकडे</b><br>अणुत्रिज्या ↓ · परिणामी केंद्रकीय प्रभार ↑ · विद्युत ऋणता ↑ · अधातु-गुणधर्म ↑ · धातु-गुणधर्म ↓</div><div class="key"><b>गणात वरून खाली</b><br>कवचे ↑ · अणुत्रिज्या ↑ · आकर्षण ↓ · विद्युत धनता ↑ · धातु-गुणधर्म ↑ · अधातु-गुणधर्म ↓</div></div>
+<div class="warn">धातूंचे संयुजा इलेक्ट्रॉन कमी (1 ते 3) आणि त्यांवरील परिणामी केंद्रकीय प्रभारही कमी असतो, म्हणून ते इलेक्ट्रॉन सहज गमावतात.</div>
+<h3>🥊 सामना : कोण जास्त विद्युतऋण?</h3><div id="enq"></div><div class="row"><button class="btn sm gr" id="enn">पुढचा सामना</button></div>
+<h3>🧪 अल्कधर्मी मृदा धातू पाण्याशी (गण 2 वर खाली जाताना)</h3>
+<div class="row">${['Be','Mg','Ca','Sr','Ba'].map(s=>`<button class="btn sm ln" onclick="awr('${s}')">${s}</button>`).join('')}</div><div class="good" id="awo">धातू निवडा.</div>
+<h3>🌡 हॅलोजन कुल (गण 17) : अवस्था बदल (टॅप करा)</h3>
+<div class="g3"><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'F₂ आणि Cl₂ : वायू':'<b>F, Cl</b>'"><b>F, Cl</b></div><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'Br₂ : द्रव':'<b>Br</b>'"><b>Br</b></div><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'I₂ : स्थायू':'<b>I</b>'"><b>I</b></div></div>
+<div class="key">विद्युतधनता किंवा विद्युतऋणता जेवढी जास्त, तेवढी मूलद्रव्याची अभिक्रियाशीलता जास्त.</div>
+${mini('आवर्तात डावीकडून उजवीकडे जाताना धातु-गुणधर्म...',['कमी होतो','वाढतो','तेवढाच राहतो','आधी कमी मग वाढतो'],0,'परिणामी केंद्रकीय प्रभार वाढतो, इलेक्ट्रॉन गमावण्याची प्रवृत्ती कमी होते.')}`,
+i:()=>{const{x,w,h}=mk('cv9');let m=1;const draw=()=>{x.clearRect(0,0,w,h);const cw=(w-60)/8,ch=34;const P=[['Li','Be','B','C','N','O','F','Ne'],['Na','Mg','Al','Si','P','S','Cl','Ar'],['K','Ca','','','','','','']];P.forEach((r,ri)=>r.forEach((s,ci)=>{if(!s)return;const z=SY.indexOf(s)+1,t=ztype(z);x.fillStyle=ZCOL[t];x.fillRect(30+ci*cw+2,20+ri*(ch+6),cw-4,ch);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.fillText(s,30+ci*cw+cw/2-7,20+ri*(ch+6)+22)}));
+x.strokeStyle='#dc2626';x.fillStyle='#dc2626';x.lineWidth=3;if(m==1){x.beginPath();x.moveTo(30,h-30);x.lineTo(w-30,h-30);x.stroke();x.beginPath();x.moveTo(w-30,h-30);x.lineTo(w-42,h-38);x.lineTo(w-42,h-22);x.fill();x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('विद्युत ऋणता व अधातु-गुणधर्म वाढतो →',w/2-110,h-10)}else{x.beginPath();x.moveTo(15,20);x.lineTo(15,h-35);x.stroke();x.beginPath();x.moveTo(15,h-35);x.lineTo(9,h-47);x.lineTo(21,h-47);x.fill();x.fillStyle='#1e293b';x.font='12px sans-serif';x.fillText('गणात खाली : धातु-गुणधर्म वाढतो',40,h-12)}};
+const set=k=>{m=k;$('#t9').innerHTML=k==1?'आवर्तात डावीकडून उजवीकडे : <b>धातू → धातुसदृश → अधातू</b>. विद्युतधनता ↓, विद्युतऋणता ↑.':'गणात वरून खाली : नवीन कवच, त्रिज्या वाढते, इलेक्ट्रॉन गमावणे सोपे → <b>धातु-गुणधर्म ↑</b>.';draw()};$('#t1').onclick=()=>set(1);$('#t2').onclick=()=>set(2);set(1);
+const PAIRS=[['O','N'],['F','O'],['Cl','S'],['C','B'],['Na','Mg'],['Li','Na'],['Si','Al'],['Be','Li'],['F','Cl']];let cur;const nq=()=>{const p=PAIRS[Math.floor(Math.random()*PAIRS.length)];cur=p;const win=ENorder(p[0],p[1]);$('#enq').innerHTML=`<div class="row"><button class="btn" data-s="${p[0]}">${p[0]}</button> <b>VS</b> <button class="btn or" data-s="${p[1]}">${p[1]}</button></div><div id="enf"></div>`;$$('#enq [data-s]').forEach(b=>b.onclick=()=>{const ok=b.dataset.s==win;$('#enf').innerHTML=(ok?'<b style="color:#16a34a">✔ बरोबर!</b> ':'<b style="color:#dc2626">✖</b> ')+`जास्त विद्युतऋण : <b>${win}</b> (विद्युत ऋणता आवर्तात ↑, गणात वरून खाली ↓).`;if(ok)addStar(1)})};
+function ENorder(a,b){const pa=zpos(SY.indexOf(a)+1),pb=zpos(SY.indexOf(b)+1);if(pa[0]==pb[0])return pa[1]>pb[1]?a:b;return pa[0]<pb[0]?a:b}
+$('#enn').onclick=nq;nq()}});
+function awr(s){const T={Be:['0%','पाण्याशी अभिक्रिया होत नाही.'],Mg:['35%','पाण्याच्या वाफेशी अभिक्रिया होते.'],Ca:['65%','कक्ष तापमानाला पाण्याशी अभिक्रिया होते.'],Sr:['82%','कक्ष तापमानाला अधिक वेगाने अभिक्रिया.'],Ba:['100%','कक्ष तापमानाला सर्वात वेगाने अभिक्रिया.']}[s];$('#awo').innerHTML=`<b>${s}</b> : ${T[1]}<div style="background:#e2e8f0;border-radius:99px;height:14px;margin-top:6px;overflow:hidden"><div style="width:${T[0]};height:100%;background:linear-gradient(90deg,#22c55e,#ef4444)"></div></div>M + 2H₂O → M(OH)₂ + H₂ · गणात खाली अभिक्रियाशीलता वाढते.`;addStar(1)}
+/* 10 summary */
+STEPS.push({t:'सारांश आणि जोडी-जुळवा',s:'आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',
+h:()=>`<div class="mt-note"><p>संकल्पना आणि तिचे वर्णन जोडा. आधी डावीकडील, मग उजवीकडील टॅप करा.</p></div><div class="g2"><div class="mt" id="mL"></div><div class="mt" id="mR"></div></div><div class="good" id="mo">0 / 8 जोड्या</div>
+<table class="t"><tr><th>मुद्दा</th><th>आवर्तात (→)</th><th>गणात (↓)</th></tr><tr><td>अणुत्रिज्या</td><td>कमी</td><td>जास्त</td></tr><tr><td>धातु-गुणधर्म</td><td>कमी</td><td>जास्त</td></tr><tr><td>अधातु-गुणधर्म</td><td>जास्त</td><td>कमी</td></tr><tr><td>विद्युत ऋणता</td><td>जास्त</td><td>कमी</td></tr><tr><td>विद्युत धनता</td><td>कमी</td><td>जास्त</td></tr><tr><td>संयुजा</td><td>1→4→0</td><td>तीच</td></tr></table>`,
+i:()=>{const P=[['डोबरायनर','त्रिके (मधल्याचे अणुवस्तुमान = सरासरी)'],['न्यूलँड्स','अष्टकांचा नियम'],['मेंडेलीव्ह','अणुवस्तुमानावर आधारित आवर्तसारणी'],['मोजले','अणुअंक हा आधार'],['गण','उभे 18 स्तंभ'],['आवर्त','आडव्या 7 ओळी'],['f-खंड','लॅन्थॅनाइड व ॲक्टिनाइड'],['राजवायू','गण 18, संयुजा शून्य']];
+const sh=a=>a.slice().sort(()=>Math.random()-.5);let sel=null,n=0;$('#mL').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#mR').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#mL .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#mL .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#mR .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#mo').textContent=n+' / 8 जोड्या';if(n==8){addStar(3);$('#mo').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}});
+/* 11 checklist */
+STEPS.push({t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',
+h:()=>{const C=['डोबरायनर, न्यूलँड्स, मेंडेलीव्ह यांच्या मांडणीतील फरक सांगता येतो','मेंडेलीव्हचे गुण व त्रुटी सांगता येतात','आधुनिक आवर्ती नियम आणि अणुअंकाचे महत्त्व सांगता येते','आवर्तसारणीची रचना (आवर्त, गण, खंड) सांगता येते','इलेक्ट्रॉन संरूपणावरून गण, आवर्त आणि संयुजा काढता येते','अणुत्रिज्येचा कल (आवर्तात व गणात) कारणासह सांगता येतो','धातु-अधातु गुणधर्म, विद्युत धनता/ऋणता यांचा कल सांगता येतो'];
+return `<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}});
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 2 : मूलद्रव्यांचे आवर्ती वर्गीकरण';
+const MR=[
+['मूलद्रव्यांच्या त्रिकांची कल्पना कोणत्या शास्त्रज्ञाने मांडली?','डोबरायनर','न्यूलँड्स','मेंडेलीव्ह','मोजले','1817 मध्ये डोबरायनरने त्रिके मांडली.'],
+['डोबरायनरच्या त्रिकात मधल्या मूलद्रव्याचे अणुवस्तुमान कसे असते?','इतर दोघांच्या सरासरीइतके','इतर दोघांच्या बेरजेइतके','पहिल्याच्या दुप्पट','तिसऱ्याच्या निम्मे','मधले अणुवस्तुमान ≈ (पहिले + तिसरे) / 2.'],
+['खालीलपैकी कोणते डोबरायनरचे त्रिक आहे?','Li, Na, K','Mg, Ca, Sr','Na, Mg, Al','C, N, O','Li (6.9), Na (23.0), K (39.1) : सरासरी 23.0 = Na.'],
+['अष्टकांचा नियम कोणी मांडला?','जॉन न्यूलँड्स','डोबरायनर','मेंडेलीव्ह','मोजले','1866 मध्ये न्यूलँड्सने अष्टकांचा नियम मांडला.'],
+['न्यूलँड्सच्या नियमानुसार प्रत्येक ............ मूलद्रव्याचे गुणधर्म पहिल्यासारखे असतात.','आठव्या','सातव्या','दहाव्या','चौथ्या','आठव्या स्थानी पुनरावृत्ती, म्हणून अष्टक.'],
+['न्यूलँड्सच्या नियमानुसार Li सारखे गुणधर्म कोणत्या मूलद्रव्याचे असतात?','Na','Be','B','F','Li पासून आठवे मूलद्रव्य Na आहे.'],
+['न्यूलँड्सचा अष्टकांचा नियम कोणत्या मूलद्रव्यापर्यंतच लागू झाला?','कॅल्शियम','सोडियम','आर्गॉन','लोह','तो फक्त Ca पर्यंत लागू होत होता.'],
+['न्यूलँड्सने मूलद्रव्यांची तुलना कशाशी केली?','संगीतातील स्वरांशी','रंगांशी','ऋतूंशी','आकारांशी','स्वरांच्या अष्टकाशी (सा रे ग म प ध नी).'],
+['मेंडेलीव्हने आवर्तसारणी कशाच्या आधारे मांडली?','अणुवस्तुमानाच्या चढत्या क्रमाने','अणुअंकाच्या चढत्या क्रमाने','घनतेच्या','द्रवणांकाच्या','मेंडेलीव्हचा आधार अणुवस्तुमान होता.'],
+['मेंडेलीव्हच्या सारणीतील उभ्या स्तंभांना काय म्हणतात?','गण','आवर्त','श्रेणी','खंड','उभे स्तंभ = गण, आडव्या ओळी = आवर्त.'],
+['मेंडेलीव्हने एका-ॲल्युमिनियमचे अणुवस्तुमान किती भाकीत केले?','68','44','72','100','पुढे त्याचा शोध लागून त्याला गॅलियम (Ga) नाव मिळाले.'],
+['एका-सिलिकॉन आणि एका-बोरॉन यांना शोध लागल्यावर कोणती नावे मिळाली?','जर्मेनियम व स्कँडियम','गॅलियम व जर्मेनियम','स्कँडियम व गॅलियम','अरगॉन व निऑन','एका-बोरॉन → Sc, एका-ॲल्युमिनियम → Ga, एका-सिलिकॉन → Ge.'],
+['राजवायूंचा शोध लागल्यावर मेंडेलीव्हने कोणता गण जोडला?','शून्य गण','गण VIII','गण IX','गण 0 आणि I','मूळ सारणीला धक्का न लावता "शून्य गण" जोडला.'],
+['मेंडेलीव्हच्या सारणीची एक त्रुटी कोणती?','हायड्रोजनचे स्थान निश्चित नाही','अणुअंक वापरला','राजवायू नाहीत हेच सर्व','धातू नाहीत','H हा गण I व गण VII दोन्हींसारखा वागतो.'],
+['मेंडेलीव्हच्या सारणीत समस्थानिकांची काय अडचण होती?','सारखे रासायनिक गुणधर्म पण भिन्न अणुवस्तुमान','सारखे अणुवस्तुमान','भिन्न अणुअंक','सारखे आकारमान','अणुवस्तुमान वेगळे, म्हणून जागा कुठे द्यायची प्रश्न.'],
+['आधुनिक आवर्ती नियमानुसार गुणधर्म कशाचे आवर्तीफल असतात?','अणुअंकांचे','अणुवस्तुमानांचे','घनतेचे','संयुजेचे','आधुनिक नियम : गुणधर्म अणुअंकांचे आवर्तीफल असतात.'],
+['अणुअंक कोणी निश्चित केले (एक्स-रे प्रयोगाने)?','हेनरी मोजले','रुदरफोर्ड','थॉमसन','न्यूलँड्स','1913 मध्ये मोजलेने अणुअंकाचे महत्त्व दाखवले.'],
+['अणुअंक म्हणजे —','प्रोटॉन संख्या','न्यूट्रॉन संख्या','अणुवस्तुमान','कवचांची संख्या','अणुअंक Z = अणुकेंद्रकावरील धनप्रभार = प्रोटॉन संख्या.'],
+['आधुनिक आवर्तसारणीत एकूण किती गण आहेत?','18','8','7','32','18 उभे स्तंभ आणि 7 आवर्त.'],
+['आधुनिक आवर्तसारणीत एकूण किती आवर्त आहेत?','7','18','8','9','आडव्या 7 ओळी.'],
+['आधुनिक आवर्तसारणीत एकूण किती चौकटी (मूलद्रव्यांसाठी जागा) आहेत?','118','108','92','63','118 मूलद्रव्ये शोधली गेली आहेत.'],
+['अल्क धातूंच्या बाह्यतम कवचात किती इलेक्ट्रॉन असतात?','1','2','3','7','गण 1 : संयुजा इलेक्ट्रॉन 1.'],
+['अल्कधर्मी मृदा धातू आवर्तसारणीच्या कोणत्या गणात आहेत?','गण 2','गण 1','गण 16','गण 17','गण 2 (Be, Mg, Ca...), संयुजा 2.'],
+['हॅलोजन कुल कोणत्या गणात आहे?','गण 17','गण 1','गण 2','गण 18','F, Cl, Br, I गण 17.'],
+['राजवायू कोणत्या गणात आहेत?','गण 18','गण 17','गण 0 वगळून गण 8','गण 1','राजवायूंचा गण 18, संयुजा शून्य.'],
+['आधुनिक आवर्तसारणीत अधातू कोणत्या खंडात आहेत?','p-खंड','s-खंड','d-खंड','f-खंड','बहुतेक अधातू p-खंडात (गण 13 ते 18) आहेत.'],
+['d-खंडातील मूलद्रव्यांना काय म्हणतात?','संक्रमक मूलद्रव्ये','राजवायू','हॅलोजन','अल्क धातू','गण 3 ते 12 : संक्रमक मूलद्रव्ये.'],
+['मूलद्रव्याचे इलेक्ट्रॉन संरूपण 2, 8, 2 असल्यास त्याचा अणुअंक किती?','12','10','14','8','2 + 8 + 2 = 12 (Mg).'],
+['2, 8, 2 संरूपण असलेले मूलद्रव्य कोणत्या आवर्तात असते?','3','2','4','1','3 कवचे = आवर्त 3.'],
+['आवर्त क्रमांक कशावरून समजतो?','इलेक्ट्रॉन असलेल्या कवचांच्या संख्येवरून','संयुजा इलेक्ट्रॉनवरून','अणुवस्तुमानावरून','न्यूट्रॉन संख्येवरून','कवचांची संख्या = आवर्त क्रमांक.'],
+['आवर्तात डावीकडून उजवीकडे अणुत्रिज्या —','कमी होते','वाढते','तेवढीच राहते','आधी वाढून कमी','वाढत्या केंद्रकीय प्रभारामुळे इलेक्ट्रॉन केंद्रकाकडे ओढले जातात.'],
+['गणात वरून खाली अणुत्रिज्या —','वाढते','कमी होते','तेवढीच राहते','शून्य होते','नवीन कवच जोडले जाते.'],
+['Li, Be, B, C, N, O पैकी सर्वात लहान अणू कोणता?','O','Li','B','Be','आवर्तात उजवीकडे त्रिज्या कमी : O (66 pm).'],
+['आवर्तात डावीकडून उजवीकडे विद्युत ऋणता —','वाढते','कमी होते','तेवढीच राहते','शून्य होते','परिणामी केंद्रकीय प्रभार वाढतो.'],
+['गणात वरून खाली धातु-गुणधर्म —','वाढतो','कमी होतो','तेवढाच राहतो','अधातू होतो','इलेक्ट्रॉन गमावण्याची प्रवृत्ती वाढते.'],
+['सर्वाधिक विद्युतऋण मूलद्रव्य कोणते?','फ्ल्युओरीन','ऑक्सिजन','क्लोरीन','सोडियम','आवर्तसारणीत उजवीकडे वरच्या भागात असलेले F सर्वाधिक विद्युतऋण.'],
+['मूलद्रव्याची संयुजा काय ठरवते?','बाह्यतम कवचातील इलेक्ट्रॉन','अणुवस्तुमान','न्यूट्रॉन','कवचांची संख्या','संयुजा इलेक्ट्रॉनांवरून संयुजा ठरते.'],
+['हॅलोजन कुलात गणात खाली जाताना F₂, Cl₂, Br₂, I₂ ची भौतिक अवस्था कशी असते?','वायू, वायू, द्रव, स्थायू','सर्व वायू','सर्व स्थायू','स्थायू, द्रव, वायू, वायू','F₂ व Cl₂ वायू, Br₂ द्रव, I₂ स्थायू.'],
+['अल्कधर्मी मृदा धातूंपैकी पाण्याशी सर्वात जास्त अभिक्रियाशील कोणता?','बेरियम (Ba)','बेरिलियम (Be)','मॅग्नेशियम (Mg)','कॅल्शियम (Ca)','गणात खाली अभिक्रियाशीलता वाढते.']
+];
+const MT1=[['i. त्रिक','इ','5'],['ii. अष्टक','ई','3'],['iii. अणुअंक','उ','6'],['iv. आवर्त','ऊ','1'],['v. अणुकेंद्रक','आ','4'],['vi. इलेक्ट्रॉन','अ','2']];
+const C2=['अ. सर्व अणूंमधील हलका व ऋणप्रभारी कण','आ. एकवटलेले वस्तुमान व धनप्रभार','इ. पहिल्या व तिसऱ्या अणुवस्तुमानांची सरासरी','ई. आठव्या मूलद्रव्याचे गुणधर्म पहिल्यासारखे','उ. अणुकेंद्रकावरील धनप्रभार','ऊ. रेणुसूत्रांमध्ये क्रमाक्रमाने बदल'];
+const C3=['1. मेंडेलीव्ह','2. थॉमसन','3. न्यूलँड्स','4. रुदरफोर्ड','5. डोबरायनर','6. मोजले'];
+const RV=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+const S4=[
+['इ','7N, 6C, 8O, 5B, 13Al यांपैकी सर्वाधिक विद्युतऋण मूलद्रव्य कोणते?',['O','N','C','B'],0,'7N : 2,5 · 6C : 2,4 · 8O : 2,6 · 5B : 2,3 · 13Al : 2,8,3. आवर्त 2 मध्ये उजवीकडे असलेले O सर्वाधिक विद्युतऋण.'],
+['उ','11Na, 15P, 17Cl, 14Si, 12Mg यांपैकी सर्वाधिक आकारमान असलेला अणू कोणता?',['Na','Cl','P','Mg'],0,'सर्व आवर्त 3 मध्ये. डावीकडे असलेला Na (गण 1) सर्वात मोठा.'],
+['ऊ','19K, 3Li, 11Na, 4Be यांपैकी सर्वात कमी अणुत्रिज्या असलेला अणू कोणता?',['Be','Li','Na','K'],0,'Li व Be आवर्त 2 मध्ये (लहान). Be उजवीकडे असल्याने त्रिज्या सर्वात कमी.'],
+['ए','13Al, 14Si, 11Na, 12Mg, 16S यांपैकी सर्वाधिक धातु-गुणधर्म असलेले मूलद्रव्य कोणते?',['Na','S','Si','Al'],0,'आवर्त 3 मध्ये सर्वात डावीकडे Na (गण 1).'],
+['ऐ','6C, 3Li, 9F, 7N, 8O यांपैकी सर्वाधिक अधातु-गुणधर्म असलेले मूलद्रव्य कोणते?',['F','O','N','C'],0,'आवर्त 2 मध्ये सर्वात उजवीकडे F (गण 17).']];
+const S2=[['अ','अल्क धातूंच्या बाह्यतम कवचातील इलेक्ट्रॉनांची संख्या ............ आहे.',['1','2','3','7'],0,'अल्क धातू (गण 1) : बाह्यतम इलेक्ट्रॉन 1.'],['आ','अल्कधर्मी मृदा धातूंची संयुजा 2 आहे, म्हणजे त्यांची आधुनिक आवर्तसारणीतील जागा ............ मध्ये आहे.',['गण 2','गण 16','आवर्त 2','d-खंड'],0,'संयुजा 2 असलेले अल्कधर्मी मृदा धातू गण 2 मध्ये आहेत.'],['इ','मूलद्रव्य X च्या क्लोराइडचे सूत्र XCl आहे आणि ते उच्च द्रवणांकाचा स्थायू आहे. X कोणत्या गणात, त्या गणातील मूलद्रव्य कोणते?',['Na','Mg','Al','Si'],0,'XCl म्हणजे X ची संयुजा 1 आणि आयनिक संयुग (उच्च द्रवणांक). गण 1 मधील Na : NaCl.'],['ई','आधुनिक आवर्तसारणीत अधातू कोणत्या खंडात आहेत?',['p-खंड','s-खंड','d-खंड','f-खंड'],0,'अधातू p-खंडात (गण 13 ते 18).']];
+const S3=[['आ','या मूलद्रव्याचा गण कोणता?',['गण 2','गण 3','गण 12','गण 8'],0,'बाह्यतम इलेक्ट्रॉन 2 → गण 2.'],['इ','हे मूलद्रव्य कोणत्या आवर्तात आहे?',['आवर्त 3','आवर्त 2','आवर्त 4','आवर्त 8'],0,'तीन कवचे → आवर्त 3.'],['ई','या मूलद्रव्याचे रासायनिक गुणधर्म कोणत्या मूलद्रव्यासारखे असतील? N (7), Be (4), Ar (18), Cl (17)',['Be (4)','N (7)','Ar (18)','Cl (17)'],0,'Be चे संरूपण 2,2 : बाह्यतम 2 इलेक्ट्रॉन, म्हणजे तोच गण 2.']];
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+function swa(){done.C=1;const sa=shuf(C2),sb=shuf(C3);
+$('#vC').innerHTML=`<div class="score"><span>✍️ स्वाध्याय · पाठ 2</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>
+<div class="card"><h2>प्र. 1) स्तंभ 1 शी जुळेल अशी स्तंभ 2 व 3 ची मांडणी करा</h2><table class="t"><tr><th>स्तंभ 1</th><th>स्तंभ 2</th><th>स्तंभ 3</th></tr>${MT1.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td><select id="a${i}"><option value="">—</option>${sa.map(v=>`<option>${v}</option>`).join('')}</select></td><td><select id="b${i}"><option value="">—</option>${sb.map(v=>`<option>${v}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn gr" onclick="s1chk()">तपासा</button> <span id="s1o"></span></div>
+<div class="card"><h2>प्र. 2) योग्य पर्याय निवडा</h2>${mc(S2)}</div>
+<div class="card"><h2>प्र. 3) 2, 8, 2 इलेक्ट्रॉन संरूपण असलेल्या मूलद्रव्याबद्दल</h2><div class="q"><b>अ) अणुअंक किती?</b><div style="margin-top:6px">${numq('q3a',12,.01,'')}</div></div>${mc(S3)}</div>
+<div class="card"><h2>प्र. 4) इलेक्ट्रॉन संरूपण लिहा आणि उत्तरे द्या</h2>${RV('<span class="qn">अ)</span> 3Li, 14Si, 2He, 11Na, 15P यांपैकी तिसऱ्या आवर्तातील मूलद्रव्ये कोणती?','Li : 2,1 · Si : 2,8,4 · He : 2 · Na : 2,8,1 · P : 2,8,5. तीन कवचे असलेली : <b>Si, Na, P</b>.','x4a')}${RV('<span class="qn">आ)</span> 1H, 7N, 20Ca, 16S, 4Be, 18Ar यांपैकी दुसऱ्या गणातील (बाह्यतम 2 इलेक्ट्रॉन) मूलद्रव्ये कोणती?','Ca : 2,8,8,2 · Be : 2,2 · बाह्यतम 2 इलेक्ट्रॉन → <b>Ca व Be</b> (गण 2).','x4b')}${mc(S4)}
+<div class="warn">नोंद : "सर्वाधिक विद्युतधन" (Be, C, O, B, Al) हा प्रश्न पुस्तकात ई) मध्ये आहे. आवर्तात डावीकडे Be आणि गणात खाली Al, दोन्ही कल विरुद्ध असल्याने त्याचे उत्तर शिक्षकांसोबत पडताळा. सामान्यतः <b>Al</b> (नवीन कवच, मोठी त्रिज्या, इलेक्ट्रॉन लवकर सुटतो) लिहिले जाते.</div></div>
+<div class="card"><h2>प्र. 5) वर्णनावरून नाव व संज्ञा लिहा</h2>${RV('<span class="qn">अ)</span> सर्वात लहान आकारमानाचा अणू','<b>हेलियम (He)</b>','x5a')}${RV('<span class="qn">आ)</span> सर्वात कमी अणुवस्तुमानाचा अणू','<b>हायड्रोजन (H)</b>','x5b')}${RV('<span class="qn">इ)</span> सर्वाधिक विद्युतऋण अणू','<b>फ्ल्युओरीन (F)</b>','x5c')}${RV('<span class="qn">ई)</span> सर्वात कमी अणुत्रिज्या असलेला राजवायू','<b>हेलियम (He)</b>','x5d')}${RV('<span class="qn">उ)</span> सर्वाधिक अभिक्रियाशील अधातू','<b>फ्ल्युओरीन (F)</b>','x5e')}</div>
+<div class="card"><h2>प्र. 6) थोडक्यात टिपा लिहा</h2>${RV('<span class="qn">अ)</span> मेंडेलीव्हचा आवर्ती नियम','मूलद्रव्यांचे गुणधर्म हे त्यांच्या <b>अणुवस्तुमानांचे आवर्तीफल</b> असतात. म्हणजे अणुवस्तुमानाच्या चढत्या क्रमाने मांडल्यावर ठराविक अवधीनंतर सारख्या गुणधर्मांची मूलद्रव्ये पुन्हा येतात. मेंडेलीव्हने H आणि O सोबतच्या संयुगांची सूत्रे, द्रवणांक, उत्कलनांक, घनता हे गुणधर्म विचारात घेतले.','x6a')}${RV('<span class="qn">आ)</span> आधुनिक आवर्तसारणीची रचना','मूलद्रव्ये अणुअंकाच्या चढत्या क्रमाने. 7 आवर्त (आडव्या ओळी), 18 गण (उभे स्तंभ), 118 चौकटी. s, p, d, f खंड. खाली लॅन्थॅनाइड व ॲक्टिनाइड श्रेणी. नागमोडी रेषेच्या डावीकडे धातू, उजवीकडे अधातू, किनारीने धातुसदृश.','x6b')}${RV('<span class="qn">ई)</span> समस्थानिकांचे दोन्ही सारणीतील स्थान','मेंडेलीव्हच्या सारणीत अणुवस्तुमान वेगळे असल्याने त्यांना वेगळी जागा द्यावी की एकच, हे अडचणीचे होते. आधुनिक सारणीत अणुअंक समान असल्याने समस्थानिकांना एकाच चौकटीत जागा मिळते.','x6c')}</div>
+<div class="card"><h2>प्र. 7) शास्त्रीय कारणे लिहा</h2>${RV('<span class="qn">अ)</span> आवर्तात डावीकडून उजवीकडे अणुत्रिज्या कमी होते.','अणुअंक एकेकाने वाढतो, म्हणजे केंद्रकावरील धनप्रभार वाढतो, पण नवीन इलेक्ट्रॉन त्याच बाह्यतम कवचात जातो. वाढलेला धनप्रभार इलेक्ट्रॉनांना केंद्राकडे जास्त ओढतो, म्हणून आकारमान कमी होते.','x7a')}${RV('<span class="qn">आ)</span> आवर्तात डावीकडून उजवीकडे धातु-गुणधर्म कमी होतो.','बाह्यतम कवच तेच राहते, पण केंद्रकीय प्रभार वाढून आणि त्रिज्या कमी होऊन परिणामी केंद्रकीय प्रभार वाढतो. त्यामुळे संयुजा इलेक्ट्रॉन गमावण्याची प्रवृत्ती (धातु-गुणधर्म) कमी होते.','x7b')}${RV('<span class="qn">इ)</span> गणामध्ये वरून खाली अणुत्रिज्या वाढते.','प्रत्येक पायरीला नवीन कवच जोडले जाते, त्यामुळे बाह्यतम इलेक्ट्रॉन केंद्रकापासून दूर जातो. केंद्रकीय प्रभार वाढला तरी आकारमान वाढतेच.','x7c')}${RV('<span class="qn">ई)</span> एकाच गणातील मूलद्रव्यांची संयुजा समान असते.','एका गणातील सर्व मूलद्रव्यांच्या बाह्यतम कवचातील (संयुजा) इलेक्ट्रॉनांची संख्या समान असते, आणि संयुजा त्यावरूनच ठरते.','x7d')}${RV('<span class="qn">उ)</span> तिसऱ्या कवचाची धारकता 18 असूनही तिसऱ्या आवर्तात फक्त आठ मूलद्रव्ये आहेत.','पहिल्या तीन आवर्तांत इलेक्ट्रॉन अष्टकाचा नियम पाळला जातो. बाह्यतम कवचात 8 इलेक्ट्रॉन झाले की ते कवच स्थिर होते आणि पुढचा आवर्त (नवे कवच) सुरू होतो. म्हणून तिसऱ्या आवर्तात Na ते Ar अशी 8 मूलद्रव्ये.','x7e')}</div>
+<div class="card"><h2>प्र. 8) वर्णनावरून नावे लिहा</h2>${[['अ) K, L व M या कवचांमध्ये इलेक्ट्रॉन असलेला आवर्त','आवर्त 3'],['आ) शून्य संयुजा असलेला गण','गण 18 (राजवायू)'],['इ) संयुजा 1 असलेल्या अधातूंचे कुल','हॅलोजन (गण 17)'],['ई) संयुजा 1 असलेल्या धातूंचे कुल','अल्क धातू (गण 1)'],['उ) संयुजा 2 असलेल्या धातूंचे कुल','अल्कधर्मी मृदा धातू (गण 2)'],['ऊ) दुसऱ्या व तिसऱ्या आवर्तांतील धातुसदृश','बोरॉन (B), सिलिकॉन (Si)'],['ए) तिसऱ्या आवर्तामधील अधातू','फॉस्फरस (P), सल्फर (S), क्लोरीन (Cl) (आणि राजवायू आर्गॉन)'],['ऐ) संयुजा 4 असलेली दोन मूलद्रव्ये','कार्बन (C), सिलिकॉन (Si)']].map((r,i)=>RV(r[0],'<b>'+r[1]+'</b>','x8'+i)).join('')}</div>
+<div class="card"><h2>उपक्रम : राजवायूंचे उपयोग</h2>${chip('हेलियम (He)','फुगे, MRI यंत्रात थंड करण्यासाठी.')}${chip('निऑन (Ne)','जाहिरातींचे रंगीत दिवे.')}${chip('आर्गॉन (Ar)','विजेच्या बल्बमध्ये, वेल्डिंगमध्ये.')}${chip('क्रिप्टॉन (Kr) व झेनॉन (Xe)','विशेष दिवे, फ्लॅश आणि हेडलाइट.')}${chip('रेडॉन (Rn)','किरणोत्सारी, कर्करोगाच्या उपचारात (पूर्वी).')}<p class="ex">तक्ता बनवून वर्गात लावा.</p></div>`}
+function s1chk(){let n=0;MT1.forEach((r,i)=>{if($('#a'+i).value.startsWith(r[1]+'.'))n++;if($('#b'+i).value.startsWith(r[2]+'.'))n++});$('#s1o').innerHTML=n==12?'<b style="color:#16a34a">✔ सर्व बरोबर!</b>':`<b style="color:#dc2626">${n} / 12 बरोबर. पुन्हा प्रयत्न करा.</b>`;if(n==12)addStar(3)}
+function SWPDF(){const q=`<div class="avoid"><div class="pq">1) स्तंभ 1 शी जुळेल अशी स्तंभ 2 व 3 ची मांडणी करा : i त्रिक, ii अष्टक, iii अणुअंक, iv आवर्त, v अणुकेंद्रक, vi इलेक्ट्रॉन. (स्तंभ 2 : ${C2.join('; ')}) (स्तंभ 3 : ${C3.join('; ')})</div><div class="pl"></div><div class="pl"></div></div>`+[...S2,...S3].map(s=>`<div class="avoid"><div class="pq">${s[0]}) ${s[1]} (${s[2].join(' / ')})</div></div>`).join('')+S4.map(s=>`<div class="avoid"><div class="pq">4 ${s[0]}) ${s[1]} (${s[2].join(' / ')})</div></div>`).join('')+'<div class="avoid"><div class="pq">4 अ, आ) संरूपण लिहून तिसऱ्या आवर्तातील आणि दुसऱ्या गणातील मूलद्रव्ये शोधा.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">5) सर्वात लहान अणू, सर्वात कमी अणुवस्तुमान, सर्वाधिक विद्युतऋण, सर्वात कमी त्रिज्येचा राजवायू, सर्वाधिक अभिक्रियाशील अधातू : नाव व संज्ञा लिहा.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">6) टिपा : मेंडेलीव्हचा आवर्ती नियम, आधुनिक आवर्तसारणीची रचना, समस्थानिकांचे स्थान.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">7) कारणे : आवर्तात त्रिज्या कमी; आवर्तात धातु-गुणधर्म कमी; गणात त्रिज्या जास्त; गणात संयुजा समान; तिसऱ्या आवर्तात 8 मूलद्रव्ये.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">8) वर्णनावरून नावे लिहा (अ ते ऐ).</div><div class="pl"></div><div class="pl"></div></div>';
+const a='<b>1)</b> '+MT1.map(r=>r[0]+' – '+r[1]+' – '+r[2]).join('; ')+'<br><b>2)</b> अ-1, आ-गण 2, इ-Na, ई-p-खंड<br><b>3)</b> अ-12, आ-गण 2, इ-आवर्त 3, ई-Be<br><b>4)</b> अ-Si, Na, P; आ-Ca, Be; इ-O; ई-Al (पडताळा); उ-Na; ऊ-Be; ए-Na; ऐ-F<br><b>5)</b> He; H; F; He; F<br><b>8)</b> आवर्त 3; गण 18; हॅलोजन; अल्क धातू; अल्कधर्मी मृदा धातू; B, Si; P, S, Cl; C, Si';return[q,a]}
+const HO=[
+['मेंडेलीव्हने रिकाम्या जागा ठेवण्याचे धाडस का केले, आणि त्याचा काय फायदा झाला?','त्याला खात्री होती की गुणधर्मांची पुनरावृत्ती खरी आहे. जिथे गुणधर्म जुळत नव्हते, तिथे त्याने जबरदस्तीने मूलद्रव्य बसवले नाही, जागा रिकामी ठेवली. पुढे Sc, Ga, Ge सापडल्यावर भाकीत खरे ठरले आणि सारणीवर सर्वांचा विश्वास बसला.'],
+['अणुवस्तुमानाने मांडल्यास Ar (39.9) आधी आणि K (39.1) नंतर येतो. हे का चुकीचे?','K चे गुणधर्म गण 1 च्या अल्क धातूंसारखे आहेत, म्हणून तो Na खाली हवा. Ar राजवायू असल्याने गण 18 मध्ये हवा. अणुअंकाने (Ar 18, K 19) मांडल्यास क्रम बरोबर येतो. म्हणजे अणुअंक हा खरा आधार.'],
+['हायड्रोजनला आधुनिक सारणीत कुठे ठेवावे असे तुम्हाला वाटते? कारण द्या.','दोन्ही बाजूंचा मुद्दा आहे. H ला 1 इलेक्ट्रॉन असल्याने तो गण 1 च्या अल्क धातूंसारखा (H⁺ बनतो). पण H₂ द्विपरमाणू रेणू असल्याने आणि 1 इलेक्ट्रॉन घेऊन अष्टक/द्वयक पूर्ण करू शकत असल्याने तो गण 17 (हॅलोजन) सारखाही आहे. म्हणून तो वेगळा आणि संदिग्ध आहे.'],
+['गणात वरून खाली धातु-गुणधर्म का वाढतो?','नवीन कवच जोडल्याने बाह्यतम इलेक्ट्रॉन केंद्रकापासून दूर जातो आणि आतील कवचांच्या आडोशामुळे त्यावरील आकर्षण कमी होते. म्हणून तो इलेक्ट्रॉन गमावणे सोपे होते आणि धनायन (उपांत्य पूर्ण अष्टक) स्थिर असतो.'],
+['फ्ल्युओरीन हा सर्वात अभिक्रियाशील अधातू का?','तो आवर्तात उजवीकडे (गण 17) आणि गणात सर्वात वर असतो. त्रिज्या लहान, परिणामी केंद्रकीय प्रभार जास्त, म्हणून इलेक्ट्रॉन स्वीकारण्याची (विद्युत ऋणता) प्रवृत्ती सर्वाधिक.'],
+['Na आणि Mg पैकी कोण पाण्याशी जास्त वेगाने अभिक्रिया करेल आणि का?','Na. तो गण 1 मध्ये आहे आणि Mg पेक्षा डावीकडे, त्याचा धातु-गुणधर्म जास्त. तो संयुजा इलेक्ट्रॉन (1) सहज गमावतो.'],
+['तिसऱ्या आवर्तातील Si ला धातुसदृश का म्हणतात?','तो धातू आणि अधातूंच्या मध्ये, नागमोडी रेषेच्या किनारीला असतो. त्याचे काही गुणधर्म धातूंसारखे आणि काही अधातूंसारखे असतात.'],
+['जर 119 वे मूलद्रव्य सापडले तर ते कोणत्या आवर्तात आणि गणात असेल असे तुम्हाला वाटते?','आवर्त 8 सुरू होईल. 118 पर्यंत आवर्त 7 पूर्ण भरले आहे (गण 18). पुढच्या मूलद्रव्याचे संरूपण नवीन कवचात 1 इलेक्ट्रॉन असे, म्हणून तो गण 1 (अल्क धातू कुलातील) असेल.'],
+['आवर्तात संयुजा 1, 2, 3, 4, 3, 2, 1, 0 अशी का बदलते?','बाह्यतम इलेक्ट्रॉन 1 ते 8 वाढतात. 4 पर्यंत संयुजा = इलेक्ट्रॉन संख्या. त्यानंतर अष्टकासाठी कमी लागणारे इलेक्ट्रॉन (8 − संख्या) संयुजा बनते. 8 झाल्यावर शून्य.'],
+['न्यूलँड्सच्या नियमाला "अष्टक" का म्हटले?','संगीतात सात स्वरांनंतर आठवा स्वर पहिल्याची पुनरावृत्ती असतो. तसेच आठवे मूलद्रव्य पहिल्यासारखे गुणधर्म दाखवते, म्हणून नाव "अष्टकांचा नियम".'],
+['सर्व 118 मूलद्रव्ये निसर्गात मिळतात का?','नाही. अणुअंक 93 ते 118 ही मानवनिर्मित, किरणोत्सारी आणि अस्थायी आहेत. त्यांचे आयुष्यमान खूप कमी असते.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

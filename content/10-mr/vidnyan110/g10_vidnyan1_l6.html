@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 6 · प्रकाशाचे अपवर्तन</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 6 · प्रकाशाचे अपवर्तन</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">प्रकाश वाकतो कसा? लोलकातून रंग वेगळे होतात कसे? इंद्रधनुष्य कसे तयार होते? किरणांचे प्रयोग स्वतः करून पाहा. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">38 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const MED=[['पाणी',1.33],['काच (क्राऊन)',1.52],['हिरा',2.42],['बर्फ',1.31],['केरोसीन',1.39]];
+const dg=r=>r*180/Math.PI,rd=d=>d*Math.PI/180;
+function arrowL(x,a,b,c,d,col,lw){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=lw||2;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();const t=Math.atan2(d-b,c-a),m=.5,px=a+(c-a)*m,py=b+(d-b)*m;x.beginPath();x.moveTo(px+8*Math.cos(t),py+8*Math.sin(t));x.lineTo(px-6*Math.cos(t)+5*Math.sin(t),py-6*Math.sin(t)-5*Math.cos(t));x.lineTo(px-6*Math.cos(t)-5*Math.sin(t),py-6*Math.sin(t)+5*Math.cos(t));x.fill()}
+STEPS.push({t:'पाण्यातील नाणे आणि तुटलेली पेन्सिल',s:'ग्लासमधील पेन्सिल पाण्याच्या पृष्ठभागाजवळ तुटल्यासारखी दिसते आणि रिकाम्या भांड्यातले नाणे दिसत नसते, पण पाणी ओतल्यावर दिसू लागते. याचे कारण म्हणजे प्रकाश एका माध्यमातून दुसऱ्या माध्यमात जाताना दिशा बदलतो. याला प्रकाशाचे अपवर्तन म्हणतात.',
+h:()=>`<p>भांड्यात नाणे आहे आणि डोळा बाजूला आहे. पाणी भरा आणि नाणे दिसते का पाहा.</p><canvas id="c0" class="lt" data-h="230"></canvas>${ctl('पाण्याची पातळी','w0',0,100,10,0,'%')}<div class="key" id="o0"></div><div class="key"><b>अपवर्तन :</b> प्रकाश एका पारदर्शक माध्यमातून दुसऱ्या पारदर्शक माध्यमात जाताना त्याची दिशा बदलते.</div>${mini('पाण्यातील नाणे पाणी भरल्यावर दिसते कारण —',['प्रकाशकिरण पृष्ठभागावर वाकतात','नाणे मोठे होते','पाणी चमकते','भांडे पारदर्शक होते'],0,'किरण पाण्यातून हवेत जाताना स्तंभिकेपासून दूर वळतात आणि डोळ्यापर्यंत पोहोचतात.')}${mini('पाण्यात अर्धवट बुडवलेली पेन्सिल कशी दिसते?',['पृष्ठभागाजवळ तुटल्यासारखी','अधिक लांब','अदृश्य','लाल'],0,'अपवर्तनामुळे आभासी स्थिती बदलते.')}`,
+i:()=>{const {x,w,h}=mk('c0');const bx=70,bw=150,top=70,bot=h-20,coin=[bx+30,bot-6],eye=[w-40,30];const f=()=>{const p=+$('#w0').value,wy=bot-(bot-top)*p/100;x.clearRect(0,0,w,h);x.fillStyle='#e0f2fe';x.fillRect(bx,wy,bw,bot-wy);x.strokeStyle='#334155';x.lineWidth=4;x.strokeRect(bx,top,bw,bot-top);x.fillStyle='#fbbf24';x.beginPath();x.arc(coin[0],coin[1],8,0,7);x.fill();x.fillStyle='#334155';x.font='20px sans-serif';x.fillText('👁',eye[0]-10,eye[1]+8);let vis=false,txt='';
+  if(p==0){arrowL(x,coin[0],coin[1],bx+bw,top,'#94a3b8',2);x.setLineDash([4,4]);x.beginPath();x.moveTo(bx+bw,top);x.lineTo(eye[0],eye[1]);x.stroke();x.setLineDash([]);txt='पाणी नाही : सरळ किरण भांड्याच्या कडेने अडतो, नाणे दिसत नाही.'}
+  else{let lo=coin[0],hi=eye[0],n=1.33;const G=xs=>{const s1=(xs-coin[0])/Math.hypot(xs-coin[0],wy-coin[1]),s2=(eye[0]-xs)/Math.hypot(eye[0]-xs,eye[1]-wy);return n*s1-s2};for(let k=0;k<40;k++){const m=(lo+hi)/2;if(G(m)>0)hi=m;else lo=m}const xs=(lo+hi)/2;const ok=xs<bx+bw-2;if(ok){arrowL(x,coin[0],coin[1],xs,wy,'#2563eb',3);arrowL(x,xs,wy,eye[0],eye[1],'#2563eb',3);txt='पाणी भरले : किरण पृष्ठभागावर वाकतो आणि डोळ्यापर्यंत पोहोचतो. नाणे दिसते!';if(p>=40)addStar(0)}else{arrowL(x,coin[0],coin[1],bx+bw,top,'#94a3b8',2);txt='पातळी अजून कमी : किरण कडेपर्यंतच पोहोचत नाही. पाणी वाढवा.'}}
+  $('#o0').innerHTML=txt};bindCtl(['w0'],f)}});
+STEPS.push({t:'अपवर्तनाचे नियम आणि स्नेलचा नियम',s:'आपाती किरण, अपवर्तित किरण आणि स्तंभिका एकाच प्रतलात असतात. दिलेल्या माध्यमांच्या जोडीसाठी sin i भागिले sin r हे गुणोत्तर स्थिर असते. त्याला अपवर्तनांक म्हणतात. प्रकाश विरल माध्यमातून घन माध्यमात गेल्यास स्तंभिकेकडे झुकतो.',
+h:()=>`<p>माध्यम निवडा आणि आपात कोन बदला. किरण कसा वळतो ते पाहा.</p><div class="row" id="m1"></div><canvas id="c1" class="lt" data-h="250"></canvas>${ctl('आपात कोन i','i1',0,85,5,45,'°')}<div class="key" id="o1"></div><div class="key"><b>स्नेलचा नियम :</b> sin i / sin r = n (अपवर्तनांक) · i = 0 असल्यास किरण वळत नाही.</div>${mini('हवेतून काचेत जाताना किरण —',['स्तंभिकेकडे झुकतो','स्तंभिकेपासून दूर जातो','सरळ जातो','परत येतो'],0,'विरल → घन : स्तंभिकेकडे.')}${mini('लंबरूप आपात झाल्यास अपवर्तन कोन —',['0°','90°','45°','i पेक्षा जास्त'],0,'दिशा बदलत नाही.')}`,
+i:()=>{const {x,w,h}=mk('c1');let n=1.52,nm='काच';$('#m1').innerHTML=MED.map((m,i)=>`<button class="btn sm ${i?'cy':''}" data-n="${i}">${m[0]}</button>`).join('');$$('#m1 button').forEach(b=>b.onclick=()=>{const m=MED[b.dataset.n];n=m[1];nm=m[0];addStar(1)});bindCtl(['i1'],()=>{});
+ loop(dt=>{const i=+$('#i1').value,r=dg(Math.asin(Math.sin(rd(i))/n));x.clearRect(0,0,w,h);x.fillStyle='#fffbeb';x.fillRect(0,0,w,h/2);x.fillStyle='#bae6fd';x.fillRect(0,h/2,w,h/2);x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('हवा (n = 1.0003)',8,18);x.fillText(nm+' (n = '+n+')',8,h-8);x.strokeStyle='#64748b';x.lineWidth=1;x.setLineDash([5,4]);x.beginPath();x.moveTo(w/2,10);x.lineTo(w/2,h-10);x.stroke();x.setLineDash([]);x.strokeStyle='#334155';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();const L=105;arrowL(x,w/2-L*Math.sin(rd(i)),h/2-L*Math.cos(rd(i)),w/2,h/2,'#dc2626',3);arrowL(x,w/2,h/2,w/2+L*Math.sin(rd(r)),h/2+L*Math.cos(rd(r)),'#2563eb',3);x.fillStyle='#dc2626';x.fillText('i = '+i+'°',w/2-80,h/2-20);x.fillStyle='#2563eb';x.fillText('r = '+r.toFixed(1)+'°',w/2+16,h/2+60);
+  $('#o1').innerHTML=`sin ${i}° / sin ${r.toFixed(1)}° = ${(Math.sin(rd(i))/Math.sin(rd(r)||1e-9)).toFixed(2)} ${i==0?'(i = 0 : अपवर्तन नाही)':'= n'}`})}});
+STEPS.push({t:'अपवर्तनांक आणि प्रकाशाचा वेग',s:'पहिल्या माध्यमातील प्रकाशाच्या वेगाचे दुसऱ्या माध्यमातील वेगाशी असलेले गुणोत्तर म्हणजे अपवर्तनांक. निर्वातातील अपवर्तनांकाला निरपेक्ष अपवर्तनांक म्हणतात. जितका अपवर्तनांक जास्त तितका वेग कमी. हिऱ्याचा अपवर्तनांक सर्वात जास्त आहे.',
+h:()=>`<div class="key"><b>n = c / v</b> (निरपेक्ष) · <sub>1</sub>n<sub>2</sub> = v₁ / v₂ = n₂ / n₁ · <sub>1</sub>n<sub>3</sub> = <sub>1</sub>n<sub>2</sub> × <sub>2</sub>n<sub>3</sub></div><canvas id="c2" class="lt" data-h="210"></canvas><div class="key" id="o2">पट्टीवर टॅप करा.</div>
+<div class="q"><b>माध्यमात प्रकाशाचा वेग 1.5 × 10⁸ m/s. निरपेक्ष अपवर्तनांक? (c = 3 × 10⁸)</b><div style="margin-top:6px">${numq('n2',2,.02,'')}</div></div><div class="q"><b>काचेचा निरपेक्ष n = 3/2, पाण्याचा 4/3. काचेचा पाण्याच्या संदर्भात अपवर्तनांक?</b><div style="margin-top:6px">${numq('n2b',1.125,.02,'')}</div><div class="ex">उत्तर 9/8 = 1.125</div></div>${mini('काचेचा हवेच्या संदर्भातील अपवर्तनांक 3/2, तर हवेचा काचेच्या संदर्भात —',['2/3','3/2','1','9/4'],0,'उलट गुणोत्तर 1/n.')}${mini('कोणत्या माध्यमात प्रकाशाचा वेग सर्वात कमी?',['हिरा','पाणी','काच','हवा'],0,'n जास्त म्हणजे वेग कमी.')}`,
+i:()=>{const {x,w,h}=mk('c2');const D=[['हवा',1.0003],['पाणी',1.33],['काच',1.52],['नीलम',1.76],['हिरा',2.42]];const bh=(h-40)/D.length-6;D.forEach((d,i)=>{const v=3e5/d[1],y=10+i*(bh+6),ww=(w-120)*v/3e5;x.fillStyle=['#fbbf24','#38bdf8','#34d399','#6366f1','#ec4899'][i];x.fillRect(100,y,ww,bh);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='left';x.fillText(d[0]+' (n='+d[1]+')',4,y+bh/2+4)});x.fillStyle='#64748b';x.font='11px sans-serif';x.fillText('प्रकाशाचा वेग (km/s)',100,h-8);
+ document.getElementById('c2').onclick=e=>{const r=e.target.getBoundingClientRect(),y=(e.clientY-r.top)*(h/r.height),k=Math.floor((y-10)/(bh+6));if(k>=0&&k<D.length){$('#o2').innerHTML=`${D[k][0]} : v = 3×10⁸ / ${D[k][1]} = <b>${(3e8/D[k][1]/1e8).toFixed(2)} × 10⁸ m/s</b>`;addStar(1)}}}});
+STEPS.push({t:'वातावरणीय अपवर्तन : मृगजळ, ताऱ्यांचे लुकलुकणे, सूर्योदय',s:'हवेची घनता उंचीनुसार बदलते, म्हणून अपवर्तनांकही बदलतो. त्यामुळे प्रकाशकिरण सतत वाकतात. उष्ण भूभागावर मृगजळ दिसते. ताऱ्यांचा प्रकाश वातावरणातून येताना वाकतो आणि बदलत राहतो, म्हणून तारे लुकलुकतात. सूर्य क्षितिजाखाली असतानाही अपवर्तनामुळे दिसतो.',
+h:()=>`<div class="row"><button class="btn sm cy" data-k="0">मृगजळ</button><button class="btn sm or" data-k="1">लुकलुकणारा तारा</button><button class="btn sm gr" data-k="2">सूर्योदय</button></div><canvas id="c3" class="lt" data-h="230"></canvas><div class="key" id="o3"></div>${chip('ग्रह का लुकलुकत नाहीत?','ग्रह जवळ असल्याने ते बिंदुस्रोतांचा समूह असतात. काही बिंदूंची प्रखरता कमी तर काही जास्त होते, पण एकूण सरासरी स्थिर राहते.')}${mini('मृगजळाचे कारण —',['गरम हवेचा कमी अपवर्तनांक व किरणांचे वाकणे','पाणी असणे','सावली','परावर्तन'],0,'उष्ण (विरल) हवा, उंचीनुसार अपवर्तनांक बदलतो.')}${mini('तारे लुकलुकण्याचे कारण —',['वायुमंडळातील बदलता अपवर्तनांक','ताऱ्यांतील विस्फोट','अवशोषण','ताऱ्यांची गती'],0,'आभासी स्थिती व प्रखरता बदलते.')}${mini('सूर्य क्षितिजाखाली असतानाही दिसतो कारण —',['प्रकाशाचे अपवर्तन','परावर्तन','अपस्करण','अवशोषण'],0,'वाकलेल्या किरणांमुळे.')}`,
+i:()=>{const {x,w,h}=mk('c3');let k=0,t=0;const T=['मृगजळ : उष्ण जमिनीजवळील हवा विरल आहे (n कमी). उंचावरून येणारे किरण वक्र होऊन वर वळतात आणि वस्तूची उलटी प्रतिमा जमिनीत दिसते, पाण्यासारखी.','ताऱ्याची आभासी स्थिती : वाढत्या अपवर्तनांकाच्या थरांमुळे किरण स्तंभिकेकडे झुकतात. तारा थोडा उंच भासतो आणि हवेच्या हालचालीमुळे सतत हलतो, लुकलुकतो.','सूर्य क्षितिजाखाली असतानाच वाकलेल्या किरणांनी दिसतो. सूर्य क्षितिजाखाली गेल्यावरही काही वेळ दिसतो.'];$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;$('#o3').innerHTML=T[k];addStar(1)});$('#o3').innerHTML=T[0];
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(k==0){x.fillStyle='#bae6fd';x.fillRect(0,0,w,h-50);x.fillStyle='#fdba74';x.fillRect(0,h-50,w,50);for(let j=0;j<4;j++){x.fillStyle=`rgba(251,146,60,${.15+j*.07})`;x.fillRect(0,h-50-(4-j)*12,w,12)}x.fillStyle='#166534';x.font='28px sans-serif';x.fillText('🌴',w-70,h-60);x.fillText('🌴',w-70+0,h-30);x.strokeStyle='#dc2626';x.lineWidth=2.5;x.beginPath();x.moveTo(w-60,h-70);x.bezierCurveTo(w*.6,h-60,w*.4,h-40,40,h-120);x.stroke();x.beginPath();x.moveTo(w-60,h-70);x.lineTo(w*.45,h-84);x.setLineDash([4,4]);x.stroke();x.setLineDash([]);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('👁',24,h-124);x.fillText('उष्ण हवा (विरल)',10,h-8);x.fillText('थंड हवा (घन)',10,22)}
+  else if(k==1){x.fillStyle='#0f172a';x.fillRect(0,0,w,h);for(let j=0;j<5;j++){x.fillStyle=`rgba(99,102,241,${.1+j*.08})`;x.fillRect(0,h-30-(5-j)*30,w,30)}x.fillStyle='#fff';x.font='14px sans-serif';x.fillText('वायुमंडळ : खाली घन, n वाढता',10,h-8);const dx=Math.sin(t*9)*3,dy=Math.cos(t*7)*3;x.font='28px sans-serif';x.fillText('✨',w*.45+dx,40+dy);x.setLineDash([3,4]);x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(w*.5,50);x.lineTo(w*.55,h-30);x.stroke();x.setLineDash([]);x.strokeStyle='#facc15';x.beginPath();x.moveTo(w*.45,50);x.quadraticCurveTo(w*.7,h*.5,w*.55,h-30);x.stroke();x.fillStyle='#fff';x.fillText('👁',w*.55-10,h-34)}
+  else{x.fillStyle='#fde68a';x.fillRect(0,0,w,h*.65);x.fillStyle='#4ade80';x.fillRect(0,h*.65,w,h*.35);const sy=h*.65+20-((Math.sin(t)+1)/2)*30;x.fillStyle='#f97316';x.beginPath();x.arc(w*.7,sy,22,0,7);x.fill();x.fillStyle='#22c55e';x.fillRect(0,h*.65,w,h*.35);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('क्षितिज',10,h*.65-6);x.fillText('👁',30,h*.65+16);x.fillText('सूर्याची आभासी स्थिती क्षितिजावर',w*.3,28)}})}});
+STEPS.push({t:'प्रकाशाचे अपस्करण',s:'पांढरा प्रकाश काचेच्या लोलकातून जाताना सात रंगांत विभागतो. याला अपस्करण म्हणतात. प्रत्येक रंगासाठी अपवर्तनांक वेगळा असतो. लाल रंग सर्वात कमी वळतो आणि जांभळा सर्वात जास्त. लाल रंगाची तरंगलांबी सर्वात जास्त असते.',
+h:()=>`<p>लोलकावर आपात कोन बदला. दुसरा लोलक जोडा आणि रंग पुन्हा एकत्र करा.</p><canvas id="c4" class="lt" data-h="230"></canvas>${ctl('आपात कोन','i4',20,60,5,40,'°')}<div class="row"><button class="btn sm cy" id="b4">दुसरा उलटा लोलक : नाही</button></div><div class="key" id="o4"></div><table class="t"><tr><th>रंग</th><th>तरंगलांबी (nm)</th></tr><tr><td style="color:#dc2626">तांबडा</td><td>≈ 700 (सर्वात जास्त)</td></tr><tr><td style="color:#16a34a">हिरवा</td><td>≈ 550</td></tr><tr><td style="color:#7c3aed">जांभळा</td><td>≈ 400 (सर्वात कमी)</td></tr></table>${mini('लोलकातून कोणता रंग सर्वात जास्त वळतो?',['जांभळा','लाल','पिवळा','हिरवा'],0,'जांभळ्याचा अपवर्तनांक सर्वाधिक.')}${mini('दोन लोलकांनी पांढरा प्रकाश पांढऱ्या निर्गत प्रकाशात कसा मिळवाल?',['दुसरा लोलक उलटा ठेवून','दोन्ही सारखे ठेवून','पडदा लावून','लाल रंग काढून'],0,'दुसरा लोलक रंग पुन्हा एकत्र करतो.')}`,
+i:()=>{const {x,w,h}=mk('c4');let two=false;$('#b4').onclick=()=>{two=!two;$('#b4').textContent='दुसरा उलटा लोलक : '+(two?'आहे':'नाही');addStar(1)};bindCtl(['i4'],()=>{});const C=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#6366f1','#8b5cf6'];
+ loop(dt=>{const i=+$('#i4').value;x.clearRect(0,0,w,h);const cx=w*.4,cy=h/2;x.fillStyle='rgba(186,230,253,.6)';x.strokeStyle='#0284c7';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-70);x.lineTo(cx-60,cy+55);x.lineTo(cx+60,cy+55);x.closePath();x.fill();x.stroke();const ent=[cx-30,cy-10];arrowL(x,10,cy+(i-40)*1.6+20,ent[0],ent[1],'#334155',4);const ex=cx+30,ey=cy-10;const spread=i/40*.6;C.forEach((c,k)=>{const ang=.12+(k-3)*.045*spread*2+.12;x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(ent[0],ent[1]);x.lineTo(ex,ey+8);x.lineTo(w-10,ey+8+Math.tan(ang+(k-3)*.045*spread)*(w-10-ex));x.stroke()});
+  if(two){x.fillStyle='rgba(186,230,253,.5)';x.beginPath();x.moveTo(w*.62,cy+70);x.lineTo(w*.62+60,cy+70);x.lineTo(w*.62+30,cy-50);x.closePath();x.fill();x.strokeStyle='#0284c7';x.stroke();x.strokeStyle='#e2e8f0';x.lineWidth=5;x.beginPath();x.moveTo(w*.62+50,cy+20);x.lineTo(w-5,cy+20);x.stroke();x.strokeStyle='#94a3b8';x.stroke()}
+  x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('पांढरा प्रकाश',8,cy+(i-40)*1.6+10);$('#o4').innerHTML=two?'दुसरा उलटा लोलक रंग पुन्हा एकत्र करतो : पांढरा प्रकाश.':'पांढरा प्रकाश → तांबडा, नारंगी, पिवळा, हिरवा, निळा, पारवा, जांभळा'})}});
+STEPS.push({t:'पूर्ण आंतरिक परावर्तन आणि क्रांतिक कोन',s:'घन माध्यमातून विरल माध्यमात जाणाऱ्या प्रकाशाचा आपात कोन वाढवत गेल्यास अपवर्तन कोन नव्वद अंश होतो. त्या आपात कोनाला क्रांतिक कोन म्हणतात. त्यापेक्षा आपात कोन जास्त असल्यास सर्व प्रकाश परत माध्यमात येतो. याला पूर्ण आंतरिक परावर्तन म्हणतात.',
+h:()=>`<p>प्रकाश माध्यमातून हवेत जात आहे. आपात कोन वाढवा आणि क्रांतिक कोन ओलांडा.</p><div class="row" id="m5"></div><canvas id="c5" class="lt" data-h="240"></canvas>${ctl('आपात कोन i','i5',0,85,1,20,'°')}<div class="key" id="o5"></div><div class="key"><b>क्रांतिक कोन :</b> sin i<sub>c</sub> = 1 / n</div>${chip('हिरा का चमकतो?','त्याचा क्रांतिक कोन फक्त 24° आहे. आत येणारा प्रकाश वारंवार पूर्ण आंतरिक परावर्तन पावून चमकतो.')}${chip('ऑप्टिकल फायबर','पूर्ण आंतरिक परावर्तनाने प्रकाश तंतूच्या आत फिरत लांब अंतरावर जातो.')}${mini('पूर्ण आंतरिक परावर्तन कधी होते?',['घन → विरल, आपात कोन > क्रांतिक','विरल → घन, कोणताही कोन','आपात कोन 0','अपवर्तन कोन 0'],0,'दोन्ही अटी आवश्यक.')}`,
+i:()=>{const {x,w,h}=mk('c5');let n=1.33,nm='पाणी';$('#m5').innerHTML=MED.map((m,i)=>`<button class="btn sm ${i?'cy':''}" data-n="${i}">${m[0]}</button>`).join('');$$('#m5 button').forEach(b=>b.onclick=()=>{const m=MED[b.dataset.n];n=m[1];nm=m[0];addStar(1)});bindCtl(['i5'],()=>{});
+ loop(dt=>{const i=+$('#i5').value,ic=dg(Math.asin(1/n)),tir=i>ic,sr=Math.sin(rd(i))*n;x.clearRect(0,0,w,h);x.fillStyle='#fffbeb';x.fillRect(0,0,w,h/2);x.fillStyle='#bae6fd';x.fillRect(0,h/2,w,h/2);x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('हवा',8,18);x.fillText(nm+' (n='+n+')',8,h-8);x.strokeStyle='#64748b';x.setLineDash([5,4]);x.beginPath();x.moveTo(w/2,10);x.lineTo(w/2,h-10);x.stroke();x.setLineDash([]);x.strokeStyle='#334155';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();const L=105;arrowL(x,w/2-L*Math.sin(rd(i)),h/2+L*Math.cos(rd(i)),w/2,h/2,'#dc2626',3);
+  if(!tir){const r=Math.asin(sr);arrowL(x,w/2,h/2,w/2+L*Math.sin(r),h/2-L*Math.cos(r),'#2563eb',3);arrowL(x,w/2,h/2,w/2+L*.5*Math.sin(rd(i)),h/2+L*.5*Math.cos(rd(i)),'rgba(220,38,38,.35)',2)}else arrowL(x,w/2,h/2,w/2+L*Math.sin(rd(i)),h/2+L*Math.cos(rd(i)),'#7c3aed',4);
+  $('#o5').innerHTML=`क्रांतिक कोन i<sub>c</sub> = sin⁻¹(1/${n}) = <b>${ic.toFixed(1)}°</b> · आपात कोन ${i}° → `+(tir?'<b style="color:#7c3aed">पूर्ण आंतरिक परावर्तन : सर्व प्रकाश परत येतो</b>':i==Math.round(ic)?'<b>r = 90°</b>':'आंशिक परावर्तन + अपवर्तन')})}});
+STEPS.push({t:'इंद्रधनुष्य कसे तयार होते?',s:'इंद्रधनुष्य हे अपवर्तन, अपस्करण आणि आंतरिक परावर्तन या तिन्ही घटनांचा एकत्रित परिणाम आहे. सूर्यप्रकाश पाण्याच्या थेंबात शिरताना अपवर्तन आणि अपस्करण होते, थेंबाच्या आत आंतरिक परावर्तन होते आणि बाहेर येताना पुन्हा अपवर्तन होते.',
+h:()=>`<canvas id="c7" class="lt" data-h="260"></canvas>${ctl('किरणाची उंची','b7',30,95,5,85,'%')}<div class="key" id="o7"></div>${chip('1. अपवर्तन (प्रवेश)','सूर्यकिरण थेंबात शिरताना वाकतो.')}${chip('2. अपस्करण','प्रत्येक रंगाचा अपवर्तनांक वेगळा, म्हणून रंग विभक्त होतात.')}${chip('3. आंतरिक परावर्तन','थेंबाच्या मागच्या पृष्ठभागावर किरण परावर्तित होतो.')}${chip('4. अपवर्तन (निर्गम)','थेंबाबाहेर येताना पुन्हा वाकतो आणि रंग आणखी विभक्त होतात.')}${mini('इंद्रधनुष्यात तीन घटना कोणत्या?',['अपवर्तन, अपस्करण, आंतरिक परावर्तन','विवर्तन, ध्रुवण, परावर्तन','प्रकीर्णन, विद्युत, उष्णता','फक्त परावर्तन'],0,'तिन्ही एकत्र.')}${mini('इंद्रधनुष्य कधी दिसते?',['पाऊस पडून गेल्यावर, सूर्य पाठीमागे असताना','मध्यरात्री','ढगाळ दिवशी','फक्त हिवाळ्यात'],0,'थेंब हवेत व सूर्यप्रकाश असावा लागतो.')}`,
+i:()=>{const {x,w,h}=mk('c7');const hit=(o,d,R)=>{const b=o[0]*d[0]+o[1]*d[1],c=o[0]*o[0]+o[1]*o[1]-R*R,D=b*b-c,t=-b+Math.sqrt(D);return[o[0]+t*d[0],o[1]+t*d[1]]};const refr=(d,nr,N)=>{const c=-(N[0]*d[0]+N[1]*d[1]);const k=1-nr*nr*(1-c*c);const m=nr*c-Math.sqrt(k);return[nr*d[0]+m*N[0],nr*d[1]+m*N[1]]};
+ const f=()=>{const b=+$('#b7').value/100,R=85,cx=w*.45,cy=h/2;x.clearRect(0,0,w,h);x.fillStyle='rgba(186,230,253,.55)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='#0284c7';x.lineWidth=2;x.stroke();
+  [['#ef4444',1.331],['#8b5cf6',1.344]].forEach(([c,n],kk)=>{const nn=n+(kk?.04:-.0);let o=[-R-120,-b*R],d=[1,0];x.strokeStyle='#f59e0b';if(kk==0){x.lineWidth=3;x.beginPath();x.moveTo(cx+o[0],cy+o[1]);}let p1=hit([o[0],o[1]],d,R);p1=[ -Math.sqrt(R*R-(b*R)**2),-b*R];if(kk==0){x.lineTo(cx+p1[0],cy+p1[1]);x.stroke()}
+   const N1=[p1[0]/R,p1[1]/R];const d2=refr(d,1/nn,N1);const p2=hit(p1,d2,R);const N2=[p2[0]/R,p2[1]/R];const dot=d2[0]*N2[0]+d2[1]*N2[1];const d3=[d2[0]-2*dot*N2[0],d2[1]-2*dot*N2[1]];const p3=hit(p2,d3,R);const N3=[-p3[0]/R,-p3[1]/R];const d4=refr(d3,nn,N3);
+   x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();x.moveTo(cx+p1[0],cy+p1[1]);x.lineTo(cx+p2[0],cy+p2[1]);x.lineTo(cx+p3[0],cy+p3[1]);x.lineTo(cx+p3[0]+d4[0]*170,cy+p3[1]+d4[1]*170);x.stroke()});
+  x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('सूर्यप्रकाश →',6,cy-b*R-10);x.fillText('पाण्याचा थेंब',cx-34,cy+R+18);$('#o7').innerHTML='लाल आणि जांभळा किरण थेंबातून वेगळ्या कोनांत बाहेर येतात. हजारो थेंब मिळून रंगांचा पट्टा दिसतो.'};bindCtl(['b7'],f)}});
+STEPS.push({t:'गणिते आणि विचार',s:'आता प्रकाशाच्या अपवर्तनाची गणिते आणि सिद्धता पाहू. काचेच्या चिपेतून आपाती कोन आणि निर्गत कोन समान असतात.',
+h:()=>`<div class="q"><b>1) माध्यमात प्रकाशाचा वेग 1.5×10⁸ m/s. निरपेक्ष अपवर्तनांक?</b><div style="margin-top:6px">${numq('p1',2,.02,'')}</div></div><div class="q"><b>2) काचेचा n = 3/2, पाण्याचा n = 4/3. काचेचा पाण्याच्या संदर्भात अपवर्तनांक?</b><div style="margin-top:6px">${numq('p2',1.125,.02,'')}</div></div><div class="q"><b>3) हिऱ्याचा क्रांतिक कोन किती? (n = 2.42)</b><div class="ex">मदत : sin i<sub>c</sub> = 1/2.42 = 0.413</div><div style="margin-top:6px">${numq('p3',24.4,.02,'°')}</div></div>${chip('सिद्धता : काचेच्या चिपेत i = e','किरण हवेतून काचेत : sin i = n sin r. काचेतून हवेत : n sin r′ = sin e. चिपेच्या दोन्ही बाजू समांतर असल्याने r′ = r. म्हणून sin e = sin i, म्हणजे i = e.')}${mini('काचेची लादी (slab) मधून गेल्यावर किरण —',['मूळ दिशेला समांतर पण थोडा सरकलेला','मूळ दिशेतच','परत येतो','दुप्पट वळतो'],0,'निर्गत किरण आपाती किरणाला समांतर.')}`});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['अपवर्तन','माध्यम बदलताना दिशा बदलणे'],['स्नेलचा नियम','sin i / sin r = n'],['अपवर्तनांक n','c / v'],['अपस्करण','पांढऱ्या प्रकाशाचे सात रंगांत विभाजन'],['क्रांतिक कोन','r = 90° होण्यासाठीचा आपात कोन'],['पूर्ण आंतरिक परावर्तन','सर्व प्रकाश परत माध्यमात'],['मृगजळ','उष्ण हवेतील अपवर्तन'],['इंद्रधनुष्य','अपवर्तन + अपस्करण + आंतरिक परावर्तन']]));
+STEPS.push(checkStep(['अपवर्तन आणि त्याचे नियम सांगता येतात','स्नेलचा नियम आणि अपवर्तनांक वापरता येतो','वातावरणीय अपवर्तनाचे परिणाम सांगता येतात','अपस्करण आणि लोलकाचे कार्य सांगता येते','क्रांतिक कोन आणि पूर्ण आंतरिक परावर्तन सांगता येते','इंद्रधनुष्य कसे तयार होते ते सांगता येते']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 6 : प्रकाशाचे अपवर्तन';
+const MR=[
+['प्रकाश एका पारदर्शक माध्यमातून दुसऱ्यात जाताना दिशा बदलते या घटनेला —','अपवर्तन','परावर्तन','अपस्करण','विवर्तन','दिशा बदलणे = अपवर्तन.'],
+['पाण्यात अर्धवट बुडवलेली पेन्सिल पृष्ठभागाजवळ तुटल्यासारखी दिसते याचे कारण —','अपवर्तन','परावर्तन','अपस्करण','अवशोषण','किरण पाण्यातून हवेत जाताना वाकतात.'],
+['प्रकाश विरल माध्यमातून घन माध्यमात जाताना —','स्तंभिकेकडे झुकतो','स्तंभिकेपासून दूर जातो','सरळ जातो','परत येतो','घन माध्यमात वेग कमी.'],
+['प्रकाश घन माध्यमातून विरल माध्यमात जाताना —','स्तंभिकेपासून दूर जातो','स्तंभिकेकडे झुकतो','सरळ जातो','थांबतो','वेग वाढतो.'],
+['लंबरूप आपात झाल्यास अपवर्तन कोन —','0°','45°','90°','30°','दिशा बदलत नाही.'],
+['स्नेलचा नियम —','sin i / sin r = स्थिरांक','i / r = स्थिरांक','sin i × sin r = 1','i + r = 90°','दिलेल्या माध्यम जोडीसाठी.'],
+['अपवर्तनांक n = ?','c / v','v / c','c × v','c − v','निर्वातातील वेग ÷ माध्यमातील वेग.'],
+['निर्वातात प्रकाशाचा वेग —','3 × 10⁸ m/s','3 × 10⁶ m/s','3 × 10⁵ m/s','3 × 10¹⁰ m/s','c.'],
+['कोणत्या माध्यमाचा अपवर्तनांक सर्वात जास्त?','हिरा','पाणी','काच','हवा','2.42.'],
+['पाण्याचा निरपेक्ष अपवर्तनांक सुमारे —','1.33','1.00','2.42','1.76','सारणीनुसार.'],
+['माध्यमात प्रकाशाचा वेग 1.5×10⁸ m/s असल्यास n —','2','1.5','0.5','3','3×10⁸ / 1.5×10⁸.'],
+['अपवर्तनांक जास्त म्हणजे प्रकाशाचा वेग —','कमी','जास्त','तोच','शून्य','n = c/v.'],
+['काचेचा हवेच्या संदर्भातील n = 3/2. हवेचा काचेच्या संदर्भातील n —','2/3','3/2','1','9/4','उलट गुणोत्तर.'],
+['काचेचा n = 3/2, पाण्याचा 4/3. काचेचा पाण्याच्या संदर्भात n —','9/8','8/9','1/2','2','(3/2) ÷ (4/3).'],
+['काचेच्या चिपेत आपाती कोन i आणि निर्गत कोन e यांचा संबंध —','i = e','i > e','i < e','i + e = 90°','समांतर बाजू.'],
+['मृगजळ कशामुळे दिसते?','वातावरणीय अपवर्तन','परावर्तन','अवशोषण','अपस्करण','हवेचा बदलता अपवर्तनांक.'],
+['ताऱ्यांचे लुकलुकणे कशामुळे?','वायुमंडळातील बदलता अपवर्तनांक','ताऱ्यांचे स्फोट','ताऱ्यांचा वेग','प्रकाश शोषला जाणे','आभासी स्थिती बदलते.'],
+['ग्रह लुकलुकत नाहीत कारण —','ते बिंदुस्रोतांचा समूह असतात','ते जड असतात','ते गरम असतात','वातावरण नसते','सरासरी प्रखरता स्थिर.'],
+['सूर्य क्षितिजाखाली असतानाही दिसतो कारण —','अपवर्तन','परावर्तन','अपस्करण','अवशोषण','वाकलेले किरण.'],
+['पांढऱ्या प्रकाशाचे सात रंगांत विभाजन —','अपस्करण','अपवर्तन','परावर्तन','विवर्तन','dispersion.'],
+['अपस्करण दाखवण्यासाठी कोणाचा उपयोग करतात?','काचेचा लोलक','आरसा','बहिर्गोल भिंग','काचेची लादी','त्रिकोणी प्रिझम.'],
+['प्रकाशाचे अपस्करण प्रथम कोणी केले?','न्यूटन','गॅलिलिओ','आईन्स्टाईन','रामन','न्यूटनने लोलकाचा उपयोग केला.'],
+['लोलकातून सर्वात कमी वळणारा रंग —','लाल','जांभळा','निळा','हिरवा','सर्वात लहान n.'],
+['सर्वाधिक तरंगलांबी असलेला दृश्य रंग —','लाल','जांभळा','निळा','हिरवा','≈ 700 nm.'],
+['दृश्य प्रकाशाची तरंगलांबी —','400 nm ते 700 nm','100 nm ते 200 nm','1 mm ते 1 cm','10 m','नॅनोमीटरमध्ये.'],
+['1 nm = ?','10⁻⁹ m','10⁻³ m','10⁻⁶ m','10⁻¹² m','nano.'],
+['जांभळ्या रंगाची तरंगलांबी लाल रंगापेक्षा —','कमी','जास्त','सारखी','शून्य','400 nm.'],
+['पूर्ण आंतरिक परावर्तन कधी होते?','घन → विरल, आपात कोन > क्रांतिक कोन','विरल → घन','i = 0','r = 0','दोन अटी.'],
+['क्रांतिक कोनाला अपवर्तन कोन —','90°','0°','45°','180°','व्याख्या.'],
+['क्रांतिक कोनाचे सूत्र —','sin i_c = 1 / n','sin i_c = n','tan i_c = n','cos i_c = 1/n','r = 90°.'],
+['हिऱ्याचा क्रांतिक कोन जवळपास —','24°','42°','90°','60°','sin⁻¹(1/2.42).'],
+['हिरा चमकतो कारण —','पूर्ण आंतरिक परावर्तन','अपस्करण फक्त','अवशोषण','विवर्तन','क्रांतिक कोन कमी.'],
+['ऑप्टिकल फायबरचे तत्त्व —','पूर्ण आंतरिक परावर्तन','परावर्तन','अपस्करण','विद्युत','प्रकाश तंतूत बंदिस्त.'],
+['इंद्रधनुष्य कोणत्या घटनांचा परिणाम?','अपवर्तन, अपस्करण, आंतरिक परावर्तन','विवर्तन, ध्रुवण','परावर्तन फक्त','अवशोषण','पाण्याचे थेंब लोलकासारखे.'],
+['इंद्रधनुष्यात पाण्याचा थेंब कशासारखे कार्य करतो?','लहान लोलक','आरसा','भिंग','पडदा','अपस्करण करतो.'],
+['इंद्रधनुष्य पाहताना सूर्य कुठे असतो?','पाठीमागे','समोर','डोक्यावर','क्षितिजाखाली नेहमी','निरीक्षकाच्या पाठीमागे.'],
+['काचेच्या लादीतून गेलेला किरण —','आपाती किरणाशी समांतर','लंब','परत येतो','वाकत नाही','निर्गत ∥ आपाती.'],
+['LED बल्बचा प्रकाश लोलकातून गेल्यास —','टंगस्टनसारख्या सर्व रंगांचा पट्टा दिसत नाही सामान्यतः मर्यादित','नेहमी सर्व रंग','काहीही नाही','परावर्तन','LED मध्ये फक्त ठराविक तरंगलांबी असू शकतात.']
+];
+const S1=[['अ','प्रकाशाच्या पुढे जाण्याच्या ............ वर अपवर्तनांक अवलंबून असतो.',['वेगावर','रंगावर नाही','दिशेवर','जाडीवर'],0,'n = c / v.'],['आ','प्रकाश एका पारदर्शक माध्यमातून दुसऱ्या पारदर्शक माध्यमात जाताना ............ बदलण्याच्या घटनेस अपवर्तन म्हणतात.',['दिशा','वेग फक्त','रंग','तापमान'],0,'दिशा बदलते (वेगही बदलतो).']];
+const S3=[['अ','ताऱ्यांच्या लुकलुकण्याचे कारण काय?',['वायुमंडळातील वायूचा बदलता अपवर्तनांक','ताऱ्यांमध्ये होणारे विस्फोट','ताऱ्यांच्या प्रकाशाचे अवशोषण','ताऱ्यांची गती'],0,'आभासी स्थिती व प्रखरता सतत बदलते.'],['आ','सूर्य क्षितिजाच्या थोड्या खाली असतानाही दिसतो याचे कारण —',['प्रकाशाचे अपवर्तन','परावर्तन','अपस्करण','अवशोषण'],0,'वातावरणातील अपवर्तन.'],['इ','काचेचा हवेच्या संदर्भातील अपवर्तनांक 3/2 असेल तर हवेचा काचेच्या संदर्भातील अपवर्तनांक —',['2/3','3/2','1','1/3'],0,'उलट गुणोत्तर 2/3.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(6)+`
+<div class="card"><h2>प्र. 1) रिक्त जागा भरा</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 2) सिद्धता लिहा</h2>${rv('<span class="qn">अ)</span> काचेच्या चिपेवर पडणाऱ्या किरणाचा आपाती कोन i आणि निर्गत कोन e असल्यास i = e.','हवा → काच : sin i = n sin r. चिपेच्या दुसऱ्या बाजूला काच → हवा : n sin r′ = sin e. बाजू समांतर असल्याने r′ = r (एकांतर कोन). म्हणून sin e = n sin r = sin i, ∴ <b>i = e</b>. निर्गत किरण आपाती किरणाला समांतर असतो.','x2a')}${rv('<span class="qn">आ)</span> इंद्रधनुष्य हे अपस्करण, अपवर्तन आणि आंतरिक परावर्तन यांचे एकत्रीकरण आहे.','सूर्यकिरण पाण्याच्या थेंबात शिरताना अपवर्तन होते. अपवर्तनांक रंगानुसार वेगळा असल्याने अपस्करण होऊन रंग वेगळे होतात. थेंबाच्या मागच्या पृष्ठभागावर आंतरिक परावर्तन होते आणि बाहेर येताना पुन्हा अपवर्तन होते. हजारो थेंबांतून हे रंग मिळून सप्तरंगी इंद्रधनुष्य दिसते.','x2b')}</div>
+<div class="card"><h2>प्र. 3) बरोबर उत्तर निवडा</h2>${mc(S3)}</div>
+<div class="card"><h2>प्र. 4) उदाहरणे सोडवा</h2><div class="q"><b>अ)</b> माध्यमात प्रकाशाचा वेग 1.5 × 10⁸ m/s. निरपेक्ष अपवर्तनांक?<div style="margin-top:6px">${numq('n4a',2,.02,'')}</div></div><div class="q"><b>आ)</b> काचेचा निरपेक्ष n = 3/2, पाण्याचा 4/3. काचेचा पाण्याच्या संदर्भात n?<div style="margin-top:6px">${numq('n4b',1.125,.02,'')}</div></div><div class="key">उत्तरे : अ) n = 3×10⁸ / 1.5×10⁸ = 2 · आ) (3/2)/(4/3) = 9/8</div></div>
+<div class="card"><h2>उपक्रम</h2><p>शिक्षकांच्या मार्गदर्शनाखाली लेझर उपकरण आणि साबणाच्या पाण्याचा वापर करून प्रकाशाचे अपवर्तन अभ्यासा.</p></div>`}
+function SWPDF(){return mkPdf(['1) अ) अपवर्तनांक प्रकाशाच्या ...... वर अवलंबून असतो. आ) माध्यम बदलताना प्रकाशाची ...... बदलते यास अपवर्तन म्हणतात.','2) सिद्ध करा : अ) काचेच्या चिपेत i = e आ) इंद्रधनुष्य हे अपस्करण, अपवर्तन व आंतरिक परावर्तनाचे एकत्रीकरण आहे.','3) अ) ताऱ्यांचे लुकलुकणे का? आ) सूर्य क्षितिजाखाली दिसतो का? इ) काचेचा n = 3/2, तर हवेचा काचेच्या संदर्भात n किती?','4) अ) वेग 1.5×10⁸ m/s, n किती? आ) काच 3/2, पाणी 4/3, काचेचा पाण्याच्या संदर्भात n?'],['<b>1)</b> वेगावर; दिशा','<b>3)</b> अ-बदलता अपवर्तनांक; आ-अपवर्तन; इ-2/3','<b>4)</b> अ-2; आ-9/8'])}
+const HO=[
+['पाणी भरल्यावर तलावाची खोली कमी का वाटते?','तळाकडून येणारे किरण पाण्यातून हवेत जाताना स्तंभिकेपासून दूर वळतात. आपल्याला किरण सरळ आले असे वाटून वस्तू वर आल्यासारखी दिसते.'],
+['वाळवंटात मृगजळ आपण जवळ गेल्यावर का नाहीसे होते?','ते खरे पाणी नाही. जवळ गेल्यावर किरणांचा मार्ग बदलतो आणि उष्ण हवेचे वक्र किरण वेगळ्या कोनात दिसतात.'],
+['अपवर्तनांक 1.5 च्या काचेचा क्रांतिक कोन किती?','sin i_c = 1/1.5 = 0.667 → i_c ≈ 41.8°.'],
+['हिऱ्याला लहान क्रांतिक कोन असण्याचा फायदा काय?','जास्त किरण अनेकदा पूर्ण आंतरिक परावर्तन पावतात, म्हणून तो अधिक चमकतो.'],
+['पांढऱ्या प्रकाशाचा लोलकातून जांभळा रंग जास्त वळतो. त्याची तरंगलांबी लाल रंगापेक्षा जास्त की कमी?','कमी (≈ 400 nm). कमी तरंगलांबीसाठी अपवर्तनांक जास्त असतो.'],
+['एका ग्लासात तेल आणि पाणी भरून काच कोणत्या माध्यमात अदृश्य दिसते? का?','काचेचा n जवळपास तेलाच्या n इतका असेल तर सीमेवर किरण वाकत नाहीत आणि काच अदृश्य दिसते.'],
+['सूर्यास्ताला आकाश लाल का दिसते यापेक्षा सूर्याचा आकार दोन्ही बाजूंनी चपटा का दिसतो?','वातावरणाच्या खालच्या थरांत अपवर्तन जास्त असल्याने खालचा भाग जास्त वर उचलला जातो आणि सूर्य चपटा दिसतो.'],
+['प्रकाशाचा वेग निर्वातात सर्वाधिक का मानला जातो?','निर्वातात माध्यमाचा अडथळा नसतो, n = 1. कोणत्याही माध्यमात n > 1 असल्याने वेग c/n कमी असतो.'],
+['ऑप्टिकल फायबरमध्ये आवरण (cladding) कमी अपवर्तनांकाचे का ठेवतात?','गाभ्यातून आवरणाकडे (घन → विरल) जाणारा किरण क्रांतिक कोनापेक्षा जास्त कोनात आपात झाल्यास पूर्ण आंतरिक परावर्तन होते.'],
+['दोन लोलक जोडून पांढरा प्रकाश परत का मिळतो?','दुसरा उलटा लोलक पहिल्याने विभक्त केलेले रंग त्याच प्रमाणात उलट दिशेने वळवून एकत्र आणतो.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

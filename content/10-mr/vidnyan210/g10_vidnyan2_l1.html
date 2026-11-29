@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-2 · पाठ 1 · आनुवंशिकता व उत्क्रांती</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-2</div><h1>पाठ 1 · आनुवंशिकता व उत्क्रांती</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">DNA ते प्रथिन, उत्क्रांतीचे पुरावे आणि नैसर्गिक निवड यांचे आकर्षक प्रयोग</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">43 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const CODON={AUG:'मेट',UUU:'फेनिल',UUC:'फेनिल',GAA:'ग्लूटामिक',GAG:'ग्लूटामिक',GUG:'व्हॅलिन',GUA:'व्हॅलिन',CAU:'हिस्टिडीन',CUG:'ल्युसिन',CUU:'ल्युसिन',CCU:'प्रोलिन',ACU:'थ्रिओनिन',GGC:'ग्लायसिन',AAA:'लायसिन',UGG:'ट्रिप',GCU:'अलॅनिन',UAC:'टायरो',UAA:'थांबा',UAG:'थांबा',UGA:'थांबा',AGC:'सेरीन',GAU:'ॲस्पार्टिक',UAU:'टायरो',AUU:'आयसोल्यु'};
+const COMP={A:'U',T:'A',G:'C',C:'G'},TRN={A:'T',T:'A',G:'C',C:'G'};
+STEPS.push({t:'जनुक ते प्रथिन : प्रतिलेखन, भाषांतरण आणि उत्परिवर्तन',s:'DNA वरील जनुकातून RNA तयार होण्याला प्रतिलेखन म्हणतात. त्यात DNA चा थायमिन RNA मध्ये युरॅसिल बनतो. m-RNA वरील तीन न्युक्लिओटाइडच्या संचाला कोडॉन म्हणतात आणि प्रत्येक कोडॉन एका अमिनो आम्लाचा संकेत असतो. t-RNA अँटीकोडॉन वापरून अमिनो आम्ल आणतो, याला भाषांतरण म्हणतात. रायबोझोमचे सरकणे म्हणजे स्थानांतरण. जनुकातील अचानक बदल म्हणजे उत्परिवर्तन.',
+h:()=>`<p>DNA चा संदेश वाचून प्रथिन तयार होताना पाहा. एका अक्षरावर टॅप करून उत्परिवर्तन घडवा.</p><div id="d1" style="overflow-x:auto"></div><div class="key" id="o1"></div><div class="row"><button class="btn sm gr" id="b1">नवीन DNA</button><button class="btn sm or" id="r1">बदल पूर्ववत</button></div>${chip('सेंट्रल डोग्मा','DNA → (प्रतिलेखन) → m-RNA → (भाषांतरण) → प्रथिन.')}${chip('डॉ. हरगोविंद खुराना','20 अमिनो आम्लांचे कोडॉन शोधण्यात महत्त्वाची भूमिका; 1968 मध्ये नोबेल.')}${chip('सिकल सेल ॲनिमिया','एका न्युक्लिओटाइडच्या बदलाने (GAG → GUG) ग्लूटामिक ऐवजी व्हॅलिन आम्ल येते आणि रक्तपेशी विकृत होतात.')}${mini('DNA मधील थायमिनऐवजी m-RNA मध्ये असतो —',['युरॅसिल','ग्वानिन','सायटोसिन','ॲडेनिन'],0,'RNA मध्ये T ऐवजी U.')}${mini('कोडॉन म्हणजे —',['m-RNA वरील तीन न्युक्लिओटाइडचा संच','t-RNA चा एक भाग','एक अमिनो आम्ल','DNA चा धागा'],0,'ट्रिप्लेट कोडॉन.')}${mini('अमिनो आम्ले आणणारा RNA —',['t-RNA','m-RNA','r-RNA','DNA'],0,'transfer RNA.')}${mini('रायबोझोमचे m-RNA वर सरकणे —',['स्थानांतरण','प्रतिलेखन','भाषांतरण','उत्परिवर्तन'],0,'Translocation.')}`,
+i:()=>{const P=['TACCACGTAAAAATC','TACGGCCTTAAAATT','TACCACGAATTTATC'];let k=0,seq=P[0].split(''),orig=P[0];const rn=()=>{const t=seq.join(''),m=t.split('').map(c=>COMP[c]).join(''),cod=m.match(/.{3}/g);const aa=cod.map(c=>CODON[c]||'?');const o=orig.split('').map(c=>COMP[c]).join('').match(/.{3}/g).map(c=>CODON[c]||'?');
+ $('#d1').innerHTML=`<div style="min-width:0"><div class="ex">DNA (साचा धागा)</div><div style="display:flex;gap:2px;flex-wrap:wrap">${seq.map((c,i)=>`<span data-i="${i}" style="width:20px;text-align:center;padding:5px 0;font-size:13px;border-radius:6px;cursor:pointer;font-weight:800;color:#fff;background:${c!=orig[i]?'#dc2626':'#2563eb'};${i%3==2?'margin-right:8px':''}">${c}</span>`).join('')}</div><div class="ex">m-RNA (प्रतिलेखन)</div><div style="display:flex;gap:2px;flex-wrap:wrap">${m.split('').map((c,i)=>`<span style="width:20px;text-align:center;padding:5px 0;font-size:13px;border-radius:6px;font-weight:800;color:#fff;background:${c!=COMP[orig[i]]?'#dc2626':'#f59e0b'};${i%3==2?'margin-right:8px':''}">${c}</span>`).join('')}</div><div class="ex">कोडॉन → अमिनो आम्ल (भाषांतरण)</div><div style="display:flex;gap:10px;flex-wrap:wrap">${cod.map((c,i)=>`<span style="padding:6px 8px;border-radius:8px;font-weight:700;background:${aa[i]!=o[i]?'#fecaca':'#dcfce7'}">${c}<br><small>${aa[i]}</small></span>`).join('')}</div></div>`;
+ $$('#d1 [data-i]').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;const L=['A','T','G','C'];seq[i]=L[(L.indexOf(seq[i])+1)%4];rn();addStar(1)});const ch=aa.filter((a,i)=>a!=o[i]).length;$('#o1').innerHTML=ch?`⚠ उत्परिवर्तन : ${ch} अमिनो आम्ल बदलले. प्रथिन बदलू शकते!`:'मूळ क्रम : प्रथिन सामान्य.'};$('#b1').onclick=()=>{k=(k+1)%3;orig=P[k];seq=orig.split('');rn()};$('#r1').onclick=()=>{seq=orig.split('');rn()};rn()}});
+STEPS.push({t:'उत्क्रांती : पृथ्वीवरील जीवनाचा प्रवास',s:'उत्क्रांती म्हणजे सजीवांमध्ये अतिशय सावकाश होणारा क्रमिक बदल, ज्यामुळे नवीन जाती निर्माण होतात. सुमारे साडेतीन अब्ज वर्षांपूर्वी पृथ्वीवर जीवन नव्हते. साध्या संयुगांपासून प्राचीन पेशी तयार झाल्या आणि हळूहळू गुंतागुंतीचे सजीव विकसित झाले.',
+h:()=>`<p>स्लायडर हलवून काळात मागे-पुढे जा.</p>${ctl('किती वर्षांपूर्वी (अब्ज)','y2',0,4,.1,3.5,'')}<div class="key" id="o2"></div><canvas id="c2" class="lt" data-h="130"></canvas>${mini('जीवाश्म आणि इतर पुरावे यांवरून सिद्ध होणारी कल्पना —',['उत्क्रांती','विघटन','स्थलांतर','प्रकाशसंश्लेषण'],0,'क्रमविकास.')}${mini('प्राचीन पृथ्वीवर सेंद्रिय संयुगे तयार झाली कशापासून?',['साध्या मूलद्रव्ये व संयुगांपासून','सजीवांपासून','चंद्रापासून','ज्वलनातून'],0,'रासायनिक उत्क्रांती.')}`,
+i:()=>{const E=[[3.8,'पृथ्वीवर जीवन नाही; साधी संयुगे तयार होतात.'],[3.5,'प्राचीन एकपेशीय पेशी.'],[2.5,'प्रकाशसंश्लेषी जीव; ऑक्सिजन वाढतो.'],[1.0,'बहुपेशीय सजीव.'],[.54,'जलचर प्राण्यांचा स्फोट; मासे.'],[.4,'उभयचर, भूमीवरील वनस्पती.'],[.25,'सरीसृप, डायनासोर.'],[.065,'डायनासोर नामशेष; सस्तन प्राण्यांचा विकास.'],[.007,'मानव पूर्वज (अंदाजे).'],[0,'आजचे सजीव आणि मानव (Homo sapiens).']];const {x,w,h}=mk('c2');bindCtl(['y2'],()=>{const v=+$('#y2').value;let e=E[E.length-1];for(const z of E)if(v>=z[0]-1e-9){e=z;break}$('#o2').innerHTML=`${v.toFixed(1)} अब्ज वर्षांपूर्वी : ${e[1]}`;x.clearRect(0,0,w,h);const icons=['🌋','🦠','🌿','🪸','🐟','🐸','🦖','🐘','🐒','🧑'];const idx=E.indexOf(e);x.font='34px sans-serif';x.textAlign='center';x.fillStyle='#e2e8f0';x.fillRect(10,h-26,w-20,10);x.fillStyle='#16a34a';x.fillRect(10,h-26,(w-20)*(1-v/4),10);x.fillText(icons[idx],w/2,70);x.font='13px sans-serif';x.fillStyle='#1e293b';x.fillText('काळरेषा : 4 अब्ज → आज',w/2,h-4)})}});
+STEPS.push({t:'उत्क्रांतीचे पुरावे : कोणता प्रकार?',s:'उत्क्रांतीचे सहा पुरावे आहेत : बाह्यरूपीय, शरीरशास्त्रीय, अवशेषांगे, जीवाश्म, जोडणारे दुवे आणि भ्रूणविज्ञानविषयक. मानवी हात, वटवाघळाचा पंख, बैलाचा पाय आणि देवमाशाचा पर यांची हाडांची रचना सारखी असते, यावरून त्यांचे पूर्वज समान असावेत असे दिसते.',
+h:()=>`<h3>🎮 कोणता पुरावा?</h3>${cg([['मानवाचा हात, वटवाघळाचा पंख यांत हाडांची रचना सारखी',1],['माकडहाड आणि अक्कलदाढा',2],['गाळाच्या खडकातील डायनासोरचे ठसे',3],['डकबिल प्लॅटिपस : सरीसृपासारखी अंडी, सस्तनासारखे दूध',4],['सर्व पृष्ठवंशीय गर्भांची सुरुवातीची अवस्था सारखी',5],['प्राण्यांच्या डोळे, नाकपुड्या, कान यांचे साम्य',0],['पानाचा आकार आणि शिराविन्यास वनस्पतींत साम्य',0],['लंगफीश : मत्स्य असून फुफ्फुसेही',4]],['बाह्यरूपीय','शरीरशास्त्रीय','अवशेषांग','जीवाश्म','जोडणारे दुवे','भ्रूणविज्ञान'])}${chip('अवशेषांगे','पूर्वजांमध्ये उपयुक्त पण आता निरुपयोगी अवयव : आंत्रपुच्छ, अक्कलदाढा, माकडहाड, कानाचे स्नायू.')}${chip('जोडणारे दुवे','दोन गटांची लक्षणे असलेले प्राणी : पेरीपॅटस (ॲनेलिड आणि संधिपाद), डकबिल प्लॅटिपस (सरीसृप आणि सस्तन), लंगफीश (मत्स्य आणि उभयचर).')}${mini('आंत्रपुच्छ हे उदाहरण आहे —',['अवशेषांगाचे','जीवाश्माचे','जोडणाऱ्या दुव्याचे','अलगीकरणाचे'],0,'मानवात निरुपयोगी, तृणभक्षकांत उपयुक्त.')}${mini('जीवाश्म म्हणजे —',['खडकांत जतन झालेले प्राचीन सजीवांचे अवशेष/ठसे','जिवंत प्राणी','वनस्पतींची मुळे','पाण्याचे थर'],0,'पुराजीव पुरावा.')}`});
+STEPS.push({t:'कार्बन वयमापन : जीवाश्माचे वय',s:'सजीव मृत झाल्यावर C-14 चा किरणोत्सर्गी क्षय होत राहतो, तर C-12 स्थिर राहतो. C-14 आणि C-12 चे गुणोत्तर पाहून वय ठरवतात, याला कार्बन वयमापन म्हणतात. विलार्ड लिबी यांनी ही पद्धत 1954 मध्ये विकसित केली आणि त्यासाठी 1960 मध्ये त्यांना नोबेल मिळाले. C-14 चे अर्धायुष्य सुमारे 5730 वर्षे आहे.',
+h:()=>`${ctl('जीवाश्माचे वय','a4',0,30000,100,5730,'वर्षे')}<canvas id="c4" class="lt" data-h="150"></canvas><div class="key" id="o4"></div><div class="q"><b>जीवाश्मात C-14 मूळ प्रमाणाच्या 25% उरले आहे. वय किती अर्धायुष्ये?</b><div style="margin-top:6px">${numq('n4a',2,.01,'अर्धायुष्ये')}</div></div>${mini('कार्बन वयमापनाचा उपयोग —',['प्राचीन अवशेषांचा काळ ठरवण्यासाठी','तापमान मोजण्यासाठी','पाणी शुद्धीसाठी','रक्तगटासाठी'],0,'पुरातत्त्वीय वय.')}`,
+i:()=>{const {x,w,h}=mk('c4');bindCtl(['a4'],()=>{const a=+$('#a4').value,f=Math.pow(.5,a/5730);$('#o4').innerHTML=`उरलेले C-14 : ${(f*100).toFixed(1)} % (${(a/5730).toFixed(2)} अर्धायुष्ये)`;x.clearRect(0,0,w,h);for(let i=0;i<40;i++){const on=i<Math.round(40*f);x.fillStyle=on?'#ef4444':'#e2e8f0';x.beginPath();x.arc(30+(i%20)*((w-60)/19),50+Math.floor(i/20)*40,8,0,7);x.fill()}x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText('लाल = उरलेले C-14 अणू',w/2,h-8)})}});
+STEPS.push({t:'डार्विनची नैसर्गिक निवड : प्रयोग करा',s:'डार्विनच्या मते सजीवांमध्ये फरक असतात आणि जे बदल उपयुक्त असतात ते टिकतात. परिस्थितीशी जुळवून घेणारे जगतात आणि पुनरुत्पादन करतात, म्हणून पुढच्या पिढीत त्यांचे प्रमाण वाढते. निसर्ग निवड करतो, म्हणून नैसर्गिक निवड.',
+h:()=>`<p>भुंगे पानांवर आहेत. पक्ष्यासारखे ते खा : जे सहज दिसतात त्यांवर टॅप करा. नंतर पुढची पिढी पाहा.</p><div class="row"><button class="btn sm" data-bg="#4d7c0f">हिरवे पान</button><button class="btn sm or" data-bg="#92400e">तपकिरी माती</button><button class="btn sm gr" id="n5">पुढची पिढी</button></div><canvas id="c5" class="lt" data-h="200"></canvas><div class="key" id="o5"></div>${mini('नैसर्गिक निवड म्हणजे —',['परिस्थितीशी जुळणारे जगतात व वाढतात','सर्व सजीव मरतात','सर्व सारखे राहतात','मानव निवड करतो'],0,'Survival of the fittest.')}${mini('नैसर्गिक निवडीसाठी आवश्यक —',['सजीवांतील फरक आणि स्पर्धा','फक्त अन्न','फक्त वारसा','हवामान स्थिर'],0,'फरक असेल तरच निवड शक्य.')}${mini('एकदम होणाऱ्या अचानक बदलांना —',['उत्परिवर्तन','नैसर्गिक निवड','भाषांतरण','क्रमविकास'],0,'ह्युगो द व्हीस.')}`,
+i:()=>{const {x,w,h}=mk('c5');let bg='#4d7c0f',pop=[],gen=1;const init=()=>{pop=Array.from({length:30},(_,i)=>({g:i<15?0:1,x:20+Math.random()*(w-40),y:20+Math.random()*(h-40)}))};const sc=()=>{const g=pop.filter(p=>p.g==0).length;$('#o5').innerHTML=`पिढी ${gen} · हिरवे ${g} · तपकिरी ${pop.length-g}`};init();$$('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;init();gen=1;sc()});
+ const col=g=>g?'#92400e':'#65a30d';
+ const draw=()=>{x.fillStyle=bg;x.fillRect(0,0,w,h);pop.forEach(p=>{x.fillStyle=col(p.g);x.beginPath();x.ellipse(p.x,p.y,10,6,0.5,0,7);x.fill()});};
+ loop(()=>{draw()});const cv=$('#c5');cv.onclick=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,py=(e.clientY-r.top)*h/r.height;let bi=-1,bd=18;pop.forEach((p,i)=>{const d=Math.hypot(p.x-px,p.y-py);if(d<bd){bd=d;bi=i}});if(bi>=0){pop.splice(bi,1);sc();addStar(1)}};
+ $('#n5').onclick=()=>{if(pop.length<2)return;const n=[];while(n.length<30){const par=pop[Math.floor(Math.random()*pop.length)];let g=par.g;if(Math.random()<.03)g=1-g;n.push({g,x:20+Math.random()*(w-40),y:20+Math.random()*(h-40)})}pop=n;gen++;sc()};sc()}});
+STEPS.push({t:'लॅमार्कवाद आणि डार्विनवाद : तुलना',s:'लॅमार्कच्या मते अवयवांचा वापर किंवा अवापर आणि मिळवलेली लक्षणे पुढच्या पिढीत संक्रमित होतात, उदा. जिराफाची मान ताणल्याने लांब झाली. डार्विनच्या मते नैसर्गिक निवडीमुळे उपयुक्त बदल असलेले टिकतात, म्हणून लांब मानेचे जिराफ टिकले.',
+h:()=>`<h3>🎮 कोणाचा विचार?</h3>${cg([['जिराफाने उंच पाने खाण्यासाठी मान ताणली, तीच लांब मान मुलांना मिळाली',0],['लांब मानेचे जिराफ जास्त अन्न खाऊन जगले आणि पुनरुत्पादन करू शकले',1],['वापरले जाणारे अवयव मोठे होतात, न वापरलेले लहान होतात',0],['निसर्ग योग्य बदल असलेल्यांची निवड करतो',1],['मिळवलेली लक्षणे आनुवंशिक असतात',0],['सजीवांमध्ये नैसर्गिकपणे फरक असतात आणि स्पर्धा चालते',1]],['लॅमार्कवाद','डार्विनवाद'])}${chip('लॅमार्कवाद टीका','मिळवलेले गुणधर्म जनुकांत बदल घडवत नाहीत, म्हणून ते पुढच्या पिढीत जात नाहीत.')}${mini('जीन बॅप्टिस्ट लॅमार्क यांच्या सिद्धांताचे नाव —',['अवयवांचा वापर-अवापर आणि मिळवलेली लक्षणे','नैसर्गिक निवड','उत्परिवर्तन','जातिउद्भव'],0,'लॅमार्कवाद.')}`});
+STEPS.push({t:'जातिउद्भव : नवी जात कशी बनते?',s:'भौगोलिक अलगीकरण आणि पुनरुत्पादनीय अलगीकरण झाल्यास कालांतराने नवीन जाती निर्माण होतात, याला जातिउद्भव म्हणतात. दोन गटांत वेगवेगळे बदल जमा होत गेले तर ते एकमेकांशी प्रजनन करू शकत नाहीत.',
+h:()=>`<p>नदीने प्रदेश दुभंगला आहे. पिढ्या पुढे सरकवा.</p>${ctl('पिढ्या (हजार)','g7',0,100,1,0,'')}<canvas id="c7" class="lt" data-h="150"></canvas><div class="key" id="o7"></div>${mini('भौगोलिक अलगीकरण म्हणजे —',['एका गटाचे दुसऱ्यापासून भौगोलिक अडथळ्याने वेगळे होणे','सर्वांचे एकत्र राहणे','मृत्यू','स्थलांतर थांबणे'],0,'नदी, पर्वत इत्यादी.')}${mini('जातिउद्भवाने काय तयार होते?',['नवीन जाती','नवे ग्रह','नवीन खडक','नवा वायू'],0,'Speciation.')}`,
+i:()=>{const {x,w,h}=mk('c7');bindCtl(['g7'],()=>{const g=+$('#g7').value,d=g/100;x.clearRect(0,0,w,h);x.fillStyle='#bae6fd';x.fillRect(w/2-14,0,28,h);const mix=(a,b,t)=>Math.round(a+(b-a)*t);const c1=`rgb(${mix(37,220,d)},${mix(99,38,d)},${mix(235,38,d)})`,c2=`rgb(${mix(37,16,d)},${mix(99,185,d)},${mix(235,129,d)})`;for(let i=0;i<8;i++){x.fillStyle=c1;x.beginPath();x.arc(30+(i%4)*((w/2-60)/3),40+Math.floor(i/4)*60,12,0,7);x.fill();x.fillStyle=c2;x.beginPath();x.arc(w/2+30+(i%4)*((w/2-60)/3),40+Math.floor(i/4)*60,12,0,7);x.fill()}$('#o7').innerHTML=g<40?'दोन गट अजूनही एकमेकांशी प्रजनन करू शकतात (एकच जात).':g<75?'फरक वाढत आहे; प्रजनन कठीण होत आहे.':'दोन गट आता प्रजनन करू शकत नाहीत : दोन नवीन जाती!'})}});
+STEPS.push({t:'मानवी उत्क्रांती : मेंदूचा विकास',s:'मानव वंशाचा प्रवास सुमारे 7 कोटी वर्षांपूर्वी सुरू झाला, असे पाठ्यपुस्तक मानते. ऑस्ट्रॅलोपिथेकसपासून होमो हॅबिलिस, होमो इरेक्टस, निॲन्डरथॉल आणि होमो सेपियन्स असे टप्पे येतात. यादरम्यान मेंदूचा आकार वाढत गेला.',
+h:()=>`<canvas id="c8" class="lt" data-h="230"></canvas><div class="key" id="o8">एका स्तंभावर टॅप करा.</div>${mini('आधुनिक मानवाचे शास्त्रीय नाव —',['होमो सेपियन्स','होमो इरेक्टस','निॲन्डरथॉल','ऑस्ट्रॅलोपिथेकस'],0,'Homo sapiens.')}${mini('मानवी उत्क्रांतीत कोणते बदल झाले?',['मेंदू मोठा, ताठ चाल, हात मोकळे','शेपूट वाढली','पंख आले','केस वाढले'],0,'द्विपाद चालणे आणि बुद्धिमत्ता.')}`,
+i:()=>{const {x,w,h}=mk('c8');const D=[['ऑस्ट्रॅलोपि.',450,'ताठ चालणारे; लहान मेंदू.'],['हो. हॅबिलिस',650,'साधी हत्यारे वापरणारे.'],['हो. इरेक्टस',950,'आग वापरली, ताठ उभे.'],['निॲन्डरथॉल',1450,'मोठा मेंदू; हिमयुगातील मानव.'],['हो. सेपियन्स',1350,'आधुनिक मानव; भाषा, कला.']];const bw=(w-40)/5;const dr=s=>{x.clearRect(0,0,w,h);D.forEach((d,i)=>{const bh=d[1]/1500*150;x.fillStyle=i==s?'#f59e0b':'#6366f1';x.fillRect(20+i*bw+6,190-bh,bw-12,bh);x.fillStyle='#1e293b';x.font='11px sans-serif';x.textAlign='center';x.fillText(d[1],20+i*bw+bw/2,184-bh);x.fillText(d[0],20+i*bw+bw/2,208)});x.fillText('मेंदूचे आकारमान (cc)',w/2,16)};dr(-1);const cv=$('#c8');cv.onclick=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,i=Math.floor((px-20)/bw);if(i>=0&&i<5){dr(i);$('#o8').innerHTML=`<b>${D[i][0]}</b> · मेंदू ≈ ${D[i][1]} cc<br>${D[i][2]}`;addStar(1)}}}});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['प्रतिलेखन','DNA → m-RNA'],['भाषांतरण','m-RNA → प्रथिन'],['उत्परिवर्तन','जनुकातील अचानक बदल'],['आंत्रपुच्छ','अवशेषांग'],['डकबिल प्लॅटिपस','जोडणारा दुवा'],['कार्बन वयमापन','C-14 चा क्षय'],['लॅमार्कवाद','वापर-अवापर आणि मिळवलेली लक्षणे'],['जातिउद्भव','अलगीकरणाने नवीन जाती']]));
+STEPS.push(checkStep(['प्रतिलेखन, भाषांतरण, स्थानांतरण समजावता येते','उत्परिवर्तन म्हणजे काय सांगता येते','उत्क्रांतीचे सहा पुरावे सांगता येतात','कार्बन वयमापन सांगता येते','डार्विन आणि लॅमार्क यांतील फरक सांगता येतो','जातिउद्भव समजावता येतो','मानवी उत्क्रांतीचे टप्पे सांगता येतात']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-2 · पाठ 1 : आनुवंशिकता व उत्क्रांती';
+const MR=[
+['आधुनिक आनुवंशिकीचा प्रारंभ करणारे —','ग्रेगर मेंडेल','चार्ल्स डार्विन','लॅमार्क','वॉटसन','मेंडेल.'],
+['अचानक होणाऱ्या बदलांमागील कारणभाव (उत्परिवर्तन) मांडणारे —','ह्युगो द व्हीस','मेंडेल','डार्विन','लिबी','1901.'],
+['गुणसूत्रे जोड्यांच्या स्वरूपात पाहणारे —','वॉल्टर सटन','मेंडेल','लॅमार्क','खुराना','1902.'],
+['आनुवंशिक सामग्री DNA असते हे सिद्ध करणारे त्रिकूट —','एव्हरी, मॅकार्थी, मॅक्लॉइड','वॉटसन, क्रिक','मेंडेल','डार्विन','DNA.'],
+['जनुकांतील अचानक बदलाला —','उत्परिवर्तन','प्रतिलेखन','भाषांतरण','उत्क्रांती','Mutation.'],
+['DNA वरून RNA तयार होण्याची क्रिया —','प्रतिलेखन','भाषांतरण','स्थानांतरण','उत्परिवर्तन','Transcription.'],
+['m-RNA वरील संकेतानुसार प्रथिन तयार होण्याची क्रिया —','भाषांतरण','प्रतिलेखन','प्रतिस्थापन','विभाजन','Translation.'],
+['रायबोझोमचे m-RNA वर सरकणे —','स्थानांतरण','प्रतिलेखन','भाषांतरण','प्रतिकृती','Translocation.'],
+['DNA मधील थायमिनऐवजी RNA मध्ये —','युरॅसिल','ॲडेनिन','ग्वानिन','सायटोसिन','U.'],
+['तीन न्युक्लिओटाइडच्या संचाला —','ट्रिप्लेट कोडॉन','अँटीकोडॉन','जनुक','गुणसूत्र','एक अमिनो आम्ल.'],
+['अमिनो आम्ल आणणारा RNA —','t-RNA','m-RNA','r-RNA','DNA','t-RNA.'],
+['अमिनो आम्लांची पेप्टाइड शृंखला बनवणारा —','r-RNA (रायबोझोम)','m-RNA','t-RNA','DNA','रायबोझोम.'],
+['DNA → RNA → प्रथिन या क्रमाला —','सेंट्रल डोग्मा','जातिउद्भव','उत्क्रांती','अलगीकरण','Central dogma.'],
+['20 अमिनो आम्लांचे कोडॉन शोधण्यात योगदान —','डॉ. हरगोविंद खुराना','लिबी','डार्विन','सटन','नोबेल 1968.'],
+['सिकल सेल ॲनिमिया हा —','उत्परिवर्तनाने होणारा विकार','संसर्ग','पोषणाची कमतरता','अपघात','एका बेसचा बदल.'],
+['उत्क्रांती म्हणजे —','सजीवांतील सावकाश होणारा क्रमिक बदल','अचानक बदल','एकदम बदल','मृत्यू','क्रमविकास.'],
+['पृथ्वीवर सुमारे किती वर्षांपूर्वी जीवन नव्हते?','3.5 अब्ज','35 वर्षे','350','3.5 कोटी','सुमारे साडेतीन अब्ज.'],
+['आंत्रपुच्छ हे —','अवशेषांग','जीवाश्म','जोडणारा दुवा','पर','उत्क्रांतीचा पुरावा.'],
+['मानवाचे माकडहाड —','अवशेषांग','पर','जीवाश्म','जनुक','शेपटीचा अवशेष.'],
+['मानवाचा हात आणि वटवाघळाचा पंख यांतील हाडे सारखी — पुरावा —','शरीरशास्त्रीय','जीवाश्म','भ्रूणविज्ञान','अवशेषांग','Homologous structures.'],
+['गाळाच्या खडकातील प्राचीन सजीवांचे अवशेष —','जीवाश्म','जनुक','कोडॉन','अवयव','Fossil.'],
+['जीवाश्माच्या अभ्यासाला —','जीवाश्मविज्ञान (पुराजीवशास्त्र)','भ्रूणविज्ञान','आनुवंशिकी','सूक्ष्मजीवशास्त्र','Palaeontology.'],
+['कार्बन वयमापन कोणत्या समस्थानिकावर?','C-14','C-12','C-13','C-16','किरणोत्सर्गी क्षय.'],
+['कार्बन वयमापन विकसित करणारे —','विलार्ड लिबी','मेंडेल','सटन','डार्विन','1954.'],
+['पेरीपॅटस हा कोणत्या दोन गटांमधला दुवा?','ॲनेलिड आणि संधिपाद','मत्स्य आणि उभयचर','सरीसृप आणि पक्षी','पक्षी आणि सस्तन','जोडणारा दुवा.'],
+['डकबिल प्लॅटिपस —','सरीसृप आणि सस्तन दुवा','मत्स्य आणि पक्षी','कीटक आणि जलचर','वनस्पती आणि प्राणी','अंडी घालतो, दूध देतो.'],
+['लंगफीश —','मत्स्य आणि उभयचर यांचा दुवा','पक्षी आणि सस्तन','वनस्पती आणि बुरशी','कीटक','फुफ्फुसे असलेला मासा.'],
+['सर्व पृष्ठवंशीयांचे सुरुवातीचे भ्रूण सारखे — पुरावा —','भ्रूणविज्ञान','जीवाश्म','अवशेषांग','बाह्यरूपीय','Embryological.'],
+['नैसर्गिक निवडीचा सिद्धांत मांडणारे —','चार्ल्स डार्विन','लॅमार्क','मेंडेल','लिबी','Origin of Species.'],
+['नैसर्गिक निवडीनुसार जगतात —','परिस्थितीशी जुळवून घेणारे','सर्व सजीव','कमजोर सजीव','मोठे सजीव','Fittest.'],
+['लॅमार्कवाद —','वापर-अवापर आणि मिळवलेल्या लक्षणांचे संक्रमण','नैसर्गिक निवड','उत्परिवर्तन','जातिउद्भव','जिराफाची मान.'],
+['जिराफाची मान लांब — डार्विनच्या मते —','लांब मानेचे जिराफ टिकले','ताणल्याने मान वाढली','देवाने दिली','अन्नाने वाढली','निवड.'],
+['जातिउद्भव म्हणजे —','नवीन जातीची निर्मिती','सजीवांचा नाश','स्थलांतर','आनुवंशिकता','Speciation.'],
+['भौगोलिक अलगीकरणाचे उदाहरण —','नदीने गट वेगळे होणे','सर्वांचा एकत्र वास','हवामान स्थिर','अन्न साठा','अडथळा.'],
+['सध्याच्या मानवाचे शास्त्रीय नाव —','होमो सेपियन्स','होमो हॅबिलिस','निॲन्डरथॉल','होमो इरेक्टस','Homo sapiens.'],
+['आग वापरणारा मानव पूर्वज —','होमो इरेक्टस','ऑस्ट्रॅलोपिथेकस','रामापिथेकस','होमो हॅबिलिस','Homo erectus.'],
+['मानवी उत्क्रांतीत वाढलेला अवयव —','मेंदू','शेपूट','दात','पंजे','आकारमान वाढले.'],
+['अक्कलदाढा —','अवशेषांग','जीवाश्म','नवा अवयव','जनुक','निरुपयोगी.'],
+['C-14 ची अर्धायुष्य सुमारे —','5730 वर्षे','57 वर्षे','5.7 लाख वर्षे','57 दिवस','अर्धायुष्य.'],
+['नैसर्गिक निवडीस आवश्यक —','सजीवांतील फरक','एकसारखे सजीव','अन्नाचा अभाव नसणे','स्थिर वातावरण','फरक आवश्यक.'],
+['शरीरात न वापरल्यामुळे लहान होणारे अवयव — कल्पना —','लॅमार्क (अवापर)','डार्विन','मेंडेल','सटन','Use and disuse.'],
+['पुराजीव पुरावे कुठून मिळतात?','खडकांतील जीवाश्म','जनुक चाचणी','ग्रंथालय','प्रयोगशाळा','पुराजीवशास्त्र.'],
+['जनुक म्हणजे —','DNA चा तो भाग जो गुणधर्म ठरवतो','पेशीभित्तिका','रक्त','पचनरस','आनुवंशिकतेचे एकक.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(1)+`
+<div class="card"><h2>प्र. 1) आकृती पूर्ण करा</h2>${rv('उत्क्रांतीचे पुरावे','बाह्यरूपीय, शरीरशास्त्रीय (अस्थिमय रचनेतील साम्य), अवशेषांग, पुराजीव (जीवाश्म), जोडणारे दुवे, भ्रूणविज्ञानविषयक.','a1')}</div>
+<div class="card"><h2>प्र. 2) विधाने स्पष्ट करा</h2>${rv('<span class="qn">अ)</span> मानवाच्या उत्क्रांतीस सुमारे 7 कोटी वर्षांपूर्वी सुरुवात झाली.','मानव वंशाचा प्रवास प्रायमेट पूर्वजांपासून सुरू झाला. पाठ्यपुस्तकानुसार सुमारे 7 कोटी वर्षांपूर्वी; मेंदू वाढला, चाल ताठ झाली, हात मोकळे झाले.','a2a')}${rv('<span class="qn">आ)</span> भौगोलिक व पुनरुत्पादनीय अलगीकरणाने जातिउद्भव होतो.','अलग झालेल्या गटांत वेगळे बदल साठत जातात. अखेर ते एकमेकांशी प्रजनन करू शकत नाहीत आणि नवी जात निर्माण होते.','a2b')}${rv('<span class="qn">इ)</span> जीवाश्मांचा अभ्यास उत्क्रांतीसाठी महत्त्वाचा आहे.','जीवाश्मांवरून प्राचीन सजीवांचे स्वरूप आणि काळ कळतो; साध्या ते गुंतागुंतीच्या सजीवांचा क्रम दिसतो.','a2c')}${rv('<span class="qn">ई)</span> पृष्ठवंशीयांमध्ये भ्रूणविज्ञानविषयक पुरावे दिसतात.','पृष्ठवंशीयांच्या गर्भाच्या सुरुवातीच्या अवस्था सारख्या असतात, म्हणजे पूर्वज समान.','a2d')}</div>
+<div class="card"><h2>प्र. 3) योग्य पर्याय निवडा (जनुक, उत्परिवर्तन, स्थानांतरण, प्रतिलेखन, क्रमविकास, आंत्रपुच्छ)</h2>${rv('<span class="qn">अ)</span> अचानक घडणाऱ्या बदलांमागील कार्यकारणभाव ह्युगो द व्हीस यांच्या ____ सिद्धांतामुळे समजला.','उत्परिवर्तन.','a3a')}${rv('<span class="qn">आ)</span> प्रथिनांची निर्मिती ____ मार्फत घडते (बिडल व टेटम).','जनुक.','a3b')}${rv('<span class="qn">इ)</span> DNA वरील माहिती RNA वर पाठवण्याची प्रक्रिया ____.','प्रतिलेखन.','a3c')}${rv('<span class="qn">ई)</span> उत्क्रांती म्हणजेच ____.','क्रमविकास.','a3d')}${rv('<span class="qn">उ)</span> मानवी शरीरातील ____ हा अवशेषांगात्मक पुरावा.','आंत्रपुच्छ.','a3e')}</div>
+<div class="card"><h2>प्र. 4) परिच्छेद लिहा</h2>${rv('<span class="qn">अ)</span> लॅमार्कवाद','अवयवांचा वारंवार वापर तो अवयव विकसित करतो, अवापर त्याचा ऱ्हास. असे मिळवलेले गुणधर्म पुढच्या पिढीत जातात. उदा. जिराफाची मान.','a4a')}${rv('<span class="qn">आ)</span> डार्विनचा नैसर्गिक निवडीचा सिद्धांत','सजीवांमध्ये फरक असतात. अन्नासाठी स्पर्धा होते. परिस्थितीशी जुळणारे जगतात आणि जनुके पुढे देतात. अनेक पिढ्यांत नवी जाती निर्माण होते.','a4b')}${rv('<span class="qn">इ)</span> भ्रूणविज्ञान','विविध प्राण्यांच्या भ्रूणांच्या सुरुवातीच्या अवस्थांतील साम्य पूर्वज समान असल्याचे दर्शवते.','a4c')}${rv('<span class="qn">ई)</span> उत्क्रांती','सजीवांतील सावकाश होणारे बदल ज्यामुळे नव्या जाती बनतात.','a4d')}${rv('<span class="qn">ऊ)</span> जोडणारे दुवे','दोन गटांची लक्षणे असलेले प्राणी : पेरीपॅटस, डकबिल प्लॅटिपस, लंगफीश.','a4e')}</div>
+<div class="card"><h2>प्र. 5) आनुवंशिकता म्हणजे काय? आनुवंशिक बदल कसे घडतात?</h2>${rv('','पालकांची लक्षणे जनुकांद्वारे संततीत येणे म्हणजे आनुवंशिकता. DNA च्या क्रमात अचानक बदल (उत्परिवर्तन) झाल्यास आनुवंशिक बदल घडतो.','a5')}</div>
+<div class="card"><h2>प्र. 6) अवशेषांगे</h2>${rv('अवशेषांगे म्हणजे काय? उदाहरणे आणि इतर प्राण्यांतील उपयोग','ऱ्हास पावलेले अवयव. आंत्रपुच्छ : तृणभक्षकांत सेल्युलोज पचवते. कानाचे स्नायू : माकडांत कान हलवतात. माकडहाड, अक्कलदाढा, अंगावरील केस.','a6')}</div>
+<div class="card"><h2>प्र. 7) उत्तरे लिहा</h2>${rv('<span class="qn">अ)</span> उत्क्रांतीस आनुवंशिक बदल कसे कारणीभूत?','उत्परिवर्तनाने नवे गुणधर्म येतात; उपयुक्त असल्यास निवडले जाऊन पुढच्या पिढीत टिकतात.','a7a')}${rv('<span class="qn">आ)</span> गुंतागुंतीची प्रथिने निर्माण होण्याची प्रक्रिया','प्रतिलेखन : DNA → m-RNA. भाषांतरण : t-RNA अमिनो आम्ले आणतो. रायबोझोम स्थानांतरण करत पेप्टाइड शृंखला बनवतो.','a7b')}${rv('<span class="qn">इ)</span> उत्क्रांतीचा सिद्धांत व पुरावे','सजीव सावकाश बदलत नव्या जाती बनतात. पुरावे : बाह्यरूपीय, शरीरशास्त्रीय, अवशेषांग, जीवाश्म, दुवे, भ्रूणविज्ञान.','a7c')}${rv('<span class="qn">ई)</span> शरीरशास्त्रीय पुरावे उदाहरणासह','मानवी हात, वटवाघळाचा पंख, बैलाचा पाय आणि देवमाशाचा पर यांची उपयोग वेगळे पण अस्थिरचना सारखी.','a7d')}${rv('<span class="qn">उ)</span> जीवाश्म म्हणजे काय? पुरावा कसा?','जीवाश्म : खडकात जतन झालेले प्राचीन सजीवांचे अवशेष. कार्बन वयमापनाने काळ कळतो आणि क्रमिक बदल दिसतात.','a7e')}${rv('<span class="qn">ऊ)</span> सध्याचा मानव कसा उत्क्रांत झाला','ऑस्ट्रॅलोपिथेकस → होमो हॅबिलिस → होमो इरेक्टस → निॲन्डरथॉल/होमो सेपियन्स; मेंदू वाढला, चाल ताठ, हत्यारे, आग, भाषा.','a7f')}</div>
+<div class="card"><h2>उपक्रम</h2><p>मानवी उत्क्रांतीचे संगणकीय सादरीकरण बनवून गटचर्चा करा. डॉ. सुरेशचंद्र नाडकर्णी यांचे ‘पृथ्वीवर माणूस उपराच’ हे पुस्तक वाचा.</p></div>`}
+function SWPDF(){return mkPdf(['1) उत्क्रांतीचे पुरावे यांची आकृती पूर्ण करा.','2) विधाने स्पष्ट करा : अ) मानवाची उत्क्रांती आ) अलगीकरणाने जातिउद्भव इ) जीवाश्म अभ्यास ई) भ्रूणविज्ञान पुरावे.','3) रिकाम्या जागा : उत्परिवर्तन, जनुक, प्रतिलेखन, क्रमविकास, आंत्रपुच्छ.','4) परिच्छेद : अ) लॅमार्कवाद आ) डार्विन इ) भ्रूणविज्ञान ई) उत्क्रांती ऊ) जोडणारे दुवे.','5) आनुवंशिकता व आनुवंशिक बदल.','6) अवशेषांगे : अर्थ, उदाहरणे, उपयोग.','7) अ ते ऊ उत्तरे लिहा.'],['1) बाह्यरूपीय, शरीरशास्त्रीय, अवशेषांग, जीवाश्म, दुवे, भ्रूणविज्ञान.','2) उत्तरे पाठानुसार.','3) उत्परिवर्तन; जनुक; प्रतिलेखन; क्रमविकास; आंत्रपुच्छ.','4) उत्तरे पाठानुसार.','5) जनुकांद्वारे लक्षणे संततीत; उत्परिवर्तन.','6) आंत्रपुच्छ, कानाचे स्नायू, माकडहाड.','7) उत्तरे पाठानुसार.'])}
+const HO=[
+['जुळ्या मुलांचे गुणधर्म इतके सारखे का असतात?','एकाच अंड्यापासून झाल्याने जनुके जवळजवळ सारखी असतात.'],
+['नवी रोगजंतूंची प्रतिजैविकप्रतिरोधक जात कशी बनते?','उत्परिवर्तनाने प्रतिरोधक जिवाणू औषधाने मरत नाहीत; तेच टिकतात आणि वाढतात (नैसर्गिक निवड).'],
+['मेंडेलचे आणि उत्परिवर्तनाचे काम एकमेकांना पूरक कसे?','मेंडेलने जनुकांचे संक्रमण समजावले; उत्परिवर्तनाने नवी जनुके/बदल कसे येतात हे समजले.'],
+['डार्विनवाद लॅमार्कवादापेक्षा जास्त स्वीकारला जातो, का?','मिळवलेली लक्षणे जनुकांत बदल करत नाहीत; निवड आणि उत्परिवर्तन पुराव्यांनी सिद्ध होतात.'],
+['DNA मध्ये A-T आणि G-C जोड्या का असतात?','बेस पूरक असल्याने हायड्रोजन बंधाने जुळतात; म्हणून RNA तयार करणे अचूक होते.'],
+['जीवाश्म फक्त गाळाच्या खडकातच का सापडतात?','गाळाचे थर सजीवांना हळूहळू झाकून जतन करतात; आग्नेय खडकांच्या उष्णतेत अवशेष नष्ट होतात.'],
+['प्लॅटिपस जोडणारा दुवा का समजला जातो?','सस्तन असूनही अंडी घालतो आणि चोच, पर यांसारखी सरीसृप लक्षणे आहेत.'],
+['मानवाने शेपूट गमावली, पण माकडहाड आहे. हे कशाचे द्योतक?','शेपटीवाले पूर्वज होते; शेपूट ऱ्हास पावून अवशेषांग उरले.'],
+['सिकल सेल जनुक असणारे लोक मलेरियाग्रस्त भागात टिकतात, कसे?','वाहकाच्या पेशी मलेरिया परजीवींना कमी अनुकूल असतात; त्या भागात निवड हे जनुक टिकवते.'],
+['एका प्रथिनातील एक अमिनो आम्ल बदलले तर काय होऊ शकते?','प्रथिनाचा आकार आणि कार्य बदलू शकते, उदा. सिकल सेल ॲनिमिया.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>
