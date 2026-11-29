@@ -1538,6 +1538,12 @@ async function ext(p,r,env){
     await env.DB.prepare('UPDATE roster SET salt=?,pw=?,changed=1 WHERE pen=?').bind(salt,'p:'+await hashPin(pw,salt),s.mobile.slice(1)).run();
     return J({ok:1});
   }
+  if(p==='/api/exs'){ // नोंदणी करताना: हा आयडी आधी नोंदलेला आहे का (फक्त हो/नाही)
+    const b=await body(r),k=cl(b.k,1);let id=cl(b.id,20).toUpperCase().replace(/\s/g,''),ex=0,pe=0;const q=(sq,...a)=>env.DB.prepare(sq).bind(...a).first().catch(()=>null);
+    if(k==='T'&&id.length>=6){const x=await q('SELECT status FROM teachers WHERE shalarth=?',id);if(x){ex=1;pe=x.status==='pending'?1:0}}
+    else if(k==='S'){id=id.replace(/\D/g,'');if(id.length===11){await slEnsure(env);if(await q('SELECT 1 x FROM schools WHERE udise=?',id)||await q('SELECT 1 x FROM school_bank WHERE udise=?',id)||await q('SELECT 1 x FROM school_login WHERE udise=?',id))ex=1;else if(await q("SELECT 1 x FROM sch_reg WHERE udise=? AND status='pending'",id)){ex=1;pe=1}}}
+    else if(k==='K'&&/^CLU\d{5,10}$/.test(id)){if(CEN[id])ex=1;else{await kpEns(env);const x=await q('SELECT status FROM kp_reg WHERE code=?',id);if(x){ex=1;pe=x.status==='pending'?1:0}}}
+    return J({ex:ex,pe:pe})}
   if(p==='/api/kpreg'){
     const b=await body(r),code=cl(b.kcode,14).toUpperCase(),rn=cl(b.name,60),mo=cl(b.mobile,10),pw=cl(b.pw,40);
     if(!/^CLU\d{5,10}$/.test(code))return J({e:'kendra'},400);
