@@ -807,13 +807,16 @@ async function offApi(p,r,env){
     if(!x||!ok.has(x.udise))return J({e:'na'},403);
     if(b.act==='no'){if(!x.lfu||x.lfu===x.udise)return J({e:'new'},400);await env.DB.batch([env.DB.prepare("UPDATE teachers SET udise=?,lfu='',status='ok',conf=1,fails=0 WHERE id=?").bind(x.lfu,x.id),env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(x.id,x.lfu)]);await dcClr(env);return J({ok:1,back:1})}
     await env.DB.prepare("UPDATE teachers SET status='ok',fails=0 WHERE id=?").bind(x.id).run();await dcClr(env);return J({ok:1})}
+  if(p==='/api/o/tpend'){await tCols(env);const rs=(await env.DB.prepare("SELECT t.shalarth sh,t.name n,t.mobile m,t.udise u,t.lfu fu,s.name un,f.name fn FROM teachers t LEFT JOIN schools s ON s.udise=t.udise LEFT JOIN schools f ON f.udise=t.lfu WHERE t.status<>'ok' AND COALESCE(t.udise,'')<>'' AND t.udise "+SW+" ORDER BY t.name").bind(...SA).all()).results||[];
+    return J({ok:1,rows:rs.filter(x=>ok.has(x.u)).map(x=>({sh:x.sh,n:x.n,m:x.m,un:x.un||x.u,fn:x.fu&&x.fu!==x.u?(x.fn||x.fu):'',tr:x.fu&&x.fu!==x.u?1:0}))})}
   if(p==='/api/o/tmove'){await tCols(env);const sh=cl(b.sh,20).toUpperCase(),to=cl(b.to,11).replace(/\D/g,''),x=await env.DB.prepare("SELECT id,udise FROM teachers WHERE shalarth=? AND COALESCE(udise,'')<>''").bind(sh).first();
     if(!x||!ok.has(x.udise))return J({e:'na'},403);if(to.length!==11||!ok.has(to))return J({e:'dest'},403);if(to===x.udise)return J({e:'same'},400);
     await env.DB.batch([env.DB.prepare("UPDATE teachers SET lfu=udise,udise=?,conf=1 WHERE id=?").bind(to,x.id),env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise<>?').bind(x.id,to)]);await dcClr(env);return J({ok:1})}
   if(p==='/api/o/tfind'){await tCols(env);const sh=cl(b.sh,20).toUpperCase();if(sh.length<3)return J({e:'arg'},400);
-    const x=await env.DB.prepare("SELECT shalarth sh,name n,mobile m,udise cur,lfu fu,lft why,lfd dt FROM teachers WHERE shalarth=?").bind(sh).first();if(!x)return J({e:'nf'},404);
+    const x=await env.DB.prepare("SELECT shalarth sh,name n,mobile m,udise cur,lfu fu,lft why,lfd dt,status st0 FROM teachers WHERE shalarth=?").bind(sh).first();if(!x)return J({e:'nf'},404);
     const nm=async u=>{if(!u)return '';const q=await env.DB.prepare('SELECT s.name n,c.code c FROM schools s LEFT JOIN sch_center c ON c.udise=s.udise WHERE s.udise=?').bind(u).first();return q?(q.n||u)+(q.c&&CEN[q.c]?' ('+CEN[q.c]+')':''):u};
-    if(x.cur)return J({ok:1,st:'in',n:x.n,sh:x.sh,sc:await nm(x.cur),mine:ok.has(x.cur)?1:0});
+    if(x.cur&&x.st0!=='ok'&&ok.has(x.cur))return J({ok:1,st:'req',n:x.n,m:x.m,sh:x.sh,sc:await nm(x.cur),fs:await nm(x.fu&&x.fu!==x.cur?x.fu:''),tr:x.fu&&x.fu!==x.cur?1:0});
+    if(x.cur)return J({ok:1,st:'in',n:x.n,sh:x.sh,sc:await nm(x.cur),mine:ok.has(x.cur)?1:0,pend:x.st0!=='ok'?1:0});
     const tr=/^बदली/.test(x.why||'');return J({ok:1,st:tr?'free':'no',n:x.n,m:x.m,sh:x.sh,fs:await nm(x.fu),why:x.why&&x.why!=='keep'?x.why:'',dt:x.dt||''})}
   if(p==='/api/o/tjoin'){await tCols(env);const sh=cl(b.sh,20).toUpperCase(),to=cl(b.to,11).replace(/\D/g,''),x=await env.DB.prepare("SELECT id,lft FROM teachers WHERE shalarth=? AND COALESCE(udise,'')=''").bind(sh).first();
     if(!x||!/^बदली/.test(x.lft||''))return J({e:'na'},403);if(to.length!==11||!ok.has(to))return J({e:'dest'},403);
@@ -1622,7 +1625,8 @@ async function ext(p,r,env){
     if((await hashPin(pw,x.salt))!==x.pw){await env.DB.prepare('UPDATE teachers SET fails=CASE WHEN fails>=8 AND ?-lf>=900000 THEN 1 ELSE fails+1 END,lf=? WHERE id=?').bind(now,now,x.id).run();return J({e:'bad'},401);}
     // reuse a still-valid token so a second device does not log out the first
     const keep=x.token&&x.tt&&now-x.tt<TTTL,tok=keep?x.token:rnd(24);await env.DB.prepare('UPDATE teachers SET fails=0,token=?,tt=? WHERE id=?').bind(tok,keep?x.tt:now,x.id).run();
-    return J({ok:1,token:tok,status:x.status,name:x.name,udise:x.udise,chg:x.chg?1:0,tmp:x.tmpid?1:0,sh:x.shalarth});
+    let pend=0,psc='';if(x.status!=='ok'&&x.udise){try{const q=await env.DB.prepare('SELECT s.name n,(SELECT code FROM sch_center WHERE udise=s.udise) c FROM schools s WHERE s.udise=?').bind(x.udise).first();if(q){psc=q.n||'';pend=q.c?1:0}}catch(e){}}
+    return J({ok:1,token:tok,status:x.status,name:x.name,udise:x.udise,chg:x.chg?1:0,tmp:x.tmpid?1:0,sh:x.shalarth,pend,psc});
   }
   if(p==='/api/t/school'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
