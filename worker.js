@@ -121,6 +121,7 @@ function pdPick(rows,nm){if(!rows.length)return null;if(rows.length===1)return r
 // मासिक वेतन: D1 मधून (PAN/केंद्र-हॅश) – फक्त स्वतःची नोंद
 async function pdMons(env,hid){const H=[].concat(hid).filter(Boolean);if(!H.length)return [];return (await env.DB.prepare('SELECT DISTINCT mon,ord FROM payd WHERE hid IN ('+H.map(()=>'?').join(',')+') ORDER BY ord DESC').bind(...H).all()).results||[]}
 async function pdSlip(env,hid,mon,nm){for(const h of [].concat(hid).filter(Boolean)){const rows=(await env.DB.prepare('SELECT ds,nm,v FROM payd WHERE hid=? AND mon=?').bind(h,mon).all()).results||[];const r=pdPick(rows,nm);if(!r)continue;let v=[];try{v=JSON.parse(r.v)}catch(e){}if(v&&!Array.isArray(v)&&Array.isArray(v.h))return {ds:r.ds||'',nm:r.nm||'',nw:1,p:v.h.map((l,i)=>[l,String(v.v[i]==null?0:v.v[i])])};if(v&&!Array.isArray(v)&&Array.isArray(v.v)){const a=v.v;return {ds:r.ds||'',nm:r.nm||'',nw:0,lb:v.lb||null,p:PYL.map((l,i)=>[l,String(a[i]==null?0:a[i])])}}return {ds:r.ds||'',nm:r.nm||'',nw:0,p:PYL.map((l,i)=>[l,String(v[i]==null?0:v[i])])}}return null}
+let CWOK=0;async function cwEns(env){if(CWOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS cwsn(pen TEXT PRIMARY KEY,udise TEXT,sch TEXT,blk TEXT,clu TEXT,name TEXT,g TEXT,cls TEXT,sec TEXT,imp TEXT)").run();try{await env.DB.prepare("CREATE INDEX IF NOT EXISTS cwsn_u ON cwsn(udise)").run()}catch(e){}CWOK=1}
 async function mdmEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS mdm(mon TEXT, udise TEXT, d TEXT, up TEXT, PRIMARY KEY(mon,udise))")])}
 function mdmUp(env,mon,u,a,now){const d=[];for(let i=0;i<18;i++){let v=parseFloat(a[i]);const sg=i===4||i===11;if(!isFinite(v)||(v<0&&!sg))v=0;if([1,2,8,9].includes(i)&&v>31)v=31;v=Math.round(Math.max(Math.min(v,1e6),sg?-1e6:0)*100)/100;d.push(v)}return env.DB.prepare('INSERT INTO mdm(mon,udise,d,up) VALUES(?,?,?,?) ON CONFLICT(mon,udise) DO UPDATE SET d=excluded.d,up=excluded.up').bind(mon,u,JSON.stringify(d),now)}
 async function mdmPrev(env,mon,ok){const [y,m]=mon.split('-').map(Number),pm=m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0'),P={};
@@ -778,6 +779,7 @@ async function offApi(p,r,env){
     const rs=(await env.DB.prepare("SELECT r.udise u,COALESCE(TRIM(CAST("+ex+" AS TEXT)),'') k,COUNT(*) n FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise "+SW+" GROUP BY r.udise,k").bind(...SA).all()).results||[];
     const out={ok:1,rows:rs.filter(x=>ok.has(x.u))};await dcPut(env,ck,out,1800000);return J(out);
   }
+  if(p==='/api/o/cwsn'){await cwEns(env);const rs=((await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise '+SW).bind(...SA).all()).results||[]).filter(x=>ok.has(x.u));return J({ok:1,rows:rs})}
   if(p==='/api/o/sstat'){ // विद्यार्थी टॅब: प्रवर्ग, मातृभाषा, स्थिती (फक्त आकडे)
     const ck='sst:'+SK;{const dh=await dcGet(env,ck,b.fr);if(dh)return J(dh)}
     const g=c=>env.DB.prepare("SELECT r.udise u,COALESCE(NULLIF(TRIM(i."+c+"),''),'नोंद नाही') k,COUNT(*) n FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise "+SW+" GROUP BY r.udise,k").bind(...SA).all().then(x=>(x.results||[]).filter(y=>ok.has(y.u))).catch(()=>[]);
@@ -1078,6 +1080,7 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/schph'){await kyEns(env);const k=await env.DB.prepare('SELECT photo FROM stu_kyc WHERE pen=? AND udise=?').bind(cl(b.pen,20),t.udise).first();return J({ok:1,img:await kyImg(env,k&&k.photo)})}
   if(p==='/api/s/schlsave'){try{return await kySave(env,t,b)}catch(e){return J({e:'srv',m:String(e&&e.message||e).slice(0,120)},500)}}
 
+  if(p==='/api/s/cwsn'){await cwEns(env);const rs=(await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise=?').bind(t.udise).all()).results||[];return J({ok:1,rows:rs})}
   if(p==='/api/s/stu'){ // शाळा: स्वतःचे विद्यार्थी (वर्गनिहाय)
     const rs=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g,i.cat k FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? ORDER BY r.cls,r.div,r.name').bind(t.udise).all()).results||[];
     return J({ok:1,rows:rs});
@@ -2151,6 +2154,12 @@ async function ext(p,r,env){
     const buf=await r.arrayBuffer();if(buf.byteLength<1000||buf.byteLength>25e6)return J({e:'size'},400);
     const h=new Uint8Array(buf,0,4);if(h[0]!==37||h[1]!==80||h[2]!==68||h[3]!==70)return J({e:'notpdf'},400);
     await env.BOOKS.put(path,buf,{httpMetadata:{contentType:'application/pdf'}});return J({ok:1,n:buf.byteLength})}
+  if(p==='/api/admin/cwsnimp'){const b=await body(r),bad=await adminKey(env,b);if(bad)return bad;await cwEns(env);
+    if(b.first)await env.DB.prepare('DELETE FROM cwsn').run();
+    const rs=(Array.isArray(b.rows)?b.rows:[]).slice(0,800).filter(x=>/^\d{11}$/.test(String(x.p))&&/^\d{11}$/.test(String(x.u)));
+    const q='INSERT OR REPLACE INTO cwsn(pen,udise,sch,blk,clu,name,g,cls,sec,imp) VALUES(?,?,?,?,?,?,?,?,?,?)';
+    for(let i=0;i<rs.length;i+=90)await env.DB.batch(rs.slice(i,i+90).map(x=>env.DB.prepare(q).bind(String(x.p),String(x.u),cl(x.s,120),cl(x.b,30),cl(x.k,14),cl(x.n,80),x.g==='F'?'F':'M',cl(x.c,6),cl(x.d,4),cl(x.i,60))));
+    await dcClr(env);return J({ok:1,n:rs.length})}
   if(p==='/api/admin/payimp'||p==='/api/admin/tfind'||p==='/api/admin/tmove'||p==='/api/admin/penchk'||p==='/api/admin/penreset'||p==='/api/admin/aeomap'||p==='/api/admin/schmed'||p==='/api/admin/schlist'||p==='/api/admin/parentreset'||p==='/api/admin/paypw'||p==='/api/admin/kpbind'||p==='/api/admin/paymons'||p==='/api/admin/paydel'||p==='/api/admin/reqsave'||p==='/api/admin/reqlist'||p==='/api/admin/reqresp'||p==='/api/admin/reqdel'||p==='/api/admin/reqtog'||p==='/api/admin/gkcfg'||p==='/api/admin/mailcfg'||p==='/api/admin/snaimp'||p==='/api/admin/wacfg'||p==='/api/admin/fblist'||p==='/api/admin/newscfg'||p==='/api/admin/newsget'||p==='/api/admin/panchimport'||p==='/api/admin/dirsave'||p==='/api/admin/dirlist'||p==='/api/admin/tlist'||p==='/api/admin/tset'||p==='/api/admin/import'||p==='/api/admin/timport'||p==='/api/admin/simport'||p==='/api/admin/hsave'||p==='/api/admin/hdel'||p==='/api/admin/ratesave'||p==='/api/admin/ratedel'||p==='/api/admin/cookimport'||p==='/api/admin/cookmap'||p==='/api/admin/cooknlist'||p==='/api/admin/spwreset'||p==='/api/admin/preqlist'||p==='/api/admin/formlist'||p==='/api/admin/formget'||p==='/api/admin/opwreset'||p==='/api/admin/cenlist'||p==='/api/admin/tinfoimport'||p==='/api/admin/recimport'||p==='/api/admin/sylimport'||p==='/api/admin/ttimport'||p==='/api/admin/tachimport'||p==='/api/admin/paycfg'){
     const b=await body(r);let bad;
     if(b.pk!==undefined&&!PAYP.has(p))return J({e:'bad'},403);
