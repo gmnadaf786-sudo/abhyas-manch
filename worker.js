@@ -283,7 +283,7 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
     const cache={};
     for(const x of (Array.isArray(rowsIn)?rowsIn:[]).slice(0,120)){const med=/kann/i.test(String(x.x&&x.x.medium||''))?'kn':/mara/i.test(String(x.x&&x.x.medium||''))?'mr':medDef;
       let pen=cl(x.pen,20).replace(/\D/g,''),cls=parseInt(x.cls)||0,dv=cl(x.div,2).toUpperCase()||'A',name=cl(x.name,60);
-      if((pen&&pen.length!==11)||cls<1||cls>8||name.length<2||!/^[A-Z]{1,2}$/.test(dv)){sk++;skb++;if(eg.length<3)eg.push(name+' ('+cls+dv+')');continue}
+      if((pen&&pen.length!==11)||cls<1||cls>10||name.length<2||!/^[A-Z]{1,2}$/.test(dv)){sk++;skb++;if(eg.length<3)eg.push(name+' ('+cls+dv+')');continue}
       const g=['M','F','O'].includes(x.gender)?x.gender:'',ct=CT.includes(x.cat)?x.cat:'';
       let core={gender:g,cat:ct,father:cl(x.father,60),mother:cl(x.mother,60),addr:cl(x.addr,200),mobile:/^\d{10}$/.test(String(x.mobile||''))?x.mobile:'',dob:/^\d{4}-\d\d-\d\d$/.test(String(x.dob||''))?x.dob:'',gr:cl(x.gr,20),tongue:cl(x.tongue,40)};
       let ex={};if(x.x&&typeof x.x==='object')for(const k of XK){const v=cl(x.x[k],80);if(v)ex[k]=v}
@@ -1189,7 +1189,7 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/tcls'){
     await tcEns(env);const id=parseInt(b.id)||0;
     if(!await env.DB.prepare("SELECT id FROM teachers WHERE id=? AND udise=? AND status='ok'").bind(id,t.udise).first())return J({e:'nf'},404);
-    const seen=new Set(),want=[];for(const c of (Array.isArray(b.rows)?b.rows:[]).slice(0,16)){const k=parseInt(c&&c.cls)||0,dv=cl(c&&c.div,2).toUpperCase();if(k<1||k>8||!/^[A-Z]{1,2}$/.test(dv)||seen.has(k+'|'+dv))continue;seen.add(k+'|'+dv);want.push([k,dv])}
+    const seen=new Set(),want=[];for(const c of (Array.isArray(b.rows)?b.rows:[]).slice(0,16)){const k=parseInt(c&&c.cls)||0,dv=cl(c&&c.div,2).toUpperCase();if(k<1||k>10||!/^[A-Z]{1,2}$/.test(dv)||seen.has(k+'|'+dv))continue;seen.add(k+'|'+dv);want.push([k,dv])}
     const cur=(await env.DB.prepare('SELECT cls,div FROM tclasses WHERE tid=? AND udise=?').bind(id,t.udise).all()).results||[],st=[];
     cur.forEach(c=>{if(!seen.has(c.cls+'|'+c.div))st.push(env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(id,t.udise,c.cls,c.div))});
     want.forEach(w=>st.push(env.DB.prepare('INSERT OR IGNORE INTO tclasses(tid,udise,cls,div) VALUES(?,?,?,?)').bind(id,t.udise,w[0],w[1]),env.DB.prepare('UPDATE tclasses SET hm=1 WHERE tid=? AND udise=? AND cls=? AND div=?').bind(id,t.udise,w[0],w[1])));
@@ -1210,7 +1210,7 @@ async function imp(env,rw,tid){
       if(tid&&!await env.DB.prepare('SELECT 1 x FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(tid,cl(x.udise,11),parseInt(x.cls)||0,(cl(x.div,2).toUpperCase())||'A').first())continue;
       if(tid&&await ctBlock(env,tid,cl(x.udise,11),parseInt(x.cls)||0,(cl(x.div,2).toUpperCase())||'A'))continue;
       const pen=cl(x.pen,11).replace(/\D/g,''),ud=cl(x.udise,11).replace(/\D/g,''),cls=parseInt(x.cls)||0,by=cl(x.by,4).replace(/\D/g,''),name=cl(x.name,60);
-      if(pen.length!==11||ud.length!==11||cls<1||cls>8||by.length!==4||name.length<2)continue;
+      if(pen.length!==11||ud.length!==11||cls<1||cls>10||by.length!==4||name.length<2)continue;
       if(tid){const o=await env.DB.prepare('SELECT udise FROM roster WHERE pen=?').bind(pen).first();if(o&&o.udise!==ud)continue}
       okp.add(pen);
       const salt=rnd(6),h=await sha(salt+by),med=x.med==='kn'?'kn':'mr',dv=(cl(x.div,2).toUpperCase())||'A';
@@ -1605,7 +1605,7 @@ async function ext(p,r,env){
     if(udise.length!==11)return J({e:'udise'},400);
     if(pw.length<6)return J({e:'pw'},400);
     if(!b.consent)return J({e:'consent'},400);
-    const cs=(Array.isArray(b.classes)?b.classes:[]).slice(0,12).map(c=>({cls:parseInt(c.cls)||0,div:cl(c.div,2).toUpperCase()||'A'})).filter(c=>c.cls>=1&&c.cls<=8);
+    const cs=(Array.isArray(b.classes)?b.classes:[]).slice(0,12).map(c=>({cls:parseInt(c.cls)||0,div:cl(c.div,2).toUpperCase()||'A'})).filter(c=>c.cls>=1&&c.cls<=10);
     if(!cs.length)return J({e:'cls'},400);
     if(await env.DB.prepare('SELECT id FROM teachers WHERE shalarth=?').bind(sh).first())return J({e:'exists'},409);
     const salt=rnd(8),h=await hashPin(pw,salt);
@@ -1660,7 +1660,7 @@ async function ext(p,r,env){
   }
   if(p==='/api/t/delcls'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
-    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase();if(k<1||k>8||!/^[A-Z]{1,2}$/.test(dv))return J({e:'args'});
+    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase();if(k<1||k>10||!/^[A-Z]{1,2}$/.test(dv))return J({e:'args'});
     await tcEns(env);const hr=await env.DB.prepare('SELECT hm FROM tclasses WHERE tid=? AND cls=? AND div=?').bind(t.id,k,dv).first();if(hr&&hr.hm)return J({e:'hm'},403);
     await env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND cls=? AND div=?').bind(t.id,k,dv).run();return J({ok:1});
   }
@@ -1669,7 +1669,7 @@ async function ext(p,r,env){
     const u=(await env.DB.prepare('SELECT udise FROM teachers WHERE id=?').bind(t.id).first()).udise;
     const cs=(Array.isArray(b.rows)?b.rows:[]).slice(0,16);let n=0;const bl=[];
     for(const c of cs){const k=parseInt(c.cls)||0,dv=cl(c.div,2).toUpperCase();
-      if(k<1||k>8)continue;
+      if(k<1||k>10)continue;
       if(!/^[A-Z]{1,2}$/.test(dv))continue;
       if(!b.fresh&&!await env.DB.prepare('SELECT 1 x FROM roster WHERE udise=? AND cls=? AND div=? LIMIT 1').bind(u,k,dv).first())continue;
       await env.DB.prepare('INSERT OR IGNORE INTO tclasses(tid,udise,cls,div) VALUES(?,?,?,?)').bind(t.id,u,k,dv).run();n++;
@@ -2008,14 +2008,14 @@ async function ext(p,r,env){
   }
   if(p==='/api/t/subset'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await tcEns(env);
-    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase(),ud=cl(b.udise,11);if(k<1||k>8)return J({e:'args'});
+    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase(),ud=cl(b.udise,11);if(k<1||k>10)return J({e:'args'});
     const sb=(Array.isArray(b.subs)?b.subs:[]).map(x=>cl(x,16)).filter(x=>/^[A-Za-z0-9_]{1,16}$/.test(x)).slice(0,20);
     const r2=await env.DB.prepare('UPDATE tclasses SET subs=? WHERE tid=? AND udise=? AND cls=? AND div=?').bind(sb.join(','),t.id,ud,k,dv).run();
     return J({ok:1,subs:sb});
   }
   if(p==='/api/t/ctset'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);if(!t.conf)return J({e:'conf'},403);await tcEns(env);
-    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase();if(k<1||k>8||!/^[A-Z]{1,2}$/.test(dv))return J({e:'args'});
+    const k=parseInt(b.cls)||0,dv=cl(b.div,2).toUpperCase();if(k<1||k>10||!/^[A-Z]{1,2}$/.test(dv))return J({e:'args'});
     if(b.what==='mine'){
       if(b.on)await env.DB.prepare('INSERT OR IGNORE INTO tclasses(tid,udise,cls,div) VALUES(?,?,?,?)').bind(t.id,t.udise,k,dv).run();
       else{const hr=await env.DB.prepare('SELECT hm FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(t.id,t.udise,k,dv).first();if(hr&&hr.hm)return J({e:'hm'},403);await env.DB.prepare('DELETE FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(t.id,t.udise,k,dv).run()}
@@ -2091,7 +2091,7 @@ async function ext(p,r,env){
   if(p==='/api/cce/get'||p==='/api/cce/put'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
     const ud=cl(b.udise,11),cls=parseInt(b.cls)||0,dv=cls?cl(b.div,2).toUpperCase():'',yr=cl(b.yr,7);
-    if(!/^\d{11}$/.test(ud)||!/^20\d\d-\d\d$/.test(yr)||cls<0||cls>8)return J({e:'args'});
+    if(!/^\d{11}$/.test(ud)||!/^20\d\d-\d\d$/.test(yr)||cls<0||cls>10)return J({e:'args'});
     // cls=0 : शाळा-स्तर नोंद (त्या शाळेत शिक्षकाचा कोणताही वर्ग असावा)
     const own=cls?await env.DB.prepare('SELECT 1 x FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(t.id,ud,cls,dv).first():await env.DB.prepare('SELECT 1 x FROM tclasses WHERE tid=? AND udise=?').bind(t.id,ud).first();
     if(!own)return J({e:'auth'},403);
@@ -2374,7 +2374,7 @@ export default{
         if(!okPin(pin))return J({e:'pin'},400);
         if(!b.consent)return J({e:'consent'},400);
         const cls=parseInt(b.cls)||0,med=['kn','en'].includes(b.med)?b.med:'mr';
-        if(cls<1||cls>8)return J({e:'cls'},400);
+        if(cls<1||cls>10)return J({e:'cls'},400);
         let salt=rnd(8),h=null,key=mobile;
         const ex=await env.DB.prepare("SELECT * FROM students WHERE mobile=? OR mobile LIKE ? ORDER BY id").bind(mobile,mobile+'-%').all();
         if(ex.results.length){
