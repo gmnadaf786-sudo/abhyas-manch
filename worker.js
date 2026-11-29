@@ -1638,6 +1638,12 @@ async function ext(p,r,env){
     let x=await env.DB.prepare('SELECT * FROM teachers WHERE shalarth=?').bind(sh).first();
     if(!x&&/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(sh))x=await env.DB.prepare('SELECT * FROM teachers WHERE pan=?').bind(sh).first();
     if(!x&&/^[6-9][0-9]{9}$/.test(sh)){const m=(await env.DB.prepare("SELECT * FROM teachers WHERE mobile=? ORDER BY (COALESCE(udise,'')<>'') DESC LIMIT 2").bind(sh).all()).results||[];if(m.length===1||(m.length===2&&(m[0].udise||'')!==''&&(m[1].udise||'')===''))x=m[0]}
+    // जत तालुक्यातील (UDISE 273502…) शिक्षक, शिक्षक माहिती यादीत (tch_info) असलेला, पहिल्यांदा शालार्थ ID + 123456 ने लॉगिन करतो → खाते आपोआप तयार, लगेच स्वतःचा पासवर्ड ठरवावा लागतो
+    if(!x&&pw==='123456'&&/^[A-Z0-9]{6,20}$/.test(sh)){try{await slEnsure(env);await tCols(env);const ti=await env.DB.prepare('SELECT data FROM tch_info WHERE shalarth=?').bind(sh).first();
+      if(ti){const d=JSON.parse(ti.data||'{}'),u=String(d['UDISE कोड']||'').replace(/\D/g,'');
+        if(/^273502\d{5}$/.test(u)){const nm=cl(String(d['मराठीत पूर्ण नाव']||[d['नाव'],d['मधले नाव'],d['आडनाव']].filter(Boolean).join(' ')).replace(/\s+/g,' ').trim(),60)||sh,m0=String(d['मोबाईल क्रमांक']||'').replace(/\D/g,'').slice(-10),mob=okMob(m0)?m0:'',pan=cl(d['PAN क्रमांक'],10).toUpperCase().replace(/[^A-Z0-9]/g,''),salt0=rnd(8),kc=await env.DB.prepare('SELECT code FROM sch_center WHERE udise=?').bind(u).first();
+          await env.DB.prepare("INSERT OR IGNORE INTO teachers(shalarth,name,mobile,udise,salt,pw,status,conf,chg,pan,tmpid,nw,district,taluka,kendra,kcode) VALUES(?,?,?,?,?,?,'ok',1,1,?,0,1,'सांगली','जत',?,?)").bind(sh,nm,mob,u,salt0,await hashPin('123456',salt0),/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)?pan:'',cl(d['केंद्राचे नाव'],60),kc?kc.code:'').run();
+          x=await env.DB.prepare('SELECT * FROM teachers WHERE shalarth=?').bind(sh).first()}}}catch(e){}}
     if(!x)return J({e:'bad'},401);
     const now=Date.now();
     if(x.fails>=8&&now-(x.lf||0)<900000)return J({e:'locked'},429);
