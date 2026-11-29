@@ -23,7 +23,7 @@ function rsGb(){var rows=rsRows(0),M6=RSS.slice(0,6),b='';
   avg=function(){var o='';M6.forEach(function(s,j){var n=s.t==='L'?3:4;o+=r.any?'<td colspan="'+n+'"><b>'+r.m[j]+'</b></td>':'<td colspan="'+n+'"></td>'});return o},
   act=RSS.slice(6).map(function(s,j){return esc(s.n)+': <b>'+(r.act[j]||'')+'</b>'}).join(' &nbsp; ');
   var a=r.any;
-  b+='<div class="gb"><div class="gi"><b>परीक्षा क्र.:</b> '+(i+1)+'<br><b>रजि. नं.:</b> '+esc(st.gr||'')+'<br><b>नाव:</b> '+esc(st.n)+'<br><b>आईचे नाव:</b> '+esc(st.mo||'')+'<br><b>जन्म दि.:</b> '+esc(rsDt(st.b))+'<br><b>जात:</b> '+esc(st.k||'')+'<br><b>पत्ता:</b> '+esc(st.a||'')+'<br><b>मोबाईल:</b> '+esc(st.mb||'')+'</div><table class="gt">'+head()
+  b+='<div class="gb"><div class="gi"><b>परीक्षा क्र.:</b> '+(i+1)+'<br><b>स्टुडंट आयडी (PEN):</b> '+esc(st.p)+'<br><b>रजि. नं.:</b> '+esc(st.gr||'')+'<br><b>नाव:</b> '+esc(st.n)+'<br><b>आईचे नाव:</b> '+esc(st.mo||'')+'<br><b>जन्म दि.:</b> '+esc(rsDt(st.b))+'<br><b>जात:</b> '+esc(st.k||'')+'<br><b>पत्ता:</b> '+esc(st.a||'')+'<br><b>मोबाईल:</b> '+esc(st.mb||'')+'</div><table class="gt">'+head()
    +'<tr><td>गुण</td>'+M6.map(function(s){var m=(s.t==='L')?[80,20,100]:[40,40,20,100];return m.map(function(x){return'<td>'+x+'</td>'}).join('')}).join('')+'<td>600</td><td>100</td><td></td></tr>'
    +'<tr><td>प्रथम (अ)</td>'+sem('a')+'<td></td><td></td><td></td></tr><tr><td>द्वितीय (ब)</td>'+sem('b')+'<td></td><td></td><td></td></tr>'
    +'<tr><td>अ+ब</td>'+tot()+'<td></td><td></td><td></td></tr><tr><td>सरासरी</td>'+avg()+'<td><b>'+(a?r.tot:'')+'</b></td><td><b>'+(a?r.pc.toFixed(1):'')+'</b></td><td><b>'+rsRem(r)+'</b></td></tr>'
