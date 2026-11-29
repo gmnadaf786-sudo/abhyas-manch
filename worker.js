@@ -132,6 +132,7 @@ async function mdmAuto(env,mon,ok){const [y,m]=mon.split('-').map(Number),sy=m>=
   return A}
 /* संच मान्यता: sanch_m (UDISE + मंजूर पदे), वर्ष cfg 'smyr'. नवीन वर्षाची फाइल अपलोड केल्यावर पूर्ण बदलते. */
 /* बूट व पायमोजे अनुदान: data/bootsox_2026-27.json (PDF मधून), शाळेची आदेश माहिती cfg 'bso:'+udise */
+let CWD=null;async function cwLoad(env,r){if(CWD)return CWD;const rs=await env.ASSETS.fetch(new Request(new URL('/data/cwsn_2026-27.json',r.url)));CWD=rs.ok?await rs.json():{yr:'',rows:{}};return CWD}
 let BSD=null;async function bsLoad(env,r){if(BSD)return BSD;const rs=await env.ASSETS.fetch(new Request(new URL('/data/bootsox_2026-27.json',r.url)));BSD=rs.ok?await rs.json():{yr:'',rate:[150,20],rows:{}};return BSD}
 /* इंधन व भाजीपाला अनुदान: data/indhan_2026-27.json (SNA यादी, खाते क्रमांकाने शाळेशी जुळवणी) */
 let FUD=null;async function fuLoad(env,r){if(FUD)return FUD;const rs=await env.ASSETS.fetch(new Request(new URL('/data/indhan_2026-27.json',r.url)));const d=rs.ok?await rs.json():{months:[]},ms=(d.months||[]).map(m=>{const ix={};m.rows.forEach((x,i)=>{ix[String(x[1]).replace(/\D/g,'')]=i});return {m:m.m,p:m.p,rows:m.rows,ix}});FUD={ms};return FUD}
@@ -932,6 +933,7 @@ async function offApi(p,r,env){
   if(p==='/api/o/bsoall'){const us=(Array.isArray(b.us)?b.us:[]).slice(0,80).map(x=>cl(x,11).replace(/\D/g,'')).filter(u=>ok.has(u)),l=[];for(const u of us)l.push(await bsOne(env,r,u,b.ty));return J({ok:1,l})}
   if(p==='/api/o/kpphoto'){const c=kp?t.uname:cl(b.c,20)||'BEO';if(c!=='BEO'&&!CEN[c])return J({e:'na'},403);return J({ok:1,c,img:await kpImg(env,r,c)})}
   if(p==='/api/o/kpphotos'){if(kp)return J({e:'na'},403);const l=[['BEO','गट शिक्षणाधिकारी',await kpImg(env,r,'BEO')]];for(const c of Object.keys(CEN).sort((a,b)=>String(CEN[a]).localeCompare(String(CEN[b])))){const i=await kpImg(env,r,c);l.push([c,CEN[c],i])}return J({ok:1,l})}
+  if(p==='/api/o/cwsn'){const d=await cwLoad(env,r),us=Object.keys(d.rows).filter(u=>ok.has(u)),sm={},cn={};if(us.length){const q=(await env.DB.prepare('SELECT udise,name,med FROM schools WHERE udise IN ('+us.map(()=>'?').join(',')+')').bind(...us).all()).results||[];q.forEach(x=>sm[x.udise]=[x.name||'',x.med||''])}return J({ok:1,yr:d.yr,sch:sm,rows:us.map(u=>[u,d.rows[u]])})}
   if(p==='/api/o/bsoone'){const u=cl(b.udise,11).replace(/\D/g,'');if(!ok.has(u))return J({e:'na'},403);return J(await bsOne(env,r,u,b.ty))}
   if(p==='/api/o/smsum'){ // KP: स्वतःचे केंद्र, BEO: सर्व; 30 मिनिटे कॅश
     const ck='sm:'+SK;{const h=await dcGet(env,ck,b.fr);if(h)return J(h)}
@@ -1060,6 +1062,7 @@ async function schoolApi(p,r,env){
     }
     if(st.length)await env.DB.batch(st);return J({ok:1,n:st.length});
   }
+  if(p==='/api/s/cwsn'){const d=await cwLoad(env,r);return J({ok:1,yr:d.yr,rows:d.rows[t.udise]||[]})}
   if(p==='/api/s/bso')return J(await bsOne(env,r,t.udise,b.ty));
   if(p==='/api/s/bsosave'){const f=b.f&&typeof b.f==='object'?b.f:{},o={};for(const k of Object.keys(f).slice(0,400)){if(/^[a-z0-9_]{1,12}$/.test(k))o[k]=cl(f[k],120)}await cfgUp(env,bsKey(BSTY.includes(b.ty)?b.ty:'boot',t.udise),JSON.stringify(o)).run();return J({ok:1})}
   if(p==='/api/s/sm'){await smEns(env,r);const s=await env.DB.prepare('SELECT hm,p15,p68,tot,pe FROM sanch_m WHERE udise=?').bind(t.udise).first(),y=await env.DB.prepare("SELECT v FROM cfg WHERE k='smyr'").first(),x=await smWork(env,t.udise);return J({ok:1,yr:y?y.v:'',s:s||null,w:x.w,L:x.L})}
