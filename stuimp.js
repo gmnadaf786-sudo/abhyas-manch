@@ -10,7 +10,7 @@ function siUi(el, mode) {
       : 'सर्व विद्यार्थी तुमच्या शाळेत जोडले जातील (फाइलमध्ये UDISE कॉलम असल्यास फक्त तुमच्या शाळेचे).') +
     ' आधी नोंद असलेले विद्यार्थी (PEN) दुबार होत नाहीत; इयत्ता/तुकडी अपडेट होते. '+(mode === 'kp' ? 'तुमच्याच केंद्रातील दुसऱ्या शाळेत नोंद असल्यास विद्यार्थी फाइलप्रमाणे नवीन शाळेत हलवला जातो; केंद्राबाहेरील शाळेतील विद्यार्थी हलवले जात नाहीत.' : 'दुसऱ्या शाळेत नोंद असलेले विद्यार्थी हलवले जात नाहीत.')+'</p>' +
     (mode === 'kp' ? '<label style="font-size:13px">शाळा (फाइलमध्ये UDISE कॉलम नसल्यास)<select id="siu"><option value="">– फाइलमधील UDISE वापरा –</option>' + DATA.filter(function (r) { return !FL || r.c === FL }).map(function (r) { return '<option value="' + r.u + '">' + esc(r.nm || r.u) + '</option>' }).join('') + '</select></label>' : '') +
-    '<label style="font-size:13px">इयत्ता (फाइलमध्ये इयत्ता कॉलम नसल्यास)<select id="sic"><option value="">– फाइलमधून –</option>' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (c) { return '<option>' + c + '</option>' }).join('') + '</select></label>' +
+    '<label style="font-size:13px">इयत्ता (फाइलमध्ये इयत्ता कॉलम नसल्यास)<select id="sic"><option value="">– फाइलमधून –</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (c) { return '<option>' + c + '</option>' }).join('') + '</select></label>' +
     '<input type="file" id="sif" accept=".xlsx,.xls,.csv"><button onclick="siRead(\'' + mode + '\')">📄 फाइल वाचा</button><div id="six" class="m" style="margin-top:8px"></div></div>';
 }
 function siRead(mode) {
@@ -28,14 +28,14 @@ function siRead(mode) {
         var hi = -1, H = null;
         for (i = 0; i < Math.min(25, A.length) && hi < 0; i++) { var h = A[i].map(function (x) { return AL[nz(x)] || '' }), c = h.filter(Boolean).length; if (c >= 3 && h.indexOf('name') >= 0) { hi = i; H = h } }
         if (hi < 0) { ux.innerHTML = '<span class="er">ही विद्यार्थी-यादी फाइल ओळखता आली नाही (नाव/इयत्ता कॉलम हवेत).</span>'; return }
-        var RM = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 }, CM = { GENERAL: 'GEN', GEN: 'GEN', OPEN: 'GEN', SC: 'SC', ST: 'ST', VJA: 'VJA', 'VJ-A': 'VJA', 'VJ/NT-A': 'VJA', NTB: 'NTB', 'NT-B': 'NTB', NTC: 'NTC', 'NT-C': 'NTC', NTD: 'NTD', 'NT-D': 'NTD', OBC: 'OBC', SBC: 'SBC' }, dc = document.getElementById('sic').value;
+        var RM = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 }, CM = { GENERAL: 'GEN', GEN: 'GEN', OPEN: 'GEN', SC: 'SC', ST: 'ST', VJA: 'VJA', 'VJ-A': 'VJA', 'VJ/NT-A': 'VJA', NTB: 'NTB', 'NT-B': 'NTB', NTC: 'NTC', 'NT-C': 'NTC', NTD: 'NTD', 'NT-D': 'NTD', OBC: 'OBC', SBC: 'SBC' }, dc = document.getElementById('sic').value;
         var iso = function (v) { if (typeof v === 'number' && v > 20000) { var d = new Date(Math.round((v - 25569) * 864e5)); return d.toISOString().slice(0, 10) } var s = String(v || '').trim(), q = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/); if (q) return q[3] + '-' + ('0' + q[2]).slice(-2) + '-' + ('0' + q[1]).slice(-2); return /^\d{4}-\d\d-\d\d/.test(s) ? s.slice(0, 10) : '' };
         var fixU = (mode === 'kp' ? document.getElementById('siu').value : '') || '', hasU = H.indexOf('udise') >= 0;
         var G = {}, bad = 0, noU = 0, tot = 0;
         for (var k = hi + 1; k < A.length; k++) {
           var r = A[k], o = {}; H.forEach(function (key, ci) { if (key && o[key] === undefined) o[key] = String(r[ci] == null ? '' : r[ci]).trim() });
           var sv = H.indexOf('dob') >= 0 ? r[H.indexOf('dob')] : '';
-          var cs = String(o.cls || dc || '').replace(/^(grade|class|std|standard|इयत्ता)\s*[-:]?\s*/i, '').replace(/^(\d+)\s*(st|nd|rd|th)?$/i, '$1').trim().toUpperCase(), cn = RM[cs] || (/^[1-8]$/.test(cs) ? +cs : 0), nm = o.name;
+          var cs = String(o.cls || dc || '').replace(/^(grade|class|std|standard|इयत्ता)\s*[-:]?\s*/i, '').replace(/^(\d+)\s*(st|nd|rd|th)?$/i, '$1').trim().toUpperCase(), cn = RM[cs] || (/^([1-9]|10)$/.test(cs) ? +cs : 0), nm = o.name;
           if (!nm || /^\(\d+\)$/.test(String(o.cls))) continue;
           if (!cn) { bad++; continue }
           var u = fixU || String(o.udise || '').replace(/\D/g, '') || (mode === 'kp' && !hasU ? m0 : '');
