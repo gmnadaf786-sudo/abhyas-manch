@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-2 · पाठ 4 · पर्यावरणीय व्यवस्थापन</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-2</div><h1>पाठ 4 · पर्यावरणीय व्यवस्थापन</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">अन्नसाखळी, प्रदूषण, हरितगृह परिणाम आणि जैवविविधता यांचे आकर्षक प्रयोग</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">47 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'अन्नसाखळी : योग्य क्रम लावा',s:'परिसंस्थेत उत्पादक (हिरव्या वनस्पती) सूर्याच्या ऊर्जेपासून अन्न तयार करतात. शाकाहारी प्राणी हे प्राथमिक ग्राहक, त्यांना खाणारे मांसाहारी हे द्वितीयक आणि पुढचे तृतीयक ग्राहक असतात. भातशेतीतील साखळी : भातशेती → नाकतोडा → बेडूक → साप → गरुड. ही कृषी परिसंस्था आहे.',
+h:()=>`<p>प्राण्यांवर क्रमाने टॅप करा : उत्पादकापासून सर्वोच्च भक्षकापर्यंत.</p><div class="row" id="b1"></div><div class="key" id="o1">साखळी : </div><div class="row"><button class="btn sm or" id="r1">पुन्हा</button></div>${mini('अन्नसाखळीची सुरुवात —',['उत्पादक (हिरवी वनस्पती)','मांसाहारी','विघटक','सूर्यप्रकाश नसलेला'],0,'सौर ऊर्जा रूपांतर.')}${mini('नाकतोडा हा —',['प्राथमिक ग्राहक','उत्पादक','तृतीयक ग्राहक','विघटक'],0,'शाकाहारी.')}${mini('साप हा —',['तृतीयक ग्राहक (या साखळीत)','उत्पादक','प्राथमिक ग्राहक','विघटक'],0,'बेडूक खाणारा.')}${mini('ही परिसंस्था —',['कृषी (भातशेती) परिसंस्था','वाळवंट','सागर','ध्रुवीय'],0,'मानवनिर्मित.')}`,
+i:()=>{const C=['भातशेती','नाकतोडा','बेडूक','साप','गरुड'],E=['🌾','🦗','🐸','🐍','🦅'],K=['उत्पादक','प्राथमिक ग्राहक','द्वितीयक ग्राहक','तृतीयक ग्राहक','सर्वोच्च ग्राहक'];let ord=[];const sh=[2,0,4,1,3];$('#b1').innerHTML=sh.map(i=>`<button class="btn sm" data-i="${i}">${E[i]} ${C[i]}</button>`).join('');const up=()=>{$('#o1').innerHTML='साखळी : '+(ord.map(i=>E[i]).join(' → ')||'—');if(ord.length==5){const ok=ord.every((v,k)=>v==k);$('#o1').innerHTML+=ok?'<br>✔ बरोबर! '+C.map((c,i)=>c+' = '+K[i]).join(' · '):'<br>✘ क्रम चुकला. पुन्हा प्रयत्न करा.';if(ok)addStar(2)}};$$('#b1 [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(ord.includes(i)||ord.length>=5)return;ord.push(i);b.style.opacity=.4;up()});$('#r1').onclick=()=>{ord=[];$$('#b1 [data-i]').forEach(b=>b.style.opacity=1);up()}}});
+STEPS.push({t:'ऊर्जा मनोरा : 10 टक्के नियम',s:'एका पोषण पातळीकडून पुढच्या पातळीकडे सुमारे 10 टक्के ऊर्जा जाते. बाकीची श्वसन आणि उष्णतेत वापरली जाते. म्हणून अन्नसाखळी लहान असते आणि वरच्या पातळीवर सजीवांची संख्या कमी असते.',
+h:()=>`${ctl('उत्पादकांकडील ऊर्जा','e2',1000,100000,1000,10000,'J')}<canvas id="c2" class="lt" data-h="200"></canvas><div class="key" id="o2"></div><div class="q"><b>उत्पादकांकडे 10000 J ऊर्जा असल्यास द्वितीयक ग्राहकापर्यंत किती J पोहोचते?</b><div style="margin-top:6px">${numq('n2a',100,.01,'J')}</div></div>${mini('एका पातळीतून पुढे जाणारी ऊर्जा —',['सुमारे 10%','सुमारे 90%','100%','0%'],0,'लिंडेमनचा 10 टक्के नियम.')}${mini('अन्नसाखळीत जास्तीत जास्त 4–5 पातळ्या का?',['ऊर्जा झपाट्याने कमी होते','जागा नाही','पाणी नाही','विघटक नाहीत'],0,'प्रत्येक पातळीला ऊर्जा कमी.')}${mini('ऊर्जा मनोऱ्यात सर्वात जास्त ऊर्जा —',['उत्पादक','सर्वोच्च ग्राहक','विघटक','द्वितीयक'],0,'पायथा रुंद.')}`,
+i:()=>{const {x,w,h}=mk('c2');const L=['उत्पादक','प्राथमिक','द्वितीयक','तृतीयक'];bindCtl(['e2'],()=>{const E=+$('#e2').value;x.clearRect(0,0,w,h);const cs=['#16a34a','#65a30d','#f59e0b','#dc2626'];let v=E;const vals=[];for(let i=0;i<4;i++){vals.push(v);v/=10}vals.forEach((v,i)=>{const bw=(w-60)*(1-i*.22);x.fillStyle=cs[i];x.fillRect((w-bw)/2,10+i*46,bw,40);x.fillStyle='#fff';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(`${L[i]} : ${v>=1?v.toFixed(v%1?1:0):v.toFixed(2)} J`,w/2,35+i*46)});$('#o2').innerHTML=`${E} J → ${E/10} → ${E/100} → ${E/1000}`})}});
+STEPS.push({t:'अन्नजाळे : एक दुवा तुटला तर?',s:'अनेक अन्नसाखळ्या एकमेकांत गुंफून अन्नजाळे तयार होते. एखादा सजीव नाहीसा झाला तर त्याचे भक्ष्य वाढते, भक्षक कमी होतात आणि संपूर्ण परिसंस्था असंतुलित होते. म्हणून प्रत्येक सजीव महत्त्वाचा आहे.',
+h:()=>`<p>एक सजीव काढून टाका आणि परिणाम पाहा.</p><div class="row" id="b3"></div><canvas id="c3" class="lt" data-h="210"></canvas><div class="key" id="o3"></div>${mini('बेडूक नाहीसे झाले तर नाकतोड्यांची संख्या —',['वाढेल','कमी होईल','तीच राहील','शून्य होईल'],0,'भक्षक नसल्याने.')}${mini('पर्यावरणाचे संतुलन म्हणजे —',['सर्व घटकांचे प्रमाण स्थिर','फक्त वनस्पती','फक्त प्राणी','फक्त पाणी'],0,'Ecological balance.')}${mini('अन्नजाळे असते —',['अनेक अन्नसाखळ्यांचे जाळे','एकच साखळी','फक्त वनस्पतींचे','फक्त प्राण्यांचे'],0,'Food web.')}`,
+i:()=>{const {x,w,h}=mk('c3');const C=['भातशेती','नाकतोडा','बेडूक','साप','गरुड'],E=['🌾','🦗','🐸','🐍','🦅'];let rem=-1;$('#b3').innerHTML=C.map((c,i)=>`<button class="btn sm ${['','or','gr','cy','pk'][i]}" data-r="${i}">${E[i]} काढा</button>`).join('')+'<button class="btn sm" data-r="-1">सर्व परत</button>';const dr=()=>{x.clearRect(0,0,w,h);const sg=C.map((c,i)=>{if(rem<0)return 0;if(i==rem)return -2;const d=i-rem,par=Math.abs(d)%2;return d<0?(par?1:-1):-1}); if(rem>=0){for(let i=0;i<5;i++){if(i==rem)sg[i]=-2;else if(i<rem)sg[i]=((rem-i)%2)?1:-1;else sg[i]=-1}}C.forEach((c,i)=>{const bh=sg[i]==-2?0:(60+(sg[i]==1?50:0)-(sg[i]==-1&&rem>=0?25:0)+(i==0&&rem>=0&&sg[0]==-1?-5:0));x.fillStyle=i==rem?'#e2e8f0':sg[i]==1?'#16a34a':sg[i]==-1?'#dc2626':'#6366f1';const X=14+i*((w-28)/5);x.fillRect(X+6,150-bh,(w-28)/5-12,bh);x.font='22px sans-serif';x.textAlign='center';x.fillStyle='#1e293b';x.fillText(E[i],X+(w-28)/10,175);x.font='11px sans-serif';x.fillText(sg[i]==-2?'नष्ट':sg[i]==1?'↑ वाढ':sg[i]==-1?'↓ घट':'सामान्य',X+(w-28)/10,195)});$('#o3').innerHTML=rem<0?'सर्व सजीव सामान्य संख्येत.':`${C[rem]} नाहीसे : त्याचे भक्ष्य वाढते (↑), भक्षक घटतात (↓) आणि परिसंस्था असंतुलित होते.`};dr();$$('#b3 [data-r]').forEach(b=>b.onclick=()=>{rem=+b.dataset.r;dr();addStar(1)})}});
+STEPS.push({t:'प्रदूषण : कारणे आणि परिणाम',s:'पर्यावरणाचे दूषितीकरण म्हणजे प्रदूषण. प्रदूषक हवा, पाणी, माती, ध्वनी, प्लास्टिक आणि किरणोत्सारी प्रदूषण करतात. मानवी क्रिया जसे कारखाने, वाहने, जंगलतोड आणि अनियोजित शहरीकरण प्रदूषण वाढवतात. वृक्षलागवड आणि कमी वापर प्रदूषण कमी करतात.',
+h:()=>`${ctl('वाहने','v4',0,100,5,50,'%')}${ctl('कारखाने','f4',0,100,5,40,'%')}${ctl('झाडे','t4',0,100,5,30,'%')}<canvas id="c4" class="lt" data-h="120"></canvas><div class="key" id="o4"></div><div class="warn">हे प्रातिनिधिक मॉडेल आहे. प्रत्यक्ष हवा गुणवत्ता निर्देशांक (AQI) मापनातून ठरतो.</div><h3>🎮 कोणत्या प्रकारचे प्रदूषण?</h3>${cg([['कारखान्यांचा धूर',0],['सांडपाणी नदीत सोडणे',1],['रासायनिक खतांचा अतिवापर',2],['फटाके, मोठ्या आवाजाचे स्पीकर',3],['प्लास्टिक पिशव्या फेकणे',4],['अणुभट्टीतील गळती',5]],['हवा','जल','मृदा','ध्वनी','प्लास्टिक','किरणोत्सारी'])}${mini('X-ray च्या उच्च प्रारणांचा परिणाम —',['ऊतींचा नाश, जनुकीय बदल','वाढ','चव','सुगंध'],0,'किरणोत्सारी प्रदूषणाचे परिणाम.')}${mini('प्रदूषण नियंत्रणाचा सर्वात प्रभावी उपाय —',['वृक्षलागवड आणि कमी वापर','जास्त वाहने','जंगलतोड','प्लास्टिक वाढवणे'],0,'स्रोत कमी करा.')}`,
+i:()=>{const {x,w,h}=mk('c4');bindCtl(['v4','f4','t4'],()=>{const v=+$('#v4').value,f=+$('#f4').value,t=+$('#t4').value;let a=Math.max(0,Math.min(100,.5*v+.7*f-.5*t+10));x.clearRect(0,0,w,h);const g=x.createLinearGradient(20,0,w-20,0);g.addColorStop(0,'#16a34a');g.addColorStop(.5,'#facc15');g.addColorStop(1,'#dc2626');x.fillStyle=g;x.fillRect(20,50,w-40,22);x.fillStyle='#1e293b';x.beginPath();x.moveTo(20+(w-40)*a/100,48);x.lineTo(14+(w-40)*a/100,30);x.lineTo(26+(w-40)*a/100,30);x.fill();x.font='12px sans-serif';x.textAlign='center';x.fillText('चांगली',50,95);x.fillText('मध्यम',w/2,95);x.fillText('वाईट',w-50,95);$('#o4').innerHTML=`प्रदूषण पातळी ≈ ${a.toFixed(0)} / 100 : ${a<35?'हवा तुलनेने स्वच्छ.':a<65?'मध्यम; संवेदनशील व्यक्तींना त्रास.':'वाईट; श्वसनविकार वाढतात. झाडे वाढवा, कारखान्यांवर नियंत्रण.'}`})}});
+STEPS.push({t:'हरितगृह परिणाम आणि जागतिक तापमानवाढ',s:'सूर्याची किरणे पृथ्वीवर येतात आणि पृथ्वी उष्णता (अवरक्त किरणे) परत सोडते. CO₂, मिथेनसारखे हरितगृह वायू काही उष्णता अडवतात, त्यामुळे पृथ्वी उबदार राहते. वायूंचे प्रमाण वाढल्यास तापमान वाढते, याला जागतिक तापमानवाढ म्हणतात. त्यामुळे हिमनग वितळतात आणि हवामान बदल होतो.',
+h:()=>`${ctl('CO₂ चे प्रमाण','k5',280,700,10,420,'ppm')}<canvas id="c5" class="lt" data-h="220"></canvas><div class="key" id="o5"></div>${chip('हरितगृह वायू','CO₂, मिथेन, नायट्रस ऑक्साइड, पाण्याची वाफ.')}${chip('उपाय','जीवाश्म इंधनाचा कमी वापर, सौर-पवन ऊर्जा, वृक्षलागवड.')}${mini('हरितगृह वायू —',['CO₂','O₂','N₂','He'],0,'उष्णता अडवतो.')}${mini('जागतिक तापमानवाढीचा परिणाम —',['हिमनग वितळतात','हिवाळा वाढतो','समुद्र आटतो','वाळवंट कमी होते'],0,'समुद्र पातळी वाढते.')}`,
+i:()=>{const {x,w,h}=mk('c5');bindCtl(['k5'],()=>{const c=+$('#k5').value,tr=Math.min(1,(c-280)/420),dT=1.5*Math.log2(c/280);x.clearRect(0,0,w,h);x.fillStyle='#38bdf8';x.beginPath();x.arc(w/2,200,80,Math.PI,0);x.fill();x.fillStyle='#bae6fd';x.fillRect(0,60,w,40);x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText('वातावरण (हरितगृह वायू)',w/2,84);x.strokeStyle='#f59e0b';x.lineWidth=3;[w/2-50,w/2,w/2+50].forEach(p=>{x.beginPath();x.moveTo(p,5);x.lineTo(p,120);x.stroke()});x.strokeStyle='#dc2626';[w/2-30,w/2+30].forEach(p=>{x.beginPath();x.moveTo(p,125);x.lineTo(p,105-(1-tr)*60);x.stroke()});x.strokeStyle='#dc2626';x.setLineDash([4,3]);[w/2-30,w/2+30].forEach(p=>{x.beginPath();x.moveTo(p,100);x.lineTo(p+8,125);x.stroke()});x.setLineDash([]);$('#o5').innerHTML=`CO₂ ${c} ppm : अडवली जाणारी उष्णता ${(tr*100).toFixed(0)}% अधिक; अंदाजे तापमानवाढ ≈ ${dT.toFixed(1)} °C (प्रातिनिधिक)`})}});
+STEPS.push({t:'जैवविविधता : प्रकार आणि संवर्धन',s:'जैवविविधता म्हणजे पृथ्वीवरील सर्व सजीवांमधील विविधता. तिचे तीन प्रकार : अनुवंशिक, प्रजातीय आणि परिसंस्था विविधता. प्रजाती संकटग्रस्त, दुर्मीळ, संवेदनशील आणि अनिश्चित अशा गटांत ठेवतात. संवर्धन स्वस्थाने (राष्ट्रीय उद्याने, अभयारण्ये, जैवमंडल राखीव, देवराई) आणि परस्थाने (प्राणिसंग्रहालय, बीज बँक) अशा पद्धतींनी होते.',
+h:()=>`<h3>🎮 कोणते विविधतेचे प्रकार?</h3>${cg([['एका आंब्याच्या जातीत अनेक प्रकार (हापूस, केशर)',0],['भारतातील वाघ, सिंह, हत्ती, मोर',1],['जंगल, वाळवंट, सागर, गवताळ प्रदेश',2],['तांदळाच्या हजारो जाती',0],['अनेक प्रजातींचा पृथ्वीवरील संग्रह',1],['गोड्या पाण्याची आणि सागरी परिसंस्था',2]],['अनुवंशिक','प्रजातीय','परिसंस्था'])}<h3>🎮 संवर्धनाची पद्धत</h3>${cg([['राष्ट्रीय उद्यान',0],['देवराई',0],['प्राणिसंग्रहालय',1],['बीज बँक',1],['अभयारण्य',0],['वनस्पती उद्यान',1]],['स्वस्थाने (नैसर्गिक अधिवासात)','परस्थाने (बाहेर)'])}${chip('प्रजातींचे गट','संकटग्रस्त : नामशेष होण्याच्या मार्गावर. दुर्मीळ : संख्या कमी. संवेदनशील : लवकरच संकटग्रस्त होऊ शकतात. अनिश्चित : धोक्याची खात्री नाही.')}${chip('संवेदनक्षम क्षेत्रे (हॉटस्पॉट)','भारतातील : हिमालय, पश्चिम घाट, इंडो-बर्मा, सुंडालँड (निकोबार).')}${chip('धोक्याची कारणे','अधिवास नाश, शिकार, प्रदूषण, परकीय प्रजाती, हवामान बदल.')}${mini('देवराई म्हणजे —',['देवाच्या नावे राखलेली जंगले','कारखाना','शेत','धरण'],0,'पारंपरिक संवर्धन. भारतात 13000 पेक्षा अधिक.')}${mini('जैवविविधतेचे संवेदनक्षम क्षेत्र —',['पश्चिम घाट','थर वाळवंट','गंगा खोरे','दख्खन पठार'],0,'हॉटस्पॉट.')}`});
+STEPS.push({t:'संवर्धनाचे नायक : चळवळी आणि व्यक्ती',s:'बिश्नोई समाजाने झाडे वाचवण्यासाठी प्राणांची आहुती दिली; चिपको आंदोलनात लोकांनी झाडांना मिठी मारून त्यांचे रक्षण केले. जादव पयांग यांनी एकट्याने लागवड करून आसामच्या माजुली बेटावर घनदाट जंगल उभे केले. या उदाहरणांतून व्यक्तीही मोठा बदल घडवू शकते हा बोध मिळतो.',
+h:()=>`<h3>🎮 कोणाचे योगदान?</h3>${cg([['झाडांना मिठी मारून वृक्षतोड रोखली',0],['झाडे वाचवण्यासाठी बलिदान (खेजडली)',1],['माजुली बेटावर एकट्याने जंगल उभे केले',2],['सुंदरलाल बहुगुणा, उत्तराखंड',0],['अमृतादेवी',1],['जादव पयांग',2]],['चिपको आंदोलन','बिश्नोई','जादव पयांग'])}${chip('शपथ','मी स्वतः अपेक्षित बदल घडवून दाखवेन; नैसर्गिक संसाधनांचे संवर्धन आणि शाश्वत व्यवस्थापन करेन.')}${chip('तुमचे योगदान','कचऱ्याचे वर्गीकरण, पाणी-वीज बचत, वृक्षारोपण, कमी प्लास्टिक.')}${mini('जादव पयांग यांच्या कथेचा बोध —',['एका व्यक्तीचा संकल्पही मोठा बदल घडवतो','जंगले आपोआप वाढतात','सरकारनेच करावे','काहीच करू नये'],0,'चिकाटी.')}`});
+STEPS.push({t:'तुमचा पर्यावरणीय ठसा तपासा',s:'दैनंदिन निवडींचा पर्यावरणावर परिणाम होतो. कमी वापर, पुनर्वापर आणि पुनर्चक्रीकरण हे तीन R प्रभावी आहेत.',
+h:()=>`<p>तुमच्या सवयी निवडा.</p><div id="q8"></div><div class="key" id="o8"></div><div class="warn">हे अंदाजे मार्गदर्शन आहे; पर्यावरणाचा विचार करण्यासाठी.</div>${mini('3R म्हणजे —',['कमी वापर, पुनर्वापर, पुनर्चक्रीकरण','रंग, रस, रेती','रेल्वे, रस्ता, रॉकेट','रोग, रक्त, रक्षण'],0,'Reduce, Reuse, Recycle.')}`,
+i:()=>{const Q=[['प्रवास','सायकल/चालत',0,'बस/रेल्वे',1,'स्वतःचे वाहन',3],['कचरा','वर्गीकरण करतो',0,'कधीकधी',1,'करत नाही',2],['पाणी/वीज','गरज असेल तेव्हाच',0,'थोडा अपव्यय',1,'खूप अपव्यय',2],['प्लास्टिक पिशवी','कापडी पिशवी',0,'कधीकधी प्लास्टिक',1,'नेहमी प्लास्टिक',2]];const s=[0,0,0,0];$('#q8').innerHTML=Q.map((q,i)=>`<div class="q"><b>${q[0]}</b><div class="row">${[1,3,5].map(k=>`<button class="btn sm" data-q="${i}" data-v="${q[k+1]}">${q[k]}</button>`).join('')}</div></div>`).join('');const up=()=>{const t=s.reduce((a,b)=>a+b,0);$('#o8').innerHTML=`तुमचा गुण : ${t} / 9 (कमी तितके चांगले) — ${t<=2?'🌿 उत्तम! पर्यावरणमित्र सवयी.':t<=5?'🙂 चांगली सुरुवात, आणखी सुधारणा करा.':'⚠ पर्यावरणासाठी सवयी बदलण्याची गरज.'}`};$$('#q8 button').forEach(b=>b.onclick=()=>{s[+b.dataset.q]=+b.dataset.v;up();addStar(1)});up()}});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['उत्पादक','हिरव्या वनस्पती'],['10% नियम','पुढच्या पातळीला जाणारी ऊर्जा'],['CO₂, मिथेन','हरितगृह वायू'],['देवराई','पारंपरिक पवित्र वन'],['जादव पयांग','माजुली बेटावर जंगल'],['चिपको','झाडांना मिठी'],['संकटग्रस्त प्रजाती','नामशेष होण्याच्या मार्गावर'],['पश्चिम घाट','जैवविविधता हॉटस्पॉट']]));
+STEPS.push(checkStep(['अन्नसाखळी आणि अन्नजाळे समजावता येते','ऊर्जेच्या 10% नियमाचे गणित करता येते','प्रदूषणाचे प्रकार सांगता येतात','हरितगृह परिणाम समजावता येतो','जैवविविधतेचे प्रकार आणि संवर्धन सांगता येते','संवर्धनाच्या चळवळी सांगता येतात','स्वतःच्या सवयी सुधारण्याचा विचार केला']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-2 · पाठ 4 : पर्यावरणीय व्यवस्थापन';
+const MR=[
+['परिसंस्थेचे जैविक घटक —','वनस्पती, प्राणी, सूक्ष्मजीव','हवा','माती','पाणी','सजीव.'],
+['परिसंस्थेचे अजैविक घटक —','हवा, पाणी, माती, प्रकाश','वाघ','वनस्पती','जिवाणू','निर्जीव.'],
+['परिसंस्थेतील उत्पादक —','हिरव्या वनस्पती','वाघ','साप','बुरशी','प्रकाशसंश्लेषण.'],
+['प्राथमिक ग्राहक —','शाकाहारी प्राणी','मांसाहारी','विघटक','वनस्पती','उदा. नाकतोडा.'],
+['विघटक —','जिवाणू व बुरशी','सिंह','गवत','मासा','मृत पदार्थांचे विघटन.'],
+['अन्नसाखळीचा आरंभ —','उत्पादक','विघटक','मांसाहारी','सूर्य नसतो','पहिली पातळी.'],
+['अन्नसाखळीतून पुढच्या पातळीला जाणारी ऊर्जा सुमारे —','10%','50%','90%','100%','10 टक्के नियम.'],
+['अनेक अन्नसाखळ्यांचे जाळे —','अन्नजाळे','ऊर्जा मनोरा','जैवमंडल','परिसंस्था','Food web.'],
+['भातशेतीतील साखळी —','भातशेती → नाकतोडा → बेडूक → साप → गरुड','गरुड → साप','बेडूक → भात','साप → नाकतोडा','योग्य क्रम.'],
+['भातशेती कोणती परिसंस्था?','कृषी (मानवनिर्मित)','सागरी','वाळवंट','पर्वतीय','Agro-ecosystem.'],
+['पर्यावरणाचे दूषितीकरण —','प्रदूषण','संवर्धन','परिसंस्था','अनुकूलन','Pollution.'],
+['प्रदूषण करणारे पदार्थ —','प्रदूषके','पोषके','उत्पादक','विघटक','Pollutants.'],
+['वाहनांचा धूर कोणते प्रदूषण?','वायू','जल','मृदा','ध्वनी','CO, धूर.'],
+['सांडपाणी नदीत सोडल्याने —','जलप्रदूषण','वायू','ध्वनी','मृदा','जल.'],
+['रासायनिक खतांचा अतिवापर —','मृदा प्रदूषण','ध्वनी','वायू','किरणोत्सारी','माती दूषित.'],
+['फटाक्यांचा मोठा आवाज —','ध्वनी प्रदूषण','जल','मृदा','प्लास्टिक','ध्वनी.'],
+['अणुभट्टी गळतीने —','किरणोत्सारी प्रदूषण','वायू','मृदा','ध्वनी','प्रारणे.'],
+['किरणोत्सारी प्रदूषणाचा परिणाम —','जनुकीय बदल, ऊतींचा नाश','वाढ','चव','रंग','हानिकारक प्रारणे.'],
+['हरितगृह वायू —','CO₂ आणि मिथेन','O₂ आणि N₂','H₂ आणि He','Ne','उष्णता अडवतात.'],
+['जागतिक तापमानवाढ घडते —','हरितगृह वायू वाढल्याने','झाडे वाढल्याने','पाऊस वाढल्याने','हिमनग वाढल्याने','अवरक्त किरणे अडकतात.'],
+['तापमानवाढीचा परिणाम —','हिमनग वितळतात','हिमनग वाढतात','समुद्र आटतो','वाळवंट कमी','समुद्रपातळी वाढते.'],
+['जैवविविधता म्हणजे —','सजीवांमधील विविधता','फक्त प्राणी','फक्त वनस्पती','फक्त माणसे','Biodiversity.'],
+['जैवविविधतेचे प्रकार —','अनुवंशिक, प्रजातीय, परिसंस्था','दोनच','पाच','सहा','तीन प्रकार.'],
+['आंब्याच्या अनेक जाती —','अनुवंशिक विविधता','प्रजातीय','परिसंस्था','कोणतीही नाही','एका प्रजातीतील फरक.'],
+['जंगल, वाळवंट, सागर —','परिसंस्था विविधता','अनुवंशिक','प्रजातीय','काहीच नाही','वेगळ्या परिसंस्था.'],
+['नामशेष होण्याच्या मार्गावरील प्रजाती —','संकटग्रस्त','दुर्मीळ','संवेदनशील','अनिश्चित','Endangered.'],
+['संख्या कमी पण संकटात नसलेल्या प्रजाती —','दुर्मीळ','संकटग्रस्त','अनिश्चित','नामशेष','Rare.'],
+['लवकरच संकटात येऊ शकतात —','संवेदनशील','दुर्मीळ','अनिश्चित','निरोगी','Vulnerable.'],
+['राष्ट्रीय उद्यान आणि अभयारण्य —','स्वस्थाने संवर्धन','परस्थाने','बीज बँक','प्राणिसंग्रहालय','नैसर्गिक अधिवासात.'],
+['प्राणिसंग्रहालय आणि बीज बँक —','परस्थाने संवर्धन','स्वस्थाने','देवराई','अभयारण्य','अधिवासाबाहेर.'],
+['देवराई —','देवाच्या नावे राखलेली जंगले','धरण','कारखाना','शेत','Sacred grove.'],
+['भारतात देवराया —','13000 पेक्षा अधिक','100','500','50','परंपरा.'],
+['चिपको आंदोलन —','झाडांना मिठी मारून रक्षण','झाडे तोडणे','पाणी वाचवणे','फटाके बंद','उत्तराखंड.'],
+['बिश्नोई समाजाचे योगदान —','झाडे आणि प्राण्यांचे रक्षण','खाणकाम','धरण','कारखाना','अमृतादेवी.'],
+['‘फॉरेस्ट मॅन ऑफ इंडिया’ —','जादव पयांग','सुंदरलाल बहुगुणा','सालिम अली','अमृतादेवी','माजुली बेट.'],
+['जादव पयांग यांनी जंगल उभे केले —','माजुली बेटावर','थरच्या वाळवंटात','मुंबईत','दिल्लीत','आसाम.'],
+['पर्यावरणीय व्यवस्थापन म्हणजे —','संसाधनांचे शाश्वत व्यवस्थापन','सर्व तोडणे','वापर वाढवणे','प्रदूषण वाढवणे','Sustainable.'],
+['3R मध्ये नाही —','Rush','Reduce','Reuse','Recycle','Reduce, Reuse, Recycle.'],
+['भारतातील जैवविविधता हॉटस्पॉट —','पश्चिम घाट','गंगा','थर','दख्खन','जगातील संवेदनक्षम क्षेत्र.'],
+['जैवविविधता धोक्यात येण्याचे कारण —','अधिवास नाश','वृक्षारोपण','संवर्धन','शिक्षण','जंगलतोड.'],
+['जंगलतोडीचा परिणाम —','मृदाक्षरण, प्रदूषण वाढ','पाऊस वाढ','CO₂ घट','ऑक्सिजन वाढ','परिसंस्था बिघडते.'],
+['झाडे वाढवण्याचा फायदा —','CO₂ शोषण, ऑक्सिजन','CO₂ वाढ','प्रदूषण वाढ','ध्वनी वाढ','हवा स्वच्छ.'],
+['प्लास्टिकचा अतिवापर —','प्लास्टिक प्रदूषण','हवा शुद्ध','मृदा सुपीक','जल स्वच्छ','विघटन होत नाही.'],
+['ओझोन थर संरक्षण करतो —','अतिनील किरणांपासून','पावसापासून','वाऱ्यापासून','ध्वनीपासून','UV.'],
+['पर्यावरणावर परिणाम करणारा मुख्य घटक —','मानव','सूर्य नसतो','चंद्र','तारे','मानवी हस्तक्षेप.'],
+['‘पृथ्वी पुढच्या पिढीकडून उसनवार’ — अर्थ —','आपण तिचे संवर्धन करून देणे','ती आपली मालकी','ती खर्च करणे','विकणे','विश्वस्त भूमिका.'],
+['शाश्वत विकास म्हणजे —','भावी पिढ्यांचा विचार करून विकास','जलद विकास','केवळ उद्योग','केवळ शेती','Sustainable development.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(4)+`
+<div class="card"><h2>प्र. 1) अन्नसाखळी योग्य क्रमाने लिहा</h2>${rv('नाकतोडा, साप, भातशेती, गरुड, बेडूक','भातशेती → नाकतोडा → बेडूक → साप → गरुड. ही कृषी परिसंस्था आहे. भात उत्पादक, नाकतोडा प्राथमिक, बेडूक द्वितीयक, साप तृतीयक आणि गरुड सर्वोच्च ग्राहक.','d1')}</div>
+<div class="card"><h2>प्र. 2) “पृथ्वी पुढच्या पिढीकडून उसनवार” — अर्थ</h2>${rv('','आपण पृथ्वीचे मालक नाही, विश्वस्त आहोत. संसाधने जपून वापरून पुढच्या पिढीला स्वच्छ, समृद्ध पृथ्वी द्यायची आपली जबाबदारी आहे.','d2')}</div>
+<div class="card"><h2>प्र. 3) टिपा लिहा</h2>${rv('<span class="qn">अ)</span> पर्यावरण संवर्धन','पर्यावरणाचे जतन आणि शाश्वत वापर करणे : वृक्षारोपण, प्रदूषण नियंत्रण, कायदे, जनजागृती.','d3a')}${rv('<span class="qn">आ)</span> बिश्नोई चिपको आंदोलन','बिश्नोई समाजाने झाडे वाचवण्यासाठी बलिदान दिले; चिपको आंदोलनात झाडांना मिठी मारून तोड रोखली.','d3b')}${rv('<span class="qn">इ)</span> जैवविविधता','सर्व सजीवांमधील विविधता : अनुवंशिक, प्रजातीय, परिसंस्था.','d3c')}${rv('<span class="qn">ई)</span> देवराई','देवाच्या नावे राखलेले पवित्र वन; पारंपरिक संवर्धन; भारतात 13000 पेक्षा अधिक.','d3d')}${rv('<span class="qn">उ)</span> आपत्ती आणि आपत्ती व्यवस्थापन','आपत्ती म्हणजे जीवित-वित्ताची मोठी हानी करणारी घटना. व्यवस्थापन : पूर्वतयारी, प्रतिसाद, पुनर्वसन.','d3e')}</div>
+<div class="card"><h2>प्र. 4) प्रदूषणावर मात — प्रभावी व्यवस्थापन कसे?</h2>${rv('','प्रदूषण कमी केल्याने आरोग्य सुधारते, जैवविविधता टिकते, संसाधने वाचतात. उपाय : वृक्षारोपण, स्वच्छ ऊर्जा, कचरा व्यवस्थापन, कायदे, जनजागृती.','d4')}</div>
+<div class="card"><h2>प्र. 5) पर्यावरण संवर्धनाचे उपक्रम</h2>${rv('','वृक्षारोपण, प्लास्टिकमुक्त शाळा, कचरा वर्गीकरण, पाणी आणि वीज बचत, सायकल दिन, स्वच्छता मोहीम.','d5')}</div>
+<div class="card"><h2>प्र. 6) प्रश्नांची उत्तरे</h2>${rv('<span class="qn">अ)</span> पर्यावरणावर परिणाम करणारे घटक','नैसर्गिक : भूकंप, पूर, ज्वालामुखी; मानवनिर्मित : जंगलतोड, उद्योग, प्रदूषण, शहरीकरण.','d6a')}${rv('<span class="qn">आ)</span> मानवाचे स्थान महत्त्वाचे का?','मानव संसाधने सर्वाधिक वापरतो आणि पर्यावरणात सर्वाधिक बदल घडवतो, म्हणून त्याची जबाबदारी मोठी.','d6b')}${rv('<span class="qn">इ)</span> जैवविविधतेचे प्रकार','अनुवंशिक : आंब्याच्या जाती. प्रजातीय : वाघ, मोर. परिसंस्था : जंगल, सागर.','d6c')}${rv('<span class="qn">ई)</span> जैवविविधतेचे संवर्धन','राष्ट्रीय उद्याने, अभयारण्ये, देवराई, बीज बँक, कायदे, लोकसहभाग.','d6d')}${rv('<span class="qn">उ)</span> जादव पयांग यांच्या गोष्टीचा बोध','एका व्यक्तीच्या चिकाटीने ओसाड बेटावर जंगल उभे राहू शकते; आपणही काही करू शकतो.','d6e')}${rv('<span class="qn">ऊ)</span> जैवविविधतेची संवेदनक्षम क्षेत्रे','भारतातील : पश्चिम घाट, पूर्व हिमालय, इंडो-बर्मा, निकोबार (सुंडालँड).','d6f')}${rv('<span class="qn">ए)</span> प्रजाती धोक्यात येण्याची कारणे आणि उपाय','कारणे : अधिवास नाश, शिकार, प्रदूषण, हवामान बदल. उपाय : संरक्षित क्षेत्रे, कायदे, जनजागृती.','d6g')}</div>
+<div class="card"><h2>प्र. 7) चिन्हसंकेत</h2>${rv('पर्यावरण चिन्हे','चिन्हे : वृक्ष लावा, पाणी वाचवा, प्लास्टिक वापर टाळा, कचऱ्याची योग्य विल्हेवाट, पुनर्चक्रीकरण. तुमची भूमिका स्वतः लिहा.','d7')}</div>
+<div class="card"><h2>उपक्रम</h2><p>गंगा-यमुना जलप्रदूषण आणि ताजमहालावरील हवा-प्रदूषणाचे परिणाम यांवर सादरीकरण करा.</p></div>`}
+function SWPDF(){return mkPdf(['1) अन्नसाखळी क्रमाने लिहा, परिसंस्थेचे वर्णन करा.','2) “पृथ्वी उसनवार” — अर्थ.','3) टिपा : पर्यावरण संवर्धन, बिश्नोई-चिपको, जैवविविधता, देवराई, आपत्ती व्यवस्थापन.','4) प्रदूषणावर मात — प्रभावी माध्यम कसे?','5) संवर्धनाचे उपक्रम.','6) उत्तरे : अ ते ए.','7) चिन्हसंकेत.'],['1) भातशेती → नाकतोडा → बेडूक → साप → गरुड.','2) आपण विश्वस्त आहोत.','3) उत्तरे पाठानुसार.','4) उत्तरे पाठानुसार.','5) वृक्षारोपण, कचरा वर्गीकरण, बचत.','6) उत्तरे पाठानुसार.','7) उत्तरे पाठानुसार.'])}
+const HO=[
+['शहरातील कारखान्यांमुळे जवळच्या शेतांवर काय परिणाम होतो?','प्रदूषित हवा, पाणी, माती यामुळे पिकांचे उत्पादन आणि गुणवत्ता घटते.'],
+['वाघ संरक्षणाचा परिणाम गवताळ प्रदेशावर कसा?','वाघ टिकले तर शाकाहारी नियंत्रणात राहतात आणि वनस्पती टिकतात.'],
+['तलावात जलपर्णी वाढली तर काय परिणाम?','ऑक्सिजन कमी होऊन मासे मरतात; परिसंस्था बिघडते.'],
+['प्लास्टिक पिशवी खाऊन गाय आजारी का होते?','प्लास्टिक पचत नाही; पचनमार्ग बंद होतो.'],
+['सौर ऊर्जेचा वापर पर्यावरणासाठी चांगला का?','प्रदूषण करत नाही आणि अक्षय आहे.'],
+['सेंद्रिय शेती पर्यावरणपूरक का?','रासायनिक खते-कीटकनाशके टाळल्याने माती आणि पाणी दूषित होत नाही.'],
+['जैवविविधता नष्ट झाली तर मानवावर काय परिणाम?','अन्न, औषधे, हवा-पाणी यांचे स्रोत कमी होतात.'],
+['वृक्षतोडीने पाऊस कमी का होतो?','बाष्पोत्सर्जन आणि ढगनिर्मिती कमी होते.'],
+['ध्वनी प्रदूषण कमी करण्याचे उपाय सांगा.','मर्यादित आवाजाचे स्पीकर, फटाके टाळणे, झाडे, वाहनांचे हॉर्न कमी.'],
+['‘वनश्री हीच धनश्री’ हे घोषवाक्य कसे अर्थपूर्ण?','वने संपत्ती आहेत; ऑक्सिजन, पाणी, औषधे आणि उपजीविका देतात.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-2 · पाठ 2 · सजीवांतील जीवनप्रक्रिया भाग-1</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-2</div><h1>पाठ 2 · सजीवांतील जीवनप्रक्रिया भाग-1</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">श्वसन, ATP आणि पेशी विभाजन यांचे आकर्षक प्रयोग</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">44 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+function XC(x,cx,cy,l,c,a){x.strokeStyle=c;x.lineWidth=5;x.lineCap='round';[1,-1].forEach(s=>{x.beginPath();x.moveTo(cx-Math.cos(a+s*.35)*l/2,cy-Math.sin(a+s*.35)*l/2);x.lineTo(cx+Math.cos(a+s*.35)*l/2,cy+Math.sin(a+s*.35)*l/2);x.stroke()})}
+function IC(x,cx,cy,l,c,a){x.strokeStyle=c;x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(cx-Math.cos(a)*l/2,cy-Math.sin(a)*l/2);x.lineTo(cx+Math.cos(a)*l/2,cy+Math.sin(a)*l/2);x.stroke()}
+function CELL(x,cx,cy,rx,ry,dash){x.fillStyle='#fef9c3';x.strokeStyle='#a16207';x.lineWidth=2;x.setLineDash(dash?[5,4]:[]);x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.stroke();x.setLineDash([])}
+const R='#dc2626',B='#2563eb';
+STEPS.push({t:'अन्न, पोषकतत्त्वे आणि ऊर्जा',s:'कर्बोदके, प्रथिने आणि स्निग्ध पदार्थ ही शरीराला ऊर्जा देणारी पोषकतत्त्वे आहेत. कर्बोदकांचे ऑक्सिडीकरण होऊन ऊर्जा मिळते. उपासमारीसारख्या स्थितीत शरीर स्निग्ध पदार्थ आणि प्रथिनांचाही वापर करते. प्रथिनांपासून अमिनो आम्ले आणि स्निग्ध पदार्थांपासून मेदाम्ले तयार होऊन ती क्रेब्ज चक्रात जातात.',
+h:()=>`<p>एका जेवणातील घटक निवडा आणि ऊर्जा पाहा. (कर्बोदके आणि प्रथिने 4 kcal/g, स्निग्ध 9 kcal/g)</p>${ctl('कर्बोदके','c1',0,150,5,50,'g')}${ctl('प्रथिने','p1',0,100,5,20,'g')}${ctl('स्निग्ध','f1',0,80,5,10,'g')}<div class="key" id="o1"></div><div class="q"><b>कर्बोदके 50 g, प्रथिने 20 g, स्निग्ध 10 g असल्यास एकूण ऊर्जा किती kcal?</b><div style="margin-top:6px">${numq('n1a',370,.01,'kcal')}</div></div><h3>🎮 कोणत्या अन्नघटकाचे स्रोत?</h3>${cg([['भात, भाकरी',0],['डाळी, अंडी',1],['तेल, तूप',2],['बटाटा, साखर',0],['मासे, चीज',1],['लोणी, सुकामेवा',2]],['कर्बोदके','प्रथिने','स्निग्ध'])}${mini('सर्वाधिक ऊर्जा प्रति ग्रॅम —',['स्निग्ध पदार्थ','कर्बोदके','प्रथिने','पाणी'],0,'9 kcal/g.')}${mini('उपासमारीत शरीर कशाचा वापर करते?',['स्निग्ध पदार्थ आणि प्रथिने','फक्त पाणी','फक्त हाडे','काहीच नाही'],0,'कर्बोदके संपल्यावर.')}`,
+i:()=>{bindCtl(['c1','p1','f1'],()=>{const c=+$('#c1').value,p=+$('#p1').value,f=+$('#f1').value;$('#o1').innerHTML=`ऊर्जा = ${c}×4 + ${p}×4 + ${f}×9 = <b>${c*4+p*4+f*9} kcal</b>`})}});
+STEPS.push({t:'पेशीस्तरावरील श्वसन : ATP चा हिशोब',s:'ऑक्सिश्वसनात ग्लुकोजचे पूर्ण ऑक्सिडीकरण होते. प्रथम पेशीद्रव्यात ग्लायकोलायसीस होऊन पायरुविक आम्लाचे 2 रेणू मिळतात. नंतर तंतुकणिकेत ॲसेटील को-एन्झाइम A, क्रेब्ज चक्र आणि इलेक्ट्रॉन वहन साखळी चालते. NADH₂ पासून प्रत्येकी 3 ATP आणि FADH₂ पासून 2 ATP मिळतात. एकूण 38 ATP मिळतात.',
+h:()=>`<p>टप्प्यांवर टॅप करून ATP जमा करा.</p><div id="l2"></div><canvas id="c2" class="lt" data-h="120"></canvas><div class="key" id="o2">ATP : 0 / 38</div><div class="row"><button class="btn sm or" id="r2">पुन्हा</button></div>${chip('ग्लायकोलायसीस','स्थान : पेशीद्रव्य. ग्लुकोज (6C) → 2 पायरुविक आम्ल (3C) + 2 ATP (निव्वळ) + 2 NADH₂. ऑक्सिजन नको.')}${chip('क्रेब्ज चक्र','स्थान : तंतुकणिका. ॲसेटिल-CoA पूर्ण ऑक्सिडीकरण : 2 CO₂ (प्रति रेणू), NADH₂, FADH₂ आणि ATP.')}${chip('ETC','तंतुकणिकेच्या आतील पटलावर. NADH₂ → 3 ATP, FADH₂ → 2 ATP आणि पाणी.')}${mini('ग्लायकोलायसीस कुठे होतो?',['पेशीद्रव्य','तंतुकणिका','केंद्रक','हरितलवक'],0,'ऑक्सिजन नको.')}${mini('क्रेब्ज चक्र कुठे?',['तंतुकणिका','पेशीद्रव्य','केंद्रक','गॉल्जी'],0,'Mitochondria.')}${mini('एका ग्लुकोज रेणूपासून ऑक्सिश्वसनात एकूण ATP —',['38','2','8','24'],0,'8 + 6 + 24.')}${mini('ग्लायकोलायसीसचा शोध —',['एम्ब्डेन, मेयरहॉफ, पार्नास','मेंडेल','लिबी','क्रेब्ज फक्त'],0,'EMP मार्ग.')}`,
+i:()=>{const S=[['ग्लायकोलायसीस','2 ATP + 2 NADH₂ (×3 = 6)',8],['पायरुवेट → ॲसेटिल-CoA','2 NADH₂ (×3 = 6)',6],['क्रेब्ज चक्र','2 ATP + 6 NADH₂ (18) + 2 FADH₂ (4)',24]];let tot=0,used=[0,0,0];$('#l2').innerHTML=S.map((s,i)=>`<div data-s="${i}" style="padding:10px;margin:6px 0;border-radius:10px;background:#eef2ff;cursor:pointer;font-weight:700">${i+1}. ${s[0]}<br><small style="font-weight:400">${s[1]}</small></div>`).join('');const {x,w,h}=mk('c2');const dr=()=>{x.clearRect(0,0,w,h);for(let i=0;i<38;i++){x.fillStyle=i<tot?'#f59e0b':'#e2e8f0';x.beginPath();x.arc(14+(i%19)*((w-28)/18),35+Math.floor(i/19)*40,9,0,7);x.fill()}};dr();$$('#l2 [data-s]').forEach(d=>d.onclick=()=>{const i=+d.dataset.s;if(used[i])return;used[i]=1;tot+=S[i][2];d.style.background='#bbf7d0';dr();$('#o2').innerHTML=`ATP : ${tot} / 38${tot==38?' 🎉 पूर्ण!':''}`;if(tot==38)addStar(2)});$('#r2').onclick=()=>{tot=0;used=[0,0,0];$$('#l2 [data-s]').forEach(d=>d.style.background='#eef2ff');dr();$('#o2').innerHTML='ATP : 0 / 38'}}});
+STEPS.push({t:'क्रेब्ज चक्र : कार्बनची गणना',s:'क्रेब्ज चक्राला ट्रायकार्बोक्झीलिक आम्ल चक्र किंवा सायट्रिक आम्ल चक्र असेही म्हणतात. 2 कार्बनचे ॲसेटिल-CoA 4 कार्बनच्या ऑक्सॅलोॲसिटिक आम्लाशी जुळून 6 कार्बनचे सायट्रिक आम्ल बनते. नंतर दोनदा CO₂ बाहेर पडून पुन्हा 4 कार्बनचे संयुग तयार होते.',
+h:()=>`${ctl('चक्रातील टप्पा','s3',0,5,1,0,'')}<canvas id="c3" class="lt" data-h="240"></canvas><div class="key" id="o3"></div>${mini('क्रेब्ज चक्राचे दुसरे नाव —',['सायट्रिक आम्ल चक्र','कॅल्विन चक्र','जल चक्र','नत्र चक्र'],0,'पहिले तयार होणारे आम्ल सायट्रिक.')}${mini('ॲसेटिल-CoA मध्ये किती कार्बन?',['2','3','4','6'],0,'2C.')}${mini('एका फेरीत एकूण CO₂ बाहेर पडते —',['2 रेणू','1 रेणू','6 रेणू','0'],0,'6C → 5C → 4C.')}`,
+i:()=>{const {x,w,h}=mk('c3');const N=[['ऑक्सॅलो-\nॲसिटिक',4],['सायट्रिक',6],['5C संयुग',5],['4C संयुग',4],['4C संयुग',4],['4C संयुग',4]];const M=['ऑक्सॅलोॲसिटिक आम्ल (4C) तयार असते.','+ ॲसेटिल-CoA (2C) → सायट्रिक आम्ल (6C).','CO₂ बाहेर पडते → 5C. NADH₂ मिळते.','पुन्हा CO₂ बाहेर → 4C. NADH₂ आणि ATP.','FADH₂ मिळते.','NADH₂ मिळून 4C ऑक्सॅलोॲसिटिक आम्ल पुन्हा तयार. चक्र पुन्हा सुरू!'];bindCtl(['s3'],()=>{const s=+$('#s3').value;x.clearRect(0,0,w,h);const cx=w/2,cy=120,R=80;N.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/3,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;x.fillStyle=i==s?'#f59e0b':'#e0e7ff';x.beginPath();x.arc(px,py,26,0,7);x.fill();x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(n[1]+'C',px,py+5)});x.strokeStyle='#94a3b8';x.setLineDash([4,4]);x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.setLineDash([]);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('क्रेब्ज चक्र',cx,cy+4);$('#o3').innerHTML=M[s];if(s==2||s==3)addStar(1)})}});
+STEPS.push({t:'ऑक्सिजन कमी पडल्यास : विनॉक्सिश्वसन',s:'ऑक्सिजन नसताना पायरुविक आम्लाचे अपूर्ण विघटन होते, याला विनॉक्सिश्वसन म्हणतात. त्यात फक्त 2 ATP मिळतात. व्यायाम करताना स्नायूंमध्ये लॅक्टिक आम्ल तयार होते आणि दुखणे जाणवते. यीस्टमध्ये इथेनॉल आणि CO₂ तयार होतात. काही उच्च वनस्पती आणि प्राणीही काही वेळा विनॉक्सिश्वसन करतात.',
+h:()=>`${ctl('व्यायामाची तीव्रता','e4',1,10,1,3,'')}<canvas id="c4" class="lt" data-h="170"></canvas><div class="key" id="o4"></div><h3>🎮 ऑक्सी की विनॉक्सी?</h3>${cg([['38 ATP मिळतात',0],['स्नायूत लॅक्टिक आम्ल',1],['CO₂ आणि H₂O तयार',0],['यीस्टमध्ये इथेनॉल',1],['फक्त 2 ATP',1],['तंतुकणिकेत पूर्ण ऑक्सिडीकरण',0]],['ऑक्सिश्वसन','विनॉक्सिश्वसन'])}${mini('स्नायूंच्या थकव्याचे कारण —',['लॅक्टिक आम्ल','ग्लुकोज','पाणी','ऑक्सिजन'],0,'विनॉक्सिश्वसनाचे उत्पादन.')}${mini('यीस्टच्या विनॉक्सिश्वसनात तयार —',['इथेनॉल + CO₂','लॅक्टिक आम्ल','पाणी + CO₂','ग्लुकोज'],0,'किण्वन.')}`,
+i:()=>{const {x,w,h}=mk('c4');let la=0;bindCtl(['e4'],()=>{});loop(dt=>{const e=+$('#e4').value;const dem=e*10,sup=Math.min(60,dem);const lack=Math.max(0,dem-60);la=Math.max(0,la+(lack>0?lack:-8)*dt*.12);x.clearRect(0,0,w,h);x.fillStyle='#e2e8f0';x.fillRect(20,20,w-40,18);x.fillStyle='#f59e0b';x.fillRect(20,20,(w-40)*Math.min(1,dem/100),18);x.fillStyle='#e2e8f0';x.fillRect(20,70,w-40,18);x.fillStyle='#16a34a';x.fillRect(20,70,(w-40)*sup/100,18);x.fillStyle='#e2e8f0';x.fillRect(20,120,w-40,18);x.fillStyle='#dc2626';x.fillRect(20,120,(w-40)*Math.min(1,la/100),18);x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='left';x.fillText('ऊर्जेची मागणी',20,16);x.fillText('ऑक्सिजन पुरवठा (कमाल मर्यादा)',20,66);x.fillText('लॅक्टिक आम्ल साठा',20,116);$('#o4').innerHTML=lack>0?'⚠ ऑक्सिजन अपुरा : विनॉक्सिश्वसन सुरू, लॅक्टिक आम्ल वाढते.':'ऑक्सिजन पुरेसा : ऑक्सिश्वसन.'})}});
+STEPS.push({t:'पेशी विभाजन : सूत्री विभाजन (मायटोसिस)',s:'सूत्री विभाजनात एका पेशीपासून तिच्यासारख्याच दोन पेशी तयार होतात. गुणसूत्रांची संख्या तीच राहते. पूर्वावस्था, मध्यावस्था, पश्चावस्था आणि अंत्यावस्था अशा अवस्था असतात. मध्यावस्थेत गुणसूत्रे पेशीच्या विषुववृत्तीय प्रतलावर येतात. वाढ, जखम भरणे आणि वनस्पतीतील वाढीसाठी हे विभाजन आवश्यक.',
+h:()=>`<p>अवस्था निवडा.</p><div class="row" id="m5"></div><canvas id="c5" class="lt" data-h="200"></canvas><div class="key" id="o5"></div>${mini('सूत्री विभाजनात गुणसूत्रांची संख्या —',['तीच राहते','निम्मी होते','दुप्पट होते','शून्य'],0,'2n → 2n.')}${mini('गुणसूत्रे विषुववृत्तीय प्रतलावर येतात —',['मध्यावस्था','पूर्वावस्था','अंत्यावस्था','पश्चावस्था'],0,'Metaphase.')}${mini('सूत्री विभाजनाने किती पेशी?',['2','4','1','8'],0,'दोन अपत्य पेशी.')}${mini('सूत्री विभाजनाचे महत्त्व —',['वाढ, जखम भरणे','युग्मक निर्मिती','फक्त रक्तनिर्मिती','विविधता निर्माण होणे'],0,'शरीरपेशींची निर्मिती.')}`,
+i:()=>{const {x,w,h}=mk('c5');const L=['अंतरावस्था','पूर्वावस्था','मध्यावस्था','पश्चावस्था','अंत्यावस्था'],T=['गुणसूत्रे द्विगुणित होतात (DNA प्रतिकृती).','गुणसूत्रे घट्ट होऊन दिसू लागतात; केंद्रकावरण नाहीसे होते.','गुणसूत्रे पेशीच्या मध्यभागी विषुववृत्तीय प्रतलावर रांगेत येतात; तर्कुतंतू जोडले जातात.','गुणसूत्रबिंदू विभागतो; क्रोमॅटिड दोन ध्रुवांकडे ओढले जातात.','दोन केंद्रके तयार; पेशीद्रव्य विभाजन; दोन अपत्य पेशी.'];$('#m5').innerHTML=L.map((l,i)=>`<button class="btn sm ${['','or','gr','cy','pk'][i]}" data-s="${i}">${l}</button>`).join('');const cx=w/2,cy=100;const dr=s=>{x.clearRect(0,0,w,h);const C=[[R,70],[B,70],[R,45],[B,45]],px=[-45,-15,15,45];if(s<4)CELL(x,cx,cy,95,85);
+ if(s==0){x.strokeStyle='#a855f7';x.lineWidth=1;x.beginPath();x.arc(cx,cy,45,0,7);x.stroke();for(let i=0;i<8;i++){x.strokeStyle=i%2?R:B;x.lineWidth=2;x.beginPath();x.moveTo(cx-30+i*7,cy-25);x.bezierCurveTo(cx-20+i*7,cy,cx-40+i*7,cy+10,cx-30+i*7,cy+25);x.stroke()}}
+ if(s==1){x.strokeStyle='#c4b5fd';x.setLineDash([3,4]);x.beginPath();x.arc(cx,cy,48,0,7);x.stroke();x.setLineDash([]);XC(x,cx-25,cy-18,36,R,.8);XC(x,cx+20,cy-22,28,B,-.5);XC(x,cx-8,cy+22,36,B,2);XC(x,cx+28,cy+14,28,R,.2)}
+ if(s==2){x.strokeStyle='#94a3b8';x.lineWidth=1;[-45,-15,15,45].forEach(p=>{x.beginPath();x.moveTo(cx,cy-80);x.lineTo(cx+p,cy);x.lineTo(cx,cy+80);x.stroke()});x.strokeStyle='#cbd5e1';x.setLineDash([4,3]);x.beginPath();x.moveTo(cx-85,cy);x.lineTo(cx+85,cy);x.stroke();x.setLineDash([]);C.forEach((c,i)=>XC(x,cx+px[i],cy,c[1]/1.8,c[0],Math.PI/2))}
+ if(s==3){x.strokeStyle='#94a3b8';x.lineWidth=1;px.forEach(p=>{x.beginPath();x.moveTo(cx,cy-80);x.lineTo(cx+p,cy-30);x.moveTo(cx,cy+80);x.lineTo(cx+p,cy+30);x.stroke()});C.forEach((c,i)=>{IC(x,cx+px[i],cy-38,c[1]/2,c[0],Math.PI/2+.3*(i%2?1:-1));IC(x,cx+px[i],cy+38,c[1]/2,c[0],Math.PI/2+.3*(i%2?1:-1))})}
+ if(s==4){CELL(x,cx,cy-45,80,48);CELL(x,cx,cy+45,80,48);[-1,1].forEach(k=>{const y=cy+k*45;x.strokeStyle='#a855f7';x.lineWidth=2;x.beginPath();x.arc(cx,y,30,0,7);x.stroke();C.forEach((c,i)=>IC(x,cx-20+i*13,y,c[1]/3,c[0],Math.PI/2))})}
+ $('#o5').innerHTML=`<b>${L[s]}</b> : ${T[s]}`};dr(0);$$('#m5 [data-s]').forEach(b=>b.onclick=()=>{dr(+b.dataset.s);addStar(1);$('#o5')})}});
+STEPS.push({t:'अर्धगुणसूत्री विभाजन (मायोसिस) : युग्मक निर्मिती',s:'अर्धगुणसूत्री विभाजनात एका द्विगुणित (2n) पेशीपासून चार एकगुणित (n) पेशी तयार होतात. भाग-I च्या पूर्वावस्थेत सजातीय गुणसूत्रे जोडी बनवतात आणि त्यांच्यात जनुकीय विचरण (क्रॉसिंग ओव्हर) होते. पश्चावस्था-I मध्ये सजातीय गुणसूत्रे वेगळी होतात आणि पश्चावस्था-II मध्ये क्रोमॅटिड वेगळे होतात.',
+h:()=>`<p>अवस्था निवडा.</p><div class="row" id="m6"></div><canvas id="c6" class="lt" data-h="210"></canvas><div class="key" id="o6"></div><div class="row"><span class="ex">लाल = आईकडील, निळे = वडिलांकडील गुणसूत्रे</span></div>${chip('पूर्वावस्था-I च्या पाच उपअवस्था','लेप्टोटीन, झायगोटीन, पॅकीटीन (जनुकीय विचरण), डिप्लोटीन, डायाकायनेसिस.')}${mini('अर्धगुणसूत्री विभाजनात अपत्य पेशी —',['4, n','2, 2n','2, n','4, 2n'],0,'चार एकगुणित पेशी.')}${mini('जनुकीय विचरण कोणत्या अवस्थेत?',['पूर्वावस्था-I (पॅकीटीन)','मध्यावस्था-II','अंत्यावस्था-II','अंतरावस्था'],0,'सजातीय गुणसूत्रांमधील भागांची देवाणघेवाण.')}${mini('युग्मक पेशी असतात —',['n','2n','3n','4n'],0,'एकगुणित.')}${mini('सजातीय गुणसूत्रे म्हणजे —',['आई आणि वडिलांकडील समान गुणसूत्रांची जोडी','दोन क्रोमॅटिड','दोन पेशी','दोन केंद्रके'],0,'Homologous chromosomes.')}`,
+i:()=>{const {x,w,h}=mk('c6');const L=['पूर्वावस्था I','मध्यावस्था I','पश्चावस्था I','अंत्यावस्था I','मध्यावस्था II','पश्चावस्था II','चार पेशी (n)'],T=['सजातीय गुणसूत्रे जोडी बनवतात; जनुकीय विचरण (पिवळे बिंदू).','जोड्या विषुववृत्तीय प्रतलावर.','सजातीय गुणसूत्रे वेगळी होऊन ध्रुवांकडे जातात (क्रोमॅटिड जोडलेलेच).','दोन पेशी, प्रत्येकात n गुणसूत्रे (प्रतिकृत).','प्रत्येक पेशीत गुणसूत्रे मध्यभागी रांगेत.','क्रोमॅटिड वेगळे होऊन ध्रुवांकडे.','चार एकगुणित अपत्य पेशी : युग्मके!'];$('#m6').innerHTML=L.map((l,i)=>`<button class="btn sm ${['','or','gr','cy','pk','','or'][i]}" data-s="${i}">${l}</button>`).join('');const cx=w/2,cy=105;const dr=s=>{x.clearRect(0,0,w,h);
+ if(s<=2)CELL(x,cx,cy,100,90);
+ if(s==0){[-1,1].forEach(k=>{const bx=cx+k*38;XC(x,bx-9,cy-5,52-12*(k>0),R,Math.PI/2+.1);XC(x,bx+9,cy+5,52-12*(k>0),B,Math.PI/2-.1);x.fillStyle='#facc15';x.beginPath();x.arc(bx,cy,5,0,7);x.fill()})}
+ if(s==1){x.strokeStyle='#94a3b8';x.lineWidth=1;[-1,1].forEach(k=>{x.beginPath();x.moveTo(cx,cy-88);x.lineTo(cx+k*38-9,cy);x.moveTo(cx,cy+88);x.lineTo(cx+k*38+9,cy);x.stroke();XC(x,cx+k*38-9,cy,50-12*(k>0),R,Math.PI/2);XC(x,cx+k*38+9,cy,50-12*(k>0),B,Math.PI/2)})}
+ if(s==2){[-1,1].forEach(k=>{XC(x,cx+k*26,cy-42,46-12*(k>0),R,Math.PI/2);XC(x,cx+k*26,cy+42,46-12*(k>0),B,Math.PI/2);x.fillStyle=B;x.fillRect(cx+k*26-3,cy-60,6,10);x.fillStyle=R;x.fillRect(cx+k*26-3,cy+50,6,10)})}
+ if(s==3){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);XC(x,cx-14,y,34,k<0?R:B,Math.PI/2);XC(x,cx+16,y,26,k<0?R:B,Math.PI/2)})}
+ if(s==4){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);x.strokeStyle='#cbd5e1';x.setLineDash([4,3]);x.beginPath();x.moveTo(cx-85,y);x.lineTo(cx+85,y);x.stroke();x.setLineDash([]);XC(x,cx-14,y,34,k<0?R:B,Math.PI/2);XC(x,cx+16,y,26,k<0?R:B,Math.PI/2)})}
+ if(s==5){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);[-1,1].forEach(m=>{IC(x,cx+m*50,y-9,32,k<0?R:B,Math.PI/2);IC(x,cx+m*50,y+9,24,k<0?R:B,Math.PI/2)})})}
+ if(s==6){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const px=cx+a*50,py=cy+b*48;CELL(x,px,py,42,40);IC(x,px-8,py,26,b<0?R:B,Math.PI/2);IC(x,px+10,py,20,b<0?R:B,Math.PI/2)})}
+ $('#o6').innerHTML=`<b>${L[s]}</b> : ${T[s]}`};dr(0);$$('#m6 [data-s]').forEach(b=>b.onclick=()=>{dr(+b.dataset.s);addStar(1)})}});
+STEPS.push({t:'सूत्री की अर्धगुणसूत्री?',s:'दोन्ही विभाजनांतील फरक लक्षात ठेवा. सूत्री : शरीरपेशी, 2 पेशी, 2n. अर्धगुणसूत्री : जननपेशी, 4 पेशी, n. अर्धगुणसूत्रीत जनुकीय विचरण होते आणि विविधता वाढते.',
+h:()=>`<h3>🎮 कोणते विभाजन?</h3>${cg([['2 अपत्य पेशी तयार होतात',0],['4 अपत्य पेशी तयार होतात',1],['गुणसूत्रांची संख्या निम्मी',1],['गुणसूत्रांची संख्या तीच',0],['जनुकीय विचरण होते',1],['वाढ व जखम भरणे',0],['युग्मक निर्मिती',1],['एकच विभाजन चक्र',0],['दोन विभाजने क्रमाने',1]],['सूत्री','अर्धगुणसूत्री'])}${mini('जनुकीय विचरणाचा फायदा —',['संततीत विविधता','पेशी वाढतात','रंग बदलतो','ऊर्जा'],0,'नव्या जनुक-संयोगांची निर्मिती.')}${mini('2n (द्विगुणित) पेशी म्हणजे —',['गुणसूत्रांच्या दोन संचांची पेशी','एक गुणसूत्र','दोन केंद्रके','दोन पेशी'],0,'जोड्यांमध्ये गुणसूत्रे.')}${mini('एकगुणित पेशींचे महत्त्व —',['लैंगिक प्रजननात संख्या स्थिर राखणे','अन्न','श्वसन','उत्सर्जन'],0,'फलनानंतर 2n.')}`});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['ATP','ऊर्जेचे चलन'],['ग्लायकोलायसीस','पेशीद्रव्यात, 2 ATP'],['क्रेब्ज चक्र','तंतुकणिकेत, सायट्रिक आम्ल चक्र'],['लॅक्टिक आम्ल','स्नायूंचे विनॉक्सिश्वसन'],['सूत्री विभाजन','2 अपत्य पेशी, 2n'],['अर्धगुणसूत्री','4 अपत्य पेशी, n'],['जनुकीय विचरण','पूर्वावस्था I'],['38','ऑक्सिश्वसनात एकूण ATP']]));
+STEPS.push(checkStep(['पोषकतत्त्वे आणि ऊर्जा मूल्य सांगता येते','ग्लायकोलायसीस आणि क्रेब्ज चक्र सांगता येते','ATP चे महत्त्व सांगता येते','ऑक्सी आणि विनॉक्सिश्वसन यांतील फरक सांगता येतो','सूत्री विभाजनाच्या अवस्था सांगता येतात','अर्धगुणसूत्री विभाजनाच्या अवस्था सांगता येतात','दोन्ही विभाजनांची तुलना करता येते']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-2 · पाठ 2 : सजीवांतील जीवनप्रक्रिया भाग-1';
+const MR=[
+['ऊर्जा देणारे अन्नघटक —','कर्बोदके, प्रथिने, स्निग्ध','जीवनसत्त्वे','पाणी','क्षार','मुख्य पोषकतत्त्वे.'],
+['कर्बोदकांची ऊर्जा (kcal/g) —','4','9','2','0','4.'],
+['स्निग्ध पदार्थांची ऊर्जा (kcal/g) —','9','4','2','1','9.'],
+['पेशीस्तरावरील श्वसनात ग्लुकोजचे विघटन होऊन मिळते —','ऊर्जा','प्रथिने','पाणी फक्त','चरबी','ATP.'],
+['ऑक्सिश्वसनात ऑक्सिजनची गरज —','असते','नसते','कधीकधी','फक्त रात्री','पूर्ण ऑक्सिडीकरण.'],
+['ऑक्सिश्वसनाचे अंतिम उत्पादन —','CO₂ + H₂O + ऊर्जा','लॅक्टिक आम्ल','इथेनॉल','ग्लुकोज','पूर्ण विघटन.'],
+['ग्लायकोलायसीस घडतो —','पेशीद्रव्यात','तंतुकणिकेत','केंद्रकात','हरितलवकात','ऑक्सिजन नको.'],
+['ग्लायकोलायसीसचा शेवटी —','पायरुविक आम्ल (2 रेणू)','CO₂','पाणी','ग्लुकोज','3C संयुग.'],
+['ग्लायकोलायसीसमध्ये निव्वळ ATP —','2','4','38','0','2.'],
+['ग्लायकोलायसीसच्या शोधात सहभागी —','एम्ब्डेन, मेयरहॉफ, पार्नास','मेंडेल','डार्विन','लिबी','स्नायूंवर प्रयोग.'],
+['क्रेब्ज चक्र घडते —','तंतुकणिकेत','पेशीद्रव्यात','केंद्रकात','पेशीभित्तिकेत','Matrix.'],
+['क्रेब्ज चक्राचे दुसरे नाव —','सायट्रिक आम्ल चक्र','कॅल्विन चक्र','कार्बन चक्र','नत्र चक्र','TCA.'],
+['क्रेब्ज चक्रात प्रवेश करणारे संयुग —','ॲसेटिल-CoA','ग्लुकोज','CO₂','पाणी','2 कार्बन.'],
+['NADH₂ पासून मिळणारे ATP —','3','2','1','4','ETC.'],
+['FADH₂ पासून मिळणारे ATP —','2','3','1','4','ETC.'],
+['एका ग्लुकोजपासून एकूण ATP —','38','2','8','24','पूर्ण ऑक्सिडीकरण.'],
+['ETC कुठे चालते?','तंतुकणिकेच्या आतील पटलावर','पेशीद्रव्यात','केंद्रकात','गॉल्जी','Mitochondria.'],
+['ATP चे पूर्ण रूप —','ॲडेनोसीन ट्रायफॉस्फेट','ॲसिड ट्राय फॉस्फेट','ॲमिनो ट्रान्सफर','ॲडिनॉल','ATP.'],
+['ATP ला म्हणतात —','ऊर्जेचे चलन','प्रथिन','एन्झाइम','संप्रेरक','Currency.'],
+['ATP मध्ये फॉस्फेटचे किती रेणू?','3','2','1','4','Triphosphate.'],
+['ATP मधील नत्रयुक्त रेणू —','ॲडेनिन','युरॅसिल','थायमिन','ग्वानिन','ॲडेनिन + रायबोज.'],
+['ATP तुटून मिळते —','ADP + P + ऊर्जा','प्रथिन','पाणी','ग्लुकोज','ऊर्जामुक्ती.'],
+['NAD चे पूर्ण रूप —','निकोटिनामाइड ॲडेनाइन डायन्युक्लिओटाइड','न्यूक्लिक ॲसिड डिपॉझिट','नवीन ATP डेरिव्हेटिव्ह','नायट्रिक ॲसिड','सहविकर.'],
+['ऑक्सिजन नसताना होणारे श्वसन —','विनॉक्सिश्वसन','ऑक्सिश्वसन','प्रकाशसंश्लेषण','बाष्पोत्सर्जन','अनॉक्सिक.'],
+['विनॉक्सिश्वसनात ATP —','2','38','0','100','कमी ऊर्जा.'],
+['स्नायूंत विनॉक्सिश्वसनाने तयार —','लॅक्टिक आम्ल','इथेनॉल','पाणी','CO₂ फक्त','थकवा.'],
+['यीस्टमध्ये विनॉक्सिश्वसनाने —','इथेनॉल + CO₂','लॅक्टिक आम्ल','ग्लुकोज','पाणी','किण्वन.'],
+['पेशींच्या प्रद्रव्यपटलासाठी आवश्यक —','फॉस्फोलिपिड (स्निग्ध)','ग्लुकोज','न्यूक्लिक आम्ल','पाणी','स्निग्ध पदार्थ.'],
+['प्रथिनांचे रूपांतर ऊर्जेसाठी होते —','अमिनो आम्लांत','ग्लुकोजमध्ये फक्त','पाण्यात','ATP मध्ये थेट','नंतर क्रेब्ज चक्रात.'],
+['स्निग्ध पदार्थांचे रूपांतर —','मेदाम्ल','अमिनो आम्ल','ग्लुकोज','पायरुविक आम्ल थेट','नंतर ॲसेटिल-CoA.'],
+['सूत्री विभाजनात अपत्य पेशी —','2','4','1','8','2n.'],
+['अर्धगुणसूत्री विभाजनात अपत्य पेशी —','4','2','1','8','n.'],
+['सूत्री विभाजनात गुणसूत्र संख्या —','तीच','निम्मी','दुप्पट','शून्य','2n → 2n.'],
+['अर्धगुणसूत्रीत गुणसूत्र संख्या —','निम्मी','तीच','दुप्पट','शून्य','2n → n.'],
+['सूत्री विभाजनाच्या अवस्था —','पूर्व, मध्य, पश्च, अंत्य','फक्त दोन','पाच','तीन','चार.'],
+['गुणसूत्रे विषुववृत्तीय प्रतलावर —','मध्यावस्था','पश्चावस्था','अंत्यावस्था','पूर्वावस्था','Metaphase.'],
+['क्रोमॅटिड वेगळे होऊन ध्रुवांकडे —','पश्चावस्था','मध्यावस्था','पूर्वावस्था','अंतरावस्था','Anaphase.'],
+['जनुकीय विचरण (क्रॉसिंग ओव्हर) —','पूर्वावस्था I (पॅकीटीन)','मध्यावस्था I','पश्चावस्था II','अंतरावस्था','सजातीय गुणसूत्रे.'],
+['पूर्वावस्था I च्या उपअवस्था —','5','3','2','4','लेप्टो ते डायाकायनेसिस.'],
+['युग्मक पेशी —','एकगुणित (n)','द्विगुणित','त्रिगुणित','चतुर्गुणित','n.'],
+['वाढ आणि जखम भरण्यासाठी —','सूत्री विभाजन','अर्धगुणसूत्री','दोन्ही नाही','प्रकाशसंश्लेषण','शरीरपेशी.'],
+['सजातीय गुणसूत्रे —','आई-वडिलांकडील जोडी','दोन क्रोमॅटिड','दोन पेशी','दोन केंद्रके','Homologous.'],
+['जननपेशी (युग्मक) तयार करणारे विभाजन —','अर्धगुणसूत्री','सूत्री','द्विभाजन','मुकुलन','Meiosis.'],
+['कांद्याच्या मुळांच्या टोकात — विभाजन —','सूत्री','अर्धगुणसूत्री','द्विभाजन','खंडीभवन','सूक्ष्मदर्शकातून पाहता येते.']
+];
+const S1=[['अ','एका ग्लुकोजचे पूर्ण ऑक्सिडीकरण झाल्यावर एकूण ATP रेणू —',['38','2','12','8'],0,'8 + 6 + 24.'],['आ','ग्लायकोलायसीसच्या शेवटी मिळतात —',['पायरुविक आम्लाचे रेणू','CO₂ चे रेणू','ग्लुकोजचे रेणू','अमिनो आम्ले'],0,'2 रेणू.'],['इ','पूर्वावस्था I मधील कोणत्या अवस्थेत जनुकीय विचरण?',['पॅकीटीन','लेप्टोटीन','डिप्लोटीन','डायाकायनेसिस'],0,'क्रॉसिंग ओव्हर.'],['ई','सर्व गुणसूत्रे विषुववृत्तीय प्रतलावर —',['मध्यावस्था','पूर्वावस्था','पश्चावस्था','अंत्यावस्था'],0,'सूत्री विभाजन.'],['ऊ','व्यायामात स्नायू कोणते श्वसन करतात?',['विनॉक्सिश्वसन','ऑक्सिश्वसन फक्त','प्रकाशसंश्लेषण','बाष्पोत्सर्जन'],0,'ऑक्सिजन अपुरा.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(2)+`
+<div class="card"><h2>प्र. 1) रिकाम्या जागा (योग्य पर्याय)</h2>${mc(S1)}${rv('<span class="qn">उ)</span> पेशीचे प्रद्रव्यपटल तयार करण्यासाठी ____ च्या रेणूंची आवश्यकता.','फॉस्फोलिपिड (स्निग्ध पदार्थ/मेदाम्ले).','b1u')}</div>
+<div class="card"><h2>प्र. 2) व्याख्या</h2>${rv('<span class="qn">अ)</span> पोषण','अन्न मिळवून ते शरीराच्या वाढ, ऊर्जा आणि दुरुस्तीसाठी वापरण्याची क्रिया.','b2a')}${rv('<span class="qn">आ)</span> पोषकतत्त्वे','अन्नातील जे घटक शरीराला ऊर्जा, वाढ आणि संरक्षण देतात ते.','b2b')}${rv('<span class="qn">इ)</span> प्रथिने','अमिनो आम्लांपासून बनलेले वाढ आणि दुरुस्तीसाठी आवश्यक पोषकतत्त्व.','b2c')}${rv('<span class="qn">ई)</span> पेशीस्तरावरील श्वसन','पेशीत अन्नाचे (ग्लुकोज) विघटन होऊन ATP स्वरूपात ऊर्जा मिळवण्याची क्रिया.','b2d')}${rv('<span class="qn">उ)</span> ऑक्सिश्वसन','ऑक्सिजनच्या उपस्थितीत ग्लुकोजचे पूर्ण ऑक्सिडीकरण; CO₂, H₂O आणि ऊर्जा.','b2e')}${rv('<span class="qn">ऊ)</span> ग्लायकोलायसीस','पेशीद्रव्यात ग्लुकोजचे 2 रेणू पायरुविक आम्लात विघटन; 2 ATP निव्वळ.','b2f')}</div>
+<div class="card"><h2>प्र. 3) फरक</h2>${rv('<span class="qn">अ)</span> ग्लायकोलायसीस आणि क्रेब्ज चक्र','ग्लायकोलायसीस : पेशीद्रव्य, ऑक्सिजन नको, 2 ATP. क्रेब्ज : तंतुकणिका, चक्रीय, CO₂ मिळते.','b3a')}${rv('<span class="qn">आ)</span> सूत्री आणि अर्धगुणसूत्री','सूत्री : 2 पेशी, 2n, शरीरपेशी. अर्धगुणसूत्री : 4 पेशी, n, जननपेशी, जनुकीय विचरण.','b3b')}${rv('<span class="qn">इ)</span> ऑक्सी आणि विनॉक्सिश्वसन','ऑक्सी : O₂ आवश्यक, 38 ATP, CO₂ + H₂O. विनॉक्सी : O₂ नको, 2 ATP, लॅक्टिक आम्ल/इथेनॉल.','b3c')}</div>
+<div class="card"><h2>प्र. 4) शास्त्रीय कारणे</h2>${rv('<span class="qn">अ)</span> ग्लुकोजच्या पूर्ण ऑक्सिडीकरणासाठी ऑक्सिजन लागतो.','ETC मध्ये अंतिम इलेक्ट्रॉन स्वीकारक ऑक्सिजन असतो; तो नसल्यास चक्र पुढे चालत नाही.','b4a')}${rv('<span class="qn">आ)</span> तंतुमय पदार्थ महत्त्वाचे पोषकतत्त्व आहेत.','पचनक्रिया नीट चालते, बद्धकोष्ठता टळते, कोलेस्टेरॉल कमी होण्यास मदत होते.','b4b')}${rv('<span class="qn">इ)</span> पेशी विभाजन महत्त्वाचा गुणधर्म आहे.','वाढ, दुरुस्ती आणि प्रजननासाठी आवश्यक.','b4c')}${rv('<span class="qn">ई)</span> काही उच्च वनस्पती-प्राणी विनॉक्सिश्वसन करतात.','ऑक्सिजन अपुरा असल्यास (उदा. स्नायू, पाण्याखालील मुळे) ऊर्जेसाठी विनॉक्सिश्वसन होते.','b4d')}${rv('<span class="qn">उ)</span> क्रेब्ज चक्राला सायट्रिक आम्ल चक्र म्हणतात.','चक्रात सायट्रिक आम्ल (6C) हे पहिले संयुग तयार होते.','b4e')}</div>
+<div class="card"><h2>प्र. 5) सविस्तर उत्तरे</h2>${rv('<span class="qn">अ)</span> ग्लायकोलायसीस','ग्लुकोज (6C) → 2 पायरुविक आम्ल (3C); 2 ATP निव्वळ, 2 NADH₂; पेशीद्रव्यात; ऑक्सिजन नको.','b5a')}${rv('<span class="qn">आ)</span> सूत्री विभाजनाचे वर्णन (आकृती)','अंतरावस्था → पूर्वावस्था (गुणसूत्रे दिसतात) → मध्यावस्था (विषुववृत्तावर) → पश्चावस्था (क्रोमॅटिड वेगळे) → अंत्यावस्था (दोन पेशी).','b5b')}${rv('<span class="qn">इ)</span> अर्धगुणसूत्री भाग-I पूर्वावस्थेतील पाच अवस्था','लेप्टोटीन : गुणसूत्रे धाग्यासारखी. झायगोटीन : जोड्या. पॅकीटीन : जनुकीय विचरण. डिप्लोटीन : जोड्या वेगळ्या होऊ लागतात. डायाकायनेसिस : गुणसूत्रे घट्ट, केंद्रकावरण नाहीसे.','b5c')}${rv('<span class="qn">ई)</span> वाढ व विकासात जीवनप्रक्रियांचे योगदान','पोषण ऊर्जा आणि कच्चा माल देते, श्वसन ATP देते, पेशी विभाजन पेशींची संख्या वाढवते.','b5d')}${rv('<span class="qn">उ)</span> क्रेब्ज चक्र','ॲसेटिल-CoA (2C) + ऑक्सॅलोॲसिटिक (4C) → सायट्रिक (6C); दोन CO₂ बाहेर; NADH₂, FADH₂, ATP मिळतात; 4C पुन्हा तयार.','b5e')}</div>
+<div class="card"><h2>प्र. 6) कर्बोदके, स्निग्ध, प्रथिने यांचे ऑक्सिडीकरण</h2>${rv('','कर्बोदके → ग्लुकोज → पायरुविक आम्ल. स्निग्ध → मेदाम्ले; प्रथिने → अमिनो आम्ले; यांपासून ॲसेटिल-CoA → क्रेब्ज चक्र → ऊर्जा.','b6')}</div>
+<div class="card"><h2>उपक्रम</h2><p>कांद्याच्या मुळांच्या टोकाचे काचपट्टी तयार करून सूत्री विभाजनाच्या अवस्था सूक्ष्मदर्शकाखाली पाहा.</p></div>`}
+function SWPDF(){return mkPdf(['1) रिकाम्या जागा : ATP संख्या, ग्लायकोलायसीसचे उत्पादन, जनुकीय विचरण अवस्था, सूत्री विभाजनाची अवस्था, प्रद्रव्यपटल घटक, व्यायामातील श्वसन.','2) व्याख्या : पोषण, पोषकतत्त्वे, प्रथिने, पेशीस्तरीय श्वसन, ऑक्सिश्वसन, ग्लायकोलायसीस.','3) फरक : ग्लायकोलायसीस/क्रेब्ज; सूत्री/अर्धगुणसूत्री; ऑक्सी/विनॉक्सी.','4) कारणे : अ ते उ.','5) सविस्तर : ग्लायकोलायसीस; सूत्री विभाजन; पूर्वावस्था I; जीवनप्रक्रियांचे योगदान; क्रेब्ज चक्र.','6) अन्नघटकांचे ऑक्सिडीकरण.'],['1) 38; पायरुविक आम्ल; पॅकीटीन; मध्यावस्था; फॉस्फोलिपिड; विनॉक्सिश्वसन.','2) उत्तरे पाठानुसार.','3) उत्तरे पाठानुसार.','4) उत्तरे पाठानुसार.','5) उत्तरे पाठानुसार.','6) अन्नघटक → ॲसेटिल-CoA → क्रेब्ज चक्र.'])}
+const HO=[
+['मॅरेथॉननंतर स्नायू का दुखतात?','ऑक्सिजन अपुरा पडून विनॉक्सिश्वसनाने लॅक्टिक आम्ल साठते.'],
+['ब्रेड पीठ फुगते कसे?','यीस्ट विनॉक्सिश्वसनाने CO₂ तयार करते आणि पीठ फुगते.'],
+['तंतुकणिकेला पेशीचे ऊर्जा केंद्र का म्हणतात?','बहुतेक ATP येथे तयार होतात (क्रेब्ज चक्र आणि ETC).'],
+['अर्धगुणसूत्री नसते तर काय झाले असते?','प्रत्येक पिढीत गुणसूत्रे दुप्पट होत गेली असती; संख्या स्थिर राहिली नसती.'],
+['कर्करोगात पेशी विभाजनाचे काय बिघडते?','सूत्री विभाजनावरचे नियंत्रण जाऊन पेशी अनियंत्रित विभाजित होतात.'],
+['ATP साठवून का ठेवत नाहीत?','ATP चा साठा थोडाच असतो आणि सतत पुनर्निर्मित होतो; मोठा साठा चरबी/ग्लायकोजेनमध्ये.'],
+['जुळी मुले (एकाच अंड्यातील) सारखी का? सूत्री का अर्धगुणसूत्री?','सूत्री विभाजन : दोन्ही पेशींची जनुके समान असतात.'],
+['जनुकीय विचरणामुळे भावंडे वेगळी का?','युग्मकांमध्ये जनुक-संयोग वेगवेगळे बनतात.'],
+['साखर खाल्ल्यावर तात्काळ ऊर्जा का मिळते?','साखर सहज ग्लुकोजमध्ये रूपांतरित होऊन ग्लायकोलायसीसमध्ये जाते.'],
+['उपाशी राहिल्यास वजन का घटते?','कर्बोदके संपल्यावर शरीर स्निग्ध आणि प्रथिने ऑक्सिडाइझ करून ऊर्जा मिळवते.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

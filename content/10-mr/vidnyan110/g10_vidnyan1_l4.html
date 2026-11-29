@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 4 · विद्युतधारेचे परिणाम</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 4 · विद्युतधारेचे परिणाम</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">विजेचे परिणाम प्रत्यक्ष हाताळा : सर्किट बनवा, उष्णता मोजा, चुंबकीय क्षेत्र पाहा, मोटर फिरवा आणि वीज निर्माण करा. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">38 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'विद्युतधारेचे परिणाम',s:'विद्युतधारा वाहताना तीन मुख्य परिणाम दिसतात : उष्णतेचा परिणाम, चुंबकीय परिणाम आणि रासायनिक परिणाम. इस्त्री, शेगडी उष्णतेच्या परिणामावर चालतात. विद्युतचलित्र, घंटा, ध्वनीवर्धक चुंबकीय परिणामावर चालतात.',
+h:()=>`<p>तारेतून विद्युतधारा गेली की तार गरम होते, तिच्याभोवती चुंबकीय क्षेत्र तयार होते आणि द्रावणातून गेल्यास रासायनिक बदल होतात.</p><table class="t"><tr><th>परिणाम</th><th>उदाहरणे</th></tr><tr><td>उष्णता 🔥</td><td>इस्त्री, शेगडी, बल्ब, फ्यूज</td></tr><tr><td>चुंबकीय 🧲</td><td>विद्युतचुंबक, चलित्र, घंटा, ध्वनीवर्धक</td></tr><tr><td>रासायनिक ⚗️</td><td>विद्युत विलेपन, पाण्याचे अपघटन</td></tr></table><h3>🎮 कोणता परिणाम?</h3>${cg([['इस्त्री',0],['विजेची शेगडी',0],['विद्युतचुंबक (क्रेन)',1],['विद्युत घंटा',1],['विद्युतचलित्र',1],['फ्यूजची तार वितळणे',0],['ध्वनीवर्धक',1],['वॉटर हीटर',0]],['उष्णतेचा परिणाम','चुंबकीय परिणाम'])}`});
+STEPS.push({t:'विद्युत परिपथ आणि ओहमचा नियम',s:'विद्युत परिपथात विभवांतर, विद्युतरोध आणि विद्युतधारा यांचा संबंध ओहमच्या नियमाने कळतो. विद्युतधारा I बरोबर V भागिले R. विभवांतर वाढवल्यास धारा वाढते आणि रोध वाढवल्यास धारा कमी होते.',
+h:()=>`<p>बॅटरीचा व्होल्टेज (V) आणि रोध (R) बदला. इलेक्ट्रॉनचा वेग आणि बल्बचा प्रकाश पाहा.</p><canvas id="c2" class="lt" data-h="220"></canvas>${ctl('विभवांतर V','v2',1,12,1,6,'V')}${ctl('विद्युतरोध R','r2',1,20,1,6,'Ω')}<div class="key" id="o2"></div><div class="key"><b>ओहमचा नियम :</b> V = I × R → I = V / R</div>
+<div class="q"><b>V = 12 V आणि R = 4 Ω असल्यास I किती?</b><div style="margin-top:6px">${numq('n2',3,.02,'A')}</div></div>${mini('रोध दुप्पट केल्यास (V स्थिर) धारा —',['निम्मी होते','दुप्पट होते','तीच राहते','चौपट होते'],0,'I = V/R, R दुप्पट म्हणजे I निम्मी.')}`,
+i:()=>{const {x,w,h}=mk('c2');let ph=0;bindCtl(['v2','r2'],()=>{const I=+$('#v2').value/+$('#r2').value;$('#o2').innerHTML=`I = ${$('#v2').value} / ${$('#r2').value} = <b>${I.toFixed(2)} A</b>`});
+ loop(dt=>{const V=+$('#v2').value,R=+$('#r2').value,I=V/R;ph+=dt*I*40;x.clearRect(0,0,w,h);const L=30,T=40,Rr=w-30,B=h-40;x.strokeStyle='#475569';x.lineWidth=4;x.strokeRect(L,T,Rr-L,B-T);x.fillStyle='#fff';x.fillRect(L-14,h/2-22,28,44);x.fillStyle='#16a34a';x.fillRect(L-14,h/2-22,28,44);x.fillStyle='#fff';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText(V+'V',L,h/2+5);
+  const g=Math.min(1,I/3);x.fillStyle=`rgba(250,204,21,${.15+g*.85})`;x.beginPath();x.arc(w/2,T,16+g*14,0,7);x.fill();x.strokeStyle='#92400e';x.lineWidth=3;x.beginPath();x.arc(w/2,T,13,0,7);x.stroke();
+  x.fillStyle='#fecaca';x.fillRect(Rr-12,h/2-26,24,52);x.strokeStyle='#dc2626';x.strokeRect(Rr-12,h/2-26,24,52);x.fillStyle='#7f1d1d';x.font='12px sans-serif';x.fillText(R+'Ω',Rr,h/2+4);
+  const per=2*((Rr-L)+(B-T));x.fillStyle='#2563eb';for(let k=0;k<26;k++){let s=((k/26*per+ph)%per);let px,py;if(s<Rr-L){px=L+s;py=B}else if(s<Rr-L+B-T){px=Rr;py=B-(s-(Rr-L))}else if(s<2*(Rr-L)+B-T){px=Rr-(s-(Rr-L)-(B-T));py=T}else{px=L;py=T+(s-2*(Rr-L)-(B-T))}x.beginPath();x.arc(px,py,3.5,0,7);x.fill()}})}});
+STEPS.push({t:'उष्णतेचा परिणाम : जूलचा नियम',s:'तारेतून विद्युतधारा वाहताना निर्माण होणारी उष्णता H बरोबर I वर्ग गुणिले R गुणिले t. धारा दुप्पट केल्यास उष्णता चौपट होते. म्हणून उष्णता देणाऱ्या उपकरणांत नायक्रोम आणि बल्बमध्ये टंगस्टन वापरतात.',
+h:()=>`<p>100 g पाण्यात बुडवलेल्या तारेतून धारा सोडली आहे. स्लायडर बदला आणि उष्णता पाहा.</p><canvas id="c3" class="lt" data-h="170"></canvas>${ctl('धारा I','i3',1,10,1,3,'A')}${ctl('रोध R','r3',1,20,1,5,'Ω')}${ctl('वेळ t','t3',10,120,10,30,'s')}<div class="key" id="o3"></div><div class="key"><b>H = I² R t</b> (जूल)</div>
+<div class="q"><b>I = 2 A, R = 10 Ω, t = 5 s तर H किती?</b><div style="margin-top:6px">${numq('n3',200,.02,'J')}</div></div>${chip('बल्बमध्ये टंगस्टन का?','उच्च द्रवणांक (3400°C). तप्त होऊन तेजस्वी प्रकाश देतो पण वितळत नाही.')}${chip('इस्त्रीत नायक्रोम का?','उच्च रोधकता आणि उच्च द्रवणांक, उच्च तापमानालाही सहज ऑक्सिडीकरण होत नाही.')}${chip('पारेषणासाठी Cu/Al का?','रोधकता कमी म्हणून उष्णतेने ऊर्जेचा अपव्यय कमी.')}${mini('धारा दुप्पट केल्यास उष्णता —',['चौपट','दुप्पट','निम्मी','तीच'],0,'H ∝ I².')}`,
+i:()=>{const {x,w,h}=mk('c3');const f=()=>{const I=+$('#i3').value,R=+$('#r3').value,t=+$('#t3').value,H=I*I*R*t,dT=H/420;$('#o3').innerHTML=`H = ${I}² × ${R} × ${t} = <b>${H} J</b> · पाण्याचे तापमान वाढ ≈ <b>${dT.toFixed(0)} °C</b> (100 g पाणी, 4200 J/kg°C)`;x.clearRect(0,0,w,h);const t0=Math.min(1,dT/80);x.fillStyle=`rgb(${Math.round(120+t0*135)},${Math.round(190-t0*120)},${Math.round(250-t0*220)})`;x.fillRect(w/2-70,50,140,100);x.strokeStyle='#334155';x.lineWidth=3;x.strokeRect(w/2-70,30,140,120);x.strokeStyle='#dc2626';x.beginPath();for(let k=0;k<=20;k++)x.lineTo(w/2-50+k*5,100+(k%2?12:-12));x.stroke();x.fillStyle='#1e293b';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText(Math.min(99,25+dT).toFixed(0)+' °C',w/2,22)};bindCtl(['i3','r3','t3'],f)}});
+STEPS.push({t:'विद्युतशक्ती आणि विजेचे बिल',s:'विद्युतशक्ती P बरोबर V गुणिले I, म्हणजेच I वर्ग R. वापरलेली ऊर्जा शक्ती गुणिले वेळ. व्यवहारात किलोवॉट तास म्हणजे एक युनिट वापरतात. एक kWh बरोबर 3.6 दशलक्ष जूल.',
+h:()=>`<div class="key">P = V × I = I²R = V²/R · ऊर्जा = P × t · 1 kWh = 1 kW × 1 तास = 1 युनिट</div><p>उपकरणांचे तास निवडा, महिन्याचे बिल पाहा (30 दिवस, ₹5 प्रति युनिट).</p><div id="b4"></div><div class="key" id="o4"></div>
+<div class="q"><b>1100 W ची इस्त्री रोज 2 तास, 30 दिवस, ₹5 प्रति युनिट. खर्च किती?</b><div style="margin-top:6px">${numq('n4',330,.01,'₹')}</div></div>${mini('कोण जास्त ऊर्जा खर्च करील? 500 W TV 30 मिनिटे की 600 W शेगडी 20 मिनिटे?',['TV (250 Wh)','शेगडी (200 Wh)','दोन्ही सारखे','ठरवता येत नाही'],0,'500 × 0.5 = 250 Wh, 600 × (1/3) = 200 Wh.')}`,
+i:()=>{const A=[['LED बल्ब 9 W',9,5],['पंखा 60 W',60,8],['TV 100 W',100,4],['फ्रीज 150 W',150,24],['इस्त्री 1100 W',1100,1],['गिझर 2000 W',2000,0.5]];$('#b4').innerHTML=A.map((a,i)=>ctl(a[0]+' · तास/दिवस','h4'+i,0,24,.5,a[2],'तास')).join('');const f=()=>{let u=0;A.forEach((a,i)=>u+=a[1]*(+$('#h4'+i).value)*30/1000);$('#o4').innerHTML=`महिन्याचे युनिट = <b>${u.toFixed(0)}</b> · बिल = <b>₹${(u*5).toFixed(0)}</b>`};bindCtl(A.map((a,i)=>'h4'+i),f)}});
+STEPS.push({t:'लघुपरिपथ आणि फ्यूज',s:'जिवंत तार आणि तटस्थ तार थेट एकमेकांना स्पर्श केल्यास रोध जवळजवळ शून्य होतो आणि प्रचंड धारा वाहते. तारा तापून आग लागू शकते. यापासून वाचण्यासाठी फ्यूज आणि MCB वापरतात.',
+h:()=>`<div class="row"><button class="btn sm gr" data-m="0">सामान्य</button><button class="btn sm or" data-m="1">लघुपरिपथ (फ्यूजशिवाय)</button><button class="btn sm cy" data-m="2">लघुपरिपथ (फ्यूजसह)</button></div><canvas id="c5" class="lt" data-h="190"></canvas><div class="key" id="o5">एक पर्याय निवडा.</div>${chip('फ्यूज म्हणजे काय?','कमी द्रवणांकाची तार. ठराविक धारेपेक्षा जास्त धारा गेली की वितळते आणि परिपथ तुटतो.')}${chip('MCB','धारा जास्त झाली की आपोआप बंद होणारा स्विच, पुन्हा वापरता येतो.')}${mini('लघुपरिपथ कशाने निर्माण होतो?',['जिवंत व तटस्थ तारांचा थेट संपर्क','बल्ब बदलल्याने','पंखा चालू केल्याने','स्विच बंद केल्याने'],0,'रोध जवळजवळ शून्य, धारा अतिशय जास्त.')}${mini('फ्यूजची तार कशी असते?',['कमी द्रवणांकाची','जास्त द्रवणांकाची','जाड तांब्याची','लोखंडी'],0,'लगेच वितळून परिपथ तोडते.')}`,
+i:()=>{const {x,w,h}=mk('c5');let m=0,t=0;const T=['सामान्य : धारा 2 A. तारा थंड, बल्ब चालू.','लघुपरिपथ : रोध ≈ 0, धारा शेकडो अँपिअर! तारा तापून लाल होतात, आगीचा धोका.','लघुपरिपथ : फ्यूजची तार वितळली, परिपथ तुटला, धारा शून्य, उपकरण वाचले.'];$$('[data-m]').forEach(b=>b.onclick=()=>{m=+b.dataset.m;t=0;$('#o5').innerHTML=T[m];addStar(1)});
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);const blown=m==2&&t>1;x.lineWidth=5;x.strokeStyle=m==1?`rgb(220,${Math.round(80+60*Math.sin(t*8))},30)`:'#475569';x.beginPath();x.moveTo(30,40);x.lineTo(w-30,40);x.moveTo(30,150);x.lineTo(w-30,150);x.stroke();
+  x.fillStyle='#fde68a';x.beginPath();x.arc(w/2,95,22,0,7);x.fill();x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('उपकरण',w/2,99);
+  if(m>0){x.strokeStyle='#ef4444';x.lineWidth=6;x.beginPath();x.moveTo(w-90,40);x.lineTo(w-90,150);x.stroke()}
+  x.fillStyle='#16a34a';x.fillRect(20,60,18,70);if(m==2){x.strokeStyle=blown?'#94a3b8':'#f59e0b';x.lineWidth=4;x.setLineDash(blown?[6,14]:[]);x.beginPath();x.moveTo(90,36);x.lineTo(140,36);x.stroke();x.setLineDash([]);x.fillStyle='#334155';x.fillText('फ्यूज',115,24)}
+  if(m==1&&Math.sin(t*14)>0){x.fillStyle='#f97316';x.font='26px sans-serif';x.fillText('🔥',w-90,100)}
+  x.fillStyle='#1e293b';x.font='bold 14px sans-serif';x.fillText('I = '+(m==0?'2 A':m==1?'~ 500 A':blown?'0 A':'~ 500 A…'),w/2,180)})}});
+STEPS.push({t:'तारेभोवतीचे चुंबकीय क्षेत्र',s:'विद्युतवाहक सरळ तारेभोवती समकेंद्री वर्तुळाकार चुंबकीय बलरेषा तयार होतात. उजव्या हाताच्या अंगठ्याच्या नियमानुसार अंगठा धारेच्या दिशेने ठेवल्यास बोटे बलरेषांची दिशा दाखवतात. तारेपासून दूर गेल्यावर क्षेत्र कमी होते.',
+h:()=>`<p>धारा आणि अंतर बदला. होकायंत्र बलरेषेला स्पर्शरेषेत वळते.</p><canvas id="c6" class="lt" data-h="250"></canvas>${ctl('धारा I','i6',1,10,1,5,'A')}${ctl('तारेपासून अंतर r','r6',1,10,1,4,'cm')}<div class="row"><button class="btn sm cy" id="d6">धारेची दिशा उलटा</button></div><div class="key" id="o6"></div><div class="key"><b>उजव्या हाताचा अंगठ्याचा नियम :</b> अंगठा = धारेची दिशा, वळलेली बोटे = चुंबकीय बलरेषांची दिशा.</div>${mini('सरळ तारेभोवती बलरेषा कशा असतात?',['तारेला केंद्र मानून समकेंद्री वर्तुळाकार','तारेला समांतर सरळ रेषा','तारेपासून बाहेर जाणाऱ्या','तारेला लंब सरळ रेषा'],0,'तारेला लंब प्रतलात समकेंद्री वर्तुळे.')}${mini('तारेपासून दूर गेल्यावर चुंबकीय क्षेत्र —',['कमी होते','वाढते','तेवढेच','शून्य होत नाही आणि वाढते'],0,'B ∝ 1/r.')}`,
+i:()=>{const {x,w,h}=mk('c6');let dir=1;$('#d6').onclick=()=>{dir*=-1};const f=()=>{};bindCtl(['i6','r6'],f);
+ loop(dt=>{const I=+$('#i6').value,r=+$('#r6').value,cx=w/2,cy=h/2;x.clearRect(0,0,w,h);for(let k=1;k<=5;k++){const R=k*24+8;x.strokeStyle=`rgba(99,102,241,${Math.min(.9,.2+I/12)})`;x.lineWidth=1+I/5;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();const a=(dir>0?-1:1)*(Date.now()/900)%6.28;const ax=cx+R*Math.cos(a),ay=cy+R*Math.sin(a),tx=-Math.sin(a)*(dir>0?-1:1),ty=Math.cos(a)*(dir>0?-1:1);x.fillStyle='#4338ca';x.beginPath();x.moveTo(ax+tx*8,ay+ty*8);x.lineTo(ax-tx*4+ty*5,ay-ty*4-tx*5);x.lineTo(ax-tx*4-ty*5,ay-ty*4+tx*5);x.fill()}
+  x.fillStyle='#1e293b';x.beginPath();x.arc(cx,cy,14,0,7);x.fill();x.fillStyle='#fff';x.font='bold 15px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(dir>0?'⊙':'⊗',cx,cy);
+  const R=r*9+8,ca=-0.8,nx=cx+R*Math.cos(ca),ny=cy+R*Math.sin(ca),tx=-Math.sin(ca)*(dir>0?-1:1),ty=Math.cos(ca)*(dir>0?-1:1);x.save();x.translate(nx,ny);x.rotate(Math.atan2(ty,tx));x.fillStyle='#dc2626';x.beginPath();x.moveTo(16,0);x.lineTo(-8,6);x.lineTo(-8,-6);x.fill();x.fillStyle='#e2e8f0';x.beginPath();x.moveTo(-16,0);x.lineTo(-8,6);x.lineTo(-8,-6);x.fill();x.restore();x.textBaseline='alphabetic';
+  const B=2e-7*I/(r/100)*1e6;$('#o6').innerHTML=`धारेची दिशा : ${dir>0?'पानातून बाहेर (⊙)':'पानाच्या आत (⊗)'} · क्षेत्र B = 2×10⁻⁷ × I / r = <b>${B.toFixed(1)} μT</b> · बलरेषा ${dir>0?'घड्याळाच्या उलट':'घड्याळाच्या दिशेने'}`})}});
+STEPS.push({t:'नालकुंतल (सोलेनॉइड)',s:'तारेचे अनेक वेढे दंडगोलाकार गुंडाळून केलेल्या कुंतलाला नालकुंतल म्हणतात. त्यातून धारा गेल्यास त्याचे चुंबकीय क्षेत्र चुंबकपट्टीसारखे असते. वेढे वाढवल्यास किंवा धारा वाढवल्यास आणि आत लोखंडी गाभा घातल्यास क्षेत्र प्रबळ होते.',
+h:()=>`<canvas id="c7" class="lt" data-h="210"></canvas>${ctl('वेढे n','n7',4,16,1,8,'')}${ctl('धारा I','i7',0,5,1,3,'A')}<div class="row"><button class="btn sm or" id="k7">लोखंडी गाभा : नाही</button></div><div class="key" id="o7"></div>${mini('नालकुंतलाच्या आत चुंबकीय क्षेत्र —',['जवळजवळ एकसमान','शून्य','वर्तुळाकार','अनियमित'],0,'आतल्या बाजूला रेषा समांतर व दाट.')}${mini('नालकुंतलाचे क्षेत्र कशासारखे असते?',['चुंबकपट्टीसारखे','सरळ तारेसारखे','गोलाकार चुंबकासारखे','वीज चमकण्यासारखे'],0,'एका टोकाला N आणि दुसऱ्याला S ध्रुव.')}`,
+i:()=>{const {x,w,h}=mk('c7');let core=false;$('#k7').onclick=()=>{core=!core;$('#k7').textContent='लोखंडी गाभा : '+(core?'आहे':'नाही')};bindCtl(['n7','i7'],()=>{});
+ loop(dt=>{const n=+$('#n7').value,I=+$('#i7').value,S=n*I*(core?5:1);x.clearRect(0,0,w,h);const L=w/2-90,Rr=w/2+90,cy=h/2;if(core){x.fillStyle='#94a3b8';x.fillRect(L-4,cy-16,Rr-L+8,32)}x.strokeStyle='#b45309';x.lineWidth=3;for(let k=0;k<n;k++){const px=L+(Rr-L)*(k+.5)/n;x.beginPath();x.ellipse(px,cy,6,22,0,0,7);x.stroke()}
+  if(I>0){const lw=Math.min(4,.4+S/30);x.strokeStyle=`rgba(99,102,241,${Math.min(.9,.25+S/60)})`;x.lineWidth=lw;[18,34,52].forEach(a=>{x.beginPath();x.moveTo(Rr+4,cy-a/6);x.bezierCurveTo(Rr+a*2.2,cy-a*2.2,L-a*2.2,cy-a*2.2,L-4,cy-a/6);x.stroke();x.beginPath();x.moveTo(Rr+4,cy+a/6);x.bezierCurveTo(Rr+a*2.2,cy+a*2.2,L-a*2.2,cy+a*2.2,L-4,cy+a/6);x.stroke()});x.beginPath();x.moveTo(L,cy);x.lineTo(Rr,cy);x.stroke()}
+  x.fillStyle='#dc2626';x.font='bold 15px sans-serif';x.textAlign='center';x.fillText('N',Rr+16,cy+5);x.fillStyle='#2563eb';x.fillText('S',L-16,cy+5);
+  $('#o7').innerHTML=`चुंबकीय क्षेत्राचा जोर ∝ n × I${core?' × (गाभ्यामुळे खूप जास्त)':''} = <b>${S}</b> एकके`})}});
+STEPS.push({t:'फ्लेमिंगच्या डाव्या हाताचा नियम',s:'चुंबकीय क्षेत्रात ठेवलेल्या विद्युतवाहक तारेवर बल लागते. डाव्या हाताचा अंगठा, तर्जनी आणि मधले बोट परस्पर लंब ठेवल्यास तर्जनी चुंबकीय क्षेत्राची, मधले बोट धारेची आणि अंगठा बलाची दिशा दर्शवते.',
+h:()=>`<p>धारेची दिशा आणि चुंबकीय क्षेत्राची दिशा निवडा. तारेवरील बलाची दिशा पाहा.</p><div class="row"><button class="btn sm cy" id="a8">धारा : ➜ उजवीकडे</button><button class="btn sm or" id="b8">क्षेत्र B : ⊙ पानातून बाहेर</button></div><canvas id="c8" class="lt" data-h="210"></canvas><div class="key" id="o8"></div><div class="key"><b>डावा हात :</b> तर्जनी → B · मधले बोट → I · अंगठा → बल F (हे तिन्ही परस्परलंब).</div>${mini('धारा ➜ उजवीकडे, B पानातून बाहेर असल्यास बल —',['खाली','वर','उजवीकडे','डावीकडे'],0,'F = I × B : x × z = −y (खाली).')}${mini('धारा उलटी केल्यास बल —',['उलट दिशेला','तेच','शून्य','दुप्पट'],0,'धारा किंवा B पैकी एक उलटले की बल उलटते.')}${mini('तार B ला समांतर ठेवल्यास बल —',['शून्य','जास्तीत जास्त','अर्धे','दुप्पट'],0,'बल फक्त B ला लंब घटकामुळे लागते.')}`,
+i:()=>{const {x,w,h}=mk('c8');let I=1,B=1;const s=()=>{$('#a8').textContent='धारा : '+(I>0?'➜ उजवीकडे':'⬅ डावीकडे');$('#b8').textContent='क्षेत्र B : '+(B>0?'⊙ पानातून बाहेर':'⊗ पानाच्या आत')};$('#a8').onclick=()=>{I*=-1;s()};$('#b8').onclick=()=>{B*=-1;s()};
+ loop(dt=>{const t=Date.now()/500;const F=-I*B;x.clearRect(0,0,w,h);x.fillStyle='#64748b';x.font='16px sans-serif';x.textAlign='center';for(let i=0;i<7;i++)for(let j=0;j<3;j++)x.fillText(B>0?'⊙':'⊗',40+i*(w-80)/6,35+j*70);const cy=h/2+(F*(Math.sin(t)*.5+.5)*14*-1);x.strokeStyle='#dc2626';x.lineWidth=8;x.beginPath();x.moveTo(60,cy);x.lineTo(w-60,cy);x.stroke();const ar=(px,py,dx,dy,c,l)=>{x.strokeStyle=c;x.fillStyle=c;x.lineWidth=4;x.beginPath();x.moveTo(px,py);x.lineTo(px+dx*l,py+dy*l);x.stroke();x.beginPath();x.moveTo(px+dx*(l+8),py+dy*(l+8));x.lineTo(px+dx*l-dy*6,py+dy*l+dx*6);x.lineTo(px+dx*l+dy*6,py+dy*l-dx*6);x.fill()};ar(w/2-30*I,cy,I,0,'#16a34a',45);ar(w/2,cy,0,-F,'#2563eb',-F*0+40);x.fillStyle='#16a34a';x.font='bold 13px sans-serif';x.fillText('I',w/2+I*72,cy-8);x.fillStyle='#2563eb';x.fillText('F',w/2+14,cy-F*52+(F<0?10:0));
+  $('#o8').innerHTML=`I ${I>0?'उजवीकडे':'डावीकडे'}, B ${B>0?'बाहेर':'आत'} → बल F : <b>${F>0?'वर':'खाली'}</b>`})}});
+STEPS.push({t:'विद्युतचलित्र',s:'विद्युतचलित्र विद्युत ऊर्जेचे यांत्रिक ऊर्जेत रूपांतर करते. चुंबकीय क्षेत्रातील कुंडलातून धारा गेल्यास कुंडलाच्या दोन बाजूंवर विरुद्ध दिशेचे बल लागते आणि ते फिरते. दुभंगलेली कडी प्रत्येक अर्धपरिवलनानंतर धारा उलट करते.',
+h:()=>`<canvas id="c9" class="lt" data-h="230"></canvas>${ctl('गती','s9',0,10,1,4,'')}${chip('कुंडल','आयताकृती तारेचे वेढे, आसावर बसवलेले.')}${chip('चुंबक (N, S)','कुंडलाभोवती चुंबकीय क्षेत्र निर्माण करतात.')}${chip('दुभंगलेली कडी (कम्युटेटर)','प्रत्येक अर्धपरिवलनानंतर धारेची दिशा उलट करते.')}${chip('कार्बन ब्रश','स्थिर राहून फिरणाऱ्या कडीला बॅटरीशी जोडतात.')}${mini('विद्युतचलित्रात ऊर्जा रूपांतर —',['विद्युत → यांत्रिक','यांत्रिक → विद्युत','उष्णता → विद्युत','रासायनिक → उष्णता'],0,'चलित्र धारा घेऊन फिरते.')}${mini('कुंडल एकाच दिशेने फिरत राहण्यासाठी कोणता भाग आवश्यक?',['दुभंगलेली कडी','चुंबक','आस','बॅटरी'],0,'ती अर्धपरिवलनाला धारा उलट करते.')}`,
+i:()=>{const {x,w,h}=mk('c9');let a=0;bindCtl(['s9'],()=>{});loop(dt=>{a+=dt*(+$('#s9').value)*.8;x.clearRect(0,0,w,h);const cx=w/2,cy=100;x.fillStyle='#dc2626';x.fillRect(20,50,40,100);x.fillStyle='#2563eb';x.fillRect(w-60,50,40,100);x.fillStyle='#fff';x.font='bold 20px sans-serif';x.textAlign='center';x.fillText('N',40,108);x.fillText('S',w-40,108);
+  const c=Math.cos(a),wd=c*70;x.strokeStyle='#b45309';x.lineWidth=5;x.beginPath();x.moveTo(cx-wd,cy-45);x.lineTo(cx+wd,cy-45);x.lineTo(cx+wd,cy+45);x.lineTo(cx-wd,cy+45);x.closePath();x.stroke();x.strokeStyle='#475569';x.lineWidth=3;x.beginPath();x.moveTo(cx,25);x.lineTo(cx,175);x.stroke();
+  const half=Math.sin(a)>=0;const ar=(px,dy)=>{x.fillStyle='#16a34a';x.beginPath();x.moveTo(px,cy+dy*25);x.lineTo(px-6,cy+dy*10);x.lineTo(px+6,cy+dy*10);x.fill()};if(Math.abs(wd)>8){ar(cx+wd,half?-1:1);ar(cx-wd,half?1:-1)}
+  x.fillStyle='#fbbf24';x.fillRect(cx-22,185,22,14);x.fillStyle='#f59e0b';x.fillRect(cx,185,22,14);x.fillStyle='#334155';x.fillRect(cx-40,186,14,12);x.fillRect(cx+26,186,14,12);x.font='12px sans-serif';x.fillText('ब्रश',cx-33,215);x.fillText('ब्रश',cx+33,215);x.fillText('कडी',cx,215)})}});
+STEPS.push({t:'विद्युतचुंबकीय प्रवर्तन',s:'चुंबक आणि कुंडल यांच्यातील सापेक्ष गतीमुळे कुंडलात विद्युतधारा निर्माण होते, याला विद्युतचुंबकीय प्रवर्तन म्हणतात. चुंबक स्थिर असल्यास धारा शून्य असते. हलवण्याची दिशा उलटली की धारेची दिशा उलटते आणि वेग वाढला की धारा वाढते.',
+h:()=>`<div class="row"><button class="btn sm gr" id="in10">चुंबक आत ढकला</button><button class="btn sm or" id="out10">चुंबक बाहेर ओढा</button><button class="btn sm cy" id="st10">थांबवा</button></div><canvas id="c10" class="lt" data-h="200"></canvas>${ctl('वेग','s10',1,5,1,2,'')}<div class="key" id="o10">चुंबक हलवा आणि गॅल्व्हानोमीटर पाहा.</div><div class="key"><b>फॅराडे :</b> चुंबकीय प्रवाहात बदल होतो तेव्हाच धारा निर्माण होते.</div>${mini('चुंबक कुंडलात स्थिर ठेवल्यास गॅल्व्हानोमीटर —',['शून्य दाखवतो','जास्तीत जास्त','अर्धे','दोलन करतो'],0,'सापेक्ष गती नाही, म्हणून प्रवर्तन नाही.')}${mini('चुंबकाचा वेग दुप्पट केल्यास धारा —',['वाढते','कमी होते','तीच','शून्य'],0,'बदलाचा दर वाढतो.')}`,
+i:()=>{const {x,w,h}=mk('c10');let pos=-1,vel=0,mode=0;const R=()=>{};bindCtl(['s10'],R);$('#in10').onclick=()=>{mode=1;addStar(1)};$('#out10').onclick=()=>{mode=-1};$('#st10').onclick=()=>{mode=0};let needle=0;
+ loop(dt=>{const s=+$('#s10').value;vel=mode*s;if(mode!=0){pos+=vel*dt*.5;if(pos>.25){pos=.25;mode=0;vel=0}if(pos<-1){pos=-1;mode=0;vel=0}}const target=vel*14;needle+=(target-needle)*Math.min(1,dt*8);x.clearRect(0,0,w,h);const cx=w*.62,cy=70;x.strokeStyle='#b45309';x.lineWidth=3;for(let k=0;k<7;k++){x.beginPath();x.ellipse(cx+k*7-21,cy,10,32,0,0,7);x.stroke()}
+  const mx=cx+pos*150-40;x.fillStyle='#dc2626';x.fillRect(mx-45,cy-14,45,28);x.fillStyle='#2563eb';x.fillRect(mx,cy-14,45,28);x.fillStyle='#fff';x.font='bold 15px sans-serif';x.textAlign='center';x.fillText('N',mx-22,cy+5);x.fillText('S',mx+22,cy+5);
+  const gx=w/2,gy=165;x.fillStyle='#f1f5f9';x.beginPath();x.arc(gx,gy+20,62,Math.PI,0);x.fill();x.strokeStyle='#334155';x.lineWidth=2;x.stroke();x.strokeStyle='#dc2626';x.lineWidth=3;x.beginPath();x.moveTo(gx,gy+20);x.lineTo(gx+Math.sin(needle/10)*55,gy+20-Math.cos(needle/10)*55);x.stroke();x.fillStyle='#334155';x.font='12px sans-serif';x.fillText('G',gx,gy+38);
+  $('#o10').innerHTML=mode==0?(vel==0?'चुंबक स्थिर : धारा = 0':''):mode>0?'चुंबक कुंडलात जातो : धारा एका दिशेने':'चुंबक बाहेर येतो : धारा उलट दिशेने'})}});
+STEPS.push({t:'विद्युतजनित्र : प्रत्यावर्ती आणि दिष्ट धारा',s:'विद्युतजनित्र यांत्रिक ऊर्जेचे विद्युत ऊर्जेत रूपांतर करते. चुंबकीय क्षेत्रात कुंडल फिरवल्यास त्यात धारा निर्माण होते. दोन सरकत्या कड्या असतील तर प्रत्यावर्ती धारा मिळते आणि दुभंगलेली कडी असेल तर दिष्ट धारा मिळते.',
+h:()=>`<div class="row"><button class="btn sm cy" id="ac11">AC जनित्र (सरकत्या कड्या)</button><button class="btn sm or" id="dc11">DC जनित्र (दुभंगलेली कडी)</button></div><canvas id="c11" class="lt" data-h="250"></canvas><div class="key" id="o11"></div><table class="t"><tr><th>AC</th><th>DC</th></tr><tr><td>दिशा आलटून पालटून बदलते</td><td>दिशा एकच</td></tr><tr><td>दोन सरकत्या कड्या</td><td>दुभंगलेली कडी</td></tr><tr><td>भारतात 50 Hz</td><td>बॅटरी, सेल</td></tr></table>${mini('घरगुती वीज कोणती?',['प्रत्यावर्ती (AC)','दिष्ट (DC)','दोन्ही नाही','स्थिर'],0,'घरात 220 V, 50 Hz AC.')}${mini('दिष्ट जनित्रात कोणते भाग असतात?',['दुभंगलेली कडी','दोन सरकत्या कड्या','विद्युत घंटा','फ्यूज'],0,'ती दिशा एकाच राखते.')}`,
+i:()=>{const {x,w,h}=mk('c11');let ac=true,a=0;const o=()=>$('#o11').innerHTML=ac?'AC : धारा प्रत्येक अर्धपरिवलनाला दिशा बदलते (+ आणि −).':'DC : दुभंगलेली कडी दिशा बदलू देत नाही (नेहमी +).';$('#ac11').onclick=()=>{ac=true;o();addStar(1)};$('#dc11').onclick=()=>{ac=false;o()};o();
+ loop(dt=>{a+=dt*2.2;x.clearRect(0,0,w,h);const gx=70,gy=70;x.fillStyle='#dc2626';x.fillRect(5,30,18,80);x.fillStyle='#2563eb';x.fillRect(117,30,18,80);const wd=Math.cos(a)*35;x.strokeStyle='#b45309';x.lineWidth=4;x.strokeRect(gx-Math.abs(wd),gy-28,2*Math.abs(wd),56);
+  const ox=170,oy=140,ow=w-190,oh=90;x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+ow,oy);x.moveTo(ox,oy-oh);x.lineTo(ox,oy+oh);x.stroke();x.strokeStyle=ac?'#2563eb':'#ea580c';x.lineWidth=3;x.beginPath();for(let k=0;k<=ow;k++){const th=(k/ow)*4*Math.PI,v=Math.sin(th);x.lineTo(ox+k,oy-(ac?v:Math.abs(v))*oh*.8)}x.stroke();const ph=((a%(4*Math.PI))/(4*Math.PI))*ow,v=Math.sin(a%(4*Math.PI));x.fillStyle='#16a34a';x.beginPath();x.arc(ox+ph,oy-(ac?v:Math.abs(v))*oh*.8,6,0,7);x.fill();x.fillStyle='#334155';x.font='12px sans-serif';x.fillText('धारा',ox+10,oy-oh+6);x.fillText('वेळ →',ox+ow-30,oy+14)})}});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['जूलचा नियम','H = I² R t'],['विद्युतशक्ती','P = V I'],['1 kWh','1 युनिट वीज'],['फ्यूज','कमी द्रवणांकाची तार'],['लघुपरिपथ','रोध जवळजवळ शून्य, प्रचंड धारा'],['अंगठ्याचा नियम','तारेभोवतीच्या बलरेषांची दिशा'],['डाव्या हाताचा नियम','तारेवरील बलाची दिशा'],['विद्युतजनित्र','यांत्रिक → विद्युत ऊर्जा']]));
+STEPS.push(checkStep(['विद्युतधारेचे तीन परिणाम सांगता येतात','ओहमचा नियम व जूलचा नियम वापरता येतो','विद्युतशक्ती, ऊर्जा आणि बिल काढता येते','लघुपरिपथ आणि फ्यूजचे कार्य सांगता येते','तारेभोवतीचे व नालकुंतलाचे चुंबकीय क्षेत्र सांगता येते','फ्लेमिंगचा डावा हात नियम वापरता येतो','विद्युतचलित्राची रचना व कार्य सांगता येते','विद्युतचुंबकीय प्रवर्तन आणि जनित्र (AC/DC) सांगता येते']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 4 : विद्युतधारेचे परिणाम';
+const MR=[
+['विजेच्या इस्त्रीमध्ये कोणत्या परिणामाचा उपयोग होतो?','उष्णतेचा','चुंबकीय','रासायनिक','प्रकाशीय केवळ','तारेतून धारा जाताना उष्णता निर्माण होते.'],
+['विद्युत घंटा कोणत्या परिणामावर चालते?','चुंबकीय','उष्णतेच्या','रासायनिक','यांत्रिक नव्हे','विद्युतचुंबकाचा उपयोग.'],
+['ओहमचा नियम —','V = I R','V = I / R','V = R / I','V = I + R','विभवांतर = धारा × रोध.'],
+['12 V बॅटरीला 4 Ω रोध जोडल्यास धारा —','3 A','48 A','8 A','0.33 A','I = V / R = 3 A.'],
+['विद्युतरोधाचे SI एकक —','ओहम (Ω)','व्होल्ट','अँपिअर','वॅट','R चे एकक Ω.'],
+['जूलचा उष्णता नियम —','H = I² R t','H = I R t','H = V / R','H = I R','उष्णता I वर्गाच्या प्रमाणात.'],
+['धारा तिप्पट केल्यास उष्णता (R, t स्थिर) —','9 पट','3 पट','6 पट','निम्मी','H ∝ I².'],
+['बल्बच्या कुंतलासाठी कोणता धातू वापरतात?','टंगस्टन','तांबे','लोखंड','ॲल्युमिनिअम','उच्च द्रवणांक.'],
+['इस्त्री, शेगडीत कोणती मिश्रधातू वापरतात?','नायक्रोम','पितळ','काशी','तांबे','उच्च रोधकता व द्रवणांक.'],
+['विद्युत पारेषणासाठी तारा कशा असाव्यात?','कमी रोधकतेच्या (Cu, Al)','जास्त रोधकतेच्या','जाड लोखंडी','नायक्रोम','ऊर्जा अपव्यय टळतो.'],
+['विद्युतशक्तीचे SI एकक —','वॅट','जूल','व्होल्ट','अँपिअर','P चे एकक W.'],
+['विद्युतशक्तीचे सूत्र —','P = V I','P = V / I','P = I / V','P = V + I','शक्ती = विभवांतर × धारा.'],
+['1 kWh म्हणजे —','1 युनिट वीज','1 जूल','1 वॅट','1 व्होल्ट','1 kW × 1 तास.'],
+['100 W चा बल्ब 10 तास चालल्यास ऊर्जा —','1 kWh','10 kWh','0.1 kWh','100 kWh','0.1 kW × 10 h.'],
+['2 kW चे गिझर 2 तास चालले, ₹5/युनिट. खर्च —','₹20','₹10','₹40','₹5','4 युनिट × 5.'],
+['लघुपरिपथ कधी होतो?','जिवंत व तटस्थ तारा थेट भेटल्यावर','स्विच चालू केल्यावर','बल्ब बदलल्यावर','फ्यूज लावल्यावर','रोध अतिशय कमी होतो.'],
+['लघुपरिपथात धारा —','अतिशय जास्त होते','शून्य होते','कमी होते','तीच राहते','रोध ≈ 0.'],
+['फ्यूज कसा असतो?','कमी द्रवणांकाच्या तारेचा','जास्त द्रवणांकाच्या','जाड तांब्याचा','प्लास्टिकचा','जास्त धारेने वितळतो.'],
+['MCB चे कार्य —','जास्त धारेने आपोआप परिपथ तोडणे','विद्युत निर्माण करणे','प्रकाश देणे','व्होल्टेज वाढवणे','पुन्हा वापरता येणारा फ्यूज.'],
+['तारेभोवतीचे चुंबकीय क्षेत्र कोणी शोधले?','ओर्स्टेड','ओहम','फॅराडे','जूल','ओर्स्टेडने होकायंत्र विचलित झाल्याचे पाहिले.'],
+['सरळ तारेभोवती बलरेषा —','समकेंद्री वर्तुळाकार','तारेला समांतर','तारेपासून बाहेर','अनियमित','तारेला लंब प्रतलात वर्तुळे.'],
+['उजव्या हाताच्या अंगठ्याच्या नियमात अंगठा काय दर्शवतो?','धारेची दिशा','चुंबकीय क्षेत्र','बल','विभव','बोटे बलरेषा दाखवतात.'],
+['तारेपासून अंतर वाढल्यास चुंबकीय क्षेत्र —','कमी होते','वाढते','तेच','शून्य होत नाही','B ∝ 1/r.'],
+['नालकुंतल म्हणजे —','दंडगोलाकार गुंडाळलेली तार','सरळ तार','चुंबकपट्टी','बॅटरी','अनेक वेढे.'],
+['नालकुंतलाचे चुंबकीय क्षेत्र कशासारखे?','चुंबकपट्टीसारखे','सरळ तारेसारखे','गोलाकार','शून्य','एक ध्रुव N, दुसरा S.'],
+['नालकुंतलात लोखंडी गाभा घातल्यास क्षेत्र —','प्रबळ होते','कमजोर होते','शून्य होते','तेच','विद्युतचुंबक बनतो.'],
+['चुंबकीय क्षेत्रातील विद्युतवाहक तारेवर बल लागते, याची दिशा कोणत्या नियमाने कळते?','फ्लेमिंगचा डावा हात','फ्लेमिंगचा उजवा हात','ओहम','जूल','डावा हात = चलित्र नियम.'],
+['डाव्या हाताच्या नियमात मधले बोट काय दर्शवते?','धारेची दिशा','बल','चुंबकीय क्षेत्र','गती','अंगठा = बल, तर्जनी = B.'],
+['विद्युतचलित्र कोणते रूपांतर करते?','विद्युत → यांत्रिक ऊर्जा','यांत्रिक → विद्युत','उष्णता → विद्युत','प्रकाश → विद्युत','धारा घेऊन फिरते.'],
+['विद्युतचलित्रातील दुभंगलेल्या कडीचे कार्य —','अर्धपरिवलनाला धारा उलट करणे','चुंबक बनवणे','वीज निर्माण करणे','फिरणे थांबवणे','यामुळे कुंडल एकाच दिशेने फिरते.'],
+['विद्युतचुंबकीय प्रवर्तन कोणी शोधले?','मायकेल फॅराडे','ओर्स्टेड','ओहम','एडिसन','1831.'],
+['विद्युतचुंबकीय प्रवर्तन म्हणजे —','चुंबक-कुंडल सापेक्ष गतीने कुंडलात धारा निर्माण होणे','कुंडलातून धारा जाऊन चुंबक बनणे','वाहक प्रभारित होणे','कुंडल फिरणे','कुंडलात धारा तयार होणे.'],
+['चुंबक कुंडलात स्थिर असल्यास गॅल्व्हानोमीटरचा काटा —','शून्यावर','जास्तीत जास्त','दोलन करतो','उलट','सापेक्ष गती नाही.'],
+['विद्युतजनित्र कोणते रूपांतर करते?','यांत्रिक → विद्युत ऊर्जा','विद्युत → यांत्रिक','उष्णता → प्रकाश','रासायनिक → यांत्रिक','कुंडल फिरवून धारा मिळते.'],
+['प्रत्यावर्ती जनित्रात कोणता भाग असतो?','दोन सरकत्या कड्या','दुभंगलेली कडी','फ्यूज','बॅटरी','AC साठी.'],
+['दिष्ट धारेची दिशा —','एकच राहते','सतत बदलते','अर्धी बदलते','शून्य','बॅटरीची धारा DC.'],
+['भारतातील घरगुती AC ची वारंवारता —','50 Hz','60 Hz','100 Hz','25 Hz','220 V, 50 Hz.'],
+['चुंबकाचा वेग वाढवल्यास प्रवर्तित धारा —','वाढते','कमी होते','तीच','शून्य','बदलाचा दर वाढतो.']
+];
+const S1=[['अ','गटात न बसणारा शब्द : वितळतार, विसंवाहक पदार्थ, रबरी मोजे, जनित्र',['जनित्र','वितळतार','रबरी मोजे','विसंवाहक पदार्थ'],0,'बाकीची सर्व विद्युत सुरक्षेसाठी, जनित्र वीज निर्माण करते.'],['आ','गटात न बसणारा शब्द : व्होल्टमीटर, अँमीटर, गॅल्व्हानोमीटर, थर्मामीटर',['थर्मामीटर','व्होल्टमीटर','अँमीटर','गॅल्व्हानोमीटर'],0,'थर्मामीटर तापमान मोजतो, बाकी विद्युत मापक.'],['इ','गटात न बसणारा शब्द : ध्वनीवर्धक, सूक्ष्मश्रवणी, विद्युतचलित्र, चुंबक',['चुंबक','ध्वनीवर्धक','सूक्ष्मश्रवणी','विद्युतचलित्र'],0,'बाकी उपकरणे आहेत, चुंबक हा घटक आहे.']];
+const S3=[['','विद्युतचुंबकीय प्रवर्तन म्हणजे —',['चुंबक आणि कुंडल यांच्यातील सापेक्ष गतीमुळे कुंडलात विद्युतधारा निर्माण होणे','विद्युतवाहकाचे प्रभारित होणे','कुंडलातून धारा गेल्याने चुंबकीय क्षेत्र निर्माण होणे','चलित्रातील कुंडलाचे आसाभोवती फिरणे'],0,'हा फॅराडेचा शोध आहे.']];
+const S5=[['','विद्युतप्रवाह निर्माण करण्यासाठी कोणते उपकरण वापरतात?',['विद्युतजनित्र','विद्युतचलित्र','गॅल्व्हानोमीटर','व्होल्टमीटर'],0,'जनित्र यांत्रिक ऊर्जेचे विद्युतात रूपांतर करते.']];
+const S8=[['','लांब सरळ तारेजवळच्या चुंबकीय क्षेत्राचे बरोबर वर्णन —',['समकेंद्री वर्तुळाकार, तारेला केंद्रस्थानी ठेवून, तारेला लंब प्रतलात','तारेला लंब सरळ रेषा','तारेला समांतर रेषा','तारेपासून बाहेर जाणाऱ्या रेषा'],0,'अंगठ्याच्या नियमानुसार वर्तुळाकार.']];
+const S12=[['इ','कोण अधिक ऊर्जा खर्च करील? 500 W चा TV 30 मिनिटांत की 600 W ची शेगडी 20 मिनिटांत?',['TV संच (250 Wh)','शेगडी (200 Wh)','दोन्ही सारखे','सांगता येत नाही'],0,'500 × 0.5 = 250 Wh; 600 × 1/3 = 200 Wh.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(4)+`
+<div class="card"><h2>प्र. 1) गटात न बसणारा शब्द ठरवा</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 2) रचना व कार्य सांगा, आकृती काढून भागांना नावे द्या</h2>${rv('<span class="qn">अ)</span> विद्युतचलित्र','<b>तत्त्व :</b> चुंबकीय क्षेत्रातील विद्युतवाहकावर बल लागते. <b>रचना :</b> आयताकृती कुंडल, N-S चुंबक, दुभंगलेली कडी, कार्बन ब्रश, बॅटरी, आस. <b>कार्य :</b> धारा गेल्यावर कुंडलाच्या दोन बाजूंवर विरुद्ध बल लागून ते फिरते. प्रत्येक अर्धपरिवलनानंतर दुभंगलेली कडी धारा उलट करते, म्हणून कुंडल एकाच दिशेने फिरत राहते. <b>ऊर्जा :</b> विद्युत → यांत्रिक.','x2a')}${rv('<span class="qn">ब)</span> विद्युतजनित्र (प्रत्यावर्ती)','<b>तत्त्व :</b> विद्युतचुंबकीय प्रवर्तन. <b>रचना :</b> कुंडल, शक्तिशाली चुंबक, दोन सरकत्या कड्या, कार्बन ब्रश, आस. <b>कार्य :</b> आस फिरवल्यावर कुंडल चुंबकीय क्षेत्रात फिरते, प्रवाह बदलतो आणि धारा निर्माण होते. प्रत्येक अर्धपरिवलनानंतर दिशा बदलते (AC). <b>ऊर्जा :</b> यांत्रिक → विद्युत.','x2b')}</div>
+<div class="card"><h2>प्र. 3) विद्युतचुंबकीय प्रवर्तन म्हणजे —</h2>${mc(S3)}</div>
+<div class="card"><h2>प्र. 4) फरक लिहा : प्रत्यावर्ती जनित्र आणि दिष्ट जनित्र</h2>${rv('','<table class="t"><tr><th>AC जनित्र</th><th>DC जनित्र</th></tr><tr><td>दोन सरकत्या कड्या</td><td>दुभंगलेली कडी (कम्युटेटर)</td></tr><tr><td>धारेची दिशा आलटून पालटून बदलते</td><td>दिशा एकच राहते</td></tr><tr><td>उच्च वारंवारता, घरगुती वापर</td><td>बॅटरीसारखी धारा</td></tr></table>','x4')}</div>
+<div class="card"><h2>प्र. 5) विद्युतप्रवाह निर्माण करणारे उपकरण</h2>${mc(S5)}${rv('आकृतीसह वर्णन करा.','विद्युतजनित्राचे वर्णन : कुंडल, चुंबक, कड्या, ब्रश. आस फिरवल्यावर प्रवर्तनाने कुंडलात धारा तयार होते व ब्रशमधून बाहेर घेतात.','x5')}</div>
+<div class="card"><h2>प्र. 6) लघुपरिपथ कशाने निर्माण होतो? त्याचा परिणाम काय?</h2>${rv('','जिवंत व तटस्थ तारांचा थेट संपर्क किंवा इन्सुलेशन तुटल्याने रोध जवळजवळ शून्य होतो. प्रचंड धारा वाहून तारा तापतात, आग लागू शकते. फ्यूज / MCB मुळे हे टळते.','x6')}</div>
+<div class="card"><h2>प्र. 7) शास्त्रीय कारणे</h2>${rv('<span class="qn">अ)</span> बल्बमध्ये कुंतलासाठी टंगस्टन वापरतात.','टंगस्टनचा द्रवणांक खूप जास्त (≈3400°C) आहे. तो तप्त होऊन तेजस्वी प्रकाश देतो पण वितळत नाही.','x7a')}${rv('<span class="qn">आ)</span> इस्त्री, शेगडीमध्ये नायक्रोमसारखी मिश्रधातू वापरतात.','मिश्रधातूंची रोधकता शुद्ध धातूंपेक्षा जास्त आणि द्रवणांक उच्च असतो. जास्त उष्णता मिळते आणि उच्च तापमानाला ऑक्सिडीकरण होत नाही.','x7b')}${rv('<span class="qn">इ)</span> पारेषणासाठी तांबे किंवा ॲल्युमिनिअमच्या तारा वापरतात.','त्यांची रोधकता कमी असते, म्हणून उष्णतेच्या रूपात ऊर्जेचा अपव्यय कमी होतो. तारा चांगल्या वाहक आहेत.','x7c')}${rv('<span class="qn">ई)</span> विद्युत ऊर्जा मोजण्यासाठी kWh एकक वापरतात.','जूल हे खूप लहान एकक आहे (1 kWh = 3.6 × 10⁶ J). घरगुती वापरासाठी kWh सोयीचे आहे.','x7d')}</div>
+<div class="card"><h2>प्र. 8) बरोबर विधान</h2>${mc(S8)}</div>
+<div class="card"><h2>प्र. 9) नालकुंतल म्हणजे काय?</h2>${rv('चुंबकपट्टीशी तुलना करा.','दंडगोलाकार गुंडाळलेली तार. धारा गेल्यावर बाहेरचे क्षेत्र चुंबकपट्टीसारखे : एका टोकाला N, दुसऱ्याला S. आत क्षेत्र एकसमान. गाभा लोखंडी असल्यास विद्युतचुंबक बनतो.','x9')}</div>
+<div class="card"><h2>प्र. 10-11) आकृत्यांवरून संकल्पना / उपयोग</h2><p class="ex">पुस्तकातील आकृत्या पाहून लिहा (चलित्र, जनित्र, फ्लेमिंग नियम).</p></div>
+<div class="card"><h2>प्र. 12) उदाहरणे सोडवा</h2><div class="q"><b>अ)</b> एका रोधात उष्णता 100 W दराने निर्माण होते, धारा 3 A. रोध किती Ω?<div style="margin-top:6px">${numq('n12a',11.11,.02,'Ω')}</div></div><div class="q"><b>आ)</b> 100 W व 60 W चे दोन बल्ब 220 V वर समांतर जोडले. मुख्य तारेतील धारा किती?<div style="margin-top:6px">${numq('n12b',.727,.02,'A')}</div></div>${mc(S12)}<div class="q"><b>ई)</b> 1100 W इस्त्री रोज 2 तास, एप्रिल (30 दिवस), ₹5 प्रति युनिट. खर्च?<div style="margin-top:6px">${numq('n12d',330,.01,'₹')}</div></div><div class="key">उत्तर : अ) P = I²R → R = 100/9 ≈ 11 Ω · आ) P = 160 W → I = 160/220 ≈ 0.72 A · इ) TV · ई) 1.1 × 2 × 30 = 66 युनिट → ₹330</div></div>
+<div class="card"><h2>उपक्रम</h2><p>शिक्षकांच्या मार्गदर्शनाखाली मुक्त ऊर्जा जनित्र (free energy generator) तयार करा आणि त्याचे कार्य वर्गात सांगा.</p></div>`}
+function SWPDF(){return mkPdf(['1) गटात न बसणारा शब्द : अ) वितळतार, विसंवाहक पदार्थ, रबरी मोजे, जनित्र आ) व्होल्टमीटर, अँमीटर, गॅल्व्हानोमीटर, थर्मामीटर इ) ध्वनीवर्धक, सूक्ष्मश्रवणी, विद्युतचलित्र, चुंबक','2) रचना व कार्य सांगा, आकृती काढा : अ) विद्युतचलित्र ब) प्रत्यावर्ती विद्युतजनित्र','3) विद्युतचुंबकीय प्रवर्तन म्हणजे काय?','4) फरक लिहा : प्रत्यावर्ती जनित्र आणि दिष्ट जनित्र.','5) विद्युतप्रवाह निर्माण करणारे उपकरण आकृतीसह वर्णन करा.','6) लघुपरिपथ कशाने निर्माण होतो? परिणाम काय?','7) कारणे : अ) टंगस्टन कुंतल आ) नायक्रोम इ) Cu/Al पारेषण ई) kWh एकक','8) लांब सरळ तारेजवळचे चुंबकीय क्षेत्र कसे असते?','9) नालकुंतल म्हणजे काय? चुंबकपट्टीशी तुलना करा.','12) अ) 100 W, 3 A तर R? आ) 100 W + 60 W बल्ब 220 V समांतर, धारा? इ) TV 500 W 30 min की शेगडी 600 W 20 min? ई) 1100 W इस्त्री 2 तास रोज, 30 दिवस, ₹5/युनिट, खर्च?'],['<b>1)</b> जनित्र; थर्मामीटर; चुंबक','<b>3)</b> सापेक्ष गतीने कुंडलात धारा निर्माण होणे','<b>5)</b> विद्युतजनित्र','<b>6)</b> लघुपरिपथ : रोध ≈ 0, प्रचंड धारा, आग','<b>8)</b> समकेंद्री वर्तुळाकार','<b>12)</b> अ) ≈ 11 Ω; आ) ≈ 0.72 A; इ) TV; ई) ₹330'])}
+const HO=[
+['धारा दुप्पट आणि रोध निम्मा केल्यास उष्णता किती पट होईल?','H = I²Rt. I दुप्पट म्हणजे ×4, R निम्मा म्हणजे ×½. एकूण ×2.'],
+['एका घरात एकाच वेळी अनेक उपकरणे चालवल्यास फ्यूज का उडतो?','समांतर जोडणीत प्रत्येक उपकरणाची धारा मिळून मुख्य तारेची धारा वाढते. मर्यादेपेक्षा जास्त झाल्यास फ्यूजची तार वितळते.'],
+['फ्यूजच्या जागी तांब्याची जाड तार लावणे धोकादायक का?','तांब्याचा द्रवणांक जास्त असल्याने ती वितळत नाही. जास्त धारेने घरातील तारा तापून आग लागू शकते.'],
+['होकायंत्राजवळ तार नेऊन धारा सोडल्यास काटा का फिरतो?','धारेभोवती चुंबकीय क्षेत्र तयार होते आणि होकायंत्राच्या चुंबकावर बल लागते. धारा उलटवली की काट्याची दिशा उलटते.'],
+['चुंबकाचा वेग वाढवल्यास कुंडलातील धारा का वाढते?','प्रवर्तित धारा चुंबकीय प्रवाहातील बदलाच्या दरावर अवलंबून असते. वेग जास्त म्हणजे दर जास्त.'],
+['डायनॅमो असलेल्या सायकलचा वेग वाढवल्यास दिवा जास्त का चमकतो?','कुंडल (किंवा चुंबक) जास्त वेगाने फिरते, प्रवाहातील बदल जलद होतो, म्हणून जास्त विद्युतचलित बल निर्माण होते.'],
+['विद्युतचलित्राला दुभंगलेली कडी नसेल तर काय होईल?','प्रत्येक अर्धपरिवलनानंतर बल विरुद्ध दिशेला काम करेल. कुंडल एकाच दिशेने फिरत न राहता हेलकावे खाऊन थांबेल.'],
+['LED बल्ब 9 W आणि साधा 60 W. रोज 5 तास वापरल्यास महिन्याचा फरक किती युनिट?','(60 − 9) W × 5 h × 30 = 7650 Wh ≈ 7.65 युनिट, म्हणजे ≈ ₹38 बचत (₹5/युनिट).'],
+['DC जनित्राचा आलेख नेहमी वर का राहतो?','दुभंगलेली कडी प्रत्येक अर्धपरिवलनाला कुंडलाशी जोडणी बदलते, त्यामुळे बाहेरची धारा एकाच दिशेची राहते (पण तिचे मूल्य बदलते).'],
+['शॉर्ट सर्किट झाल्यास आधी स्विच बंद करणे आणि मग काय करावे?','मेन स्विच बंद करून दोष शोधा. ओल्या हाताने किंवा अनवाणी पायांनी तारेला स्पर्श करू नका. आग लागल्यास पाणी न वापरता कोरडे अग्निशामक वापरा.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 5 · उष्णता</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 5 · उष्णता</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">बर्फ वितळताना तापमान का वाढत नाही? पाणी 4°C ला का आकुंचन पावते? हे सर्व सिम्युलेशनमध्ये स्वतः करून पाहा. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const HC=[[0,-20],[10,0],[90,0],[190,100],[730,100],[742,120]];
+const SAT=[[0,4.8],[5,6.8],[10,9.4],[15,12.8],[20,17.3],[25,23],[30,30.4],[35,39.6],[40,51]];
+const satOf=T=>{for(let i=0;i<SAT.length-1;i++)if(T<=SAT[i+1][0]){const a=SAT[i],b=SAT[i+1];return a[1]+(b[1]-a[1])*(T-a[0])/(b[0]-a[0])}return SAT[SAT.length-1][1]};
+const dewOf=v=>{if(v<=SAT[0][1])return 0;for(let i=0;i<SAT.length-1;i++)if(v<=SAT[i+1][1]){const a=SAT[i],b=SAT[i+1];return a[0]+(b[0]-a[0])*(v-a[1])/(b[1]-a[1])}return 40};
+const SPH=[['पाणी',4186,'#3b82f6'],['लोखंड',450,'#64748b'],['तांबे',390,'#ea580c'],['ॲल्युमिनिअम',900,'#94a3b8'],['काच',840,'#06b6d4']];
+STEPS.push({t:'अप्रकट उष्मा : बर्फ ते वाफ',s:'बर्फाला उष्णता दिल्यावर तो शून्य अंश सेल्सिअसला वितळतो. वितळताना तापमान वाढत नाही, कारण शोषलेली सर्व उष्णता रेणूंमधील बंध कमकुवत करण्यासाठी वापरली जाते. पाणी शंभर अंशाला उकळते तेव्हाही तापमान स्थिर राहते. या लपलेल्या उष्णतेला अप्रकट उष्मा म्हणतात.',
+h:()=>`<p>1 g बर्फाला (−20°C) सतत उष्णता द्या. स्लायडर सरकवा आणि तापमान-उष्णता आलेख पाहा.</p><canvas id="c1" class="lt" data-h="240"></canvas>${ctl('दिलेली उष्णता','q1',0,742,2,0,'cal')}<div class="key" id="o1"></div><div class="key">वितळण्याचा विशिष्ट अप्रकट उष्मा = <b>80 cal/g</b> · बाष्पनाचा विशिष्ट अप्रकट उष्मा = <b>540 cal/g</b></div>${mini('बर्फ वितळत असताना तापमान —',['0°C ला स्थिर राहते','वाढते','कमी होते','100°C होते'],0,'सर्व उष्णता अवस्था बदलासाठी वापरली जाते.')}${mini('स्थिर तापमानाला द्रवाचे वायूत रूपांतर होताना शोषलेल्या उष्णतेला काय म्हणतात?',['बाष्पनाचा अप्रकट उष्मा','वितळणाचा अप्रकट उष्मा','विशिष्ट उष्माधारकता','आर्द्रता'],0,'द्रव → वायू.')}`,
+i:()=>{const {x,w,h}=mk('c1');const X=q=>40+q/742*(w-60),Y=t=>h-30-(t+20)/140*(h-50);const tOf=q=>{for(let i=0;i<HC.length-1;i++){if(q<=HC[i+1][0]){const a=HC[i],b=HC[i+1];return a[1]+(b[1]-a[1])*(q-a[0])/(b[0]-a[0])}}return 120};
+ const f=()=>{const q=+$('#q1').value,t=tOf(q);x.clearRect(0,0,w,h);x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(40,10);x.lineTo(40,h-30);x.lineTo(w-10,h-30);x.stroke();x.fillStyle='#64748b';x.font='11px sans-serif';x.fillText('तापमान °C',44,14);x.fillText('उष्णता →',w-60,h-14);[0,100].forEach(v=>{x.fillText(v+'',14,Y(v)+4);x.setLineDash([3,4]);x.beginPath();x.moveTo(40,Y(v));x.lineTo(w-10,Y(v));x.stroke();x.setLineDash([])});
+  x.strokeStyle='#2563eb';x.lineWidth=3;x.beginPath();HC.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));x.stroke();x.fillStyle='#dc2626';x.beginPath();x.arc(X(q),Y(t),7,0,7);x.fill();
+  const st=q<10?'बर्फ (स्थायू)':q<90?'बर्फ + पाणी (वितळतो)':q<190?'पाणी (द्रव)':q<730?'पाणी + वाफ (उकळते)':'वाफ (वायू)';$('#o1').innerHTML=`तापमान = <b>${t.toFixed(0)} °C</b> · अवस्था : <b>${st}</b>`+((q>10&&q<90)||(q>190&&q<730)?'<br>⚠ उष्णता मिळतेय पण तापमान स्थिर : हा अप्रकट उष्मा.':'')};bindCtl(['q1'],f)}});
+STEPS.push({t:'किती उष्णता लागेल? Q = m L',s:'वितळणे किंवा उकळणे यासाठी लागणारी उष्णता वस्तुमान गुणिले विशिष्ट अप्रकट उष्मा. बर्फासाठी 80 कॅलरी प्रति ग्रॅम आणि पाण्याच्या वाफेसाठी 540 कॅलरी प्रति ग्रॅम. उकळत्या पाण्यापेक्षा वाफेचा चटका जास्त वाईट असतो.',
+h:()=>`<div class="key"><b>Q = m × L</b> (L : 80 cal/g बर्फ वितळणे · 540 cal/g पाणी उकळणे)</div>${ctl('वस्तुमान m','m2',10,500,10,100,'g')}<div class="row"><button class="btn sm cy" id="a2">बर्फ वितळवणे</button><button class="btn sm or" id="b2">पाणी वाफ करणे</button></div><div class="key" id="o2"></div>
+<div class="q"><b>200 g बर्फ 0°C ला वितळवण्यासाठी किती कॅलरी?</b><div style="margin-top:6px">${numq('n2',16000,.01,'cal')}</div></div>${chip('वाफेचा चटका जास्त का?','100°C च्या वाफेचे पाण्यात रूपांतर होताना प्रत्येक ग्रॅममागे 540 cal उष्णता त्वचेला मिळते. उकळत्या पाण्याला हा अतिरिक्त उष्मा नसतो.')}${chip('घाम सुकल्यावर थंडावा का?','घामाचे बाष्पीभवन होताना शरीरातील उष्णता शोषली जाते.')}${mini('अवस्था बदलताना उष्णता बाहेर टाकली गेली तर पदार्थ कसे बदलतील?',['वायू → द्रव → स्थायू','स्थायू → द्रव → वायू','तेच राहतील','नष्ट होतील'],0,'उष्णता काढली की रेणू जवळ येतात.')}`,
+i:()=>{let L=80,nm='बर्फ वितळवणे';const f=()=>{const m=+$('#m2').value;$('#o2').innerHTML=`${nm} : Q = ${m} × ${L} = <b>${m*L} cal</b> (≈ ${(m*L*4.18/1000).toFixed(1)} kJ)`};$('#a2').onclick=()=>{L=80;nm='बर्फ वितळवणे';f()};$('#b2').onclick=()=>{L=540;nm='पाणी वाफ करणे';f()};bindCtl(['m2'],f)}});
+STEPS.push({t:'विशिष्ट उष्माधारकता',s:'एकक वस्तुमानाच्या पदार्थाचे तापमान एक अंशाने वाढवण्यासाठी लागणारी उष्णता म्हणजे विशिष्ट उष्माधारकता. समान वस्तुमान आणि समान उष्णता दिल्यावर वेगवेगळ्या पदार्थांचे तापमान वेगवेगळे वाढते. पाण्याची उष्माधारकता सर्वात जास्त आहे.',
+h:()=>`<p>सर्व पदार्थांना 100 g वस्तुमान आणि समान उष्णता द्या. कोण लवकर तापतो?</p><canvas id="c3" class="lt" data-h="230"></canvas>${ctl('उष्णता Q','q3',1000,20000,1000,8000,'J')}<div class="key"><b>Q = m c ΔT</b> → ΔT = Q / (m c)</div><div class="key" id="o3"></div>
+<div class="q"><b>1 g चे दोन पदार्थ अ, ब ला समान उष्णता दिली. अ चे तापमान 3°C आणि ब चे 5°C वाढले. c(अ) : c(ब) = ?</b><div style="margin-top:6px">${numq('n3',1.667,.02,'पट')}</div></div>${mini('कोणाची उष्माधारकता सर्वात जास्त?',['पाणी','लोखंड','तांबे','ॲल्युमिनिअम'],0,'पाणी सर्वात हळू तापते आणि थंड होते.')}${mini('समुद्रकिनारी हवामान सौम्य का?',['पाण्याची उष्माधारकता जास्त','पाणी हलके','वारा जास्त','वाळू थंड'],0,'पाणी हळू तापते व हळू थंड होते.')}`,
+i:()=>{const {x,w,h}=mk('c3');const f=()=>{const Q=+$('#q3').value,m=.1;x.clearRect(0,0,w,h);const bw=(w-40)/SPH.length;SPH.forEach((s,i)=>{const dT=Q/(m*s[1]),bh=Math.min(h-60,dT/ 150*(h-60));x.fillStyle=s[2];x.fillRect(20+i*bw+8,h-30-bh,bw-16,bh);x.fillStyle='#1e293b';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText(s[0],20+i*bw+bw/2,h-12);x.fillText(dT.toFixed(0)+'°',20+i*bw+bw/2,h-34-bh)});$('#o3').innerHTML=`100 g ला ${Q} J दिल्यावर तापमान वाढ ΔT (°C) वर दाखवली आहे.`};bindCtl(['q3'],f)}});
+STEPS.push({t:'उष्णता विनिमयाचे तत्त्व (मिश्रण)',s:'गरम आणि थंड वस्तू एकत्र आल्यावर गरम वस्तूने गमावलेली उष्णता थंड वस्तूने घेतलेल्या उष्णतेइतकी असते. याला उष्णता विनिमयाचे तत्त्व म्हणतात. याचा उपयोग विशिष्ट उष्माधारकता मोजण्यासाठी होतो.',
+h:()=>`<p>गरम आणि थंड पाणी मिसळल्यावर अंतिम तापमान किती?</p><canvas id="c4" class="lt" data-h="170"></canvas>${ctl('गरम पाणी वस्तुमान','m14',50,500,10,200,'g')}${ctl('गरम पाणी तापमान','t14',40,100,5,80,'°C')}${ctl('थंड पाणी वस्तुमान','m24',50,500,10,200,'g')}${ctl('थंड पाणी तापमान','t24',0,35,5,20,'°C')}<div class="key" id="o4"></div><div class="key"><b>गमावलेली उष्णता = ग्रहण केलेली उष्णता</b><br>m₁c(T₁ − T) = m₂c(T − T₂)</div>
+<div class="q"><b>150 g, 0°C बर्फात किती ग्रॅम 100°C ची वाफ मिसळल्यास 50°C चे पाणी मिळेल? (80, 540, 1 cal/g°C)</b><div style="margin-top:6px">${numq('n4',33.05,.02,'g')}</div></div><div class="ex">मदत : वाफेने गमावले = m(540 + 50) · बर्फाने घेतले = 150 × (80 + 50)</div>${mini('दोन्ही वस्तू फक्त एकमेकांशी ऊर्जा देवघेव करतात. गमावलेली उष्णता —',['= ग्रहण केलेली उष्णता','> ग्रहण केलेली','< ग्रहण केलेली','शून्य'],0,'ऊर्जेचे संरक्षण.')}`,
+i:()=>{const {x,w,h}=mk('c4');const f=()=>{const a=+$('#m14').value,b=+$('#t14').value,c=+$('#m24').value,d=+$('#t24').value,T=(a*b+c*d)/(a+c);$('#o4').innerHTML=`T = (${a}×${b} + ${c}×${d}) / (${a}+${c}) = <b>${T.toFixed(1)} °C</b>`;x.clearRect(0,0,w,h);const col=t=>`rgb(${Math.round(60+t*1.9)},${Math.round(130-t*.5)},${Math.round(240-t*2.2)})`;[[w*.2,a,b],[w*.5,c,d],[w*.8,a+c,T]].forEach((p,i)=>{const bh=30+p[1]/500*90;x.fillStyle=col(p[2]);x.fillRect(p[0]-35,h-30-bh,70,bh);x.strokeStyle='#334155';x.lineWidth=2;x.strokeRect(p[0]-35,h-30-bh-10,70,bh+10);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(p[2].toFixed(0)+'°C',p[0],h-34-bh-14);x.fillText(['गरम','थंड','मिश्रण'][i],p[0],h-10)});x.font='24px sans-serif';x.fillText('+',w*.35,h/2);x.fillText('→',w*.65,h/2)};bindCtl(['m14','t14','m24','t24'],f)}});
+STEPS.push({t:'पाण्याचे असंगत आचरण',s:'इतर पदार्थ तापवल्यावर प्रसरण पावतात, पण पाण्याचे तापमान शून्य ते चार अंश वाढवल्यास त्याचे आकारमान कमी होते. चार अंशाला पाण्याचे आकारमान सर्वात कमी आणि घनता सर्वाधिक असते. या वेगळ्या वर्तनाला पाण्याचे असंगत आचरण म्हणतात.',
+h:()=>`<p>तापमान स्लायडरने बदला. 1 kg पाण्याचे आकारमान कसे बदलते?</p><canvas id="c5" class="lt" data-h="220"></canvas>${ctl('तापमान','t5',0,10,.5,10,'°C')}<div class="key" id="o5"></div>${mini('कोणत्या तापमानाला पाण्याची घनता सर्वाधिक असते?',['4°C','0°C','10°C','100°C'],0,'आकारमान सर्वात कमी म्हणजे घनता सर्वाधिक.')}${mini('0°C ते 4°C दरम्यान पाणी तापवल्यास आकारमान —',['कमी होते','वाढते','तेच राहते','दुप्पट होते'],0,'हेच असंगत आचरण.')}`,
+i:()=>{const {x,w,h}=mk('c5');const V=t=>1000+0.0078*Math.pow(t-4,2)*(t<4?1.0:1.0)*1000/1000*1;const vol=t=>1.00000+0.0000078*Math.pow(t-3.98,2)*(t>4?1:1.1);const f=()=>{const t=+$('#t5').value;x.clearRect(0,0,w,h);const L=40,R=w-20,T0=20,B=h-40;x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(L,T0);x.lineTo(L,B);x.lineTo(R,B);x.stroke();const xp=tt=>L+tt/10*(R-L),yp=v=>B-(v-1.0)/0.00080*(B-T0)*.9-10;x.strokeStyle='#2563eb';x.lineWidth=3;x.beginPath();for(let k=0;k<=100;k++){const tt=k/10,v=1+0.0000078*Math.pow(tt-4,2)*(tt<4?1.55:1);x[k?'lineTo':'moveTo'](xp(tt),yp(v))}x.stroke();const v=1+0.0000078*Math.pow(t-4,2)*(t<4?1.55:1);x.fillStyle='#dc2626';x.beginPath();x.arc(xp(t),yp(v),7,0,7);x.fill();x.fillStyle='#475569';x.font='12px sans-serif';x.textAlign='center';x.fillText('तापमान °C',w/2,h-8);x.fillText('4°C : किमान आकारमान',xp(4),B+16);x.fillText('0',xp(0),B+16);x.fillText('10',xp(10),B+16);x.save();x.translate(14,h/2);x.rotate(-Math.PI/2);x.fillText('आकारमान',0,0);x.restore();$('#o5').innerHTML=t<4?`0 → 4°C : तापमान वाढते, आकारमान <b>कमी</b> होते (असंगत).`:t==4?'<b>4°C : आकारमान सर्वात कमी, घनता सर्वाधिक.</b>':`4°C नंतर : तापमान वाढते, आकारमान <b>वाढते</b> (सामान्य).`};bindCtl(['t5'],f)}});
+STEPS.push({t:'थंड प्रदेशातील तलाव आणि मासे',s:'थंड हवेत तलावाचे वरचे पाणी थंड होते. चार अंशाचे पाणी सर्वात जड असल्याने ते तळाशी जाते. पृष्ठभागावर बर्फाचा थर तयार होतो. हा थर उष्णतारोधक असतो आणि खालचे पाणी चार अंशाला राहते. त्यामुळे मासे जिवंत राहतात.',
+h:()=>`<canvas id="c6" class="lt" data-h="240"></canvas>${ctl('हवेचे तापमान','a6',0,5,1,0,'')}<div class="key" id="o6"></div>${chip('खडक फुटतात कसे?','खडकाच्या भेगेत पाणी गेले आणि गोठले की आकारमान वाढते (बर्फ पाण्यापेक्षा हलका). दाबाने खडक फुटतो.')}${chip('पाण्याची नळ फुटते का?','हो, पाणी गोठून प्रसरण पावल्याने नळावर दाब येतो.')}${mini('तलावाच्या तळाचे पाणी कडक थंडीतही —',['4°C ला राहते','0°C ला गोठते','−10°C होते','उकळते'],0,'4°C चे पाणी सर्वात जड, तळाशी.')}${mini('बर्फ पाण्यावर तरंगतो कारण —',['बर्फाची घनता कमी','बर्फ जड','पाणी जड','हवा आत'],0,'गोठताना आकारमान वाढते.')}`,
+i:()=>{const {x,w,h}=mk('c6');const S=[['20°C',[20,18,16,14,12],0],['10°C',[10,10,10,10,10],0],['4°C',[4,4,4,4,4],0],['0°C',[0,2,3,4,4],1],['−5°C',[0,1,3,4,4],2],['−10°C',[0,1,2,4,4],3]];bindCtl(['a6'],()=>{});
+ loop(dt=>{const s=S[+$('#a6').value];x.clearRect(0,0,w,h);x.fillStyle='#e0f2fe';x.fillRect(0,0,w,30);x.fillStyle='#334155';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText('हवा '+s[0],w/2,20);const ly=(h-60)/5;s[1].forEach((t,i)=>{const y=30+i*ly;const col=t>=15?'#60a5fa':t>=8?'#3b82f6':t>=3?'#1d4ed8':'#1e3a8a';x.fillStyle=i==0&&s[2]?'#e0f2fe':col;x.fillRect(40,y,w-80,ly);x.fillStyle='#fff';x.font='13px sans-serif';x.fillText(i==0&&s[2]?'बर्फाचा थर':t+'°C',w/2,y+ly/2+4)});if(s[2]){x.fillStyle='#fff';x.fillRect(40,30,w-80,6*s[2])}
+  const fx=w/2+Math.sin(Date.now()/600)*50;x.font='22px sans-serif';x.fillText('🐟',fx,h-22);$('#o6').innerHTML=s[2]?'पृष्ठभाग गोठला, पण तळाचे पाणी <b>4°C</b>. मासे सुरक्षित.':'तापमान उतरत आहे. जड 4°C चे पाणी तळाकडे जाते.'})}});
+STEPS.push({t:'आर्द्रता, संपृक्त हवा आणि दवबिंदू',s:'हवेतील पाण्याच्या वाफेचे प्रमाण आर्द्रता. दिलेल्या तापमानाला हवा जास्तीत जास्त जेवढी वाफ धरू शकते तेवढी वाफ असल्यास ती संपृक्त असते. ज्या तापमानाला हवा संपृक्त होते त्याला दवबिंदू तापमान म्हणतात. त्याखाली वाफेचे पाण्यात रूपांतर होते.',
+h:()=>`<p>हवेतील वाफ आणि थंड पेयाच्या बाटलीचे तापमान बदला. थेंब कधी जमतात?</p><canvas id="c7" class="lt" data-h="210"></canvas>${ctl('हवेचे तापमान','a7',10,40,1,30,'°C')}${ctl('हवेतील वाफ (g/m³)','v7',2,30,1,14,'g/m³')}${ctl('बाटलीचे तापमान','b7',0,30,1,8,'°C')}<div class="key" id="o7"></div><div class="key"><b>सापेक्ष आर्द्रता = हवेतील वाफ ÷ संपृक्त वाफ × 100 %</b></div>${mini('बाटली फ्रीजमधून काढल्यावर बाहेर थेंब येतात कारण —',['पृष्ठभागाचे तापमान दवबिंदूखाली जाते','बाटली गळते','काच पाणी सोडते','हवा गरम होते'],0,'आसपासच्या हवेतील वाफ थंड पृष्ठभागावर संघनित होते.')}${mini('संपृक्त हवेची सापेक्ष आर्द्रता —',['100%','0%','50%','200%'],0,'हवा आणखी वाफ घेऊ शकत नाही.')}`,
+i:()=>{const {x,w,h}=mk('c7');const f=()=>{const Ta=+$('#a7').value,sat=satOf(Ta),v=Math.min(+$('#v7').value,sat),RH=v/sat*100,Td=dewOf(v),Tb=+$('#b7').value,drops=Tb<=Td;x.clearRect(0,0,w,h);x.fillStyle=`rgba(250,204,21,${Ta/80})`;x.fillRect(0,0,w,h);x.fillStyle='#38bdf8';x.fillRect(w/2-30,40,60,150);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(w/2-30,40,60,22);x.strokeStyle='#0369a1';x.lineWidth=3;x.strokeRect(w/2-30,40,60,150);if(drops){x.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<26;k++)x.beginPath(),x.arc(w/2-27+(k*37%54),62+(k*53%120),3,0,7),x.fill()}
+  x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(Tb+'°C',w/2,30);x.textAlign='left';x.fillText('हवा '+Ta+'°C',10,24);$('#o7').innerHTML=`संपृक्त वाफ ${sat.toFixed(1)} g/m³ · प्रत्यक्ष ${v} g/m³ → सापेक्ष आर्द्रता <b>${RH.toFixed(0)}%</b> · दवबिंदू ≈ <b>${Td.toFixed(1)}°C</b><br>${drops?'✔ बाटलीचे तापमान दवबिंदूच्या खाली : <b>थेंब जमतात</b>':'बाटली दवबिंदूपेक्षा गरम : थेंब नाहीत'}`};bindCtl(['a7','v7','b7'],f)}});
+STEPS.push({t:'अवस्था बदल : उष्णता शोषली की टाकली?',s:'वितळणे, उकळणे आणि बाष्पीभवन यात उष्णता शोषली जाते. गोठणे आणि संघनन यात उष्णता बाहेर टाकली जाते. खेळ खेळून ओळखा.',
+h:()=>`<h3>🎮 उष्णता शोषली की बाहेर पडली?</h3>${cg([['बर्फ वितळणे',0],['पाणी गोठून बर्फ होणे',1],['पाणी उकळणे',0],['वाफेचे पाणी होणे (संघनन)',1],['घामाचे बाष्पीभवन',0],['दवबिंदू तयार होणे',1],['वितळलेल्या मेणाचे थंड होऊन घट्ट होणे',1],['कापराचे उडून जाणे',0]],['उष्णता शोषली','उष्णता बाहेर पडली'])}${mini('रेफ्रिजरेटरमध्ये थंडावा देणारा द्रव कसा काम करतो?',['बाष्पीभवन होताना उष्णता शोषतो','गोठतो','उष्णता निर्माण करतो','स्थायू बनतो'],0,'द्रव अमोनिया / गॅस बाष्पीभवनाने उष्णता शोषून घेतो.')}${mini('बर्फाचे पाण्यात रूपांतर होताना 80 cal/g शोषल्या, तर पाण्याचे बर्फात रूपांतर होताना —',['80 cal/g बाहेर टाकल्या जातात','80 cal/g शोषल्या जातात','काहीच नाही','540 cal/g'],0,'उलट प्रक्रियेत तेवढीच उष्णता बाहेर.')}`});
+STEPS.push({t:'गणिते सोडवा',s:'आता पुस्तकातील उदाहरणे सोडवू. बर्फ बनवण्याचा कारखाना, बर्फात वाफ मिसळणे आणि कॅलरीमापी.',
+h:()=>`<div class="q"><b>1) 20°C चे 2 kg पाणी 0°C च्या बर्फात बदलायचे आहे. किती ग्रॅम अमोनियाचे बाष्पन करावे लागेल? (अमोनियाचा अप्रकट उष्मा 341 cal/g)</b><div class="ex">मदत : उष्णता = 2000 × 20 × 1 + 2000 × 80 = 200000 cal. नंतर ÷ 341.</div><div style="margin-top:6px">${numq('p1',586.5,.02,'g')}</div></div>
+<div class="q"><b>2) 150 g बर्फ (0°C) मध्ये किती ग्रॅम 100°C ची वाफ मिसळल्यास 50°C चे पाणी होईल?</b><div class="ex">मदत : m(540 + 1×50) = 150(80 + 50)</div><div style="margin-top:6px">${numq('p2',33.05,.02,'g')}</div></div>
+<div class="q"><b>3) 100 g कॅलरीमापी (c = 0.1 kcal/kg°C), 250 g द्रव (c = 0.4 kcal/kg°C, 30°C), 10 g बर्फ (0°C). अंतिम तापमान किती?</b><div class="ex">मदत : (0.1×0.1 + 0.25×0.4)(30 − T) = 0.01×80 + 0.01×T (kcal) → T ≈ 20.8°C</div><div style="margin-top:6px">${numq('p3',20.8,.02,'°C')}</div></div>
+<div class="q"><b>4) 1 g चे दोन पदार्थ अ आणि ब. समान उष्णतेने तापमान अ चे 3°C, ब चे 5°C वाढले. कोणाची उष्माधारकता जास्त आणि किती पट?</b>${mini('',['अ, 5/3 पट','ब, 5/3 पट','अ, 3/5 पट','दोन्ही सारखे'],0,'Q = m c ΔT, समान Q आणि m, म्हणून c ∝ 1/ΔT. c(अ)/c(ब) = 5/3.')}</div>`});
+STEPS.push(matchStep('सारांश : जोड्या जुळवा','आता मुख्य कल्पना जोडी जुळवून पक्क्या करा.',[['अप्रकट उष्मा','अवस्था बदलताना तापमान न वाढवता शोषलेली उष्णता'],['बर्फ वितळणे','80 cal/g'],['पाणी वाफ होणे','540 cal/g'],['विशिष्ट उष्माधारकता','1 अंश तापमान वाढवण्यास लागणारी उष्णता (प्रति एकक वस्तुमान)'],['असंगत आचरण','0 ते 4°C ला पाण्याचे आकारमान कमी होणे'],['दवबिंदू','ज्या तापमानाला हवा संपृक्त होते'],['सापेक्ष आर्द्रता','हवेतील वाफ ÷ संपृक्त वाफ'],['उष्णता विनिमय तत्त्व','गमावलेली उष्णता = घेतलेली उष्णता']]));
+STEPS.push(checkStep(['अप्रकट उष्मा आणि तापमान-काल आलेख सांगता येतो','Q = m L आणि Q = m c ΔT वापरता येते','विशिष्ट उष्माधारकता सांगता येते','उष्णता विनिमयाचे तत्त्व वापरून मिश्रणाचे तापमान काढता येते','पाण्याचे असंगत आचरण आणि त्याचे परिणाम सांगता येतात','आर्द्रता, संपृक्त हवा, दवबिंदू सांगता येतात']));
+
+const LT='विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 5 : उष्णता';
+const MR=[
+['पदार्थाच्या अवस्था बदलताना शोषलेली, पण तापमान न वाढवणारी उष्णता —','अप्रकट उष्मा','विशिष्ट उष्मा','आर्द्रता','दवबिंदू','अवस्था बदलात तापमान स्थिर.'],
+['बर्फ वितळताना मिश्रणाचे तापमान —','0°C स्थिर','वाढते','कमी होते','100°C','सर्व उष्णता अवस्था बदलासाठी.'],
+['बर्फाचा द्रवणांक —','0°C','4°C','100°C','−10°C','स्थायूचे द्रव होण्याचे तापमान.'],
+['पाण्याचा उत्कलनांक —','100°C','0°C','4°C','37°C','सामान्य दाबाला.'],
+['वितळण्याचा विशिष्ट अप्रकट उष्मा (बर्फ) —','80 cal/g','540 cal/g','1 cal/g','4 cal/g','बर्फासाठी 80 cal/g.'],
+['बाष्पनाचा विशिष्ट अप्रकट उष्मा (पाणी) —','540 cal/g','80 cal/g','100 cal/g','1 cal/g','पाणी → वाफ.'],
+['Q = m L मध्ये L म्हणजे —','विशिष्ट अप्रकट उष्मा','विशिष्ट उष्माधारकता','लांबी','प्रकाश','L = latent heat.'],
+['100 g बर्फ 0°C ला वितळवायला किती उष्णता?','8000 cal','100 cal','540 cal','80 cal','100 × 80.'],
+['उकळत्या पाण्यापेक्षा वाफेने जास्त चटका बसतो कारण —','वाफेच्या संघननात 540 cal/g उष्णता मिळते','वाफ जास्त तापमानाची','वाफ जड','वाफ हलकी','अप्रकट उष्मा.'],
+['स्थिर तापमानाला द्रव वायू बनताना उष्णता —','शोषली जाते','बाहेर पडते','तयार होते','शून्य','अप्रकट उष्मा.'],
+['पाणी गोठून बर्फ होताना उष्णता —','बाहेर टाकली जाते','शोषली जाते','निर्माण होत नाही','वाढते','उलट प्रक्रिया.'],
+['घाम सुकताना थंडावा का वाटतो?','बाष्पीभवनात उष्णता शोषली जाते','वारा थंड म्हणून','घाम थंड म्हणून','उष्णता निघते','शरीरातील उष्णता वापरली जाते.'],
+['विशिष्ट उष्माधारकता म्हणजे —','एकक वस्तुमानाचे तापमान 1° वाढवण्यास लागणारी उष्णता','पदार्थाची एकूण उष्णता','तापमान','घनता','c = Q / (m ΔT).'],
+['Q = m c ΔT मध्ये ΔT म्हणजे —','तापमान बदल','वेळ','घनता','उष्णता','तापमानातील फरक.'],
+['सर्वात जास्त विशिष्ट उष्माधारकता कोणाची?','पाणी','लोखंड','तांबे','ॲल्युमिनिअम','4186 J/kg°C.'],
+['समान उष्णता दिल्यावर कमी उष्माधारकतेचा पदार्थ —','जास्त तापतो','कमी तापतो','सारखाच','थंड होतो','ΔT = Q/(m c).'],
+['समुद्रकिनाऱ्यावर हवामान सौम्य असते कारण —','पाण्याची उष्माधारकता जास्त','पाणी हलके','वारा','समुद्र थंड','पाणी हळू तापते व थंड होते.'],
+['उष्णता विनिमयाचे तत्त्व —','गमावलेली उष्णता = ग्रहण केलेली उष्णता','उष्णता नष्ट होते','उष्णता निर्माण होते','गमावलेली > घेतलेली','ऊर्जेचे संरक्षण.'],
+['200 g, 80°C आणि 200 g, 20°C पाणी मिसळल्यावर अंतिम तापमान —','50°C','60°C','40°C','100°C','सारखी वस्तुमाने : सरासरी.'],
+['पाण्याचे आकारमान कोणत्या तापमानाला सर्वात कमी?','4°C','0°C','10°C','100°C','असंगत आचरण.'],
+['0°C ते 4°C दरम्यान पाणी तापवल्यास आकारमान —','कमी होते','वाढते','तेच','शून्य','असंगत आचरण.'],
+['4°C ला पाण्याची घनता —','सर्वाधिक','सर्वात कमी','शून्य','1 g/cm³ पेक्षा कमी','आकारमान किमान म्हणून.'],
+['पाणी गोठल्यावर आकारमान —','वाढते','कमी होते','तेच','शून्य','म्हणून बर्फ तरंगतो.'],
+['तलावाच्या पृष्ठभागावर बर्फ तयार झाला तरी तळाचे पाणी —','4°C राहते','0°C','−4°C','उकळते','जड पाणी तळाशी.'],
+['खडक फुटण्याचे कारण —','भेगेतील पाणी गोठून प्रसरण पावते','उष्णता','वारा','पाऊस विरघळतो','गोठताना आकारमान वाढते.'],
+['हवेतील पाण्याच्या वाफेचे प्रमाण कशाने मोजतात?','आर्द्रता','दवबिंदू','तापमान','दाब','हवेतील वाफ = आर्द्रता.'],
+['संपृक्त हवेची सापेक्ष आर्द्रता —','100%','0%','50%','200%','आणखी वाफ घेऊ शकत नाही.'],
+['ज्या तापमानाला हवा संपृक्त होते त्याला —','दवबिंदू तापमान','द्रवणांक','उत्कलनांक','गोठणांक','तेव्हा वाफ संघनित होते.'],
+['फ्रीजमधून काढलेल्या बाटलीवर थेंब येतात कारण —','पृष्ठभाग दवबिंदूपेक्षा थंड','बाटली गळते','काच घाम गाळते','हवा गरम','वाफेचे संघनन.'],
+['हवा तापमान वाढल्यावर संपृक्त वाफ धारण क्षमता —','वाढते','कमी होते','तीच','शून्य','उष्ण हवा जास्त वाफ धरते.'],
+['असंपृक्त हवेची सापेक्ष आर्द्रता —','100% पेक्षा कमी','100%','200%','शून्य नेहमी','वाफ क्षमतेपेक्षा कमी.'],
+['0°C चे 10 g पाणी 0°C च्या बर्फात बदलताना —','800 cal बाहेर पडतात','800 cal शोषल्या जातात','0','540 cal','10 × 80.'],
+['पाणी, लोखंड समान वस्तुमान, समान उष्णता, कोणाचे तापमान जास्त वाढेल?','लोखंड','पाणी','सारखे','सांगता येत नाही','लोखंडाची उष्माधारकता कमी.'],
+['वाफेची कॅलरीमापीत नोंद करताना कशाचा विचार करतात?','बाष्पनाचा अप्रकट उष्मा','फक्त तापमान','दाब','घनता','वाफ संघनित होताना उष्णता देते.'],
+['उष्णतेचा CGS एकक —','कॅलरी','जूल','वॅट','केल्विन','1 cal = 4.18 J.'],
+['1 cal = ?','4.18 J','1 J','0.24 J','100 J','मानक रूपांतर.'],
+['शीतपेय बाटलीवर पाण्याचे थेंब हे कशाचे उदाहरण?','संघनन','बाष्पीभवन','वितळणे','ऊर्ध्वपातन','हवेतील वाफ पाणी झाली.'],
+['जलचर थंड प्रदेशात जगतात कारण —','पाण्याचे असंगत आचरण','पाणी उबदार','बर्फ गरम','हवा गरम','तळाला 4°C पाणी.'],
+['उष्णता विनिमयाच्या तत्त्वाचा उपयोग कशाच्या मापनात होतो?','विशिष्ट उष्माधारकता','घनता','लांबी','वेळ','कॅलरीमापी.']
+];
+const S1=[['अ','हवेतील पाण्याचे प्रमाण ज्या राशीच्या साहाय्याने मोजले जाते तिला ............ म्हणतात.',['आर्द्रता','दवबिंदू','अप्रकट उष्मा','विशिष्ट उष्मा'],0,'हवेतील पाण्याचे प्रमाण म्हणजे आर्द्रता.'],['आ','समान वस्तुमानाच्या वेगवेगळ्या पदार्थांना समान उष्णता दिली असता त्यांचे वाढणारे तापमान त्यांच्या ............ गुणधर्मामुळे समान नसते.',['विशिष्ट उष्माधारकता','घनता','द्रवणांक','आर्द्रता'],0,'Q = m c ΔT.'],['इ','पदार्थाचे द्रवातून स्थायूत रूपांतर होत असताना अप्रकट उष्मा ............',['बाहेर टाकला जातो','शोषला जातो','शून्य असतो','तयार होतो'],0,'गोठताना उष्णता बाहेर पडते.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(5)+`
+<div class="card"><h2>प्र. 1) रिकाम्या जागी योग्य शब्द</h2>${mc(S1)}</div>
+<div class="card"><h2>प्र. 2) पाण्याचे आचरण व इतर पदार्थ : फरक काय? याला काय म्हणतात?</h2>${rv('','सामान्य पदार्थ तापवल्यावर प्रसरण पावतात. पण 0°C ते 4°C दरम्यान पाण्याचे तापमान वाढवल्यास आकारमान कमी होते; 4°C ला आकारमान सर्वात कमी (घनता सर्वाधिक) असते आणि त्यानंतर वाढते. याला <b>पाण्याचे असंगत आचरण</b> म्हणतात.','x2')}</div>
+<div class="card"><h2>प्र. 3) विशिष्ट उष्माधारकता म्हणजे काय? ती वेगवेगळी असते हे प्रयोगाने कसे सिद्ध कराल?</h2>${rv('','एकक वस्तुमानाच्या पदार्थाचे तापमान 1°C ने वाढवण्यास लागणारी उष्णता. <b>प्रयोग :</b> समान वस्तुमानाचे पाणी, तेल, वाळू वेगवेगळ्या भांड्यांत घेऊन तेवढ्याच वेळ समान ज्योतीवर तापवा. तापमान मोजा. वेगवेगळे पदार्थ वेगवेगळे तापतात, म्हणून c वेगळी असते.','x3')}</div>
+<div class="card"><h2>प्र. 4) उष्णतेचे एकक ठरवताना कोणता तापमान खंड निवडतात? का?</h2>${rv('','सामान्यतः 14.5°C ते 15.5°C. कारण पाण्याची विशिष्ट उष्माधारकता तापमानानुसार थोडी बदलते, म्हणून एकक निश्चित ठेवण्यासाठी निश्चित खंड घेतात.','x4')}</div>
+<div class="card"><h2>प्र. 5) तापमान-काल आलेख स्पष्ट करा</h2>${rv('','AB : बर्फ 0°C ला वितळतो, तापमान स्थिर (वितळणाचा अप्रकट उष्मा). BC : पाण्याचे तापमान 0 ते 100°C. CD : 100°C ला पाणी उकळते, तापमान स्थिर (बाष्पनाचा अप्रकट उष्मा). त्यानंतर वाफेचे तापमान वाढते.','x5')}</div>
+<div class="card"><h2>प्र. 6) स्पष्टीकरण लिहा</h2>${rv('<span class="qn">अ)</span> थंड प्रदेशात जलचर जिवंत राहण्यात असंगत आचरणाची भूमिका','थंडीत पृष्ठभागाचे पाणी थंड होते. 4°C चे पाणी सर्वात जड असल्याने तळाशी जाते. पृष्ठभागावर बर्फाचा थर तयार होतो, तो उष्णतारोधक असतो. तळाचे पाणी 4°C ला राहते, म्हणून जलचर जिवंत राहतात.','x6a')}${rv('<span class="qn">आ)</span> शीतपेयाच्या बाटलीवर पाण्याचे थेंब','बाटली फ्रीजमधून काढल्यावर तिचे तापमान दवबिंदूखाली असते. आसपासच्या हवेतील वाफ थंड पृष्ठभागावर संघनित होऊन थेंब बनतात.','x6b')}${rv('<span class="qn">इ)</span> असंगत आचरणामुळे खडक फुटतात','खडकाच्या भेगेत गेलेले पाणी गोठते. गोठताना त्याचे आकारमान वाढते आणि भेगेवर मोठा दाब येतो. दाबामुळे खडक फुटतो.','x6c')}</div>
+<div class="card"><h2>प्र. 7) प्रश्नांची उत्तरे लिहा</h2>${rv('<span class="qn">अ)</span> अप्रकट उष्मा म्हणजे काय? तो पदार्थातून बाहेर टाकला गेल्यास अवस्था कशा बदलतील?','अवस्था बदलताना स्थिर तापमानाला शोषलेल्या/टाकलेल्या उष्णतेला अप्रकट उष्मा म्हणतात. बाहेर टाकला गेल्यास वायू → द्रव → स्थायू असा बदल होतो.','x7a')}${rv('<span class="qn">आ)</span> विशिष्ट उष्माधारकता मोजण्यासाठी कोणते तत्त्व?','उष्णता विनिमयाचे तत्त्व : गमावलेली उष्णता = ग्रहण केलेली उष्णता.','x7b')}${rv('<span class="qn">इ)</span> अवस्था बदलात अप्रकट उष्म्याची भूमिका','अप्रकट उष्मा रेणूंमधील बंध कमकुवत किंवा घट्ट करण्यासाठी वापरला जातो. त्यामुळे अवस्था बदलते पण तापमान बदलत नाही.','x7c')}${rv('<span class="qn">ई)</span> हवा संपृक्त की असंपृक्त हे कसे ठरवाल?','सापेक्ष आर्द्रतेवरून. 100% असेल तर संपृक्त, त्यापेक्षा कमी असेल तर असंपृक्त. तसेच सभोवतालचे तापमान दवबिंदूइतके झाले तर हवा संपृक्त होते.','x7d')}</div>
+<div class="card"><h2>प्र. 8) उताऱ्यावरील प्रश्न</h2>${rv('<span class="qn">अ)</span> उष्णता स्थानांतरण कोठून कोठे?','उष्ण वस्तूकडून थंड वस्तूकडे.','x8a')}${rv('<span class="qn">आ)</span> कोणत्या तत्त्वाचा बोध?','उष्णता विनिमयाचे तत्त्व.','x8b')}${rv('<span class="qn">इ)</span> तत्त्व थोडक्यात','उष्ण वस्तूने गमावलेली उष्णता = थंड वस्तूने ग्रहण केलेली उष्णता.','x8c')}${rv('<span class="qn">ई)</span> उपयोग कशाच्या मापनासाठी?','पदार्थाची विशिष्ट उष्माधारकता मोजण्यासाठी.','x8d')}</div>
+<div class="card"><h2>प्र. 9) उदाहरणे सोडवा</h2><div class="q"><b>अ)</b> अ आणि ब (1 g) ला समान उष्णता. अ +3°C, ब +5°C. कोणाची c जास्त? किती पट?${mini('',['अ, 5/3 पट','ब, 5/3 पट','अ, 3/5 पट','सारखी'],0,'c ∝ 1/ΔT.')}</div><div class="q"><b>आ)</b> 20°C चे 2 kg पाणी 0°C च्या बर्फात. अमोनिया (341 cal/g) किती ग्रॅम बाष्पित करावा?<div style="margin-top:6px">${numq('n9a',586.5,.02,'g')}</div></div><div class="q"><b>इ)</b> 150 g, 0°C बर्फ. 100°C ची किती ग्रॅम वाफ मिसळल्यास 50°C चे पाणी?<div style="margin-top:6px">${numq('n9b',33.05,.02,'g')}</div></div><div class="q"><b>ई)</b> कॅलरीमापी 100 g (0.1 kcal/kg°C) + 250 g द्रव (0.4 kcal/kg°C, 30°C) + 10 g बर्फ (0°C). अंतिम तापमान?<div style="margin-top:6px">${numq('n9c',20.8,.02,'°C')}</div></div><div class="key">उत्तरे : आ) 586.4 g · इ) 33 g · ई) 20.8°C</div></div>
+<div class="card"><h2>उपक्रम</h2><p>शिक्षकांच्या मदतीने गटात होपच्या उपकरणाचे कार्यरत प्रारूप तयार करा आणि प्रायोगिक चाचणीने निष्कर्ष पडताळा.</p></div>`}
+function SWPDF(){return mkPdf(['1) अ) हवेतील पाण्याचे प्रमाण ज्या राशीने मोजतात तिला ...... आ) समान वस्तुमान, समान उष्णता, तापमान वाढ वेगळी हे ...... गुणधर्मामुळे इ) द्रवातून स्थायूत रूपांतर, अप्रकट उष्मा ......','2) पाण्याचे आचरण इतर पदार्थांपेक्षा कसे वेगळे? याला काय म्हणतात?','3) विशिष्ट उष्माधारकता म्हणजे काय? ती वेगवेगळी असते हे प्रयोगाने सिद्ध करा.','4) उष्णतेचे एकक ठरवताना कोणता तापमान खंड निवडतात? का?','5) तापमान-काल आलेख स्पष्ट करा.','6) स्पष्टीकरण : अ) थंड प्रदेशातील जलचर आ) शीतपेय बाटलीवरील थेंब इ) खडक फुटतात','7) अ) अप्रकट उष्मा आ) विशिष्ट उष्माधारकता मापन तत्त्व इ) अप्रकट उष्म्याची भूमिका ई) संपृक्त की असंपृक्त हवा','8) उताऱ्यावरील प्रश्न (अ ते ई).','9) उदाहरणे : अ) c जास्त कोणाची? आ) अमोनिया 586.4 g इ) वाफ 33 g ई) 20.8°C (पायऱ्यांसह सोडवा)'],['<b>1)</b> आर्द्रता; विशिष्ट उष्माधारकता; बाहेर टाकला जातो','<b>2)</b> असंगत आचरण (0–4°C ला आकारमान कमी)','<b>4)</b> 14.5°C ते 15.5°C','<b>7)</b> इ) अवस्था बदलात बंध बदलतात, तापमान नाही; ई) सापेक्ष आर्द्रता 100% = संपृक्त','<b>8)</b> उष्ण → थंड; उष्णता विनिमयाचे तत्त्व; विशिष्ट उष्माधारकता मोजणे','<b>9)</b> अ-अ, 5/3 पट; आ) 586.4 g; इ) 33 g; ई) 20.8°C'])}
+const HO=[
+['बर्फाचा खडा पेयात का टाकतात, पाणी का नाही?','बर्फ वितळताना 80 cal/g शोषतो, त्यामुळे पेयातून जास्त उष्णता काढली जाते. 0°C चे पाणी तेवढी उष्णता शोषत नाही.'],
+['वाळवंटात दिवसा जास्त उष्णता आणि रात्री खूप थंडी का?','वाळूची विशिष्ट उष्माधारकता कमी असल्याने ती लवकर तापते आणि लवकर थंड होते. पाणी असते तर तापमानातील फरक कमी असता.'],
+['हॉट वॉटर बॅगमध्ये पाणीच का?','पाण्याची उष्माधारकता जास्त असल्याने तापमान कमी होताना तो जास्त उष्णता देते, म्हणून शेकण्यासाठी चांगले.'],
+['एका भांड्यात 100 g पाणी (80°C) आणि दुसऱ्यात 100 g पाणी (20°C) मिसळले. अंतिम तापमान? आणि बर्फ वापरला तर?','पाणी + पाणी : 50°C. 100 g बर्फ (0°C) सोबत 80°C चे 100 g पाणी : बर्फ वितळायला 8000 cal लागतात, तर पाणी 100 × 80 = 8000 cal देऊ शकते. त्यामुळे सर्व बर्फ वितळून मिश्रण 0°C ला राहते.'],
+['तलाव गोठण्यास आधी वरचा थर का गोठतो?','4°C पेक्षा थंड पाणी हलके असल्याने वर येते आणि तिथेच गोठते, म्हणून बर्फ वर तयार होतो.'],
+['पावसाळ्यात कपडे उशिरा का सुकतात?','सापेक्ष आर्द्रता जास्त असल्याने हवा आधीच वाफेने जवळजवळ संपृक्त असते आणि बाष्पीभवन मंद होते.'],
+['थंडीत सकाळी गवतावर दव का दिसते?','रात्री जमिनीचे तापमान दवबिंदूखाली जाते आणि हवेतील वाफ गवतावर संघनित होते.'],
+['पाण्याची उष्माधारकता कमी असती तर समुद्राचा हवामानावर काय परिणाम झाला असता?','समुद्र लवकर तापला व लवकर थंड झाला असता, किनारपट्टीवरचे हवामान टोकाचे झाले असते.'],
+['प्रेशर कुकरमध्ये अन्न लवकर का शिजते?','दाब वाढल्याने पाण्याचा उत्कलनांक 100°C पेक्षा जास्त होतो, जास्त तापमानाला अभिक्रियांचा दर वाढतो.'],
+['सायकलच्या पाण्याच्या बाटलीला ओल्या कपड्यात गुंडाळल्यास पाणी थंड का राहते?','ओल्या कपड्यातील पाण्याचे बाष्पीभवन होताना बाटलीची उष्णता शोषली जाते.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

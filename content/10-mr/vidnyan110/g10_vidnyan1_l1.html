@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी विज्ञान-1 · पाठ 1 · गुरुत्वाकर्षण</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · विज्ञान आणि तंत्रज्ञान भाग-1</div><h1>पाठ 1 · गुरुत्वाकर्षण</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">सफरचंद खाली का पडते, पण चंद्र पृथ्वीवर का पडत नाही? या पाठात प्रयोग, सिम्युलेशन आणि खेळ यांतून गुरुत्वाकर्षण समजून घ्या. आधी "शिकू या" पूर्ण करा, मग MCQ, स्वाध्याय आणि HOTS सोडवा.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">40 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^mr/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'mr-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+/* ====================== STEPS ====================== */
+const STEPS=[];
+/* 0 : apple */
+STEPS.push({t:'सफरचंद खाली का पडले?',s:'सफरचंद झाडावरून नेहमी सरळ खाली पडते. ते तिरके किंवा वर का जात नाही? न्यूटनने विचार केला की पृथ्वी सफरचंदाला आपल्या केंद्राकडे ओढत असावी. हेच गुरुत्वाकर्षण.',
+h:()=>`<p>झाडावरून सफरचंद खाली पडताना पाहून न्यूटनला प्रश्न पडला: ते सरळ खालीच का पडते, तिरके किंवा बाजूला का नाही? चला, आधी प्रयोग करून पाहू.</p>
+<canvas id="cv0" data-h="250"></canvas>
+<div class="row"><button class="btn or" id="b0">🍎 सफरचंद सोडा</button><button class="btn ln" id="b0r">↺ पुन्हा</button></div>
+<div class="key">न्यूटनचा निष्कर्ष : पृथ्वी सफरचंदाला स्वतःकडे, म्हणजे पृथ्वीच्या <b>केंद्राकडे</b> ओढते. म्हणून सफरचंद नेहमी पृष्ठभागाला लंब दिशेने खाली येते. हेच बल <b>गुरुत्वाकर्षण बल</b> आहे.</div>
+${mini('सफरचंद वर जात नाही, याचे कारण काय?',['पृथ्वी त्याला केंद्राकडे ओढते','हवा त्याला खाली दाबते','सफरचंद जड असते म्हणून फक्त','सूर्य त्याला खाली ढकलतो'],0,'पृथ्वीचे गुरुत्वीय बल पृथ्वीच्या केंद्राकडे असते, म्हणून सफरचंद खालीच येते.')}
+<h3>थोडे आठवा (टॅप करा)</h3>
+${chip('बल लावल्यास काय होते?','वस्तूचा वेग किंवा दिशा बदलते, वस्तू स्थिर असल्यास गतिमान होते.')}${chip('बलाचे प्रकार','स्नायूबल, घर्षण, गुरुत्वाकर्षण, चुंबकीय, स्थिरविद्युत बल इत्यादी.')}${chip('न्यूटनचे गतीचे 3 नियम','1) जडत्वाचा नियम 2) F = ma 3) क्रिया-प्रतिक्रिया समान व विरुद्ध.')}
+<p class="ex">🧭 प्रश्न तुमच्या डोक्यात ठेवा : जर हे बल सफरचंदावर काम करते, तर ते खूप दूरच्या चंद्रावरही काम करत असेल का?</p>`,
+i:()=>{const{x,w,h}=mk('cv0');let y=70,v=0,fall=false,land=false;const gy=h-30;
+const draw=()=>{const sky=x.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#bae6fd');sky.addColorStop(1,'#e0f2fe');x.fillStyle=sky;x.fillRect(0,0,w,h);x.fillStyle='#65a30d';x.fillRect(0,gy,w,30);
+x.fillStyle='#78350f';x.fillRect(w/2-60-12,gy-120,24,120);x.fillStyle='#16a34a';x.beginPath();x.arc(w/2-60,gy-150,60,0,7);x.fill();
+x.fillStyle='#dc2626';x.beginPath();x.arc(w/2+5,y,11,0,7);x.fill();x.fillStyle='#15803d';x.fillRect(w/2+4,y-17,2,7);
+if(fall&&!land){x.strokeStyle='#dc2626';x.lineWidth=3;x.beginPath();x.moveTo(w/2+35,y-10);x.lineTo(w/2+35,y+30);x.stroke();x.fillStyle='#dc2626';x.beginPath();x.moveTo(w/2+28,y+28);x.lineTo(w/2+42,y+28);x.lineTo(w/2+35,y+40);x.fill();x.fillStyle='#7f1d1d';x.font='13px sans-serif';x.fillText('गुरुत्वीय बल',w/2+45,y+14)}
+if(land){x.fillStyle='#0f172a';x.font='bold 15px sans-serif';x.fillText('पृथ्वीच्या केंद्राकडे ⬇ पडले!',w/2+20,gy-40)}};
+$('#b0').onclick=()=>{if(!fall){fall=true;v=0}};$('#b0r').onclick=()=>{y=70;v=0;fall=false;land=false;draw()};
+loop(dt=>{if(fall&&!land){v+=700*dt;y+=v*dt;if(y>=gy-11){y=gy-11;land=true;addStar(1)}}draw()})}});
+/* 1 : circular motion */
+STEPS.push({t:'दगड गोल फिरवा — दोरी सोडल्यावर काय होते?',s:'दोरीला बांधलेला दगड गोल फिरवताना आपण दगडाला वर्तुळाच्या केंद्राकडे खेचत असतो. या बलाला अभिकेंद्री बल म्हणतात. दोरी सोडली की दगड स्पर्शिकेच्या दिशेने सरळ उडून जातो.',
+h:()=>`<p>एका दोरीला दगड बांधून डोक्यावर गोल फिरवतात, तसा हा प्रयोग आहे. आधी दगड फिरू द्या, मग <b>दोरी सोडा</b> दाबा.</p>
+<canvas id="cv1" data-h="300"></canvas>
+${ctl('त्रिज्या (दोरीची लांबी)','s1r',40,120,5,90,'px')}${ctl('फिरण्याचा वेग','s1w',1,6,.5,3,'')}
+<div class="row"><button class="btn or" id="b1">✂️ दोरी सोडा</button><button class="btn ln" id="b1r">↺ पुन्हा फिरवा</button></div>
+<div class="key"><b style="color:#dc2626">लाल तीर</b> = अभिकेंद्री बल (नेहमी केंद्राकडे). <b style="color:#38bdf8">निळा तीर</b> = वेगाची दिशा (नेहमी स्पर्शिकेवर). दोरी सोडली की बल संपते आणि दगड वेगाच्या दिशेने, म्हणजे <b>स्पर्शिकेच्या दिशेने</b>, सरळ जातो.</div>
+${mini('वर्तुळाकार गतीत दगडावरचे बल कोणत्या दिशेने असते?',['वर्तुळाच्या केंद्राकडे','स्पर्शिकेच्या दिशेने','केंद्रापासून बाहेर','दिशा सारखी बदलत नाही'],0,'या बलाला अभिकेंद्री बल म्हणतात. ते नेहमी केंद्राकडे असते.')}
+${mini('चंद्र पृथ्वीभोवती फिरतो. त्याला कक्षेत ठेवणारे अभिकेंद्री बल कोण देते?',['पृथ्वीचे गुरुत्वीय बल','सूर्याचे चुंबकीय बल','चंद्राचे स्वतःचे वजन','हवेचा दाब'],0,'पृथ्वी चंद्राला स्वतःकडे ओढते. तेच बल अभिकेंद्री बलाचे काम करते.')}`,
+i:()=>{const{x,w,h}=mk('cv1');const cx=w/2,cy=h/2;let ang=0,rel=false,px=0,py=0,vx=0,vy=0,trail=[];
+const R=()=>+$('#s1r').value,W=()=>+$('#s1w').value;
+const arrow=(x1,y1,x2,y2,c)=>{x.strokeStyle=c;x.fillStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.fill()};
+$('#b1').onclick=()=>{if(rel)return;const r=R(),om=W();px=cx+r*Math.cos(ang);py=cy+r*Math.sin(ang);vx=-r*om*Math.sin(ang);vy=r*om*Math.cos(ang);rel=true;trail=[];addStar(1)};
+$('#b1r').onclick=()=>{rel=false;trail=[]};
+loop(dt=>{x.clearRect(0,0,w,h);x.strokeStyle='#334155';x.setLineDash([4,5]);x.beginPath();x.arc(cx,cy,R(),0,7);x.stroke();x.setLineDash([]);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(cx,cy,7,0,7);x.fill();
+if(!rel){ang+=W()*dt;px=cx+R()*Math.cos(ang);py=cy+R()*Math.sin(ang);x.strokeStyle='#e2e8f0';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();
+const ux=(cx-px)/R(),uy=(cy-py)/R();arrow(px,py,px+ux*45,py+uy*45,'#ef4444');const tx=-Math.sin(ang),ty=Math.cos(ang);arrow(px,py,px+tx*55,py+ty*55,'#38bdf8')}
+else{px+=vx*dt;py+=vy*dt;trail.push([px,py]);if(trail.length>200)trail.shift();x.strokeStyle='#64748b';x.lineWidth=2;x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.fillStyle='#e2e8f0';x.font='14px sans-serif';x.fillText('दोरी सोडली → दगड स्पर्शिकेच्या दिशेने सरळ गेला',10,22)}
+x.fillStyle='#a8a29e';x.beginPath();x.arc(px,py,11,0,7);x.fill()})}});
+/* 2 : centripetal formula */
+STEPS.push({t:'अभिकेंद्री बल किती असते?',s:'अभिकेंद्री बल F बरोबर m v वर्ग भागिले r असते. वेग दुप्पट केला तर बल चौपट होते. त्रिज्या दुप्पट केली तर बल निम्मे होते.',
+h:()=>`<p>वस्तुमान m, चाल v आणि वर्तुळाची त्रिज्या r यांवर अभिकेंद्री बल कसे अवलंबून आहे ते स्लायडर हलवून शोधा.</p>
+<div class="formula">F = m v² / r</div>
+${ctl('वस्तुमान m','s2m',.5,10,.5,2,'kg')}${ctl('चाल v','s2v',1,20,1,5,'m/s')}${ctl('त्रिज्या r','s2r',.5,10,.5,2,'m')}
+<div class="good" id="s2o" style="font-size:19px;text-align:center"></div>
+<div style="background:#e2e8f0;border-radius:99px;height:16px;overflow:hidden"><div id="s2b" style="height:100%;background:linear-gradient(90deg,#22c55e,#ef4444);width:10%"></div></div>
+<div class="row"><button class="btn sm cy" id="s2a">v दुप्पट करा</button><button class="btn sm cy" id="s2c">r दुप्पट करा</button><button class="btn sm ln" id="s2d">पुन्हा</button></div>
+<div class="warn">शोध : v दुप्पट केल्यावर बल <b>4 पट</b> का होते? कारण सूत्रात v चा <b>वर्ग</b> आहे. आणि r दुप्पट केल्यावर बल <b>निम्मे</b> होते.</div>
+${mini('m = 2 kg, v = 10 m/s, r = 5 m असल्यास F किती?',['40 N','4 N','100 N','10 N'],0,'F = m v²/r = 2 × 100 / 5 = 40 N.')}`,
+i:()=>{const f=()=>{const m=+$('#s2m').value,v=+$('#s2v').value,r=+$('#s2r').value;const F=m*v*v/r;$('#s2o').innerHTML=`F = ${m} × ${v}² / ${r} = <b>${F.toFixed(1)} N</b>`;$('#s2b').style.width=Math.min(100,F/400*100)+'%'};bindCtl(['s2m','s2v','s2r'],f);
+$('#s2a').onclick=()=>{const e=$('#s2v');e.value=Math.min(20,e.value*2);$('#s2vv').textContent=e.value;f()};$('#s2c').onclick=()=>{const e=$('#s2r');e.value=Math.min(10,e.value*2);$('#s2rv').textContent=e.value;f()};
+$('#s2d').onclick=()=>{[['s2m',2],['s2v',5],['s2r',2]].forEach(a=>{$('#'+a[0]).value=a[1];$('#'+a[0]+'v').textContent=a[1]});f()}}});
+/* 3 : Kepler */
+STEPS.push({t:'केप्लरचे तीन नियम — ग्रहांची कक्षा',s:'केप्लरचा पहिला नियम: ग्रहाची कक्षा लंबवर्तुळाकार असून सूर्य एका नाभीवर असतो. दुसरा नियम: ग्रह आणि सूर्याला जोडणारी रेषा समान वेळात समान क्षेत्रफळ व्यापते. तिसरा नियम: आवर्तकालाचा वर्ग हा सरासरी अंतराच्या घनाशी समानुपाती असतो.',
+h:()=>`<p>ग्रह सूर्याभोवती कसा फिरतो ते पाहा. केप्लर यांनी अनेक वर्षांच्या निरीक्षणांतून तीन नियम शोधले.</p>
+<div class="row"><button class="btn sm" id="k1">नियम 1 : कक्षा</button><button class="btn sm or" id="k2">नियम 2 : क्षेत्रफळ</button><button class="btn sm gr" id="k3">नियम 3 : T² आणि r³</button></div>
+<canvas id="cv3" data-h="330"></canvas>
+<div class="good" id="k3o"></div>
+<div style="font-size:14px">चाल : <span style="display:inline-block;width:60%;height:12px;background:#e2e8f0;border-radius:9px;vertical-align:middle;overflow:hidden"><i id="k3s" style="display:block;height:100%;background:#f97316;width:50%"></i></span> <span id="k3sv"></span></div>
+<div class="key" id="k3t"></div>
+<h3>तिसऱ्या नियमाचा पडताळा</h3>
+<div class="row"><select id="k3p">${KP.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></div>
+<div class="good" id="k3c"></div>
+${mini('ग्रह सूर्याजवळ असताना त्याची चाल कशी असते?',['जास्त','कमी','सारखीच','शून्य'],0,'समान वेळात समान क्षेत्रफळ व्यापण्यासाठी सूर्याजवळ ग्रहाला जास्त वेगाने जावे लागते.')}
+${mini('केप्लरचा पहिला नियम काय सांगतो?',['कक्षा लंबवर्तुळाकार, सूर्य एका नाभीवर','कक्षा वर्तुळाकार, सूर्य मध्यभागी','कक्षा सरळ रेषेत','सूर्य कक्षेच्या बाहेर कुठेही'],0,'ग्रहाची कक्षा लंबवर्तुळाकार असून सूर्य त्याच्या एका नाभीबिंदूवर असतो.')}`,
+i:()=>{const{x,w,h}=mk('cv3');const a=Math.min(w/2-20,230),b=a*.62,c=Math.sqrt(a*a-b*b),cx=w/2,cy=h/2;let mode=1,M=0;const n=1.0,sunX=cx+c;
+// use eccentricity e=c/a
+const e=c/a;const solve=M0=>{let E=M0;for(let i=0;i<14;i++)E=E-(E-e*Math.sin(E)-M0)/(1-e*Math.cos(E));return E};
+const pos=M0=>{const E=solve(M0);return[cx+a*Math.cos(E),cy+b*Math.sin(E)]};
+const sector=(m1,m2,col)=>{const pts=[[sunX,cy]];for(let i=0;i<=24;i++)pts.push(pos(m1+(m2-m1)*i/24));x.fillStyle=col;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();let A=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1]}return Math.abs(A/2)};
+const set=m=>{mode=m;$('#k3t').innerHTML=m==1?'<b>पहिला नियम :</b> ग्रहाची कक्षा लंबवर्तुळाकार असते आणि सूर्य त्या कक्षेच्या <b>एका नाभीवर</b> असतो. लंबवर्तुळावरील कोणत्याही बिंदूपासून दोन्ही नाभींचे अंतर जोडले तर बेरीज नेहमी सारखी (=2a) येते.':m==2?'<b>दुसरा नियम :</b> ग्रहाला सूर्याशी जोडणारी रेषा <b>समान कालावधीत समान क्षेत्रफळ</b> व्यापते. दोन्ही रंगीत भाग समान वेळाचे आहेत. एक सूर्याजवळ, एक दूर. आकार वेगळा दिसला तरी क्षेत्रफळ समान आहे.':'<b>तिसरा नियम :</b> T² ∝ r³, म्हणजेच T² / r³ = स्थिर (K). खालील यादीतून ग्रह निवडून पाहा.'};
+set(1);$('#k1').onclick=()=>set(1);$('#k2').onclick=()=>{set(2);addStar(1)};$('#k3').onclick=()=>set(3);
+const calc=()=>{const p=KP[+$('#k3p').value];$('#k3c').innerHTML=`${p[0]} : r = ${p[1]} AU, T = ${p[2]} वर्षे<br>T² = ${(p[2]*p[2]).toFixed(3)}, r³ = ${(p[1]**3).toFixed(3)}<br>T² / r³ = <b>${(p[2]*p[2]/p[1]**3).toFixed(3)}</b> (सर्व ग्रहांसाठी ≈ 1 येते ✔)`};$('#k3p').onchange=calc;calc();
+loop(dt=>{M+=n*dt;x.clearRect(0,0,w,h);x.strokeStyle='#475569';x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,a,b,0,0,7);x.stroke();
+let A1=0,A2=0;if(mode==2){A1=sector(-.45,.45,'rgba(249,115,22,.55)');A2=sector(Math.PI-.45,Math.PI+.45,'rgba(34,197,94,.55)')}
+const p=pos(M);const d1=Math.hypot(p[0]-sunX,p[1]-cy);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(sunX,cy,14,0,7);x.fill();x.fillStyle='#e2e8f0';x.font='12px sans-serif';x.fillText('सूर्य (नाभी F₁)',sunX-30,cy+30);
+if(mode==1){const f2=cx-c;x.fillStyle='#94a3b8';x.beginPath();x.arc(f2,cy,4,0,7);x.fill();x.fillText('F₂',f2-6,cy+18);x.strokeStyle='#38bdf8';x.lineWidth=1.5;x.beginPath();x.moveTo(sunX,cy);x.lineTo(p[0],p[1]);x.lineTo(f2,cy);x.stroke();const d2=Math.hypot(p[0]-f2,p[1]-cy);$('#k3o').innerHTML=`F₁ ग्रह = ${d1.toFixed(0)}, F₂ ग्रह = ${d2.toFixed(0)}, बेरीज = <b>${(d1+d2).toFixed(0)}</b> (सतत सारखी)`}
+else if(mode==2){$('#k3o').innerHTML=`नारिंगी क्षेत्रफळ = ${A1.toFixed(0)} · हिरवे क्षेत्रफळ = ${A2.toFixed(0)} → <b>जवळजवळ समान</b>`}
+else $('#k3o').innerHTML='ग्रह जितका दूर, तितका त्याचा आवर्तकाल जास्त. खालील यादी पाहा.';
+x.fillStyle='#38bdf8';x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill();
+const v=Math.sqrt(Math.max(0,2*a/d1-1));$('#k3s').style.width=Math.min(100,v/2.4*100)+'%';$('#k3sv').textContent=(d1<a?'सूर्याजवळ — जास्त':'दूर — कमी')})}});
+/* 4 : Newton law */
+STEPS.push({t:'न्यूटनचा वैश्विक गुरुत्वाकर्षणाचा सिद्धांत',s:'विश्वातील प्रत्येक वस्तू दुसऱ्या प्रत्येक वस्तूला आकर्षित करते. हे बल वस्तुमानांच्या गुणाकाराच्या समानुपाती आणि अंतराच्या वर्गाच्या व्यस्तानुपाती असते. F बरोबर G m एक m दोन भागिले d वर्ग.',
+h:()=>`<p>विश्वातील प्रत्येक वस्तू इतर प्रत्येक वस्तूला आकर्षित करते. हे बल वस्तुमानांच्या गुणाकाराशी <b>समानुपाती</b> आणि अंतराच्या वर्गाशी <b>व्यस्तानुपाती</b> असते.</p>
+<div class="formula">F = G m₁ m₂ / d²</div>
+<canvas id="cv4" data-h="190"></canvas>
+${ctl('वस्तुमान m₁','n1',1,10,1,1,'')}${ctl('वस्तुमान m₂','n2',1,10,1,1,'')}${ctl('अंतर d','nd',1,6,.5,2,'')}
+<div class="good" id="n4o" style="text-align:center;font-size:18px"></div>
+<div class="row"><button class="btn sm cy" id="n4a">m₁ दुप्पट</button><button class="btn sm cy" id="n4b">d दुप्पट</button><button class="btn sm cy" id="n4c">m₁ व m₂ दोन्ही दुप्पट</button><button class="btn sm ln" id="n4d">सुरुवातीला परत</button></div>
+<div class="key">सुरुवातीची स्थिती (m₁ = m₂ = 1, d = 2) चे बल = <b>1 पट</b> मानले आहे. तीर लांबीला मर्यादा आहे. बल खूप वाढले तरी तीर एका मर्यादेनंतर वाढत नाही.</div>
+<div class="g2"><div class="card" style="margin:0">${chip('G म्हणजे काय?','G = वैश्विक गुरुत्वीय स्थिरांक = <b>6.67 × 10⁻¹¹ N·m²/kg²</b>. 1 kg च्या दोन वस्तू 1 m अंतरावर असल्यास त्यांमधील बल G एवढेच असते. G प्रथम हेनरी कॅव्हेंडिश यांनी प्रयोगाने मोजले.')}</div>
+<div class="card" style="margin:0">${chip('वस्तुमानकेंद्र','वस्तूचे सर्व वस्तुमान एका बिंदूत एकवटले आहे असे धरता येते तो बिंदू. एकसमान गोलाचे वस्तुमानकेंद्र त्याचे केंद्र असते, म्हणून गोलांमधील अंतर = केंद्रांमधील अंतर.')}</div></div>
+${mini('दोन वस्तूंमधील अंतर दुप्पट केल्यास गुरुत्वीय बल किती होते?',['निम्मे','एक चतुर्थांश','दुप्पट','चौपट'],1,'F ∝ 1/d². d दुप्पट झाला तर 1/2² = 1/4.')}`,
+i:()=>{const{x,w,h}=mk('cv4');const base=.25;
+const draw=()=>{const m1=+$('#n1').value,m2=+$('#n2').value,d=+$('#nd').value;const F=m1*m2/(d*d),rel=F/base;$('#n4o').innerHTML=`F = ${rel>=100?rel.toFixed(0):rel.toFixed(2)} पट`;
+x.clearRect(0,0,w,h);const sc=(w-140)/6,r1=8+5*Math.sqrt(m1),r2=8+5*Math.sqrt(m2),x1=55,x2=55+d*sc,y=h/2;
+x.fillStyle='#60a5fa';x.beginPath();x.arc(x1,y,r1,0,7);x.fill();x.fillStyle='#f472b6';x.beginPath();x.arc(x2,y,r2,0,7);x.fill();
+const gap=x2-x1-r1-r2-12,L=Math.max(5,Math.min(60,10*Math.pow(rel,.7),gap/2-2));const ar=(sx,dir)=>{x.strokeStyle='#fbbf24';x.fillStyle='#fbbf24';x.lineWidth=4;x.beginPath();x.moveTo(sx,y);x.lineTo(sx+dir*L,y);x.stroke();x.beginPath();x.moveTo(sx+dir*L,y);x.lineTo(sx+dir*(L-10),y-7);x.lineTo(sx+dir*(L-10),y+7);x.fill()};
+ar(x1+r1+4,1);ar(x2-r2-4,-1);x.fillStyle='#e2e8f0';x.font='13px sans-serif';x.fillText('m₁',x1-8,y-r1-8);x.fillText('m₂',x2-8,y-r2-8);x.fillText('d',(x1+x2)/2-3,y+50);x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(x1,y+38);x.lineTo(x2,y+38);x.stroke()};
+bindCtl(['n1','n2','nd'],draw);const setv=(a,b,c)=>{[['n1',a],['n2',b],['nd',c]].forEach(q=>{const e=$('#'+q[0]);e.value=q[1];$('#'+q[0]+'v').textContent=q[1]});draw()};
+$('#n4a').onclick=()=>{setv(2,1,2);addStar(1)};$('#n4b').onclick=()=>setv(1,1,4);$('#n4c').onclick=()=>setv(2,2,2);$('#n4d').onclick=()=>setv(1,1,2)}});
+/* 5 : derivation */
+STEPS.push({t:'बल अंतराच्या वर्गाला व्यस्त का? (न्यूटनची युक्ती)',s:'न्यूटनने केप्लरचा तिसरा नियम आणि अभिकेंद्री बलाचे सूत्र एकत्र करून दाखवले की बल अंतराच्या वर्गाच्या व्यस्त प्रमाणात असते. प्रत्येक ओळ टॅप करून पुढे जा.',
+h:()=>`<p>प्रत्येक ओळीवर टॅप करा आणि सूत्र स्वतः तयार होताना पाहा. ग्रहाची कक्षा वर्तुळाकार धरू.</p>
+<div id="dv"></div><div class="row"><button class="btn gr" id="dvn">पुढची ओळ ➡</button><button class="btn ln" id="dvr">पुन्हा</button></div>
+${mini('केप्लरच्या कोणत्या नियमाचा उपयोग करून न्यूटनने F ∝ 1/r² मिळवले?',['तिसरा (T² ∝ r³)','पहिला','दुसरा','एकही नाही'],0,'T²/r³ = K हे स्थिर असते, ते अभिकेंद्री बलाच्या सूत्रात घातल्यावर F ∝ 1/r² मिळते.')}`,
+i:()=>{const L=[['ग्रहाला कक्षेत ठेवणारे अभिकेंद्री बल','F = m v² / r'],['एका परिक्रमेत ग्रहाने कापलेले अंतर = कक्षेचा परीघ, लागलेला वेळ = T','v = 2πr / T'],['v चे मूल्य F मध्ये घाला','F = m (2πr/T)² / r = 4π² m r / T²'],['अंश व छेद r² ने गुणा','F = 4π² m · (r³/T²) · (1/r²)'],['केप्लरचा तिसरा नियम : T²/r³ = K, म्हणजे r³/T² = 1/K','F = (4π² m / K) · (1/r²)'],['4π² m / K हे स्थिर आहे','<b>F ∝ 1/r²</b> ✔ (बल अंतराच्या वर्गाच्या व्यस्त प्रमाणात)']];let k=0;
+const draw=()=>{$('#dv').innerHTML=L.slice(0,k).map((r,i)=>`<div class="key"><b>${i+1}.</b> ${r[0]}<div class="formula">${r[1]}</div></div>`).join('');$('#dvn').disabled=k>=L.length};
+$('#dvn').onclick=()=>{k++;draw();if(k==L.length)addStar(2)};$('#dvr').onclick=()=>{k=0;draw()};draw()}});
+/* 6 : game */
+STEPS.push({t:'खेळ : बल किती पट होईल?',s:'हा एक खेळ आहे. वस्तुमान आणि अंतर बदलल्यावर गुरुत्वीय बल किती पट होईल ते ओळखा. जितके जास्त बरोबर, तितके तारे.',
+h:()=>`<p>सूत्र F ∝ m₁m₂ / d² वापरून योग्य उत्तर निवडा. प्रश्न अनंत आहेत. सलग बरोबर उत्तरे द्या आणि तारे मिळवा!</p>
+<div class="score"><span>🔥 सलग बरोबर : <span id="gs">0</span></span><span>एकूण : <span id="gt">0</span> / <span id="gq">0</span></span></div>
+<div id="gb" class="card" style="margin:10px 0"></div><div class="row"><button class="btn" id="gn">पुढचा प्रश्न ➡</button></div>`,
+i:()=>{let s=0,t=0,q=0,cur=null;const fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d==1?n+' पट':n+'/'+d+' पट'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const nw=()=>{let a,b,c;do{a=rnd([1,2,3,4]);b=rnd([1,2,3]);c=rnd([1,2,3])}while(a*b==c*c);const cor=fr(a*b,c*c);const wr=[fr(a*b,c),fr(a*b*c*c,1),fr(a+b,c*c),fr(a*b*c,1),fr(a*b,c*c*c),fr(c*c,a*b)];const o=[cor];wr.forEach(v=>{if(!o.includes(v)&&o.length<4)o.push(v)});for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}cur={cor,o,a,b,c,done:0};
+$('#gb').innerHTML=`<b>m₁ ला ${a} ने गुणले, m₂ ला ${b} ने गुणले, अंतर d ला ${c} ने गुणले. बल किती पट होईल?</b>`+o.map((v,i)=>`<button class="opt" data-i="${i}">${v}</button>`).join('')+'<div class="ex" id="gx"></div>';
+$$('#gb .opt').forEach(bt=>bt.onclick=()=>{if(cur.done)return;cur.done=1;q++;const ok=cur.o[+bt.dataset.i]==cur.cor;if(ok){s++;t++;bt.classList.add('ok');if(s%3==0)addStar(1)}else{s=0;bt.classList.add('bad');$$('#gb .opt').forEach(z=>{if(cur.o[+z.dataset.i]==cur.cor)z.classList.add('ok')})}
+$('#gx').innerHTML=`स्पष्टीकरण : F ∝ (${cur.a} × ${cur.b}) / ${cur.c}² = ${cur.a*cur.b}/${cur.c*cur.c} = <b>${cur.cor}</b>`;$('#gs').textContent=s;$('#gt').textContent=t;$('#gq').textContent=q})};
+$('#gn').onclick=nw;nw()}});
+/* 7 : example Mahendra-Virat */
+STEPS.push({t:'महेंद्र आणि विराटमध्ये गुरुत्वाकर्षण असते का?',s:'बाकावर शेजारी बसलेल्या दोन मित्रांमध्येही गुरुत्वाकर्षण असते, पण ते इतके सूक्ष्म असते की जाणवत नाही. पृथ्वीचे बल त्यापेक्षा सुमारे एकशे ऐंशी कोटी पट जास्त असते.',
+h:()=>`<p>महेंद्र (75 kg) आणि विराट (80 kg) एकमेकांपासून 1 m अंतरावर बसले आहेत. G = 6.67 × 10<sup>-11</sup>.</p>
+<div class="formula">F = G m₁ m₂ / r²</div>
+<p><b>1)</b> त्यांच्यातील गुरुत्वीय बल किती? (उत्तर <b>× 10<sup>-7</sup> N</b> मध्ये लिहा)</p><div>${numq('e1',4.002,.03,'× 10⁻⁷ N')}</div>
+<button class="btn sm ln" onclick="tg('e1s')" style="margin-top:6px">कृती पाहा</button><div class="rev key" id="e1s">F = 6.67×10⁻¹¹ × 75 × 80 / 1² = 6.67×10⁻¹¹ × 6000 = <b>4.002 × 10⁻⁷ N</b></div>
+<p style="margin-top:12px"><b>2)</b> घर्षण नसल्यास महेंद्राचे त्वरण a = F/m किती? (उत्तर <b>× 10<sup>-9</sup> m/s²</b> मध्ये)</p><div>${numq('e2',5.336,.03,'× 10⁻⁹ m/s²')}</div>
+<button class="btn sm ln" onclick="tg('e2s')" style="margin-top:6px">कृती पाहा</button><div class="rev key" id="e2s">a = 4.002×10⁻⁷ / 75 = <b>5.34 × 10⁻⁹ m/s²</b>. 1 सेकंदानंतर वेग = 5.34×10⁻⁹ m/s, म्हणजे जवळजवळ शून्य!</div>
+<div class="warn">महेंद्रावर <b>पृथ्वीचे</b> गुरुत्वीय बल = <b>733 N</b>. म्हणजे विराटपेक्षा सुमारे <b>1.83 × 10⁹ पट</b> जास्त. म्हणूनच आपल्याला फक्त पृथ्वीचे आकर्षण जाणवते.</div>
+${mini('तुम्ही व तुमचा मित्र शेजारी बसला असताना एकमेकांकडे का सरकत नाही?',['बल अत्यंत सूक्ष्म असते आणि घर्षणही असते','त्यांच्यात गुरुत्वाकर्षण नसते','पृथ्वी त्यांना ढकलते','गुरुत्वाकर्षण फक्त ग्रहांमध्ये असते'],0,'गुरुत्वाकर्षण सर्व वस्तूंमध्ये असते, पण साधारण वस्तूंमध्ये ते अतिशय क्षीण असते. शिवाय जमिनीचे घर्षण त्यांना सरकू देत नाही.')}`});
+/* 8 : g */
+STEPS.push({t:'पृथ्वीचे गुरुत्व त्वरण (g)',s:'पृथ्वीजवळ सर्व वस्तूंचे त्वरण g बरोबर G M भागिले R वर्ग असते. ते वस्तूच्या वस्तुमानावर अवलंबून नसते. ध्रुवावर g जास्त, विषुववृत्तावर कमी. उंचीबरोबर g कमी होतो.',
+h:()=>`<p>न्यूटनच्या दुसऱ्या नियमानुसार पृथ्वीच्या गुरुत्वीय बलामुळे वस्तूचे त्वरण होते. त्याला <b>गुरुत्व त्वरण g</b> म्हणतात.</p>
+<div class="formula">mg = G M m / R² ⟹ g = G M / R²</div>
+<div class="good" id="g8a"></div>
+<div class="key">g मध्ये वस्तूचे वस्तुमान <b>m नाही!</b> म्हणून सर्व वस्तूंसाठी g सारखाच असतो. तो फक्त ग्रहाचे वस्तुमान M आणि त्रिज्या R यांवर अवलंबून असतो.</div>
+<h3>🪐 वेगवेगळ्या ग्रहांवर तुमचे वजन</h3>
+<div class="row">माझे वस्तुमान : <input type="number" id="g8m" value="50" style="width:90px"> kg &nbsp; ग्रह : <select id="g8p">${PL.filter(p=>p[0]!='सूर्य').map((p,i)=>`<option value="${PL.indexOf(p)}">${p[0]}</option>`).join('')}<option value="6">सूर्य (कल्पना!)</option></select></div>
+<div class="good" id="g8w"></div>
+<div class="warn">वस्तुमान सर्वत्र सारखेच असते (kg), पण <b>वजन</b> = mg बदलते (N). म्हणून चंद्रावर वजन कमी भरते, वस्तुमान नाही.</div>
+<h3>📈 उंचीनुसार g कसा बदलतो?</h3>
+${ctl('पृष्ठभागावरून उंची h','g8h',0,40000,10,0,'km')}
+<div class="row"><button class="btn sm cy" data-h="8.8">माउंट एव्हरेस्ट</button><button class="btn sm cy" data-h="400">अवकाश स्थानक</button><button class="btn sm cy" data-h="35700">दळणवळण उपग्रह</button></div>
+<div class="good" id="g8h2"></div>
+<div style="background:#e2e8f0;border-radius:99px;height:16px;overflow:hidden"><div id="g8b" style="height:100%;background:linear-gradient(90deg,#22c55e,#ef4444);width:100%"></div></div>
+<div class="g2" style="margin-top:8px"><div class="key"><b>ध्रुवांवर</b> g सर्वात जास्त (9.832 m/s²), कारण तिथे पृथ्वीची त्रिज्या कमी आहे.</div><div class="key"><b>विषुववृत्तावर</b> g सर्वात कमी (9.78 m/s²), कारण पृथ्वी तिथे फुगीर आहे.</div></div>
+${mini('पृथ्वीचे वस्तुमान दुप्पट आणि त्रिज्या अर्धी झाली, तर g किती पट होईल?',['2 पट','4 पट','8 पट','निम्मा'],2,'g = GM/R². M × 2 आणि R² → ¼ झाले, म्हणून g = 2 ÷ (1/4) = 8 पट.')}`,
+i:()=>{const E=PL[0];$('#g8a').innerHTML=`g = (6.67×10⁻¹¹ × 6×10²⁴) / (6.4×10⁶)² = <b>${gOf(E).toFixed(2)} m/s²</b>`;
+const f=()=>{const m=Math.max(0,+$('#g8m').value||0),p=PL[+$('#g8p').value],g=gOf(p),W=m*g;$('#g8w').innerHTML=`${p[0]}वर g = <b>${g.toFixed(2)} m/s²</b><br>तुमचे वजन = ${m} × ${g.toFixed(2)} = <b>${W.toFixed(0)} N</b> (पृथ्वीवर ${(m*gOf(E)).toFixed(0)} N). तुमचे वस्तुमान = <b>${m} kg</b> (तेवढेच).`};$('#g8m').oninput=f;$('#g8p').onchange=()=>{f();addStar(1)};f();
+const hh=()=>{const h=+$('#g8h').value*1000,g=G*E[1]/((E[2]+h)**2);$('#g8h2').innerHTML=`h = ${(h/1000).toLocaleString('en-IN')} km → g = <b>${g.toFixed(3)} m/s²</b> (पृष्ठभागावरच्या ${(g/gOf(E)*100).toFixed(1)} %)`;$('#g8b').style.width=(g/gOf(E)*100)+'%'};
+$('#g8h').oninput=()=>{$('#g8hv').textContent=$('#g8h').value;hh()};hh();
+$$('button[data-h]').forEach(b=>b.onclick=()=>{const e=$('#g8h');e.value=b.dataset.h;$('#g8hv').textContent=b.dataset.h;hh()})}});
+/* 9 : free fall */
+STEPS.push({t:'मुक्त पतन — दगड आणि पीस एकत्र सोडा',s:'जेव्हा वस्तू फक्त गुरुत्वीय बलामुळे खाली पडते, तेव्हा त्याला मुक्त पतन म्हणतात. हवेत पीस हळू पडते कारण हवेचा विरोध असतो. निर्वातात दगड आणि पीस एकाच वेळी जमिनीवर पोहोचतात.',
+h:()=>`<p>एकाच उंचीवरून दगड आणि पीस सोडा. आधी <b>हवेत</b> पाहा, मग <b>निर्वात</b> निवडून पाहा. (g = 10 m/s² धरले आहे.)</p>
+<canvas id="cv9" data-h="330"></canvas>
+${ctl('उंची h','f9h',5,125,5,45,'m')}
+<div class="row"><button class="btn or" id="f9g">▶ सोडा</button><button class="btn ln" id="f9r">↺ पुन्हा</button><label style="font-weight:700"><input type="checkbox" id="f9v"> निर्वात (हवा काढली)</label></div>
+<div class="good" id="f9o">निकाल इथे दिसेल.</div>
+<div class="g2"><div class="formula" style="font-size:17px">v = g t<br>s = ½ g t²<br>v² = 2 g s</div><div class="key">मुक्त पतनात <b>आरंभीचा वेग u = 0</b> आणि त्वरण = <b>g</b>. वेळ t = √(2h/g). यात वस्तुमान नाही, म्हणून सर्व वस्तूंना सारखाच वेळ लागतो.</div></div>
+<div class="warn">गॅलिलिओने (इ.स. 1590 च्या सुमारास) पिसाच्या मनोऱ्यावरून वेगवेगळ्या वस्तुमानाचे गोळे सोडले असे म्हटले जाते. दोन्ही एकाच वेळी जमिनीवर पडले.</div>
+${mini('निर्वातात दगड आणि पीस एकाच उंचीवरून सोडले, तर?',['दोघे एकाच वेळी जमिनीवर पोहोचतात','दगड आधी पोहोचतो','पीस आधी पोहोचते','दोघेही तरंगतात'],0,'निर्वातात हवेचा विरोध नसतो, म्हणून दोघांचे त्वरण g समान असते.')}`,
+i:()=>{const{x,w,h}=mk('cv9');const g=10;let objs,T,run=false;
+const init=()=>{const vac=$('#f9v').checked;objs=[{n:'दगड',k:vac?0:.004,s:0,v:0,d:0,t:0,x:w*.3,c:'#a8a29e',r:13},{n:'पीस',k:vac?0:1.8,s:0,v:0,d:0,t:0,x:w*.7,c:'#fde68a',r:9}];T=0;run=false};
+const H=()=>+$('#f9h').value;const top=40,gy=h-30;
+const out=()=>{const t0=Math.sqrt(2*H()/g);$('#f9o').innerHTML=objs.map(o=>`${o.n} : ${o.d?`<b>${o.t.toFixed(2)} s</b>, वेग ${o.v.toFixed(1)} m/s`:(run?'पडत आहे...':'तयार')}`).join(' &nbsp;|&nbsp; ')+`<br>निर्वातातील सैद्धांतिक वेळ t = √(2h/g) = <b>${t0.toFixed(2)} s</b>`};
+const draw=()=>{x.clearRect(0,0,w,h);x.fillStyle='#334155';x.fillRect(0,gy,w,30);x.fillStyle='#94a3b8';x.font='13px sans-serif';x.fillText($('#f9v').checked?'निर्वात':'हवा',10,20);
+objs.forEach(o=>{const y=top+o.s/H()*(gy-top-o.r*2)+o.r;x.fillStyle=o.c;x.beginPath();if(o.n=='पीस')x.ellipse(o.x,y,o.r*1.6,o.r*.6,.4,0,7);else x.arc(o.x,y,o.r,0,7);x.fill();x.fillStyle='#e2e8f0';x.fillText(o.n,o.x-12,gy+20);if(o.d){x.fillStyle='#4ade80';x.fillText('✔ '+o.t.toFixed(2)+' s',o.x-26,y-o.r-6)}})};
+$('#f9g').onclick=()=>{if(!run&&!objs.every(o=>o.d)){run=true}};$('#f9r').onclick=()=>{init();out()};$('#f9v').onchange=()=>{init();out();addStar(1)};$('#f9h').oninput=()=>{$('#f9hv').textContent=$('#f9h').value;init();out()};
+init();out();
+loop(dt=>{if(run){for(let k=0;k<5;k++){const d=dt/5;T+=d;objs.forEach(o=>{if(o.d)return;o.v+=(g-o.k*o.v)*d;o.s+=o.v*d;if(o.s>=H()){o.s=H();o.d=1;o.t=T}})}if(objs.every(o=>o.d)){run=false}out()}draw()})}});
+/* 10 : throw up */
+STEPS.push({t:'वर फेकलेली वस्तू — कमाल उंची आणि वेळ',s:'वर फेकलेल्या वस्तूवर गुरुत्वीय बल तिला खाली खेचते, म्हणून तिचा वेग कमी होतो. कमाल उंचीवर वेग शून्य होतो. वर जाण्यास जितका वेळ लागतो तितकाच खाली येण्यास लागतो.',
+h:()=>`<p>चेंडू सरळ वर फेका. आरंभीचा वेग <b>u</b> बदलून पाहा. वर जाताना त्वरण <b>−g</b> घ्यावे लागते, कारण ते वेगाच्या विरुद्ध दिशेने असते.</p>
+<canvas id="cv10" data-h="340"></canvas>
+${ctl('आरंभीचा वेग u','t10u',5,40,1,20,'m/s')}
+<div class="row"><button class="btn or" id="t10g">🏀 फेका</button></div>
+<div class="good" id="t10o"></div>
+<div class="formula" style="font-size:17px">कमाल उंची H = u² / 2g &nbsp;|&nbsp; वर जाण्याचा वेळ = u / g &nbsp;|&nbsp; एकूण वेळ = 2u / g</div>
+<div class="key">वर जाण्यास लागणारा वेळ आणि खाली येण्यास लागणारा वेळ <b>समान</b> असतो. वरच्या टोकावर <b>वेग शून्य</b> असतो पण <b>त्वरण g तसेच असते</b>.</div>
+${mini('u = 30 m/s ने वर फेकलेला चेंडू (g = 10) किती उंचीपर्यंत जाईल?',['45 m','30 m','90 m','15 m'],0,'H = u²/2g = 900/20 = 45 m.')}
+${mini('कमाल उंचीवर चेंडूचे त्वरण किती असते?',['g (खालच्या दिशेने)','शून्य','2g','वेगावर अवलंबून'],0,'वेग क्षणभर शून्य होतो, पण गुरुत्वीय बल कार्यरत असते. म्हणून त्वरण g च असते.')}`,
+i:()=>{const{x,w,h}=mk('cv10');const g=10;let t=-1,dots=[];const u=()=>+$('#t10u').value;const px=m=>h-30-m*((h-60)/80);
+const info=()=>{const U=u();$('#t10o').innerHTML=`H = ${(U*U/(2*g)).toFixed(1)} m · वर जाण्याचा वेळ = ${(U/g).toFixed(1)} s · एकूण वेळ = ${(2*U/g).toFixed(1)} s`};
+$('#t10u').oninput=()=>{$('#t10uv').textContent=u();info()};info();
+$('#t10g').onclick=()=>{t=0;dots=[];addStar(1)};
+loop(dt=>{x.clearRect(0,0,w,h);x.fillStyle='#334155';x.fillRect(0,h-30,w,30);x.strokeStyle='#475569';x.setLineDash([4,5]);const Hm=u()*u()/(2*g);x.beginPath();x.moveTo(0,px(Hm));x.lineTo(w,px(Hm));x.stroke();x.setLineDash([]);x.fillStyle='#fbbf24';x.font='13px sans-serif';x.fillText('कमाल उंची '+Hm.toFixed(1)+' m',8,px(Hm)-5);
+let y=0,v=u();if(t>=0){t+=dt;y=u()*t-.5*g*t*t;v=u()-g*t;if(y<0){y=0;t=-1}else if(Math.floor(t*5)!=Math.floor((t-dt)*5))dots.push([t,y])}
+dots.forEach(d=>{x.fillStyle='#64748b';x.beginPath();x.arc(w/2+40,px(d[1]),3,0,7);x.fill()});
+x.fillStyle='#fb923c';x.beginPath();x.arc(w/2,px(y)-10,11,0,7);x.fill();
+if(t>=0){x.fillStyle='#e2e8f0';x.fillText('t = '+t.toFixed(1)+' s',w/2+60,40);x.fillText('उंची = '+y.toFixed(1)+' m',w/2+60,60);x.fillText('वेग = '+v.toFixed(1)+' m/s '+(v>0.3?'⬆':v<-0.3?'⬇':'(शून्य)'),w/2+60,80)}})}});
+/* 11 : solved examples */
+STEPS.push({t:'उदाहरणे स्वतः सोडवा',s:'आता मुक्त पतनाची दोन उदाहरणे स्वतः सोडवा. उत्तर लिहा आणि तपासा. अडल्यास कृती पाहा.',
+h:()=>`<div class="key"><b>उदाहरण 1 :</b> 3 kg वस्तुमानाचा लोखंडी गोळा 125 m उंचीवरून पडतो. (g = 10 m/s²)</div>
+<p>अ) जमिनीपर्यंत पोहोचण्याचा वेळ : ${numq('x1',5,.03,'s')}</p><p>ब) जमिनीवर पोहोचतानाचा वेग : ${numq('x2',50,.03,'m/s')}</p><p>क) अर्ध्या वेळेला (2.5 s) गोळा जमिनीपासून किती उंचीवर? : ${numq('x3',93.75,.02,'m')}</p>
+<button class="btn sm ln" onclick="tg('x1s')">कृती पाहा</button><div class="rev key" id="x1s">अ) s = ½gt² ⟹ 125 = 5t² ⟹ t = 5 s<br>ब) v = gt = 10 × 5 = 50 m/s<br>क) 2.5 s मध्ये पडलेले अंतर = ½ × 10 × 2.5² = 31.25 m. म्हणून उंची = 125 − 31.25 = <b>93.75 m</b></div>
+${mini('उदाहरण 1 मध्ये गोळ्याचे वस्तुमान 3 kg दिले आहे. पण ते गणितात का वापरले नाही?',['मुक्त पतनात g वस्तुमानावर अवलंबून नसतो','ते चुकून दिले आहे','वस्तुमान नेहमी वगळतात','3 kg फार कमी आहे'],0,'F = mg आणि F = ma, म्हणून m दोन्हीकडे कापले जाते. त्वरण g वस्तुमानावर अवलंबून नसते.')}
+<div class="key" style="margin-top:14px"><b>उदाहरण 2 :</b> टेनिसचा चेंडू वर फेकल्यावर 4.05 m उंचीपर्यंत जाऊन खाली आला. (g = 10 m/s²)</div>
+<p>अ) आरंभीचा वेग u : ${numq('x4',9,.03,'m/s')}</p><p>ब) एकूण वेळ (वर जाणे + खाली येणे) : ${numq('x5',1.8,.03,'s')}</p>
+<button class="btn sm ln" onclick="tg('x2s')">कृती पाहा</button><div class="rev key" id="x2s">अ) वरच्या टोकावर v = 0. v² = u² − 2gs ⟹ 0 = u² − 2×10×4.05 ⟹ u² = 81 ⟹ <b>u = 9 m/s</b><br>ब) खाली येताना 4.05 = ½×10×t² ⟹ t² = 0.81 ⟹ t = 0.9 s. वर जाण्यासही 0.9 s. एकूण = <b>1.8 s</b></div>
+<div class="warn">🎯 आव्हान : 80 m उंचीच्या इमारतीवरून दगड पडला तर तो किती सेकंदात जमिनीवर येईल? ${numq('x6',4,.03,'s')}</div>`});
+/* 12 : PE + escape velocity */
+STEPS.push({t:'स्थितिज ऊर्जा आणि मुक्तिवेग',s:'पृथ्वीच्या पृष्ठभागावरून एका विशिष्ट वेगाने वर फेकलेली वस्तू पृथ्वीच्या गुरुत्वाकर्षणातून कायमची सुटते. त्या वेगाला मुक्तिवेग म्हणतात. पृथ्वीसाठी तो सुमारे अकरा पूर्णांक दोन किलोमीटर प्रति सेकंद आहे.',
+h:()=>`<div class="key"><b>गुरुत्वीय स्थितिज ऊर्जा :</b> छोट्या उंचीसाठी mgh. पण मोठ्या अंतरासाठी g बदलतो, म्हणून अनंत अंतरावर ऊर्जा शून्य मानून <b>U = −GMm / (R + h)</b> घेतात. (ऋण चिन्ह = वस्तू पृथ्वीला बांधलेली आहे.)</div>
+<p>रॉकेट पृष्ठभागावरून सरळ वर सोडा. आरंभीचा वेग वाढवत जा. कोणत्या वेगाला ते कायमचे निघून जाते?</p>
+<canvas id="cv12" data-h="330"></canvas>
+${ctl('आरंभीचा वेग u','e12u',1,13,.1,8,'km/s')}
+<div class="row"><button class="btn or" id="e12g">🚀 प्रक्षेपित करा</button></div>
+<div class="good" id="e12o"></div>
+<div class="warn" style="font-size:14px">आकृती प्रमाणात नाही. मुक्तिवेगापेक्षा कमी वेगाने गेलेले रॉकेट एका उंचीपर्यंत जाऊन परत पडते, कारण गुरुत्वाकर्षण अनंत अंतरावरच शून्य होते.</div>
+<h3>मुक्तिवेगाचे सूत्र कसे येते? (टॅप करा)</h3><div id="e12d"></div><button class="btn sm gr" id="e12n">पुढची ओळ ➡</button> <button class="btn sm ln" id="e12r">पुन्हा</button>
+<h3>इतर ग्रहांवरील मुक्तिवेग</h3>
+<div class="row"><select id="e12p">${PL.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></div><div class="good" id="e12c"></div>
+${mini('मुक्तिवेग कशावर अवलंबून असतो?',['ग्रहाचे वस्तुमान M आणि त्रिज्या R वर','फेकलेल्या वस्तूच्या वस्तुमानावर','फेकण्याच्या कोनावर','वस्तूच्या रंगावर'],0,'v = √(2GM/R). यात फेकलेल्या वस्तूचे वस्तुमान m नाही.')}`,
+i:()=>{const{x,w,h}=mk('cv12');const R=6.4e6,g0=9.8,ve=Math.sqrt(2*g0*R);const bgs=Array.from({length:50},()=>[Math.random(),Math.random()*.85]);let ph=-1,esc=false,fm=0,t=0;
+const calc=()=>{const u=+$('#e12u').value*1000;if(u>=ve){esc=true;return null}esc=false;return R/(1-u*u/(2*g0*R))-R};
+const info=()=>{const u=+$('#e12u').value,H=calc();$('#e12o').innerHTML=esc?`u = ${u} km/s ≥ ${(ve/1000).toFixed(1)} km/s → रॉकेट पृथ्वीच्या गुरुत्वाकर्षणातून <b>मुक्त</b> झाले ✔`:`u = ${u} km/s → रॉकेट सुमारे <b>${Math.round(H/1000).toLocaleString('en-IN')} km</b> उंचीपर्यंत जाऊन परत येईल`};
+$('#e12u').oninput=()=>{$('#e12uv').textContent=$('#e12u').value;info()};info();
+$('#e12g').onclick=()=>{const H=calc();fm=esc?1.1:H/(H+R);ph=0;t=0;addStar(1)};
+const D=[['सुरुवातीला (पृष्ठभागावर), वेग = मुक्तिवेग','गतिज ऊर्जा = ½ m v², स्थितिज ऊर्जा = −GMm/R'],['अनंत अंतरावर वस्तू स्थिर होते','गतिज = 0, स्थितिज = 0, एकूण E₂ = 0'],['ऊर्जेच्या अक्षय्यतेनुसार E₁ = E₂','½ m v² − GMm/R = 0'],['m कापा आणि v काढा','v² = 2GM / R ⟹ <b>v = √(2GM/R) = √(2gR)</b>'],['मूल्ये घाला (g = 9.8, R = 6.4×10⁶ m)','<b>v ≈ 11.2 km/s</b> ✔']];let k=0;
+const dd=()=>{$('#e12d').innerHTML=D.slice(0,k).map((r,i)=>`<div class="key"><b>${i+1}.</b> ${r[0]}<div class="formula" style="font-size:16px">${r[1]}</div></div>`).join('');$('#e12n').disabled=k>=D.length};$('#e12n').onclick=()=>{k++;dd();if(k==D.length)addStar(1)};$('#e12r').onclick=()=>{k=0;dd()};dd();
+const cc=()=>{const p=PL[+$('#e12p').value];$('#e12c').innerHTML=`${p[0]} : M = ${sci(p[1],2)} kg, R = ${sci(p[2],2)} m<br>मुक्तिवेग = <b>${(vescOf(p)/1000).toFixed(2)} km/s</b>`};$('#e12p').onchange=cc;cc();
+loop(dt=>{x.fillStyle='#020617';x.fillRect(0,0,w,h);bgs.forEach(s=>{x.fillStyle='#cbd5e1';x.fillRect(s[0]*w,s[1]*h,1.5,1.5)});
+const eg=x.createRadialGradient(w/2,h+230,200,w/2,h+230,300);eg.addColorStop(0,'#16a34a');eg.addColorStop(.9,'#2563eb');eg.addColorStop(1,'#7dd3fc');x.fillStyle=eg;x.beginPath();x.arc(w/2,h-70+300,300,0,7);x.fill();
+const y0=h-70;let f=0;if(ph>=0){t+=dt;if(esc){f=Math.min(1.2,t/3*1.2)}else{const T=2.2;f=t<T?fm*(1-Math.pow(1-t/T,2)):t<2*T?fm*(1-Math.pow((t-T)/T,2)):0;if(t>=2*T)ph=-1}if(esc&&t>3.4)ph=-1}
+const y=y0-f*(y0-30)-14;
+if(ph>=0||f>0){x.fillStyle='#f97316';x.beginPath();x.moveTo(w/2,y);x.lineTo(w/2-6,y+20);x.lineTo(w/2+6,y+20);x.fill();x.fillStyle='#fde047';x.beginPath();x.moveTo(w/2-4,y+20);x.lineTo(w/2,y+34);x.lineTo(w/2+4,y+20);x.fill()}
+else{x.fillStyle='#e2e8f0';x.font='14px sans-serif';x.fillText('u निवडा आणि "प्रक्षेपित करा" दाबा',12,24);x.fillStyle='#f97316';x.fillRect(w/2-4,y0-22,8,18)}
+if(esc&&f>=1.19){x.fillStyle='#4ade80';x.font='bold 18px sans-serif';x.fillText('मुक्त झाले! 🚀',w/2-60,60)}})}});
+/* 13 : weightlessness, tides, waves */
+STEPS.push({t:'वजनहीनता, भरती-ओहोटी आणि गुरुत्वीय लहरी',s:'अवकाशयानात प्रवासी तरंगतात कारण यान आणि प्रवासी दोघेही मुक्त पतनात असतात. समुद्रातील भरती-ओहोटी चंद्राच्या गुरुत्वीय आकर्षणामुळे येते. गुरुत्वीय लहरी अवकाश आणि काळातील लहरी आहेत.',
+h:()=>`<div class="row"><button class="btn sm" id="w1">🧑‍🚀 वजनहीनता</button><button class="btn sm cy" id="w2">🌊 भरती-ओहोटी</button><button class="btn sm or" id="w3">〰️ गुरुत्वीय लहरी</button></div><div id="w13"></div>`,
+i:()=>{const wt=()=>{$('#w13').innerHTML=`<div class="key">अवकाशस्थानकावर g केवळ सुमारे <b>11 %</b> ने कमी असतो. तरीही प्रवासी तरंगतात! कारण यान आणि प्रवासी दोघेही केवळ गुरुत्वीय बलाने <b>मुक्त पतन</b> करत असतात. तेच लिफ्टमध्ये करून पाहा. (60 kg चा माणूस वजनकाट्यावर उभा आहे.)</div>
+<div class="row"><button class="btn sm ln" data-l="0">लिफ्ट स्थिर</button><button class="btn sm ln" data-l="1">लिफ्ट वर जाते (a = g/2)</button><button class="btn sm ln" data-l="2">दोरी तुटली! (मुक्त पतन)</button></div>
+<div class="good" id="lf" style="text-align:center;font-size:19px">निवडा</div>`;
+$$('[data-l]').forEach(b=>b.onclick=()=>{const a=[0,.5,-1][+b.dataset.l];const N=60*9.8*(1+a);$('#lf').innerHTML=`वजनकाट्याचे वाचन = m(g + a) = <b>${N.toFixed(0)} N</b><br>${a==-1?'वाचन शून्य → <b>वजनहीन</b> अवस्था 🎈':a>0?'वाचन वाढले → जड वाटते':'सामान्य वजन'}`;if(a==-1)addStar(1)})};
+const tide=()=>{$('#w13').innerHTML=`<div class="key">चंद्राच्या गुरुत्वीय आकर्षणामुळे समुद्राची पातळी बदलते. चंद्राच्या दिशेला असलेल्या पाण्यात फुगवटा तयार होतो आणि तिथे <b>भरती</b> येते. तिथून <b>90°</b> कोनातील ठिकाणी पाण्याची पातळी कमी होते, तिथे <b>ओहोटी</b>.</div>
+<canvas id="cv13" data-h="260"></canvas>${ctl('ठिकाणाचा कोन θ (चंद्राच्या दिशेपासून)','tdq',0,90,5,0,'°')}<div class="good" id="tdo"></div>
+<div class="ex">अधिक माहिती (पुस्तकाबाहेरची) : पृथ्वीच्या विरुद्ध बाजूलाही फुगवटा येतो, म्हणून दिवसातून दोन वेळा भरती येते.</div>`;
+const{x,w,h}=mk('cv13');const draw=()=>{const th=+$('#tdq').value;$('#tdqv').textContent=th;x.clearRect(0,0,w,h);const cx=w/2-40,cy=h/2,R0=65;x.fillStyle='#cbd5e1';x.beginPath();x.arc(w-50,cy,22,0,7);x.fill();x.fillStyle='#e2e8f0';x.font='13px sans-serif';x.fillText('चंद्र',w-62,cy+42);
+x.fillStyle='#38bdf8';x.beginPath();for(let a=0;a<=360;a+=4){const r=R0+22+14*Math.cos(2*a*Math.PI/180),px=cx+r*Math.cos(a*Math.PI/180),py=cy-r*Math.sin(a*Math.PI/180);a?x.lineTo(px,py):x.moveTo(px,py)}x.fill();x.fillStyle='#16a34a';x.beginPath();x.arc(cx,cy,R0,0,7);x.fill();
+const lv=R0+22+14*Math.cos(2*th*Math.PI/180);x.fillStyle='#f43f5e';x.beginPath();x.arc(cx+lv*Math.cos(th*Math.PI/180),cy-lv*Math.sin(th*Math.PI/180),6,0,7);x.fill();
+$('#tdo').innerHTML=th==0?'चंद्राच्या दिशेला → <b>भरती</b> (पातळी सर्वाधिक)':th==90?'90° कोन → <b>ओहोटी</b> (पातळी सर्वात कमी)':`पातळी ${th<45?'जास्त':'कमी'} होत आहे`};$('#tdq').oninput=draw;draw()};
+const gw=()=>{$('#w13').innerHTML=`<div class="key">पाण्यात दगड टाकल्यावर लहरी तयार होतात. तसेच अवकाश-काळातही लहरी तयार होऊ शकतात, त्यांना <b>गुरुत्वीय लहरी</b> म्हणतात.</div>
+${chip('कोणी भाकीत केले?','आईनस्टाईन यांनी <b>1916</b> मध्ये गुरुत्वीय लहरींचे भाकीत केले.')}${chip('कधी सापडल्या?','<b>2016</b> मध्ये, म्हणजे भाकितानंतर बरोबर 100 वर्षांनी, शास्त्रज्ञांनी त्या शोधल्या.')}${chip('कशाने शोधल्या?','<b>LIGO</b> (Laser Interferometric Gravitational-wave Observatory) या अतिसंवेदनशील उपकरणाने.')}${chip('भारताचे योगदान','या शोधात भारतीय शास्त्रज्ञांचे महत्त्वाचे योगदान आहे.')}
+<div class="warn">गुरुत्वीय लहरी अतिशय क्षीण असतात, म्हणून त्या शोधणे खूप कठीण असते. प्रकाश (विद्युतचुंबकीय तरंग) वेगळा आणि गुरुत्वीय लहरी वेगळ्या.</div>`};
+const set=f=>()=>{f();addStar(1)};$('#w1').onclick=set(wt);$('#w2').onclick=set(tide);$('#w3').onclick=set(gw);wt()}});
+/* 14 : scientists */
+STEPS.push({t:'शास्त्रज्ञांना भेटा (कार्ड उलटा)',s:'या पाठाशी संबंधित शास्त्रज्ञांची माहिती कार्डे टॅप करून वाचा.',
+h:()=>{const D=[['न्यूटन','इंग्लंडचे शास्त्रज्ञ (1642-1727). गतीचे नियम व गुरुत्वाकर्षणाचा सिद्धांत ‘Principia’ मध्ये मांडला. कॅलक्युलसचा शोध. परावर्तक दुर्बीण बनवणारे पहिले.'],['केप्लर','जर्मन खगोलशास्त्रज्ञ (1571-1630). टायको ब्राहे यांच्या निरीक्षणांचा अभ्यास करून ग्रहगतीचे तीन नियम शोधले.'],['कॅव्हेंडिश','प्रयोग करून प्रथम G चे मूल्य मोजले : 6.673 × 10⁻¹¹ N·m²/kg².'],['गॅलिलिओ','मुक्त पतनात सर्व वस्तू समान वेगाने पडतात हे पिसाच्या मनोऱ्यावरून दाखवले असे म्हणतात.'],['आईनस्टाईन','1916 मध्ये गुरुत्वीय लहरी असतील असे भाकीत केले.'],['LIGO','2016 मध्ये गुरुत्वीय लहरींचा प्रत्यक्ष शोध लावणारी वेधशाळा. भारतीय शास्त्रज्ञांचा सहभाग.']];
+return `<div class="g3">${D.map((d,i)=>`<div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'${d[1].replace(/'/g,"\\'")}':'<b>${d[0]}</b>'"><b>${d[0]}</b></div>`).join('')}</div>
+${mini('ग्रहगतीचे तीन नियम कोणी शोधले?',['केप्लर','न्यूटन','कॅव्हेंडिश','आईनस्टाईन'],0,'केप्लर यांनी ब्राहे यांच्या निरीक्षणांवरून तीन नियम शोधले. न्यूटनने नंतर त्यांचे कारण दिले.')}${mini('G चे मूल्य प्रथम कोणी मोजले?',['कॅव्हेंडिश','केप्लर','गॅलिलिओ','LIGO'],0,'हेनरी कॅव्हेंडिश यांनी प्रयोगाने G मोजले.')}`}});
+/* 15 : formula match */
+STEPS.push({t:'सूत्र जोडी जुळवा',s:'डाव्या बाजूची संकल्पना आणि उजव्या बाजूचे सूत्र जोडा. आधी एका संकल्पनेवर टॅप करा, मग तिचे सूत्र निवडा.',
+h:()=>`<p>प्रथम डावीकडील संकल्पना टॅप करा, मग तिचे सूत्र उजवीकडून निवडा. बरोबर जोडी हिरवी होईल.</p><div class="g2"><div class="mt" id="mL"></div><div class="mt" id="mR"></div></div><div class="good" id="mo">0 / 8 जोड्या</div>
+<h3>📋 सूत्र पत्रक</h3><table class="t"><tr><th>संकल्पना</th><th>सूत्र</th></tr><tr><td>गुरुत्वीय बल</td><td>F = G m₁m₂ / d²</td></tr><tr><td>पृथ्वीचा g</td><td>g = GM / R²</td></tr><tr><td>मुक्त पतन</td><td>v = gt, s = ½gt², v² = 2gs</td></tr><tr><td>अभिकेंद्री बल</td><td>F = mv² / r</td></tr><tr><td>मुक्तिवेग</td><td>v = √(2GM/R) = √(2gR)</td></tr><tr><td>केप्लर 3</td><td>T² / r³ = K</td></tr><tr><td>वजन</td><td>W = mg (वस्तुमान kg, वजन N)</td></tr></table>`,
+i:()=>{const P=[['अभिकेंद्री बल','mv²/r'],['गुरुत्वाकर्षण बल','G m₁m₂/d²'],['पृथ्वीचा g','GM/R²'],['मुक्तिवेग','√(2GM/R)'],['मुक्त पतनात वेग','v = gt'],['मुक्त पतनात अंतर','s = ½gt²'],['स्थितिज ऊर्जा (h ≪ R)','mgh'],['केप्लरचा तिसरा नियम','T²/r³ = K']];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let sel=null,n=0;
+$('#mL').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#mR').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#mL .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#mL .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#mR .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#mo').textContent=n+' / 8 जोड्या';if(n==8){addStar(3);$('#mo').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}});
+/* 16 : checklist */
+STEPS.push({t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'खालील प्रत्येक मुद्दा तुम्हाला समजला असेल तरच टिक करा. न समजलेला मुद्दा पुन्हा मागे जाऊन पाहा.',
+h:()=>{const C=['सफरचंद पृथ्वीच्या केंद्राकडे का पडते ते सांगता येते','अभिकेंद्री बल म्हणजे काय आणि F = mv²/r वापरता येते','केप्लरचे तीन नियम सांगता येतात','F = Gm₁m₂/d² मध्ये अंतर किंवा वस्तुमान बदलल्यास बल किती बदलते ते काढता येते','g = GM/R² आणि g कशावर अवलंबून असतो ते सांगता येते','वस्तुमान व वजन यातील फरक सांगता येतो','मुक्त पतनाची सूत्रे वापरून उदाहरणे सोडवता येतात','मुक्तिवेग म्हणजे काय आणि त्याचे सूत्र सांगता येते'];
+return `<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map((c,i)=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता <b>मुख्यपृष्ठावरून MCQ, स्वाध्याय आणि HOTS</b> सोडवा. "पूर्ण ✔" दाबल्यावर बक्षीस तारे मिळतील.</div>`}});
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* ====================== MCQ ====================== */
+const MR=[
+['गुरुत्वाकर्षणाचा सिद्धांत कोणी मांडला?','न्यूटन','केप्लर','गॅलिलिओ','कॅव्हेंडिश','सर आयझॅक न्यूटन यांनी वैश्विक गुरुत्वाकर्षणाचा सिद्धांत मांडला.'],
+['केप्लरच्या पहिल्या नियमानुसार ग्रहाची कक्षा कशी असते?','लंबवर्तुळाकार','वर्तुळाकार','सरळ रेषेत','चौरसाकार','ग्रहाची कक्षा लंबवर्तुळाकार असते आणि सूर्य एका नाभीवर असतो.'],
+['केप्लरचा दुसरा नियम कशाशी संबंधित आहे?','समान कालावधीत समान क्षेत्रफळ','T² ∝ r³','कक्षेचा आकार','ग्रहाचे वस्तुमान','सूर्य-ग्रह जोडणारी रेषा समान वेळेत समान क्षेत्रफळ व्यापते.'],
+['केप्लरच्या तिसऱ्या नियमानुसार काय स्थिर असते?','T² / r³','T / r','T × r','r² / T','आवर्तकालाचा वर्ग भागिले सरासरी अंतराचा घन (T²/r³ = K) स्थिर असतो.'],
+['ग्रह सूर्याजवळ आल्यावर त्याची चाल कशी होते?','वाढते','कमी होते','सारखीच राहते','शून्य होते','दुसऱ्या नियमानुसार सूर्याजवळ जास्त वेगाने जावे लागते.'],
+['गुरुत्वीय बलाच्या सूत्रात अंतर दुप्पट केल्यास बल किती होते?','एक चतुर्थांश','निम्मे','दुप्पट','चौपट','F ∝ 1/d², म्हणून अंतर दुप्पट → बल 1/4.'],
+['एका वस्तूचे वस्तुमान दुप्पट केल्यास (अंतर तेच) बल किती होते?','दुप्पट','निम्मे','चौपट','तेवढेच','F ∝ m₁m₂, म्हणून एक वस्तुमान दुप्पट → बल दुप्पट.'],
+['दोन्ही वस्तुमाने दुप्पट आणि अंतर दुप्पट केल्यास बल किती होते?','तेवढेच','दुप्पट','निम्मे','चौपट','4 पट वस्तुमानगुणाकार ÷ 4 पट अंतरवर्ग = 1 पट.'],
+['वैश्विक गुरुत्वीय स्थिरांक G चे SI एकक कोणते?','N·m²/kg²','N·kg/m²','m/s²','kg·m/s','G = F d² / (m₁m₂), म्हणून एकक N·m²/kg².'],
+['G चे मूल्य सुमारे किती?','6.67 × 10⁻¹¹','9.8','6.67 × 10¹¹','3 × 10⁸','G ≈ 6.67 × 10⁻¹¹ N·m²/kg².'],
+['G चे मूल्य प्रथम कोणत्या शास्त्रज्ञाने मोजले?','कॅव्हेंडिश','केप्लर','आईनस्टाईन','ब्राहे','हेनरी कॅव्हेंडिश यांनी प्रयोगाने G मोजले.'],
+['दोन एकसमान गोलाकार वस्तूंमधील अंतर म्हणून कोणते घेतात?','त्यांच्या केंद्रांमधील अंतर','पृष्ठभागांमधील अंतर','त्रिज्यांची बेरीज','त्रिज्यांचा फरक','गोलाचे वस्तुमानकेंद्र त्याचे केंद्र असते.'],
+['अभिकेंद्री बल कोणत्या दिशेने असते?','वर्तुळाच्या केंद्राकडे','स्पर्शिकेच्या दिशेने','केंद्रापासून बाहेर','वेगाच्या दिशेने','ते नेहमी केंद्राकडे असते.'],
+['वर्तुळाकार फिरणाऱ्या दगडाची दोरी सोडल्यास दगड कोणत्या दिशेने जातो?','स्पर्शिकेच्या दिशेने','केंद्राकडे','केंद्रापासून दूर त्रिज्येवर','खाली लंब','वेगाची दिशा नेहमी स्पर्शिकेवर असते.'],
+['अभिकेंद्री बलाचे सूत्र कोणते?','mv²/r','mv/r²','mr/v²','m v r','F = mv²/r.'],
+['चाल दुप्पट केल्यास अभिकेंद्री बल किती पट होते?','4 पट','2 पट','निम्मे','तेवढेच','F ∝ v², म्हणून 2² = 4 पट.'],
+['पृथ्वीच्या पृष्ठभागावर g चे मूल्य सुमारे किती?','9.8 m/s²','98 m/s²','0.98 m/s²','6.67 m/s²','सरासरी g ≈ 9.8 m/s².'],
+['पृथ्वीवर g चे मूल्य सर्वात जास्त कुठे असते?','ध्रुवांवर','विषुववृत्तावर','पृथ्वीच्या केंद्रावर','एव्हरेस्टवर','ध्रुवांवर त्रिज्या कमी असल्याने g जास्त (9.832).'],
+['पृथ्वीवर g चे मूल्य सर्वात कमी कुठे असते?','विषुववृत्तावर','ध्रुवांवर','उत्तर ध्रुवावर','दक्षिण ध्रुवावर','विषुववृत्तावर त्रिज्या जास्त, म्हणून g कमी (9.78).'],
+['पृथ्वीच्या पृष्ठभागापासून उंच गेल्यावर g चे मूल्य –','कमी होते','वाढते','तेवढेच राहते','शून्य होते लगेच','g = GM/(R+h)², h वाढल्यावर g कमी.'],
+['g चे मूल्य कशावर अवलंबून नसते?','पडणाऱ्या वस्तूच्या वस्तुमानावर','पृथ्वीच्या वस्तुमानावर','पृथ्वीच्या त्रिज्येवर','स्थानावर','g = GM/R² मध्ये फेकलेल्या वस्तूचे m नाही.'],
+['पृथ्वीचे वस्तुमान दुप्पट आणि त्रिज्या अर्धी झाल्यास g किती पट?','8 पट','2 पट','4 पट','निम्मा','g ∝ M/R² = 2 / (1/4) = 8.'],
+['पृथ्वीच्या केंद्रावर g चे मूल्य किती असते?','शून्य','9.8 m/s²','अनंत','9.832 m/s²','चारही बाजूंचे आकर्षण एकमेकांना निष्प्रभ करते, म्हणून शून्य.'],
+['चंद्रावर g हा पृथ्वीवरील g च्या सुमारे किती असतो?','एक षष्ठांश','निम्मा','दुप्पट','सहा पट','चंद्राचा g ≈ पृथ्वीच्या 1/6.'],
+['पृथ्वीवर 750 N वजन असलेल्या व्यक्तीचे चंद्रावरील वजन सुमारे किती?','125 N','750 N','4500 N','1500 N','चंद्रावर वजन ≈ 1/6 → सुमारे 125-127 N.'],
+['पृथ्वीवरून चंद्रावर गेल्यावर वस्तूचे वस्तुमान –','बदलत नाही','एक षष्ठांश होते','सहा पट होते','शून्य होते','वस्तुमान सर्वत्र तेवढेच असते.'],
+['मुक्त पतनात आरंभीचा वेग किती असतो?','शून्य','g','9.8 m/s','अनंत','मुक्त पतन विराम अवस्थेतून सुरू होते.'],
+['खऱ्या अर्थाने मुक्त पतन कुठे शक्य आहे?','निर्वातात','हवेत','पाण्यात','तेलात','हवेचा विरोध व प्लावक बल असल्याने ते फक्त निर्वातात शक्य.'],
+['पिसाच्या मनोऱ्यावरून वेगवेगळे गोळे सोडून मुक्त पतनाचा प्रयोग कोणी केला असे मानले जाते?','गॅलिलिओ','न्यूटन','केप्लर','आर्किमिडीज','गॅलिलिओने इ.स. 1590 च्या सुमारास असा प्रयोग केला असे म्हटले जाते.'],
+['मुक्त पतनात s = ?','½ g t²','g t²','g t','½ g t','आरंभी वेग शून्य असताना s = ½ g t².'],
+['80 m उंचीवरून पडणारा दगड (g = 10) किती सेकंदात जमिनीवर येईल?','4 s','8 s','2 s','16 s','80 = 5t² → t² = 16 → t = 4 s.'],
+['सरळ वर फेकलेल्या 20 m/s वेगाच्या चेंडूची (g = 10) कमाल उंची किती?','20 m','40 m','10 m','200 m','H = u²/2g = 400/20 = 20 m.'],
+['वर फेकलेल्या वस्तूचा वर जाण्याचा वेळ आणि खाली येण्याचा वेळ –','समान असतात','वर जाण्याचा जास्त','खाली येण्याचा जास्त','असंबंधित','दोन्ही वेळ u/g एवढे असतात.'],
+['पृथ्वीचा मुक्तिवेग सुमारे किती?','11.2 km/s','9.8 km/s','7.9 m/s','3 × 10⁵ km/s','v = √(2gR) ≈ 11.2 km/s.'],
+['मुक्तिवेगाचे सूत्र कोणते?','√(2GM/R)','√(GM/R²)','2GM/R','GM/R','ऊर्जा अक्षय्यतेवरून v = √(2GM/R).'],
+['मुक्तिवेग कशावर अवलंबून नसतो?','फेकलेल्या वस्तूच्या वस्तुमानावर','ग्रहाच्या वस्तुमानावर','ग्रहाच्या त्रिज्येवर','G वर','सूत्रात m नाही.'],
+['अनंत अंतरावर गुरुत्वीय स्थितिज ऊर्जा किती मानतात?','शून्य','ऋण अनंत','mgh','GMm/R','अनंत अंतरावर ती शून्य मानली जाते.'],
+['भरती-ओहोटीचे मुख्य कारण कोणते?','चंद्राचे गुरुत्वीय आकर्षण','वाऱ्याचा वेग','सूर्याची उष्णता','पृथ्वीचे परिवलन फक्त','चंद्राच्या आकर्षणामुळे समुद्राची पातळी बदलते.'],
+['गुरुत्वीय लहरींचे भाकीत कोणी केले?','आईनस्टाईन','न्यूटन','केप्लर','गॅलिलिओ','आईनस्टाईन यांनी 1916 मध्ये भाकीत केले, 2016 मध्ये त्या सापडल्या.'],
+['अवकाशयानातील प्रवासी तरंगतात, याचे कारण काय?','यान व प्रवासी मुक्त पतनात असतात','तिथे g शून्य असतो','तिथे हवा नसते','पृथ्वीचे आकर्षण संपते','अवकाश स्थानकावर g फक्त सुमारे 11% कमी असतो. वजनहीनता मुक्त पतनामुळे.']
+];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+const SWQ=[
+['अ','वजन आणि वस्तुमान यांच्यातील फरक काय आहे? एखाद्या वस्तूचे पृथ्वीवरील वस्तुमान आणि वजन मंगळावरही तेवढेच असेल का? का?','<b>वस्तुमान</b> म्हणजे वस्तूतील द्रव्याचे माप (जडत्वाचे माप), एकक kg, ते सर्वत्र सारखे असते. <b>वजन</b> म्हणजे वस्तूवरील गुरुत्वीय बल, W = mg, एकक N, ते g नुसार बदलते.<br>मंगळावर <b>वस्तुमान तेवढेच</b> राहील, पण <b>वजन बदलेल</b>, कारण मंगळाचा g (सुमारे 3.7 m/s²) पृथ्वीच्या g पेक्षा कमी आहे.'],
+['आ','मुक्त पतन, गुरुत्व त्वरण, मुक्तिवेग आणि अभिकेंद्री बल म्हणजे काय?','<b>मुक्त पतन :</b> फक्त गुरुत्वीय बलाच्या प्रभावाने होणारी गती (आरंभी वेग शून्य, त्वरण g).<br><b>गुरुत्व त्वरण :</b> पृथ्वीच्या गुरुत्वीय बलामुळे वस्तूला मिळणारे त्वरण, g = GM/R².<br><b>मुक्तिवेग :</b> पृथ्वीच्या आकर्षणातून कायमचे सुटण्यासाठी लागणारा किमान आरंभीचा वेग, v = √(2GM/R) ≈ 11.2 km/s.<br><b>अभिकेंद्री बल :</b> वर्तुळाकार गतीत वस्तूला केंद्राकडे खेचणारे बल, F = mv²/r.'],
+['इ','केप्लरचे तीन नियम लिहा. त्यामुळे न्यूटनला आपला गुरुत्व सिद्धांत मांडण्यात कशी मदत झाली?','<b>1)</b> ग्रहाची कक्षा लंबवर्तुळाकार असून सूर्य एका नाभीवर असतो.<br><b>2)</b> ग्रह-सूर्य जोडणारी रेषा समान कालावधीत समान क्षेत्रफळ व्यापते.<br><b>3)</b> आवर्तकालाचा वर्ग ∝ सरासरी अंतराचा घन (T²/r³ = K).<br><b>मदत :</b> तिसऱ्या नियमाला अभिकेंद्री बलाच्या सूत्राशी (F = mv²/r) जोडून न्यूटनने दाखवले की बल अंतराच्या वर्गाच्या व्यस्त प्रमाणात असते (F ∝ 1/r²). पुढे गुरुत्वाकर्षणाच्या सिद्धांताने केप्लरचे नियमही गणिताने सिद्ध झाले.'],
+['ई','एक दगड u वेगाने वर फेकल्यावर h उंचीपर्यंत पोचतो व नंतर खाली येतो. सिद्ध करा की त्याला वर जाण्यास जितका वेळ लागतो तितकाच वेळ खाली येण्यास लागतो.','<b>वर जाताना :</b> अंतिम वेग 0, a = −g. v = u + at ⟹ 0 = u − g t₁ ⟹ t₁ = u/g. कमाल उंची h = u²/2g.<br><b>खाली येताना :</b> आरंभीचा वेग 0, a = g. h = ½ g t₂² ⟹ t₂ = √(2h/g) = √(2 × u²/2g / g) = u/g.<br>म्हणून <b>t₁ = t₂ = u/g</b> ✔'],
+['उ','समजा g चे मूल्य अचानक दुप्पट झाले, तर जड वस्तू जमिनीवरून ओढून नेणे दुपटीने अधिक कठीण होईल का? का?','हो. वजन W = mg दुप्पट होईल. वस्तू जमिनीवर ओढताना मात करावे लागणारे घर्षण बल वस्तू जमिनीवर किती दाबली जाते (म्हणजे वजनावर) यावर अवलंबून असते, ते दुप्पट होईल. म्हणून ओढण्यासाठी दुप्पट बल लागेल.']
+];
+const SWN=[
+['अ','एका ग्रहावर वस्तू 5 m वरून खाली येण्यास 5 s घेते. त्या ग्रहावरील g किती?',.4,'m/s²','s = ½gt² ⟹ 5 = ½ × g × 25 ⟹ g = 10/25 = <b>0.4 m/s²</b>'],
+['आ','ग्रह ‘क’ ची त्रिज्या ‘ख’ च्या अर्धी आहे. ‘क’ चे वस्तुमान M<sub>A</sub>. ‘ख’ वरील g हा ‘क’ वरील g च्या निम्मा असल्यास ‘ख’ चे वस्तुमान M<sub>A</sub> च्या किती पट? (अंक लिहा)',2,'पट','g<sub>क</sub> = G M<sub>A</sub> / (R/2)² = 4 G M<sub>A</sub>/R². g<sub>ख</sub> = G M / R² = ½ g<sub>क</sub> = 2 G M<sub>A</sub>/R² ⟹ M = <b>2 M<sub>A</sub></b>'],
+['इ','वस्तूचे वस्तुमान 5 kg, पृथ्वीवरील वजन 49 N. चंद्रावर g = पृथ्वीच्या 1/6. चंद्रावरील वजन किती?',8.17,'N','वस्तुमान चंद्रावरही <b>5 kg</b>. वजन = 49/6 = <b>8.17 N</b>'],
+['ई','वर फेकलेली वस्तू 500 m उंचीपर्यंत जाते (g = 10). आरंभीचा वेग किती?',100,'m/s','v² = u² − 2gs ⟹ 0 = u² − 2 × 10 × 500 ⟹ u² = 10000 ⟹ <b>u = 100 m/s</b>. एकूण वेळ = 2u/g = <b>20 s</b>'],
+['उ','चेंडू टेबलावरून पडून 1 s मध्ये जमिनीवर पोहोचतो (g = 10). टेबलाची उंची किती?',5,'m','h = ½gt² = ½ × 10 × 1 = <b>5 m</b>. जमिनीवर पोहोचतानाचा वेग = gt = <b>10 m/s</b>'],
+['ऊ','पृथ्वी (6×10²⁴ kg) व चंद्र (7.4×10²² kg) मधील अंतर 3.84×10⁵ km. त्यांमधील बल किती? (उत्तर ×10²⁰ N मध्ये, G = 6.7×10⁻¹¹)',2.02,'× 10²⁰ N','F = G m₁m₂/d² = 6.7×10⁻¹¹ × 6×10²⁴ × 7.4×10²² / (3.84×10⁸)² ≈ <b>2 × 10²⁰ N</b> (अंतर km मधून m मध्ये बदलणे विसरू नका)'],
+['ए','पृथ्वी (6×10²⁴ kg) चे सूर्यापासून अंतर 1.5×10¹¹ m. बल 3.5×10²² N असल्यास सूर्याचे वस्तुमान किती? (उत्तर ×10³⁰ kg मध्ये)',1.96,'× 10³⁰ kg','M = F d² / (G m) = 3.5×10²² × (1.5×10¹¹)² / (6.7×10⁻¹¹ × 6×10²⁴) ≈ <b>1.96 × 10³⁰ kg</b>']
+];
+const MT=[['वस्तुमान','kg','जडत्वाचे माप'],['वजन','N','उंचीवर अवलंबून आहे'],['गुरुत्व त्वरण','m/s²','केंद्राजवळ शून्य'],['गुरुत्व स्थिरांक','N·m²/kg²','संपूर्ण विश्वात सारखे']];
+function swa(){done.C=1;const u2=shuf(MT.map(r=>r[1])),u3=shuf(MT.map(r=>r[2]));
+$('#vC').innerHTML=`<div class="score"><span>✍️ स्वाध्याय · इ. 10वी विज्ञान-1 पाठ 1</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>
+<div class="card"><h2>प्र. 1) तक्ता पूर्ण करा</h2><p>प्रत्येक संकल्पनेसमोर योग्य एकक आणि गुणधर्म निवडा.</p><table class="t"><tr><th>संकल्पना</th><th>एकक</th><th>गुणधर्म</th></tr>${MT.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td><select id="s1a${i}"><option value="">—</option>${u2.map(v=>`<option>${v}</option>`).join('')}</select></td><td><select id="s1b${i}"><option value="">—</option>${u3.map(v=>`<option>${v}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn gr" onclick="s1chk()">तपासा</button> <span id="s1o"></span></div>
+<div class="card"><h2>प्र. 2) उत्तरे लिहा</h2>${SWQ.map((q,i)=>`<div class="q"><div><span class="qn">${q[0]})</span> ${q[1]}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('sa${i}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="sa${i}">${q[2]}</div></div>`).join('')}</div>
+<div class="card"><h2>प्र. 3) स्पष्टीकरण लिहा</h2><div><b>पृथ्वीच्या केंद्रावर ‘g’ चे मूल्य शून्य असते याविषयी.</b></div><textarea placeholder="तुमचे उत्तर..."></textarea><button class="btn sm ln" onclick="tg('sa3')">आदर्श उत्तर पाहा</button><div class="rev key" id="sa3">पृथ्वीच्या केंद्रावर असलेल्या वस्तूला सर्व बाजूंच्या पृथ्वीच्या द्रव्याचे आकर्षण समान प्रमाणात सर्व दिशांना लागते. ही बले एकमेकांना निष्प्रभ करतात, म्हणून परिणामी गुरुत्वीय बल शून्य आणि त्यामुळे <b>g = 0</b>. (पृथ्वीच्या आत g केंद्रापासूनच्या अंतराच्या प्रमाणात कमी होत केंद्रावर शून्य होतो.)</div></div>
+<div class="card"><h2>प्र. 4) सिद्ध करा</h2><div><b>तारा सोबतच्या ग्रहाचा R अंतरावर परिभ्रमणकाल T आहे. तोच ग्रह 2R अंतरावर असल्यास त्याचा परिभ्रमणकाल √8 T असेल.</b></div><textarea placeholder="तुमची सिद्धता..."></textarea><button class="btn sm ln" onclick="tg('sa4')">आदर्श उत्तर पाहा</button><div class="rev key" id="sa4">केप्लरचा तिसरा नियम : T² = K r³.<br>R वर : T² = K R³ ... (1)<br>2R वर : T′² = K (2R)³ = 8 K R³ = 8 T² (समीकरण 1 वरून)<br>⟹ T′ = √8 T = <b>2√2 T ≈ 2.83 T</b> ✔</div></div>
+<div class="card"><h2>प्र. 5) उदाहरणे सोडवा</h2>${SWN.map((q,i)=>`<div class="q"><div><span class="qn">${q[0]})</span> ${q[1]}</div><div style="margin-top:6px">${numq('sn'+i,q[2],.03,q[3])}</div><button class="btn sm ln" style="margin-top:6px" onclick="tg('sn${i}s')">कृती पाहा</button><div class="rev key" id="sn${i}s">${q[4]}</div></div>`).join('')}</div>
+<div class="card"><h2>उपक्रम</h2><p>तुमच्या मित्रांची वजने (वस्तुमाने) घ्या. त्यांची चंद्र आणि मंगळावरील वजने शोधा. येथे एकाचे काढून पाहा.</p><div class="row">वस्तुमान : <input type="number" id="up" value="45" style="width:90px"> kg</div><div class="good" id="upo"></div></div>`;
+const f=()=>{const m=Math.max(0,+$('#up').value||0),gm=G*PL[1][1]/(PL[1][2]**2),gk=G*PL[2][1]/(PL[2][2]**2);$('#upo').innerHTML=`पृथ्वीवर : ${(m*9.8).toFixed(0)} N · चंद्रावर (g = ${gm.toFixed(2)}) : <b>${(m*gm).toFixed(0)} N</b> · मंगळावर (g = ${gk.toFixed(2)}) : <b>${(m*gk).toFixed(0)} N</b>`};$('#up').oninput=f;f()}
+function s1chk(){let n=0;MT.forEach((r,i)=>{if($('#s1a'+i).value==r[1])n++;if($('#s1b'+i).value==r[2])n++;});$('#s1o').innerHTML=n==8?'<b style="color:#16a34a">✔ सर्व बरोबर!</b>':`<b style="color:#dc2626">${n} / 8 बरोबर. पुन्हा प्रयत्न करा.</b>`;if(n==8)addStar(3)}
+/* ====================== HOTS ====================== */
+const HO=[
+['पृथ्वी सफरचंदाला जितक्या बलाने खेचते, सफरचंदही पृथ्वीला तितक्याच बलाने खेचते. मग पृथ्वी सफरचंदाकडे का सरकत नाही?','बल समान असते, पण त्वरण a = F/m. पृथ्वीचे वस्तुमान प्रचंड असल्याने तिचे त्वरण अतिशय नगण्य असते. सफरचंदाचे वस्तुमान कमी, म्हणून त्याचे त्वरण जास्त आणि ते पडताना दिसते.'],
+['चंद्र पृथ्वीवर का पडत नाही, जरी पृथ्वी त्याला खेचत असते?','चंद्र पृथ्वीभोवती वेगाने स्पर्शिकेच्या दिशेने फिरतो. पृथ्वीचे गुरुत्वीय बल अभिकेंद्री बलाचे काम करून त्याचा मार्ग वक्र ठेवते. तो वेग नसता तर चंद्र पृथ्वीवर पडला असता. म्हणजे चंद्र सतत मुक्त पतन करत असतो, पण पुढेही सरकत असतो.'],
+['गुरुत्वीय बल अत्यंत क्षीण असूनही ते विश्वाचे नियंत्रण कसे करते?','ग्रह, तारे आणि दीर्घिकांचे वस्तुमान प्रचंड असते. बल m₁m₂ च्या प्रमाणात असल्याने तिथे ते मोठे होते. शिवाय ते नेहमी आकर्षणच असते (विद्युतबलाप्रमाणे निष्प्रभ होत नाही) आणि अंतराबरोबर हळूहळू कमी होते.'],
+['G आणि g मधील फरक सांगा.','G हा वैश्विक स्थिरांक आहे (6.67×10⁻¹¹), तो सर्वत्र आणि सदैव सारखा असतो. g हे गुरुत्व त्वरण आहे; ते ग्रहाचे M आणि R तसेच अंतरावर अवलंबून असते (g = GM/R²). G चे एकक N·m²/kg², g चे m/s².'],
+['चंद्रावर हातोडा आणि पीस एकाच वेळी सोडले तर काय होईल? का?','दोन्ही एकाच वेळी चंद्राच्या पृष्ठभागावर पडतील. चंद्रावर हवा नसल्याने हवेचा विरोध नाही आणि g वस्तुमानावर अवलंबून नसतो, म्हणून दोघांचे त्वरण सारखे (≈1.6 m/s²).'],
+['ग्रह सूर्याजवळ आल्यावर वेगाने का फिरतो?','केप्लरच्या दुसऱ्या नियमानुसार ग्रह-सूर्य रेषा समान वेळेत समान क्षेत्रफळ व्यापते. सूर्याजवळ त्रिज्या लहान असल्याने समान क्षेत्रफळासाठी जास्त चाप कापावा लागतो, म्हणजे चाल जास्त. (गुरुत्वीय स्थितिज ऊर्जा कमी होऊन गतिज ऊर्जा वाढते.)'],
+['रॉकेटला पृथ्वीवरून सुटण्यासाठी 11.2 km/s वेग एकदम का द्यावा लागत नाही?','मुक्तिवेग हा फेकलेल्या वस्तूच्या (एकदाच दिलेल्या) आरंभीच्या वेगासाठी आहे. रॉकेटचे इंजिन सतत बल पुरवत राहते, त्यामुळे ते कमी वेगानेही हळूहळू उंच जाऊन गुरुत्वाकर्षणातून मुक्त होऊ शकते. मात्र उपग्रह कक्षेत पोहोचण्यासाठी विशिष्ट वेग आवश्यक असतो.'],
+['पृथ्वीचा वस्तुमान दुप्पट झाला आणि त्रिज्या तीच राहिली, तर g आणि मुक्तिवेगाचे काय होईल?','g = GM/R², म्हणून g दुप्पट होईल. मुक्तिवेग = √(2GM/R), म्हणून √2 पट (सुमारे 1.41 पट) वाढेल, म्हणजे ≈ 15.8 km/s.'],
+['वजनकाट्यावर तुमचे वजन ध्रुवावर जास्त का दिसेल, विषुववृत्तावर कमी?','ध्रुवांवर पृथ्वीची त्रिज्या कमी असल्याने g जास्त (9.832), विषुववृत्तावर त्रिज्या जास्त असल्याने g कमी (9.78). W = mg, म्हणून वजन ध्रुवावर जास्त. वस्तुमान तेवढेच राहते.'],
+['लिफ्टची दोरी तुटून ती मुक्तपणे खाली पडली, तर आतल्या माणसाला वजनकाट्यावर काय दिसेल?','लिफ्ट आणि माणूस दोघांचे त्वरण g असते, म्हणून माणूस काट्यावर दाबत नाही. वाचन शून्य दिसेल, म्हणजे माणूस वजनहीन वाटेल. अवकाशयानातील वजनहीनताही याच कारणाने.'],
+['पृथ्वीवर 10 m उंचीवरून पडणाऱ्या दगडाला जेवढा वेळ लागतो, तेवढाच वेळ चंद्रावर 10 m वरून लागेल का?','नाही. चंद्रावर g सुमारे 1/6 असल्याने वेळ t = √(2h/g) सुमारे √6 ≈ 2.45 पट जास्त लागेल.'],
+['गुरुत्वीय बल अंतराच्या वर्गाला व्यस्त नसून घनाला व्यस्त असते असे गृहीत धरले, तर केप्लरचा तिसरा नियम कसा बदलला असता?','F ∝ 1/r³ असता तर F = mv²/r वरून v ∝ 1/r, T = 2πr/v ∝ r², म्हणजे T² ∝ r⁴ असा नियम आला असता. प्रत्यक्ष निरीक्षणांत T² ∝ r³ दिसतो, म्हणून F ∝ 1/r² आहे. यावरून सूत्र निरीक्षणांशी जुळणे का महत्त्वाचे ते कळते.']
+];
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){q=`<div class="avoid"><div class="pq">1) तक्ता पूर्ण करा : वस्तुमान, वजन, गुरुत्व त्वरण, गुरुत्व स्थिरांक यांची एकके (kg, N, m/s², N·m²/kg²) व गुणधर्म (जडत्वाचे माप, उंचीवर अवलंबून, केंद्राजवळ शून्य, संपूर्ण विश्वात सारखे) जुळवा.</div><div class="pl"></div><div class="pl"></div></div>`+SWQ.map(s=>`<div class="avoid"><div class="pq">2 ${s[0]}) ${s[1]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('')+`<div class="avoid"><div class="pq">3) पृथ्वीच्या केंद्रावर ‘g’ चे मूल्य शून्य असते याविषयी स्पष्टीकरण लिहा.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">4) सिद्ध करा : R अंतरावरील ग्रहाचा परिभ्रमणकाल T असल्यास 2R अंतरावर तो √8 T असतो.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`+SWN.map(s=>`<div class="avoid"><div class="pq">5 ${s[0]}) ${strip(s[1])}</div><div class="pl"></div><div class="pl"></div></div>`).join('');
+a='<b>1)</b> '+MT.map(r=>`${r[0]} – ${r[1]} – ${r[2]}`).join('; ')+'<br>'+SWQ.map(s=>`<b>2 ${s[0]})</b> ${s[2]}`).join('<br>')+'<br><b>3)</b> सर्व बाजूंची आकर्षणे निष्प्रभ होतात, म्हणून g = 0.<br><b>4)</b> T′² = K(2R)³ = 8T² ⟹ T′ = √8 T<br>'+SWN.map(s=>`<b>5 ${s[0]})</b> ${s[4]}`).join('<br>')}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>विज्ञान आणि तंत्रज्ञान भाग-1 · पाठ 1 : गुरुत्वाकर्षण · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+</script>
+</body>
+</html>

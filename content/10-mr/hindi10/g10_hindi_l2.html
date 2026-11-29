@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>इ. 10वी हिंदी · पाठ 2 · लक्ष्मी</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="cls">महाराष्ट्र राज्य मंडळ · इयत्ता 10वी · हिंदी लोकभारती (दसवीं कक्षा)</div><h1>पाठ 2 · लक्ष्मी</h1><div class="sub">करून पाहा · खेळा · समजून घ्या</div></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 मुख्यपृष्ठ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ऑडिओ: चालू</button><button class="btn or sm" onclick="stopSay()">⏹ थांबवा</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">एक बूढ़ी गाय और संवेदनशील मनुष्य की संवादात्मक कहानी</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">शिकू या</div><div class="hs">सिम्युलेशन · खेळ · प्रयोग</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">0 बहुपर्यायी प्रश्न</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">स्वाध्याय</div><div class="hs">पाठ्यपुस्तकातील प्रश्न</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">विचार करायला लावणारे प्रश्न</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 माझी प्रगती</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986<br>© डिजिटल शिक्षण मंच · सर्व हक्क राखीव</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^hi/i.test(x.lang))||v.find(x=>/^mr/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'hi-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ऑडिओ: चालू':'🔇 ऑडिओ: बंद'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">तपासा</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">आधी उत्तर लिहा</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ बरोबर!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ पुन्हा प्रयत्न करा</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 शिकू या',B:'✅ MCQ',C:'✍️ स्वाध्याय',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 माझी प्रगती</h2>⭐ एकूण तारे : <b>${stars}</b><br>🔬 शिकू या : ${done.A?'✔ पूर्ण':'अजून नाही'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'अजून नाही'}<br>✍️ स्वाध्याय : ${done.C?'✔ सुरू केला':'अजून नाही'}<br>🧠 HOTS : ${done.D?'✔ सुरू केला':'अजून नाही'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">पायरी ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ऐका</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ मागे</button><button class="btn" onclick="next()">${st==STEPS.length-1?'पूर्ण ✔':'पुढे ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['पृथ्वी',6e24,6.4e6],['चंद्र',7.34e22,1.74e6],['मंगळ',6.42e23,3.39e6],['बुध',3.30e23,2.44e6],['शुक्र',4.87e24,6.05e6],['गुरू',1.898e27,6.99e7],['सूर्य',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['बुध',0.387,0.241],['शुक्र',0.723,0.615],['पृथ्वी',1,1],['मंगळ',1.524,1.881],['गुरू',5.203,11.862],['शनी',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>अणू</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>डावीकडे</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>उजवीकडे</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ संतुलित! (दोन्ही बाजूंना अणूंची संख्या समान)':'अजून असंतुलित. + / − दाबून गुणक बदला.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} जोड्या</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' जोड्या';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 सर्व जोड्या बरोबर!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'मी काय शिकलो? (स्वतःची तपासणी)',s:'प्रत्येक मुद्दा समजला असेल तरच टिक करा.',h:()=>`<p>खरे सांगा! समजले असेल तरच टिक करा.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">आता मुख्यपृष्ठावरून <b>MCQ, स्वाध्याय आणि HOTS</b> सोडवा.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 उत्तम! आता MCQ कडे जा.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 खेळ पूर्ण! गुण : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ पुन्हा खेळा</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · गुण ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ बरोबर':'✘ चूक'} · उत्तर : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">पुढचे ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="येथे तुमचे उत्तर लिहा..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">आदर्श उत्तर पाहा</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ स्वाध्याय · पाठ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:"परिचय : गुरुबचन सिंह",s:"गुरुबचन सिंह हिंदी के कहानीकार हैं। प्रस्तुत पाठ संवादात्मक कहानी है, जिसमें अनुपयोगी हो जाने पर भी पशु के प्रति करुणा और संवेदना का भाव प्रकट हुआ है।",h:()=>`<p>गुरुबचन सिंह हिंदी के कहानीकार हैं। प्रस्तुत पाठ संवादात्मक कहानी है, जिसमें अनुपयोगी हो जाने पर भी पशु के प्रति करुणा और संवेदना का भाव प्रकट हुआ है।</p><div>${chip("विधा","संवादात्मक कहानी")}${chip("मुख्य पात्र","करामत अली, रमजानी, रहमान, गाय लक्ष्मी")}${chip("पुराने मालिक","ज्ञान सिंह")}</div>${mini("‘लक्ष्मी’ चे लेखक/कवी —",["गुरुबचन सिंह", "जयशंकर प्रसाद", "घनश्याम अग्रवाल", "विकास परिहार"],0,"परिचय.")}`});
+STEPS.push({t:"पाठाचा आशय",s:"कहानी में करामत अली की गाय लक्ष्मी बूढ़ी हो चुकी है और दूध नहीं देती। उसका बेटा रहमान गुस्से में उसकी पीठ पर डंडे बरसा देता है। करामत अली बीमार होकर भी गाय के पास जाकर उसे सहलाता है, उसकी पीठ पर रोगन लगाता है। गाय उसके मित्र ज्ञान सिंह की निशानी है, जिसने नौकरी से अवकाश के बाद उसे करामत अली को सौंपा था। कहानी बताती है कि उपयोगिता से बढ़कर संवेदना, कृतज्ञता और करुणा का महत्त्व है।",h:()=>`<p>कहानी में करामत अली की गाय लक्ष्मी बूढ़ी हो चुकी है और दूध नहीं देती। उसका बेटा रहमान गुस्से में उसकी पीठ पर डंडे बरसा देता है। करामत अली बीमार होकर भी गाय के पास जाकर उसे सहलाता है, उसकी पीठ पर रोगन लगाता है। गाय उसके मित्र ज्ञान सिंह की निशानी है, जिसने नौकरी से अवकाश के बाद उसे करामत अली को सौंपा था। कहानी बताती है कि उपयोगिता से बढ़कर संवेदना, कृतज्ञता और करुणा का महत्त्व है।</p>${chip("विधा","संवादात्मक कहानी")}${chip("लक्ष्मी","ज्ञान सिंह की गाय, अब करामत अली के पास")}${chip("करामत अली","दयालु, कृतज्ञ स्वभाव")}${chip("रहमान","गुस्से में गाय को पीटने वाला")}${chip("संदेश","अनुपयोगी पशु के प्रति भी करुणा रखें")}${mini("‘लक्ष्मी’ कहानी की मुख्य पात्र कौन है?",["गाय", "भैंस", "बकरी", "घोड़ी"],0,"पशु-पात्र।")}${mini("करामत अली ने गाय के साथ कैसा व्यवहार किया?",["प्यार और सेवा का", "निर्दयता का", "उपेक्षा का", "क्रोध का"],0,"करुणा।")}${mini("लक्ष्मी की निशानी किसकी थी?",["ज्ञान सिंह की", "रहमान की", "रमजानी की", "डॉक्टर की"],0,"मित्र की याद।")}${mini("कहानी का संदेश —",["पशुओं के प्रति दया रखें", "पशु बेच दें", "पशु पालना व्यर्थ", "पशु डराएँ"],0,"संवेदना।")}`});
+STEPS.push(matchStep("समानार्थी शब्द जुळवा","शब्द आणि त्याचा समानार्थी शब्द जोडी लावा.",[["बेदर्दी", "निर्दयता"], ["कबूल", "स्वीकार"], ["खुशनसीबी", "सौभाग्य"], ["जख्म", "घाव"], ["सेवा", "सुश्रूषा"], ["तैश", "क्रोध"]]));
+STEPS.push(matchStep("विरुद्धार्थी शब्द जुळवा","विरुद्ध अर्थाचे शब्द जोडा.",[["भयभीत", "निडर"], ["अस्वस्थ", "स्वस्थ"], ["प्यार", "घृणा"], ["उपयोगी", "अनुपयोगी"], ["शांत", "अशांत"], ["सजा", "पुरस्कार"]]));
+STEPS.push({t:'स्वमत व अभिव्यक्ती',s:'स्वतःच्या शब्दांत उत्तर लिहिण्याचा सराव करा. आदर्श मुद्दे पाहून तुमचे उत्तर सुधारा.',h:()=>`${chip("करामत अली का लक्ष्मी के प्रति प्रेम अपने शब्दों में लिखिए।","बीमार होने पर भी उसके पास जाना, रोगन लगाना, माफी माँगना; करुणा और कृतज्ञता।")}${chip("‘अनुपयोगी पशुओं का क्या करें?’ — अपने विचार लिखिए।","गौशाला/देखभाल, सेवा; उनके उपकार का स्मरण।")}${chip("रहमान के व्यवहार पर आपकी राय।","क्रोध गलत; पशु पर हिंसा ठीक नहीं; क्षमा माँगना और सुधार।")}${chip("कहानी का शीर्षक कितना सार्थक?","लक्ष्मी = गाय का नाम और घर की समृद्धि; शीर्षक पात्र-केंद्रित।")}`});
+STEPS.push(matchStep("सारांश : जोड्या जुळवा","मुख्य कल्पना जुळवा.",[["गुरुबचन सिंह", "कहानीकार"], ["लक्ष्मी", "गाय"], ["करामत अली", "दयालु पात्र"], ["रहमान", "गुस्सैल पुत्र"], ["ज्ञान सिंह", "पुराने मालिक"], ["रोगन", "पशु को लगाया जाने वाला तेल"]]));
+STEPS.push(checkStep(["पाठाचा आशय समजला", "लेखक/कवीचा परिचय सांगता येतो", "शब्दसंपत्ती वाढली", "स्वमत लिहिता येते"]));
+
+const LT="हिंदी लोकभारती (दसवीं कक्षा) · पाठ 2 : लक्ष्मी";
+const MR=[
+["‘लक्ष्मी’ या पाठाचे लेखक/कवी —","गुरुबचन सिंह","विश्वनाथ प्रसाद तिवारी","महादेवी वर्मा","विकास परिहार","पाठपरिचयावरून."],
+["‘प्यार’ चा विरुद्धार्थी शब्द —","घृणा","अशांत","अनुपयोगी","स्वस्थ","विरुद्धार्थी"],
+["‘करामत अली’ बद्दल योग्य विधान —","दयालु, कृतज्ञ स्वभाव","गुस्से में गाय को पीटने वाला","अनुपयोगी पशु के प्रति भी करुणा रखें","ज्ञान सिंह की गाय, अब करामत अली के पास","पाठाच्या आशयानुसार."],
+["‘अनुपयोगी’ — जोडी जुळणारा शब्द/अर्थ —","उपयोगी","भयभीत","सजा","शांत","विरुद्धार्थी"],
+["पुढीलपैकी कशाचा संबंध ‘ज्ञान सिंह की गाय, अब करामत अली के पास’ शी आहे?","लक्ष्मी","संदेश","रहमान","करामत अली","पाठाच्या आशयानुसार."],
+["‘सुश्रूषा’ — जोडी जुळणारा शब्द/अर्थ —","सेवा","कबूल","तैश","बेदर्दी","समानार्थी"],
+["डेयरीफार्म के डॉक्टर के अनुसार लक्ष्मी —","बूढ़ी हो गई, अंतिम वर्ष","बहुत दूध देगी","बीमार नहीं","जवान","कथन।"],
+["करामत अली ने गाय के साथ कैसा व्यवहार किया?","प्यार और सेवा का","उपेक्षा का","क्रोध का","निर्दयता का","करुणा।"],
+["लक्ष्मी की निशानी किसकी थी?","ज्ञान सिंह की","डॉक्टर की","रहमान की","रमजानी की","मित्र की याद।"],
+["‘निडर’ — जोडी जुळणारा शब्द/अर्थ —","भयभीत","प्यार","शांत","उपयोगी","विरुद्धार्थी"],
+["‘लक्ष्मी’ कहानी की मुख्य पात्र कौन है?","गाय","बकरी","घोड़ी","भैंस","पशु-पात्र।"],
+["‘लक्ष्मी’ बद्दल योग्य विधान —","ज्ञान सिंह की गाय, अब करामत अली के पास","संवादात्मक कहानी","अनुपयोगी पशु के प्रति भी करुणा रखें","गुस्से में गाय को पीटने वाला","पाठाच्या आशयानुसार."],
+["‘तैश’ चा समानार्थी शब्द —","क्रोध","सुश्रूषा","सौभाग्य","स्वीकार","समानार्थी"],
+["‘पुरस्कार’ — जोडी जुळणारा शब्द/अर्थ —","सजा","अस्वस्थ","उपयोगी","भयभीत","विरुद्धार्थी"],
+["‘भयभीत’ चा विरुद्धार्थी शब्द —","निडर","अनुपयोगी","स्वस्थ","अशांत","विरुद्धार्थी"],
+["‘बेदर्दी’ चा समानार्थी शब्द —","निर्दयता","स्वीकार","क्रोध","सौभाग्य","समानार्थी"],
+["पुढीलपैकी कशाचा संबंध ‘संवादात्मक कहानी’ शी आहे?","विधा","रहमान","संदेश","लक्ष्मी","पाठाच्या आशयानुसार."],
+["‘स्वीकार’ — जोडी जुळणारा शब्द/अर्थ —","कबूल","सेवा","तैश","बेदर्दी","समानार्थी"],
+["‘स्वस्थ’ — जोडी जुळणारा शब्द/अर्थ —","अस्वस्थ","भयभीत","शांत","उपयोगी","विरुद्धार्थी"],
+["‘शांत’ चा विरुद्धार्थी शब्द —","अशांत","घृणा","स्वस्थ","पुरस्कार","विरुद्धार्थी"],
+["‘अशांत’ — जोडी जुळणारा शब्द/अर्थ —","शांत","अस्वस्थ","प्यार","सजा","विरुद्धार्थी"],
+["‘खुशनसीबी’ चा समानार्थी शब्द —","सौभाग्य","स्वीकार","घाव","निर्दयता","समानार्थी"],
+["‘निर्दयता’ — जोडी जुळणारा शब्द/अर्थ —","बेदर्दी","तैश","खुशनसीबी","जख्म","समानार्थी"],
+["‘नेकी और पूछ-पूछ’ का भाव —","भलाई के लिए पूछना क्या","चुप रहना","पूछना जरूरी","मना करना","सहर्ष स्वीकार।"],
+["करामत अली की पत्नी का नाम —","रमजानी","लक्ष्मी","सलमा","आयशा","पात्र-परिचय।"],
+["‘अस्वस्थ’ चा विरुद्धार्थी शब्द —","स्वस्थ","पुरस्कार","निडर","अशांत","विरुद्धार्थी"],
+["‘घाव’ — जोडी जुळणारा शब्द/अर्थ —","जख्म","कबूल","बेदर्दी","खुशनसीबी","समानार्थी"],
+["गाय की पीठ पर किसने डंडे बरसाए?","रहमान ने","ज्ञान सिंह ने","करामत अली ने","रमजानी ने","पुत्र।"],
+["‘कबूल’ चा समानार्थी शब्द —","स्वीकार","सौभाग्य","निर्दयता","सुश्रूषा","समानार्थी"],
+["पुढीलपैकी कशाचा संबंध ‘अनुपयोगी पशु के प्रति भी करुणा रखें’ शी आहे?","संदेश","विधा","लक्ष्मी","रहमान","पाठाच्या आशयानुसार."],
+["‘घृणा’ — जोडी जुळणारा शब्द/अर्थ —","प्यार","अस्वस्थ","सजा","उपयोगी","विरुद्धार्थी"],
+["‘विधा’ बद्दल योग्य विधान —","संवादात्मक कहानी","अनुपयोगी पशु के प्रति भी करुणा रखें","ज्ञान सिंह की गाय, अब करामत अली के पास","दयालु, कृतज्ञ स्वभाव","पाठाच्या आशयानुसार."],
+["‘जख्म’ चा समानार्थी शब्द —","घाव","निर्दयता","क्रोध","सुश्रूषा","समानार्थी"],
+["‘संदेश’ बद्दल योग्य विधान —","अनुपयोगी पशु के प्रति भी करुणा रखें","दयालु, कृतज्ञ स्वभाव","ज्ञान सिंह की गाय, अब करामत अली के पास","संवादात्मक कहानी","पाठाच्या आशयानुसार."],
+["‘सजा’ चा विरुद्धार्थी शब्द —","पुरस्कार","स्वस्थ","निडर","अशांत","विरुद्धार्थी"],
+["पुढीलपैकी कशाचा संबंध ‘गुस्से में गाय को पीटने वाला’ शी आहे?","रहमान","करामत अली","विधा","संदेश","पाठाच्या आशयानुसार."],
+["‘रहमान’ बद्दल योग्य विधान —","गुस्से में गाय को पीटने वाला","संवादात्मक कहानी","अनुपयोगी पशु के प्रति भी करुणा रखें","ज्ञान सिंह की गाय, अब करामत अली के पास","पाठाच्या आशयानुसार."],
+["‘सौभाग्य’ — जोडी जुळणारा शब्द/अर्थ —","खुशनसीबी","जख्म","बेदर्दी","कबूल","समानार्थी"],
+["‘उपयोगी’ चा विरुद्धार्थी शब्द —","अनुपयोगी","घृणा","निडर","स्वस्थ","विरुद्धार्थी"],
+["पुढीलपैकी कशाचा संबंध ‘दयालु, कृतज्ञ स्वभाव’ शी आहे?","करामत अली","विधा","संदेश","लक्ष्मी","पाठाच्या आशयानुसार."],
+["‘सेवा’ चा समानार्थी शब्द —","सुश्रूषा","घाव","स्वीकार","निर्दयता","समानार्थी"],
+["‘क्रोध’ — जोडी जुळणारा शब्द/अर्थ —","तैश","कबूल","खुशनसीबी","बेदर्दी","समानार्थी"],
+["कहानी का संदेश —","पशुओं के प्रति दया रखें","पशु पालना व्यर्थ","पशु बेच दें","पशु डराएँ","संवेदना।"]
+];
+function swa(){done.C=1;$('#vC').innerHTML=swHead(2)+`<div class="card"><h2>करामत अली का लक्ष्मी के प्रति प्रेम अपने शब्दों में लिखिए।</h2>${rv("","बीमार होने पर भी उसके पास जाना, रोगन लगाना, माफी माँगना; करुणा और कृतज्ञता।",'d0')}</div><div class="card"><h2>‘अनुपयोगी पशुओं का क्या करें?’ — अपने विचार लिखिए।</h2>${rv("","गौशाला/देखभाल, सेवा; उनके उपकार का स्मरण।",'d1')}</div><div class="card"><h2>रहमान के व्यवहार पर आपकी राय।</h2>${rv("","क्रोध गलत; पशु पर हिंसा ठीक नहीं; क्षमा माँगना और सुधार।",'d2')}</div><div class="card"><h2>कहानी का शीर्षक कितना सार्थक?</h2>${rv("","लक्ष्मी = गाय का नाम और घर की समृद्धि; शीर्षक पात्र-केंद्रित।",'d3')}</div>`}
+function SWPDF(){return mkPdf(["करामत अली का लक्ष्मी के प्रति प्रेम अपने शब्दों में लिखिए।", "‘अनुपयोगी पशुओं का क्या करें?’ — अपने विचार लिखिए।", "रहमान के व्यवहार पर आपकी राय।", "कहानी का शीर्षक कितना सार्थक?"],["बीमार होने पर भी उसके पास जाना, रोगन लगाना, माफी माँगना; करुणा और कृतज्ञता।", "गौशाला/देखभाल, सेवा; उनके उपकार का स्मरण।", "क्रोध गलत; पशु पर हिंसा ठीक नहीं; क्षमा माँगना और सुधार।", "लक्ष्मी = गाय का नाम और घर की समृद्धि; शीर्षक पात्र-केंद्रित।"])}
+const HO=[["करामत अली का लक्ष्मी के प्रति प्रेम अपने शब्दों में लिखिए।", "बीमार होने पर भी उसके पास जाना, रोगन लगाना, माफी माँगना; करुणा और कृतज्ञता।"], ["‘अनुपयोगी पशुओं का क्या करें?’ — अपने विचार लिखिए।", "गौशाला/देखभाल, सेवा; उनके उपकार का स्मरण।"], ["रहमान के व्यवहार पर आपकी राय।", "क्रोध गलत; पशु पर हिंसा ठीक नहीं; क्षमा माँगना और सुधार।"], ["कहानी का शीर्षक कितना सार्थक?", "लक्ष्मी = गाय का नाम और घर की समृद्धि; शीर्षक पात्र-केंद्रित।"]];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.map(r=>{const o=shuf([r[1],r[2],r[3],r[4]]);return{q:r[0],o,a:o.indexOf(r[1]),e:r[5]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ बरोबर : <span id="ms">0</span> / ${MQ.length}</span><span>उत्तरे दिली : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ पुन्हा</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'अआइई'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ बरोबर! ':'✖ बरोबर उत्तर : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 निकाल : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'उत्कृष्ट! 🏆':ok>=MQ.length*.7?'छान! थोडा सराव अजून.':ok>=MQ.length*.5?'चांगली सुरुवात. "शिकू या" पुन्हा पाहा.':'काळजी करू नका. "शिकू या" मधील प्रयोग पुन्हा करून पाहा.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== स्वाध्याय ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} प्रश्न</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="आधी स्वतः विचार करून लिहा..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">नमुना उत्तर पाहा</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='रचनाकार : जी.एम. नदाफ, केंद्रप्रमुख, गिरगाव, ता. जत · मो. 7972568986 · © डिजिटल शिक्षण मंच';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'स्वाध्याय',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'अआइई'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'अआइई'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>नाव : <span class="ln2"></span></span><span>इयत्ता : 10वी &nbsp; तुकडी : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>शाळा : <span class="ln2" style="min-width:70mm"></span></span><span>दिनांक : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>उत्तरसूची · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>
