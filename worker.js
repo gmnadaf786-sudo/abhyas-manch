@@ -783,7 +783,7 @@ async function offApi(p,r,env){
     const [cat,tongue,st]=await Promise.all([g('cat'),g('tongue'),g('status')]);
     const out={ok:1,cat,tongue,st};await dcPut(env,ck,out,1800000);return J(out);
   }
-  if(p==='/api/o/tadd'){if(!kp)return J({e:'kp'},403);const u=cl(b.udise,11).replace(/\D/g,'');if(!ok.has(u))return J({e:'na'},403);const x=await tNew(env,u,b);return J(x,x.ok?200:400)}
+  if(p==='/api/o/tadd'){const u=cl(b.udise,11).replace(/\D/g,'');if(!ok.has(u))return J({e:'na'},403);const x=await tNew(env,u,b);return J(x,x.ok?200:400)}
   if(p==='/api/o/uimport'){if(!kp)return J({e:'kp'},403);const u=cl(b.udise,11).replace(/\D/g,'');if(!ok.has(u))return J({e:'na',sk:(b.rows||[]).length},403);const x=await uimpCore(env,u,b.rows,b.med==='kn'?'kn':b.med==='mr'?'mr':await schMed(env,u),null,ok);if(b.last)await dcClr(env);return J(x)}
   if(p==='/api/o/tname'||p==='/api/o/sname'){ // KP: शिक्षक / शाळेचे नाव दुरुस्त
     if(!kp)return J({e:'kp'},403);const nm=cl(b.name,120).replace(/\s+/g,' ').trim();if(nm.length<2)return J({e:'name'},400);
