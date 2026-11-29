@@ -2387,6 +2387,28 @@ export default{
           day:await q("SELECT date(ts) d,COUNT(*) n,COUNT(DISTINCT sid) u FROM usage WHERE ts>=datetime('now','-14 day') GROUP BY date(ts) ORDER BY d")
         }))();OC.set('admstats',{t:Date.now()+300000,v:sv});return J(sv);
       }
+      if(p==='/api/hit'||p==='/api/visits'){
+        try{await env.DB.prepare("CREATE TABLE IF NOT EXISTS vis(d TEXT,k TEXT,n INTEGER DEFAULT 0,PRIMARY KEY(d,k))").run()}catch(e){}
+        const td=new Date(Date.now()+19800000).toISOString().slice(0,10);
+        if(p==='/api/hit'){
+          const b=await body(r).catch(()=>({}));
+          const ks=['v'];if(b&&b.u)ks.push('u');
+          const kind=String((b&&b.r)||'').replace(/[^a-z]/g,'').slice(0,8);if(kind)ks.push('r_'+kind);
+          await env.DB.batch(ks.map(k=>env.DB.prepare("INSERT INTO vis(d,k,n) VALUES(?,?,1) ON CONFLICT(d,k) DO UPDATE SET n=n+1").bind(td,k)));
+          OC.delete('vis');
+        }
+        const vc=OC.get('vis');if(vc&&vc.t>Date.now())return J(vc.v);
+        const rows=(await env.DB.prepare("SELECT d,k,n FROM vis").all()).results;
+        const v={ok:1,today:0,tu:0,week:0,month:0,total:0,tot_u:0,roles:{},day:[]};
+        const w7=new Date(Date.now()+19800000-6*864e5).toISOString().slice(0,10),m30=new Date(Date.now()+19800000-29*864e5).toISOString().slice(0,10),dm={};
+        for(const x of rows){
+          if(x.k==='v'){v.total+=x.n;if(x.d===td)v.today=x.n;if(x.d>=w7)v.week+=x.n;if(x.d>=m30){v.month+=x.n;dm[x.d]=x.n}}
+          else if(x.k==='u'){v.tot_u+=x.n;if(x.d===td)v.tu=x.n}
+          else if(x.k.slice(0,2)==='r_'){v.roles[x.k.slice(2)]=(v.roles[x.k.slice(2)]||0)+x.n}
+        }
+        v.day=Object.keys(dm).sort().map(d=>[d,dm[d]]);
+        OC.set('vis',{t:Date.now()+60000,v});return J(v);
+      }
       if(p==='/api/register'){
         const b=await body(r);
         const mobile=cl(b.mobile,10),name=cl(b.name,60),pin=cl(b.pin,6);
