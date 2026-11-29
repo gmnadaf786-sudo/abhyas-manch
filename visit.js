@@ -112,7 +112,7 @@ function vzCn(c){return 'इयत्ता '+c.c+(c.v?' '+c.v:'')}
 function vzInit(){var d=VZ.d;d.k=d.k||{};d.pm=d.pm||{};d.tc=d.tc||[];d.at=d.at||{};d.ab=d.ab||[];d.lv=d.lv||{};
  if(!VZ.id&&VZCX.rb){var rb=VZCX.rb;RBL.forEach(function(q){if(q[0]!=='#'&&!d.k[q[0]]&&rb[q[0]]&&rb[q[0]].s)d.k[q[0]]=rb[q[0]].s})}
  var have={};d.tc.forEach(function(t){have[t.id]=1});(VZCX.tc||[]).forEach(function(t){if(!have[t.sh])d.tc.push({id:t.sh,n:t.n,s:'',a:{},r:''})});
- if(!VZCX.ro||!VZCX.ro.length){for(var i=1;i<=8;i++)if(!d.at[i+'|'])d.at[i+'|']={n:'',p:''}}
+ if(!VZCX.ro||!VZCX.ro.length){for(var i=1;i<=10;i++)if(!d.at[i+'|'])d.at[i+'|']={n:'',p:''}}
  else vzCls().forEach(function(c){var o=d.at[c.k]=d.at[c.k]||{p:''};o.n=c.n});
  d.xc=d.xc||[];var ks={};vzKeys().forEach(function(c){ks[c.k]=1});
  d.tc.forEach(function(t){if(t.cl===undefined){var m=((VZCX.tcl||{})[t.id]||[]).filter(function(k){return ks[k]});t.cl=m}t.cl=(t.cl||[]).filter(function(k){return ks[k]})});
@@ -187,7 +187,7 @@ function vzLvS(){var e=document.getElementById('vzlvs');if(e)e.innerHTML=vzLvTab
 
 /* ---- शिक्षकाच्या कार्डात: अध्यापनाचे वर्ग → त्या वर्गाचे विद्यार्थी (उपस्थिती, अनुपस्थित, स्तर) ---- */
 var VZCO={};
-function vzKeys(){var C=vzCls();if(C.length)return C;var a=[];for(var i=1;i<=8;i++)a.push({k:i+'|',c:i,v:'',n:0});return a}
+function vzKeys(){var C=vzCls();if(C.length)return C;var a=[];for(var i=1;i<=10;i++)a.push({k:i+'|',c:i,v:'',n:0});return a}
 function vzClN(k){var a=String(k).split('|');return 'इयत्ता '+a[0]+(a[1]?' '+a[1]:'')}
 function vzHas(k){var d=VZ.d,o=d.at[k];return (o&&o.p!==''&&o.p!=null)||d.ab.some(function(a){return String(a.c)+'|'+(a.v||'')===k})||Object.keys(d.lv).some(function(p){var x=d.lv[p];return String(x.c)+'|'+(x.v||'')===k})}
 function vzUsed(k){return VZ.d.xc.indexOf(k)>=0||VZ.d.tc.some(function(t){return (t.cl||[]).indexOf(k)>=0})}
