@@ -226,7 +226,9 @@ async function phGet(env,json,pre,n){let ks=[];try{ks=JSON.parse(json||'[]')}cat
 async function phDel(env,json,pre){try{for(const k of JSON.parse(json||'[]'))if(k.startsWith(pre))await env.BOOKS.delete(k)}catch(e){}}
 const phN=j=>{try{return JSON.parse(j||'[]').length}catch(e){return 0}};
 async function offAuth(env,b){const u=cl(b.u,12).toUpperCase(),t=cl(b.token,64);if(!u||t.length<20)return null;const x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=? AND token=?').bind(u,t).first();return x&&x.tt&&Date.now()-x.tt<OTTL?x:null}
-const OTTL=30*864e5,OFAIL=8,OLOCK=15*6e4,OAEO=['AEO1','AEO2','AEO3'],isOff=u=>u==='BEO'||OAEO.includes(u);
+const OTTL=30*864e5,OFAIL=8,OLOCK=15*6e4,OAEO=['AEO1','AEO2','AEO3'],isOff=u=>u==='BEO'||OAEO.includes(u)||/^(\d{2}|\d{4}|\d{6})$/.test(u),offPf=u=>u==='BEO'||OAEO.includes(u)?'273502':/^(\d{2}|\d{4}|\d{6})$/.test(u)?u:'',
+  offLab=u=>u==='BEO'||u==='273502'?'गटशिक्षणाधिकारी (BEO) – जत':OAEO.includes(u)?u+' – जत':u.length===6?'गटशिक्षणाधिकारी (BEO) – तालुका '+u:u.length===4?'जिल्हा अधिकारी – जिल्हा '+u:'राज्य स्तर – '+u;
+async function offCen(env,pf){const rs=(await env.DB.prepare('SELECT DISTINCT code FROM sch_center WHERE udise LIKE ?').bind(pf+'%').all()).results||[],all=await cenAll(env),m={};rs.forEach(x=>{m[x.code]=all[x.code]||x.code});return m}
 // ---- केंद्रप्रमुख नोंदणी: admin ने मंजूर केलेली केंद्रे (kp_reg) जतच्या CEN सोबत लॉगिनला चालतात ----
 /* शिक्षण परिषद (मासिक): KP परिषद ठरवतो (तारीख, वेळ, ठिकाण GPS व अंतर); शिक्षक लॉगिन करून त्या ठिकाणाहून GPS + स्वाक्षरीने उपस्थिती नोंदवतात.
    तक्ते: kp_pr (परिषद), kp_pr_att (उपस्थिती; who = शालार्थ ID किंवा 'KP'; mode = self (स्वतः सही) / kp (KP ने नोंदवले)). */
@@ -382,8 +384,9 @@ async function offApi(p,r,env){
   if(!p.startsWith('/api/o/'))return null;
   await slEnsure(env);await ixEnsure(env);const b=await body(r);
   if(p==='/api/o/login'){
-    let u=cl(b.u,14).toUpperCase().replace(/\s/g,''),pw=cl(b.pw,40);if(/^\d{7}$/.test(u))u='CLU'+u;
+    let u=cl(b.u,14).toUpperCase().replace(/\s/g,''),pw=cl(b.pw,40);if(/^\d{7}$/.test(u))u='CLU'+u;if(u==='273502')u='BEO'; // जत BEO = 273502 (जुना 'BEO' आयडी तसाच चालतो)
     const cen=await cenAll(env);if(!isOff(u)&&!cen[u])return J({e:'bad'},401);
+    if(/^\d+$/.test(u)&&!(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first()))return J({e:'bad'},401);
     let x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first();
     if(!x){const salt=rnd(8);await env.DB.prepare('INSERT OR IGNORE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,0,0)').bind(u,salt,await hashPin('123456',salt)).run();x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first()}
     const now=Date.now();
@@ -392,7 +395,7 @@ async function offApi(p,r,env){
     if((await hashPin(pw,x.salt))!==x.pw){const f=x.fails+1;await env.DB.prepare('UPDATE off_login SET fails=?,lk=? WHERE uname=?').bind(f,f>=OFAIL?now+OLOCK:0,u).run();return f>=OFAIL?J({e:'locked',m:OLOCK/6e4},429):J({e:'bad',left:OFAIL-f},401)}
     // reuse a still-valid token so logging in on a second device does not log out the first
     const keep=x.token&&x.tt&&now-x.tt<OTTL,tok=keep?x.token:rnd(24);await env.DB.prepare('UPDATE off_login SET fails=0,lk=0,token=?,tt=? WHERE uname=?').bind(tok,keep?x.tt:now,u).run();
-    return J({ok:1,token:tok,u,role:isOff(u)?'BEO':'KP',label:u==='BEO'?'गटशिक्षणाधिकारी (BEO) – जत':isOff(u)?u+' – जत':'केंद्र: '+cen[u],changed:x.changed?1:0});
+    return J({ok:1,token:tok,u,role:isOff(u)?'BEO':'KP',label:isOff(u)?offLab(u):'केंद्र: '+cen[u],changed:x.changed?1:0});
   }
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
@@ -428,10 +431,10 @@ async function offApi(p,r,env){
     await env.DB.batch([env.DB.prepare('INSERT OR IGNORE INTO schools(udise,name) VALUES(?,?)').bind(u,nm),env.DB.prepare('INSERT OR REPLACE INTO sch_center(udise,code) VALUES(?,?)').bind(u,t.uname)]);
     await dcClr(env);return J({ok:1,done:1,name:nm})}
   if(p==='/api/o/sum'){await patClu(env,r);await patImport(env,r);await patEng(env,r)}
-  const JC=kp?null:await jatCen(env),JK=kp?[t.uname]:Object.keys(JC),JQ=JK.map(()=>'?').join(',');
-  await rtSweep(env);const SK=kp?t.uname:'JAT';if(/^\/api\/o\/(medset|schadd|hmset|clusync|tdecide)$/.test(p))await dcClr(env);
-  let ss=await dcGet(env,'ss:'+SK,b.fr);if(!ss){ss=(await env.DB.prepare('SELECT c.udise,c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.code IN ('+JQ+') ORDER BY c.code,c.udise').bind(...JK).all()).results;await dcPut(env,'ss:'+SK,ss,600000)}
-  const ok=new Set(ss.map(x=>x.udise)),SW='IN (SELECT udise FROM sch_center WHERE code IN ('+JQ+'))',SA=JK;
+  const PF=kp?'':offPf(t.uname),JC=kp?null:PF==='273502'?await jatCen(env):await offCen(env,PF),JK=kp?[t.uname]:Object.keys(JC),JQ=JK.map(()=>'?').join(','),BIG=!kp&&JK.length>90,CQ=BIG?'(SELECT DISTINCT code FROM sch_center WHERE udise LIKE ?)':'('+JQ+')',CA=BIG?[PF+'%']:JK;
+  await rtSweep(env);const SK=kp?t.uname:PF==='273502'?'JAT':'P'+PF;if(/^\/api\/o\/(medset|schadd|hmset|clusync|tdecide)$/.test(p))await dcClr(env);
+  let ss=await dcGet(env,'ss:'+SK,b.fr);if(!ss){ss=(await env.DB.prepare('SELECT c.udise,c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.code IN '+CQ+' ORDER BY c.code,c.udise').bind(...CA).all()).results;await dcPut(env,'ss:'+SK,ss,600000)}
+  const ok=new Set(ss.map(x=>x.udise)),SW='IN (SELECT udise FROM sch_center WHERE code IN '+CQ+')',SA=CA;
   if(/^\/api\/o\/pq(list|do)$/.test(p)){
     await pqEns(env);const me=t.uname,isB=me==='BEO',isA=OAEO.includes(me);
     if(!kp&&!isB&&!isA)return J({ok:1,rows:[],n:0});
@@ -729,10 +732,10 @@ async function offApi(p,r,env){
     const cm={};ss.forEach(x=>cm[x.udise]=x.code);const q=(sql,a)=>env.DB.prepare(sql).bind(...a).all().then(x=>x.results||[]).catch(()=>[]);
     const [tc,vs,lv,md,dy,me]=await Promise.all([
       q("SELECT udise,COUNT(*) n,SUM(CASE WHEN status='ok' THEN 0 ELSE 1 END) pe FROM teachers WHERE udise "+SW+" GROUP BY udise",SA),
-      q("SELECT code,COUNT(*) n,COUNT(DISTINCT udise) s FROM kp_visit WHERE dt LIKE ? AND code IN ("+JQ+") GROUP BY code",[mon+'%',...JK]),
+      q("SELECT code,COUNT(*) n,COUNT(DISTINCT udise) s FROM kp_visit WHERE dt LIKE ? AND code IN "+CQ+" GROUP BY code",[mon+'%',...CA]),
       q("SELECT udise,COUNT(*) n FROM sch_lv WHERE (fd LIKE ? OR td LIKE ?) AND udise "+SW+" GROUP BY udise",[mon+'%',mon+'%',...SA]),
       q("SELECT udise FROM mdm WHERE mon=? AND udise "+SW,[mon,...SA]),
-      q("SELECT code,COUNT(*) n FROM kp_diary WHERE dt LIKE ? AND code IN ("+JQ+") GROUP BY code",[mon+'%',...JK]),
+      q("SELECT code,COUNT(*) n FROM kp_diary WHERE dt LIKE ? AND code IN "+CQ+" GROUP BY code",[mon+'%',...CA]),
       q("SELECT udise FROM schools WHERE COALESCE(med,'')<>'' AND udise "+SW,SA)]);
     const C={};JK.forEach(c=>C[c]={c,s:0,t:0,tp:0,v:0,vs:0,lv:0,md:0,dy:0,mm:0});
     ss.forEach(x=>{if(C[x.code]){C[x.code].s++;C[x.code].mm++}});
