@@ -782,7 +782,7 @@ async function offApi(p,r,env){
     const rs=(await env.DB.prepare("SELECT r.udise u,COALESCE(TRIM(CAST("+ex+" AS TEXT)),'') k,COUNT(*) n FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise "+SW+" GROUP BY r.udise,k").bind(...SA).all()).results||[];
     const out={ok:1,rows:rs.filter(x=>ok.has(x.u))};await dcPut(env,ck,out,1800000);return J(out);
   }
-  if(p==='/api/o/cwsn'){await cwEns(env);const rs=((await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise '+SW).bind(...SA).all()).results||[]).filter(x=>ok.has(x.u));return J({ok:1,rows:rs})}
+  if(p==='/api/o/cwsn'){await cwEns(env);const rs=((await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise '+SW).bind(...SA).all()).results||[]).filter(x=>ok.has(x.u));const AM={};for(const x of ((await env.DB.prepare("SELECT v FROM cfg WHERE k LIKE 'cwal:%'").all()).results||[])){try{Object.assign(AM,JSON.parse(x.v||'{}'))}catch(e){}}rs.forEach(x=>{x.a=AM[x.p]||''});return J({ok:1,rows:rs})}
   if(p==='/api/o/sstat'){ // विद्यार्थी टॅब: प्रवर्ग, मातृभाषा, स्थिती (फक्त आकडे)
     const ck='sst:'+SK;{const dh=await dcGet(env,ck,b.fr);if(dh)return J(dh)}
     const g=c=>env.DB.prepare("SELECT r.udise u,COALESCE(NULLIF(TRIM(i."+c+"),''),'नोंद नाही') k,COUNT(*) n FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise "+SW+" GROUP BY r.udise,k").bind(...SA).all().then(x=>(x.results||[]).filter(y=>ok.has(y.u))).catch(()=>[]);
@@ -1083,7 +1083,8 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/schph'){await kyEns(env);const k=await env.DB.prepare('SELECT photo FROM stu_kyc WHERE pen=? AND udise=?').bind(cl(b.pen,20),t.udise).first();return J({ok:1,img:await kyImg(env,k&&k.photo)})}
   if(p==='/api/s/schlsave'){try{return await kySave(env,t,b)}catch(e){return J({e:'srv',m:String(e&&e.message||e).slice(0,120)},500)}}
 
-  if(p==='/api/s/cwsn'){await cwEns(env);const rs=(await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise=?').bind(t.udise).all()).results||[];return J({ok:1,rows:rs})}
+  if(p==='/api/s/cwsn'){await cwEns(env);const rs=(await env.DB.prepare('SELECT pen p,udise u,name n,g,cls c,sec d,imp i FROM cwsn WHERE udise=?').bind(t.udise).all()).results||[];const fa=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('cwal:'+t.udise).first();let am={};try{am=JSON.parse(fa&&fa.v||'{}')}catch(e){}rs.forEach(x=>{x.a=am[x.p]||''});return J({ok:1,rows:rs})}
+  if(p==='/api/s/cwalsave'){await cwEns(env);const ps=new Map(((await env.DB.prepare('SELECT pen,g FROM cwsn WHERE udise=?').bind(t.udise).all()).results||[]).map(x=>[x.pen,x.g])),a={},m=b.a&&typeof b.a==='object'?b.a:{};for(const k of Object.keys(m).slice(0,400)){if(!ps.has(k))continue;let v=[...new Set(String(m[k]||'').replace(/[^etrs]/g,''))].join('');if(ps.get(k)!=='F')v=v.replace('s','');if(v)a[k]=v}await cfgUp(env,'cwal:'+t.udise,JSON.stringify(a)).run();return J({ok:1,a})}
   if(p==='/api/s/stu'){ // शाळा: स्वतःचे विद्यार्थी (वर्गनिहाय)
     const rs=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g,i.cat k FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? ORDER BY r.cls,r.div,r.name').bind(t.udise).all()).results||[];
     return J({ok:1,rows:rs});
