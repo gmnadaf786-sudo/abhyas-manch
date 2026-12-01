@@ -413,7 +413,7 @@ async function offApi(p,r,env){
   if(p==='/api/o/chpw'){
     const old=cl(b.old,40),nw=cl(b.nw,40);
     if(nw.length<6||nw==='123456')return J({e:'weak'},400);
-    if((await hashPin(old,t.salt))!==t.pw)return J({e:'bad'},401);
+    if(old&&(await hashPin(old,t.salt))!==t.pw)return J({e:'bad'},401); // जुना पासवर्ड ऐच्छिक (लॉगिन टोकन पुरेसे)
     const salt=rnd(8),tok=rnd(24);await env.DB.prepare('UPDATE off_login SET salt=?,pw=?,changed=1,token=?,tt=? WHERE uname=?').bind(salt,await hashPin(nw,salt),tok,Date.now(),t.uname).run();
     return J({ok:1,token:tok});
   }
@@ -1016,7 +1016,7 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/chpw'){
     const old=cl(b.old,40),nw=cl(b.nw,40);
     if(nw.length<6||nw==='123456')return J({e:'weak'},400);
-    if((await hashPin(old,t.salt))!==t.pw)return J({e:'bad'},401);
+    if(old&&(await hashPin(old,t.salt))!==t.pw)return J({e:'bad'},401);
     const salt=rnd(8);await env.DB.prepare('UPDATE school_login SET salt=?,pw=?,changed=1 WHERE udise=?').bind(salt,await hashPin(nw,salt),t.udise).run();
     return J({ok:1});
   }
@@ -1541,8 +1541,8 @@ async function ext(p,r,env){
     if(!s||!/^P\d{11}$/.test(s.mobile))return J({e:'auth'},401);
     if(pw.length<4)return J({e:'short'},400);
     const x=await env.DB.prepare('SELECT salt,pw,salt0,pw0 FROM roster WHERE pen=?').bind(s.mobile.slice(1)).first();if(!x)return J({e:'auth'},401);
-    if(!old||!(await pwOk(old,x.salt,x.pw)))return J({e:'bad'},401);
-    if(pw===old||(x.pw0&&await pwOk(pw,x.salt0,x.pw0)))return J({e:'same'},400);
+    if(old&&!(await pwOk(old,x.salt,x.pw)))return J({e:'bad'},401);
+    if((old&&pw===old)||(await pwOk(pw,x.salt,x.pw))||(x.pw0&&await pwOk(pw,x.salt0,x.pw0)))return J({e:'same'},400);
     const salt=rnd(8);
     await env.DB.prepare('UPDATE roster SET salt=?,pw=?,changed=1 WHERE pen=?').bind(salt,'p:'+await hashPin(pw,salt),s.mobile.slice(1)).run();
     return J({ok:1});
@@ -1994,7 +1994,7 @@ async function ext(p,r,env){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
     const o=cl(b.old,40),pw=cl(b.pw,40);if(pw.length<6)return J({e:'pw'},400);
     const x=await env.DB.prepare('SELECT salt,pw FROM teachers WHERE id=?').bind(t.id).first();
-    if(!x||(await hashPin(o,x.salt))!==x.pw)return J({e:'bad'},401);
+    if(!x||(o&&(await hashPin(o,x.salt))!==x.pw))return J({e:'bad'},401);
     const salt=rnd(8);await tCols(env);await env.DB.prepare('UPDATE teachers SET salt=?,pw=?,chg=0 WHERE id=?').bind(salt,await hashPin(pw,salt),t.id).run();
     return J({ok:1});
   }
