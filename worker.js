@@ -442,7 +442,7 @@ async function offApi(p,r,env){
     const nm={};ss.forEach(y=>nm[y.udise]=y.name||y.udise);
     if(p==='/api/o/pqlist'){
       const rs0=(await (kp?env.DB.prepare("SELECT * FROM pwq WHERE role IN ('T','S') AND code=? ORDER BY ts DESC LIMIT 100").bind(me):isT?env.DB.prepare("SELECT * FROM pwq ORDER BY ts DESC LIMIT 1500"):isA?env.DB.prepare("SELECT * FROM pwq WHERE role IN ('T','S') OR (role='K' AND who NOT IN ('BEO','AEO1','AEO2','AEO3')) ORDER BY ts DESC LIMIT 200"):env.DB.prepare("SELECT * FROM pwq WHERE NOT (role='K' AND who='BEO') ORDER BY ts DESC LIMIT 200")).all()).results||[];
-      const rs=isT?rs0.filter(inT).slice(0,200):rs0;
+      const rs=(isT||isB||isA)?rs0.filter(x=>inT(x)||(isB&&x.role==='K'&&OAEO.includes(x.who))).slice(0,200):rs0; // फक्त आपल्या कक्षेतील विनंत्या (तालुका/BEO/AEO)
       return J({ok:1,n:rs.length,rows:b.c?[]:rs.map(x=>pqRow(x,nm))});
     }
     const role=cl(b.role,1),who=cl(b.who,20),x=await env.DB.prepare('SELECT * FROM pwq WHERE role=? AND who=?').bind(role,who).first();
