@@ -2026,16 +2026,16 @@ async function ext(p,r,env){
     return J({e:'fail',c:last},502);
   }
   if(p==='/api/vid'){
-    const b=await body(r),q=cl(b.q,120).trim();if(q.length<3)return J({e:'bad'},400);
-    await slEnsure(env);const ck='vid3:'+(await sha(q.toLowerCase())).slice(0,24),NOW=Date.now();
+    const b=await body(r),q=cl(b.q,140).trim();if(q.length<3)return J({e:'bad'},400);
+    await slEnsure(env);const ck='vid4:'+(await sha(q.toLowerCase())).slice(0,24),NOW=Date.now();
     const old=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(ck).first();let o=null;try{o=old&&JSON.parse(old.v)}catch(e){}
     if(o&&o.t&&NOW-o.t<30*864e5&&o.i&&o.i.length)return J({ok:1,items:o.i});
     const kq=await env.DB.prepare("SELECT v FROM cfg WHERE k='yt_key'").first(),KY=env.YOUTUBE_API_KEY||(kq&&kq.v)||'';
     if(!KY)return J({ok:1,nokey:1,items:[]});
     let items=[],bad=0;const PF=/diksha|दीक्षा|ದೀಕ್ಷಾ|ncert|scert|balbharati|बालभारती|ebalbharati|ekstep|nishtha|nios|swayam|vidya\s*vahini|samagra|e-?pathshala/i;
-    const sr=async(qq)=>{try{const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&safeSearch=strict&videoEmbeddable=true&videoSyndicated=true&regionCode=IN&relevanceLanguage='+(b.kn?'kn':'mr')+'&q='+encodeURIComponent(qq)+'&key='+encodeURIComponent(KY),rs=await fetch(u),j=await rs.json();if(j.error)bad=1;return (j.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>({id:x.id.videoId,t:cl(x.snippet&&x.snippet.title,120),ch:cl(x.snippet&&x.snippet.channelTitle,60)}))}catch(e){bad=1;return []}};
+    const sr=async(qq)=>{try{const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=medium&videoCategoryId=27&maxResults=10&safeSearch=strict&videoEmbeddable=true&videoSyndicated=true&regionCode=IN&relevanceLanguage='+(b.kn?'kn':'mr')+'&q='+encodeURIComponent(qq)+'&key='+encodeURIComponent(KY),rs=await fetch(u),j=await rs.json();if(j.error)bad=1;return (j.items||[]).filter(x=>x.id&&x.id.videoId).map(x=>({id:x.id.videoId,t:cl(x.snippet&&x.snippet.title,120),ch:cl(x.snippet&&x.snippet.channelTitle,60)}))}catch(e){bad=1;return []}};
     const [r1,r2]=await Promise.all([sr(q+' DIKSHA NCERT'),sr(q)]),seen={};
-    for(const x of r1.concat(r2)){if(seen[x.id])continue;seen[x.id]=1;x.p=PF.test(x.ch)?1:0;items.push(x)}
+    for(const x of r1.concat(r2)){if(seen[x.id]||/#shorts|\bshorts?\b|dance|reels?/i.test(x.t))continue;seen[x.id]=1;x.p=PF.test(x.ch)?1:0;items.push(x)}
     items=items.filter(x=>x.p).concat(items.filter(x=>!x.p)).slice(0,6);
     if(bad&&!items.length)return J({ok:1,err:1,items:[]});
     if(items.length)await env.DB.prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(ck,JSON.stringify({t:NOW,i:items})).run();
