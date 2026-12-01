@@ -363,6 +363,14 @@ async function patEng(env,r){if(ENGD)return;
    for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(u=>env.DB.prepare("UPDATE schools SET med='इंग्रजी' WHERE udise=? AND COALESCE(med,'')=''").bind(u)));
    await env.DB.prepare("INSERT OR REPLACE INTO cfg(k,v) VALUES('paten','1')").run();await dcClr(env);ENGD=true}catch(e){}}
 let CLUD=false;
+// तालुका (6 अंक) / जिल्हा (4 अंक) लॉगिनसाठी: त्या भागातील शाळा sch_center मध्ये नसतील तर GitHub च्या data/clu/<जिल्हा>.json वरून (केंद्र → शाळा) आपोआप भरतो. INSERT OR IGNORE – KP ने आधी निवडलेले बदलत नाही.
+async function seedPf(env,r,u){try{if(!((u.length===6&&BLKN[u])||(u.length===4&&DSTN[u])))return;
+  if(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first())return;
+  const rs=await env.ASSETS.fetch(new Request(new URL('/data/clu/'+u.slice(0,4)+'.json',r.url)));if(!rs.ok)return;
+  const J=await rs.json(),L=[];Object.keys(J).forEach(c=>(J[c]||[]).forEach(x=>{if(String(x[0]).startsWith(u))L.push([String(x[0]),String(x[1]||'').slice(0,120),c])}));if(!L.length)return;
+  const st=[];for(let i=0;i<L.length;i+=40){const c=L.slice(i,i+40);
+   st.push(env.DB.prepare('INSERT OR IGNORE INTO schools(udise,name) VALUES '+c.map(()=>'(?,?)').join(',')).bind(...c.flatMap(x=>[x[0],x[1]])),env.DB.prepare('INSERT OR IGNORE INTO sch_center(udise,code) VALUES '+c.map(()=>'(?,?)').join(',')).bind(...c.flatMap(x=>[x[0],x[2]])))}
+  for(let i=0;i<st.length;i+=400)await env.DB.batch(st.slice(i,i+400));await dcClr(env)}catch(e){}}
 async function patClu(env,r){if(CLUD)return;
   try{const f=await env.DB.prepare("SELECT v FROM cfg WHERE k='patclu'").first();if(f){CLUD=true;return}
    const rs=await env.ASSETS.fetch(new Request(new URL('/data/clu/2735.json',r.url)));if(!rs.ok)return;
@@ -387,7 +395,7 @@ async function offApi(p,r,env){
   if(p==='/api/o/login'){
     let u=cl(b.u,14).toUpperCase().replace(/\s/g,''),pw=cl(b.pw,40);if(/^\d{7}$/.test(u))u='CLU'+u;if(u==='273502')u='BEO'; // जत BEO = 273502 (जुना 'BEO' आयडी तसाच चालतो)
     const cen=await cenAll(env);if(!isOff(u)&&!cen[u])return J({e:'bad'},401);
-    if(/^\d+$/.test(u)&&!(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first()))return J({e:'bad'},401);
+    if(/^\d+$/.test(u)){await seedPf(env,r,u);if(!(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first()))return J({e:'bad'},401)}
     let x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first();
     if(!x){const salt=rnd(8);await env.DB.prepare('INSERT OR IGNORE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,0,0)').bind(u,salt,await hashPin('123456',salt)).run();x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first()}
     const now=Date.now();
