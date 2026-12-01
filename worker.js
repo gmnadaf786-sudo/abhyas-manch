@@ -373,6 +373,9 @@ async function kpApprove(env,r,code,x){
 async function kpReject(env,code){
 if(!CEN[code])await env.DB.prepare('DELETE FROM off_login WHERE uname=?').bind(code).run();
   await env.DB.prepare('DELETE FROM kp_reg WHERE code=?').bind(code).run()}
+async function calGet(env,d){try{const x=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('cal:'+d).first();return x?JSON.parse(x.v):{}}catch(e){return{}}}
+const calRows=t=>String(t||'').split('\n').slice(0,40).map(l=>l.split('|').map(x=>x.trim().slice(0,80))).filter(a=>a[0]).map(a=>[a[0],a[1]||'',a[2]||'']);
+const calNotes=t=>String(t||'').split('\n').slice(0,80).map(l=>l.trim().slice(0,700)).filter(Boolean).map(l=>{if(l[0]==='#')return{h:l.replace(/^#+\s*/,'')};const m=l.match(/^(\d+\.)\s*(.*)$/);return m?{n:m[1],t:m[2]}:{t:l}});
 let OFRK=false;async function offRegEns(env){if(OFRK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS off_reg(code TEXT PRIMARY KEY, rname TEXT, post TEXT, mobile TEXT, salt TEXT, pw TEXT, status TEXT, ts TEXT, appr TEXT)").run();OFRK=true}
 let CLUJ={};async function kpBlock(env,r,code){try{const f=geoCluster(await geoJson(env,r),code,'');if(!f||!f.dc)return'';if(!CLUJ[f.dc]){const rs=await env.ASSETS.fetch(new Request(new URL('/data/clu/'+f.dc+'.json',r.url)));CLUJ[f.dc]=rs.ok?await rs.json():{}}const L=CLUJ[f.dc][code]||[];return L[0]?String(L[0][0]).slice(0,6):''}catch(e){return''}}
 async function offApprove(env,x,by){await env.DB.batch([env.DB.prepare("UPDATE off_reg SET status='ok',appr=? WHERE code=?").bind(by,x.code),env.DB.prepare('INSERT OR REPLACE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,1,0)').bind(x.code,x.salt,x.pw)])}
@@ -458,6 +461,20 @@ async function offApi(p,r,env){
   await rtSweep(env);const SK=kp?t.uname:PF==='273502'?'JAT':'P'+PF;if(/^\/api\/o\/(medset|schadd|hmset|clusync|tdecide)$/.test(p))await dcClr(env);
   let ss=await dcGet(env,'ss:'+SK,b.fr);if(!ss){ss=(await env.DB.prepare('SELECT c.udise,c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.code IN '+CQ+' ORDER BY c.code,c.udise').bind(...CA).all()).results;await dcPut(env,'ss:'+SK,ss,600000)}
   const ok=new Set(ss.map(x=>x.udise)),SW='IN (SELECT udise FROM sch_center WHERE code IN '+CQ+')',SA=CA;
+  if(/^\/api\/o\/(holq|holsave|holdel|calget|calsave)$/.test(p)){ // जिल्हा अधिकारी: आपल्या जिल्ह्याचे सुट्टीपत्रक, वेळापत्रक व सूचना
+    const dd=/^\d{4}$/.test(t.uname)?t.uname:'';if(kp||!dd)return J({e:'na'},403);await pmEnsure(env);
+    if(p==='/api/o/holq')return J({ok:1,dn:DSTN[dd]||dd,rows:(await env.DB.prepare('SELECT id,d1,d2,name,type FROM hol WHERE dist=? ORDER BY d1').bind(dd).all()).results||[]});
+    if(p==='/api/o/holdel'){await env.DB.prepare('DELETE FROM hol WHERE id=? AND dist=?').bind(cl(b.id,40),dd).run();return J({ok:1})}
+    if(p==='/api/o/holsave'){const d1=cl(b.d1,10),d2=cl(b.d2,10),nm=cl(b.name,80),ty=['general','local','vacation','other'].includes(b.type)?b.type:'general';
+      if(!dOk(d1)||(d2&&(!dOk(d2)||d2<d1))||!nm)return J({e:'bad'},400);
+      const id=b.id?cl(b.id,40):'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await env.DB.prepare('INSERT INTO hol(id,d1,d2,name,type,dist) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET d1=excluded.d1,d2=excluded.d2,name=excluded.name,type=excluded.type WHERE hol.dist=excluded.dist').bind(id,d1,d2||'',nm,ty,dd).run();return J({ok:1,id})}
+    if(p==='/api/o/calget')return J({ok:1,dn:DSTN[dd]||dd,cal:await calGet(env,dd)});
+    const cur=await calGet(env,dd),o={...cur},sec=cl(b.sec,6);
+    if(['monThu','fri','sat'].includes(sec)){o.tt={...(cur.tt||{})};o.tt[sec]=calRows(b.text)}
+    else if(sec==='hn'||sec==='wn')o[sec]=calNotes(b.text);else return J({e:'bad'},400);
+    await env.DB.prepare("INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)").bind('cal:'+dd,JSON.stringify(o)).run();return J({ok:1,cal:o});
+  }
   if(p==='/api/o/regq'||p==='/api/o/regdo'){ // मंजुरी: जिल्हा अधिकारी → त्याच्या जिल्ह्यातील तालुका अधिकारी व KP; तालुका BEO → त्याच्या तालुक्यातील KP
     const me=t.uname,pf=me==='BEO'?'273502':(/^(\d{4}|\d{6})$/.test(me)?me:'');
     if(kp||!pf)return J({e:'na'},403);
@@ -1298,6 +1315,7 @@ async function pmEnsure(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS pm_cook(udise TEXT, id TEXT, name TEXT, role TEXT, gender TEXT, bank TEXT, ifsc TEXT, acct TEXT, aadhaar TEXT, addr TEXT, pin TEXT, upd TEXT, sname TEXT, PRIMARY KEY(udise,id))"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS pm_cfg(udise TEXT PRIMARY KEY, grp TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS school_bank(udise TEXT PRIMARY KEY, tan TEXT, acct TEXT)")]);
+  try{await env.DB.prepare("ALTER TABLE hol ADD COLUMN dist TEXT DEFAULT '2735'").run()}catch(e){}
   try{await env.DB.prepare('ALTER TABLE pm_cook ADD COLUMN sname TEXT').run()}catch(e){}
   try{await env.DB.prepare('ALTER TABLE pm_rcpt ADD COLUMN img TEXT').run()}catch(e){}
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS pm_scan(udise TEXT, day TEXT, n INTEGER, PRIMARY KEY(udise,day))').run();
@@ -1369,7 +1387,7 @@ async function pmApi(p,r,env){
     const st=(await env.DB.prepare('SELECT month,grp,data FROM pm_stock WHERE udise=? AND month>=? AND month<=?').bind(u,fy+'-04',(fy+1)+'-03').all()).results;
     const rc=(await env.DB.prepare('SELECT id,date,supplier,challan,items,remark,img FROM pm_rcpt WHERE udise=? AND date>=? AND date<=? ORDER BY date').bind(u,fy+'-04-01',(fy+1)+'-03-31').all()).results;
     const sc=await env.DB.prepare('SELECT name FROM schools WHERE udise=?').bind(u).first();
-    const hol=(await env.DB.prepare('SELECT id,d1,d2,name,type FROM hol ORDER BY d1').all()).results;
+    const hol=(await env.DB.prepare('SELECT id,d1,d2,name,type FROM hol WHERE dist=? ORDER BY d1').bind(String(u).slice(0,4)).all()).results;
     const kc=await env.DB.prepare('SELECT code FROM sch_center WHERE udise=?').bind(u).first().catch(()=>null);
     const pd=(await env.DB.prepare("SELECT date,p15,p68,pulse15,pulse68,cooked FROM pm_daily WHERE udise=? AND date<? AND date>='2020-04-01' ORDER BY date").bind(u,fy+'-04-01').all()).results;
     const ps=(await env.DB.prepare("SELECT month,grp,data FROM pm_stock WHERE udise=? AND month<? AND month>='2020-04'").bind(u,fy+'-04').all()).results;
@@ -1999,9 +2017,10 @@ async function ext(p,r,env){
     }
     return J({e:'fail',c:last},502);
   }
+  if(p==='/api/t/calget'){const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);const d=String(t.udise||'').slice(0,4);return J({ok:1,d,dn:DSTN[d]||'',cal:await calGet(env,d)})}
   if(p==='/api/t/hols'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await pmEnsure(env);
-    return J({ok:1,rows:(await env.DB.prepare('SELECT d1,d2,name,type FROM hol ORDER BY d1').all()).results||[],today:new Date(Date.now()+19800000).toISOString().slice(0,10)});
+    return J({ok:1,rows:(await env.DB.prepare('SELECT d1,d2,name,type FROM hol WHERE dist=? ORDER BY d1').bind(String(t.udise||'').slice(0,4)).all()).results||[],today:new Date(Date.now()+19800000).toISOString().slice(0,10)});
   }
   if(p==='/api/t/imgget'||p==='/api/t/imgsave'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);
