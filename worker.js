@@ -2025,6 +2025,19 @@ async function ext(p,r,env){
     }
     return J({e:'fail',c:last},502);
   }
+  if(p==='/api/vid'){
+    const b=await body(r),q=cl(b.q,120).trim();if(q.length<3)return J({e:'bad'},400);
+    await slEnsure(env);const ck='vid:'+(await sha(q.toLowerCase())).slice(0,24),NOW=Date.now();
+    const old=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(ck).first();let o=null;try{o=old&&JSON.parse(old.v)}catch(e){}
+    if(o&&o.t&&NOW-o.t<30*864e5&&o.i&&o.i.length)return J({ok:1,items:o.i});
+    const kq=await env.DB.prepare("SELECT v FROM cfg WHERE k='yt_key'").first(),KY=env.YOUTUBE_API_KEY||(kq&&kq.v)||'';
+    if(!KY)return J({ok:1,nokey:1,items:[]});
+    let items=[];try{const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&safeSearch=strict&videoEmbeddable=true&videoSyndicated=true&regionCode=IN&relevanceLanguage='+(b.kn?'kn':'mr')+'&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(KY),rs=await fetch(u),j=await rs.json();
+      items=(j.items||[]).filter(x=>x.id&&x.id.videoId).slice(0,5).map(x=>({id:x.id.videoId,t:cl(x.snippet&&x.snippet.title,120),ch:cl(x.snippet&&x.snippet.channelTitle,60)}));
+      if(j.error&&!items.length)return J({ok:1,err:1,items:[]})}catch(e){return J({ok:1,err:1,items:[]})}
+    if(items.length)await env.DB.prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(ck,JSON.stringify({t:NOW,i:items})).run();
+    return J({ok:1,items});
+  }
   if(p==='/api/t/calget'){const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);const d=String(t.udise||'').slice(0,4);return J({ok:1,d,dn:DSTN[d]||'',cal:await calGet(env,d)})}
   if(p==='/api/t/hols'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await pmEnsure(env);
@@ -2291,6 +2304,7 @@ async function ext(p,r,env){
       if(b.test){sent=await mailSend(env,cl(b.test,120).trim(),'अभ्यास मंच – चाचणी ईमेल','<p>ही चाचणी ईमेल आहे. ईमेल सुविधा चालू आहे. ✔</p>')}
       return J({ok:1,set:cf.results.length,sent})}
     if(p==='/api/admin/gkcfg'){await slEnsure(env);const k=cl(b.v,200).trim();if(k&&!/^[\w.-]{20,200}$/.test(k))return J({e:'bad'},400);await env.DB.prepare("INSERT INTO cfg(k,v) VALUES('gemini_key',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k).run();return J({ok:1})}
+    if(p==='/api/admin/ytcfg'){await slEnsure(env);const k=cl(b.v,100).trim();if(k&&!/^[\w-]{20,100}$/.test(k))return J({e:'bad'},400);await env.DB.prepare("INSERT INTO cfg(k,v) VALUES('yt_key',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k).run();return J({ok:1})}
     if(p==='/api/admin/wacfg'){await slEnsure(env);const u=cl(b.v,300).trim();if(u&&!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com\/channel|wa\.me)\/\S+$/i.test(u))return J({e:'bad'},400);await env.DB.prepare("INSERT INTO cfg(k,v) VALUES('wa_link',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(u).run();return J({ok:1})}
     if(p==='/api/admin/reqsave'||p==='/api/admin/reqlist'||p==='/api/admin/reqresp'||p==='/api/admin/reqdel'||p==='/api/admin/reqtog'){
       await slEnsure(env);
