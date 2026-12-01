@@ -532,7 +532,7 @@ function vxLO(){if(!VXE||!VXE.o)return;lot.textContent='🎯 '+curTitle();var c=
 
 function KN(){return /-kn\/$/.test(BASE)}
 var VXH=0;
-function vxHide(h){if(VXH===h)return;VXH=h;vx.style.marginTop=h?(-vx.offsetHeight)+'px':'0px'}
+function vxHide(h){return;if(VXH===h)return;VXH=h;vx.style.marginTop=h?(-vx.offsetHeight)+'px':'0px'}
 var VXY=0;fr.addEventListener('load',function(){vxHide(0);VXY=0});setInterval(function(){if(view.style.display!=='flex'||vx.style.display==='none')return;var y=0,room=0;try{var w=fr.contentWindow,de=w.document.scrollingElement||w.document.documentElement;y=w.scrollY||de.scrollTop||0;room=de.scrollHeight-w.innerHeight}catch(e){return}if(room<(VXH?20:vx.offsetHeight+40)){vxHide(0);VXY=y;return}if(y<20)vxHide(0);else if(y>VXY+6)vxHide(1);else if(y<VXY-6)vxHide(0);VXY=y},150);
 
 var GR={lang:['#fb923c','#ea580c'],english:['#60a5fa','#1d4ed8'],ganit:['#a78bfa','#6d28d9'],ganitsw:['#f472b6','#be185d'],vidnyan:['#4ade80','#15803d'],history:['#fbbf24','#b45309'],geo:['#2dd4bf','#0f766e'],civics:['#818cf8','#4338ca'],hindi:['#f87171','#b91c1c'],evs1:['#34d399','#047857'],evs2:['#22d3ee','#0e7490'],read:['#facc15','#a16207']},GRX=[['#60a5fa','#1d4ed8'],['#f472b6','#be185d'],['#fb923c','#c2410c'],['#a78bfa','#6d28d9'],['#4ade80','#15803d'],['#22d3ee','#0e7490']];
