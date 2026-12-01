@@ -30,7 +30,7 @@ input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--lin
 #view .tb button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;padding:6px 12px;font:inherit}
 #view .tb span{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #view iframe{flex:1;border:0;width:100%}
-#inst{display:none!important;margin:0 0 12px;padding:10px 14px;background:#ccfbf1;color:#115e59;border-radius:12px;font-size:14px}
+#inst{display:none;margin:0 0 12px;padding:10px 14px;background:#ccfbf1;color:#115e59;border-radius:12px;font-size:14px}
 #inst button{margin-left:8px;border:0;background:#115e59;color:#fff;border-radius:8px;padding:5px 12px;font:inherit}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.acts a,.acts button{min-height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:14px;border:0;font:inherit;font-weight:700;font-size:15px;color:#fff;text-decoration:none;cursor:pointer}.acts .wa{background:#16a34a}.acts .fe{background:#0f766e}textarea{resize:vertical}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.tools button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-radius:16px;padding:14px;color:#fff;font:inherit;font-weight:700;font-size:16px;text-align:left;cursor:pointer;min-width:0}.tools button small{font-weight:400;font-size:12px;opacity:.9}.tools .e{font-size:28px;line-height:1}.tools .bk{background:linear-gradient(135deg,#1d4ed8,#0ea5e9)}.tools .lo{background:linear-gradient(135deg,#7c3aed,#db2777)}
@@ -368,10 +368,14 @@ function closeV(){audStop();lov.style.display='none';view.style.display='none';f
 function nextL(){audStop();var ix=cur.l.map(function(x){return x[0]});var j=ix.indexOf(curL);if(j+1<ix.length)openL(ix[j+1]);else closeV()}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.type==='closeLesson'){closeV();return}if(!d||d.type!=='ssResult'||!cur)return;
  var k=key(cur,curL),o=P[k];if(!o||d.score/d.total>=o.s/o.t)P[k]={s:d.score,t:d.total};save();if(S){var o={sub:cur.n,no:curL,les:cur.l.filter(function(x){return x[0]==curL})[0][1],sc:d.score,t:d.total};sendRes(o).then(function(ok){if(!ok){var a=getQ();a.push(o);putQ(a)}}).catch(function(){var a=getQ();a.push(o);putQ(a)})}});
-var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;inst.style.display='block'});
-function lgInst(){if(dp){dp.prompt();dp=null;inst.style.display='none'}else alert('फोनच्या ब्राउझर मेनूमध्ये (⋮ किंवा शेअर बटण) "होम स्क्रीनवर जोडा" / "Add to Home screen" निवडा.')}
-try{if(!(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone))lgin.style.display='block'}catch(e){}
-ib.onclick=function(){if(dp){dp.prompt();dp=null;inst.style.display='none'}};
+var dp;function isSA(){try{return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||localStorage.getItem('am_inst')==='1'}catch(e){return false}}
+function showInst(){if(isSA())return;inst.style.setProperty('display','block','important');try{lgin.style.display='block'}catch(e){}}
+function hideInst(){inst.style.setProperty('display','none','important');try{lgin.style.display='none'}catch(e){}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;showInst()});
+window.addEventListener('appinstalled',function(){try{localStorage.setItem('am_inst','1')}catch(e){}hideInst()});
+function lgInst(){if(dp){var q=dp;dp=null;q.prompt();if(q.userChoice)q.userChoice.then(function(c){if(c&&c.outcome==='accepted'){try{localStorage.setItem('am_inst','1')}catch(e){}hideInst()}})}else alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Safari मध्ये खालचे Share (⬆) बटण दाबा → "Add to Home Screen" निवडा.':'Chrome मध्ये वरचा मेनू (⋮) दाबा → "Install app" किंवा "Add to Home screen" निवडा.')}
+showInst();
+ib.onclick=lgInst;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 function shareApp(k,n){n=String(n||'').trim();var h={s:n?'🌟 *'+n+'* अभ्यास मंचवर शिकत आहे. तुम्हीही पाहा!':'🌟 अभ्यास मंच – तुमच्यासाठी काहीतरी खास!',t:n?'🌟 शिक्षक *'+n+'* यांनी तुमच्यासाठी काहीतरी खास पाठवले आहे!':'🌟 तुमच्यासाठी काहीतरी खास!',c:n?'🌟 *'+n+'* कडून तुमच्यासाठी काहीतरी खास!':'🌟 तुमच्यासाठी काहीतरी खास!'}[k]||'🌟 तुमच्यासाठी काहीतरी खास!';
  var x=h+'\n\n🤖 पाठ वाचून तुमच्याशी बोलणारा *AI शिक्षक*\n📝 रोज नवीन प्रश्नांची स्वाध्याय चाचणी आणि गुण\n📖 इयत्ता १ ते ८ चे सर्व पाठ – मराठी व कन्नड माध्यम\n🎂 वाढदिवस शुभेच्छा, शिक्षकांसाठी नियोजन, CCE आणि बरेच काही\n\nएका क्लिकमध्ये उघडा 👇\nhttps://abhyasmanch.in\n\n📲 "Home screen ला जोडा" केल्यास ॲपसारखे वापरता येईल.';
