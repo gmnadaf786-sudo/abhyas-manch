@@ -363,6 +363,19 @@ async function patEng(env,r){if(ENGD)return;
    for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(u=>env.DB.prepare("UPDATE schools SET med='इंग्रजी' WHERE udise=? AND COALESCE(med,'')=''").bind(u)));
    await env.DB.prepare("INSERT OR REPLACE INTO cfg(k,v) VALUES('paten','1')").run();await dcClr(env);ENGD=true}catch(e){}}
 let CLUD=false;
+async function kpApprove(env,r,code,x){
+      await env.DB.batch([env.DB.prepare("UPDATE kp_reg SET status='ok' WHERE code=?").bind(code),env.DB.prepare('INSERT OR REPLACE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,1,0)').bind(code,x.salt,x.pw)]);
+      // त्या केंद्राच्या सुरू शाळा UDISE यादीतून केंद्रप्रमुखाच्या यादीत जोडा (आधीपासून दुसऱ्या केंद्रात असलेली शाळा बदलत नाही)
+      let n=0,warn='';
+      try{const f=geoCluster(await geoJson(env,r),code,'');const rs=f&&f.dc?await env.ASSETS.fetch(new Request(new URL('/data/clu/'+f.dc+'.json',r.url))):null;const L=rs&&rs.ok?((await rs.json())[code]||[]):[];
+        for(let i=0;i<L.length;i+=40){const st=[];L.slice(i,i+40).forEach(s=>{st.push(env.DB.prepare('INSERT OR IGNORE INTO schools(udise,name) VALUES(?,?)').bind(s[0],s[1]),env.DB.prepare('INSERT OR IGNORE INTO sch_center(udise,code) VALUES(?,?)').bind(s[0],code))});await env.DB.batch(st)}n=L.length}catch(e){warn='शाळा यादी जोडता आली नाही'}
+  return{n,warn}}
+async function kpReject(env,code){
+if(!CEN[code])await env.DB.prepare('DELETE FROM off_login WHERE uname=?').bind(code).run();
+  await env.DB.prepare('DELETE FROM kp_reg WHERE code=?').bind(code).run()}
+let OFRK=false;async function offRegEns(env){if(OFRK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS off_reg(code TEXT PRIMARY KEY, rname TEXT, post TEXT, mobile TEXT, salt TEXT, pw TEXT, status TEXT, ts TEXT, appr TEXT)").run();OFRK=true}
+let CLUJ={};async function kpBlock(env,r,code){try{const f=geoCluster(await geoJson(env,r),code,'');if(!f||!f.dc)return'';if(!CLUJ[f.dc]){const rs=await env.ASSETS.fetch(new Request(new URL('/data/clu/'+f.dc+'.json',r.url)));CLUJ[f.dc]=rs.ok?await rs.json():{}}const L=CLUJ[f.dc][code]||[];return L[0]?String(L[0][0]).slice(0,6):''}catch(e){return''}}
+async function offApprove(env,x,by){await env.DB.batch([env.DB.prepare("UPDATE off_reg SET status='ok',appr=? WHERE code=?").bind(by,x.code),env.DB.prepare('INSERT OR REPLACE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,1,0)').bind(x.code,x.salt,x.pw)])}
 // तालुका (6 अंक) / जिल्हा (4 अंक) लॉगिनसाठी: त्या भागातील शाळा sch_center मध्ये नसतील तर GitHub च्या data/clu/<जिल्हा>.json वरून (केंद्र → शाळा) आपोआप भरतो. INSERT OR IGNORE – KP ने आधी निवडलेले बदलत नाही.
 async function seedPf(env,r,u){try{if(!((u.length===6&&BLKN[u])||(u.length===4&&DSTN[u])))return;
   if(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first())return;
@@ -395,6 +408,7 @@ async function offApi(p,r,env){
   if(p==='/api/o/login'){
     let u=cl(b.u,14).toUpperCase().replace(/\s/g,''),pw=cl(b.pw,40);if(/^\d{7}$/.test(u))u='CLU'+u;if(u==='273502')u='BEO'; // जत BEO = 273502 (जुना 'BEO' आयडी तसाच चालतो)
     const cen=await cenAll(env);if(!isOff(u)&&!cen[u])return J({e:'bad'},401);
+    if(/^(\d{2}|\d{4}|\d{6})$/.test(u)){await offRegEns(env);if(!(await env.DB.prepare('SELECT 1 x FROM off_login WHERE uname=?').bind(u).first())){const rg=await env.DB.prepare('SELECT status FROM off_reg WHERE code=?').bind(u).first();return J({e:rg&&rg.status==='pending'?'pend':'unreg'},403)}} // तालुका/जिल्हा/राज्य लॉगिन: नोंदणी मंजूर असल्याशिवाय नाही
     if(/^\d+$/.test(u)){await seedPf(env,r,u);if(!(await env.DB.prepare('SELECT 1 x FROM sch_center WHERE udise LIKE ? LIMIT 1').bind(u+'%').first()))return J({e:'bad'},401)}
     let x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first();
     if(!x){const salt=rnd(8);await env.DB.prepare('INSERT OR IGNORE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,0,0)').bind(u,salt,await hashPin('123456',salt)).run();x=await env.DB.prepare('SELECT * FROM off_login WHERE uname=?').bind(u).first()}
@@ -444,6 +458,25 @@ async function offApi(p,r,env){
   await rtSweep(env);const SK=kp?t.uname:PF==='273502'?'JAT':'P'+PF;if(/^\/api\/o\/(medset|schadd|hmset|clusync|tdecide)$/.test(p))await dcClr(env);
   let ss=await dcGet(env,'ss:'+SK,b.fr);if(!ss){ss=(await env.DB.prepare('SELECT c.udise,c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.code IN '+CQ+' ORDER BY c.code,c.udise').bind(...CA).all()).results;await dcPut(env,'ss:'+SK,ss,600000)}
   const ok=new Set(ss.map(x=>x.udise)),SW='IN (SELECT udise FROM sch_center WHERE code IN '+CQ+')',SA=CA;
+  if(p==='/api/o/regq'||p==='/api/o/regdo'){ // मंजुरी: जिल्हा अधिकारी → त्याच्या जिल्ह्यातील तालुका अधिकारी व KP; तालुका BEO → त्याच्या तालुक्यातील KP
+    const me=t.uname,pf=me==='BEO'?'273502':(/^(\d{4}|\d{6})$/.test(me)?me:'');
+    if(kp||!pf)return J({e:'na'},403);
+    await offRegEns(env);await kpEns(env);
+    const canO=x=>pf.length===4&&x.code.length===6&&x.code.startsWith(pf);
+    if(p==='/api/o/regdo'){
+      const ty=cl(b.t,1),code=cl(b.code,14).toUpperCase(),yes=b.act==='ok';
+      if(ty==='O'){const x=await env.DB.prepare("SELECT * FROM off_reg WHERE code=? AND status='pending'").bind(code).first();if(!x||!canO(x))return J({e:'na'},403);
+        if(yes)await offApprove(env,x,me);else await env.DB.prepare('DELETE FROM off_reg WHERE code=?').bind(code).run();return J({ok:1})}
+      if(ty==='K'){const x=await env.DB.prepare("SELECT * FROM kp_reg WHERE code=? AND status='pending'").bind(code).first();if(!x)return J({e:'na'},403);
+        const bk=await kpBlock(env,r,code);if(!bk||!bk.startsWith(pf))return J({e:'na'},403);
+        if(yes){const q=await kpApprove(env,r,code,x);return J({ok:1,schools:q.n,warn:q.warn})}await kpReject(env,code);return J({ok:1})}
+      return J({e:'na'},400);
+    }
+    const rows=[];
+    for(const x of ((await env.DB.prepare("SELECT code,rname,post,mobile,ts FROM off_reg WHERE status='pending'").all()).results||[]))if(canO(x))rows.push({t:'O',code:x.code,lb:(BLKN[x.code]||x.code)+' – '+x.post,name:x.rname,mobile:x.mobile,ts:x.ts});
+    for(const x of ((await env.DB.prepare("SELECT code,kname,rname,mobile,district,taluka,ts FROM kp_reg WHERE status='pending'").all()).results||[])){const bk=await kpBlock(env,r,x.code);if(bk&&bk.startsWith(pf))rows.push({t:'K',code:x.code,lb:'केंद्र '+x.kname+' ('+x.taluka+')',name:x.rname,mobile:x.mobile,ts:x.ts})}
+    return J({ok:1,n:rows.length,rows:b.c?[]:rows});
+  }
   if(/^\/api\/o\/pq(list|do)$/.test(p)){
     await pqEns(env);const me=t.uname,isB=me==='BEO',isA=OAEO.includes(me),isT=!kp&&!isB&&!isA&&/^\d{2,6}$/.test(me);
     if(!kp&&!isB&&!isA&&!isT)return J({ok:1,rows:[],n:0});
@@ -1591,16 +1624,31 @@ async function ext(p,r,env){
     await slEnsure(env);await kpEns(env);
     if(p==='/api/admin/kpreglist')return J({ok:1,rows:(await env.DB.prepare("SELECT code,kname,rname,mobile,district,taluka,status,ts FROM kp_reg ORDER BY (status='pending') DESC,ts DESC LIMIT 300").all()).results});
     const code=cl(b.code,14).toUpperCase(),x=await env.DB.prepare('SELECT * FROM kp_reg WHERE code=?').bind(code).first();if(!x)return J({e:'nf'},404);
-    if(b.act==='ok'){
-      await env.DB.batch([env.DB.prepare("UPDATE kp_reg SET status='ok' WHERE code=?").bind(code),env.DB.prepare('INSERT OR REPLACE INTO off_login(uname,salt,pw,changed,fails) VALUES(?,?,?,1,0)').bind(code,x.salt,x.pw)]);
-      // त्या केंद्राच्या सुरू शाळा UDISE यादीतून केंद्रप्रमुखाच्या यादीत जोडा (आधीपासून दुसऱ्या केंद्रात असलेली शाळा बदलत नाही)
-      let n=0,warn='';
-      try{const f=geoCluster(await geoJson(env,r),code,'');const rs=f&&f.dc?await env.ASSETS.fetch(new Request(new URL('/data/clu/'+f.dc+'.json',r.url))):null;const L=rs&&rs.ok?((await rs.json())[code]||[]):[];
-        for(let i=0;i<L.length;i+=40){const st=[];L.slice(i,i+40).forEach(s=>{st.push(env.DB.prepare('INSERT OR IGNORE INTO schools(udise,name) VALUES(?,?)').bind(s[0],s[1]),env.DB.prepare('INSERT OR IGNORE INTO sch_center(udise,code) VALUES(?,?)').bind(s[0],code))});await env.DB.batch(st)}n=L.length}catch(e){warn='शाळा यादी जोडता आली नाही'}
-      return J({ok:1,schools:n,warn});
-    }
-    if(!CEN[code])await env.DB.prepare('DELETE FROM off_login WHERE uname=?').bind(code).run();
-    await env.DB.prepare('DELETE FROM kp_reg WHERE code=?').bind(code).run();return J({ok:1});
+    if(b.act==='ok'){const q=await kpApprove(env,r,code,x);return J({ok:1,schools:q.n,warn:q.warn})}
+    await kpReject(env,code);return J({ok:1});
+  }
+  if(p==='/api/offreg'){
+    const b=await body(r),code=cl(b.code,6).replace(/\D/g,''),rn=cl(b.name,60),po=cl(b.post,40),mo=cl(b.mobile,10),pw=cl(b.pw,40);
+    if(!((code.length===6&&BLKN[code])||(code.length===4&&DSTN[code]))||code==='273502')return J({e:'code'},400);
+    if(rn.length<2)return J({e:'name'},400);
+    if(!po)return J({e:'post'},400);
+    if(!okMob(mo))return J({e:'mobile'},400);
+    if(pw.length<6||pw==='123456')return J({e:'pw'},400);
+    if(!b.consent)return J({e:'consent'},400);
+    await offRegEns(env);
+    if(await env.DB.prepare('SELECT 1 x FROM off_login WHERE uname=?').bind(code).first())return J({e:'exists'},409);
+    const x=await env.DB.prepare('SELECT status FROM off_reg WHERE code=?').bind(code).first();
+    if(x&&x.status==='pending')return J({e:'pending'},409);
+    const salt=rnd(8);
+    await env.DB.prepare("INSERT OR REPLACE INTO off_reg(code,rname,post,mobile,salt,pw,status,ts) VALUES(?,?,?,?,?,?,'pending',?)").bind(code,rn,po,mo,salt,await hashPin(pw,salt),istDay()).run();
+    return J({ok:1,name:BLKN[code]||DSTN[code]});
+  }
+  if(p==='/api/admin/offreglist'||p==='/api/admin/offregset'){
+    const b=await body(r),bad=await adminKey(env,b);if(bad)return bad;await offRegEns(env);
+    if(p==='/api/admin/offreglist')return J({ok:1,rows:((await env.DB.prepare("SELECT code,rname,post,mobile,status,ts,appr FROM off_reg ORDER BY (status='pending') DESC,ts DESC LIMIT 300").all()).results||[]).map(x=>({...x,nm:BLKN[x.code]||DSTN[x.code]||x.code}))});
+    const code=cl(b.code,6).replace(/\D/g,''),x=await env.DB.prepare('SELECT * FROM off_reg WHERE code=?').bind(code).first();if(!x)return J({e:'nf'},404);
+    if(b.act==='ok'){await offApprove(env,x,'admin');return J({ok:1})}
+    await env.DB.batch([env.DB.prepare('DELETE FROM off_login WHERE uname=?').bind(code),env.DB.prepare('DELETE FROM off_reg WHERE code=?').bind(code)]);return J({ok:1});
   }
   if(p==='/api/sreg'){
     const b=await body(r),u=cl(b.udise,11).replace(/\D/g,''),rn=cl(b.name,60),po=cl(b.post,30),mo=cl(b.mobile,10),pw=cl(b.pw,40),sn=cl(b.sname,120)||('UDISE '+u);
