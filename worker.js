@@ -2568,12 +2568,6 @@ export default{
     try{
       const p=u.pathname;
       if(p==='/api/ping')return J({ok:true});
-      if(p==='/api/pdflist'){const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));let o='';
-        for(const root of ['kn-lessons/','mr-lessons/']){const top=await env.BOOKS.list({prefix:root,delimiter:'/'});o+=root+' → '+(top.delimitedPrefixes||[]).map(x=>x.slice(root.length)).join(' | ')+'\n';
-          if(root!=='kn-lessons/')continue;
-          for(const pf of (top.delimitedPrefixes||[])){const seg=pf.slice(root.length);if(!/(^|\D)(9|10)(\D|$)/.test(seg))continue;const g={};let cur;do{const l=await env.BOOKS.list({prefix:pf,cursor:cur});for(const k of l.objects){const f=k.key.slice(pf.length).split('/')[0],d=k.key.slice(pf.length).includes('/')?f:'(थेट)';(g[d]=g[d]||[]).push(k.key)}cur=l.truncated?l.cursor:null}while(cur);
-            o+='\n== '+pf+'\n';for(const d of Object.keys(g)){g[d].sort();o+=d+' ['+g[d].length+'] '+g[d][0]+'  ||  '+g[d][1]+'\n'}}}
-        return new Response('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><pre style="white-space:pre-wrap;font:12px/1.5 sans-serif">'+esc(o)+'</pre>',{headers:{'content-type':'text/html;charset=utf-8'}})}
       if(r.method!=='POST')return J({e:'method'},405);
       const xr=await ext(p,r,env);if(xr)return xr;
       if(p==='/api/admin/stats'||p==='/api/admin/list'){
