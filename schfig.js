@@ -1,0 +1,259 @@
+/* schfig.js — शिष्यवृत्ती (इ. ४ थी) बुद्धिमत्ता: आकृती-प्रश्न जनरेटर (SVG). प्रत्येक वेळी नवीन आकृती व नवे प्रश्न; उत्तर कोडनेच काढल्याने अचूक.
+   वापर: SCHFIG.make(इयत्ता, विषय, घटक, उपघटक, n) → प्रश्नांची यादी ([] असल्यास त्या उपघटकासाठी जनरेटर नाही). SCHFIG.demo(key) → शिकवण पानावरील चित्र. */
+(function(){
+var INK='#1e293b',FILL='#4f46e5',GR='#94a3b8';
+function R(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[R(a.length)]}
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=R(j+1),t=a[j];a[j]=a[r];a[r]=t}return a}
+function md(n){return String(n).replace(/\d/g,function(x){return '०१२३४५६७८९'.charAt(x)})}
+function C2(n){return n*(n-1)/2}
+function svgQ(w,h,inner,mx){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="100%" style="max-width:'+(mx||w)+'px;height:auto" role="img">'+inner+'</svg>'}
+function svgO(inner,s){s=s||72;return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><rect x="1" y="1" width="62" height="62" rx="8" fill="#fff" stroke="#cbd5e1"/>'+inner+'</svg>'}
+function T(x,y,s,txt,fill,anchor,w){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" fill="'+(fill||INK)+'" text-anchor="'+(anchor||'middle')+'" font-family="sans-serif"'+(w?' font-weight="'+w+'"':'')+'>'+txt+'</text>'}
+
+/* ---------- आदिम घटक (primitives) ---------- */
+function rp(p){
+ if(p.t==='r')return '<rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" fill="'+(p.f||'none')+'" shape-rendering="crispEdges"'+(p.f?'':' stroke="'+INK+'" stroke-width="3"')+'/>';
+ if(p.t==='l')return '<line x1="'+p.x1+'" y1="'+p.y1+'" x2="'+p.x2+'" y2="'+p.y2+'" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/>';
+ if(p.t==='p')return '<polygon points="'+p.pts.map(function(q){return q[0]+','+q[1]}).join(' ')+'" fill="'+(p.f||'none')+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>';
+ return '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="'+(p.f||'none')+'"'+(p.f?'':' stroke="'+INK+'" stroke-width="3"')+'/>'}
+function grp(P,x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')">'+P.map(rp).join('')+'</g>'}
+function tf(P,m,W,H){W=W||100;H=H||100;var fx=m==='h'||m==='r',fy=m==='v'||m==='r';
+ var X=function(x){return fx?W-x:x},Y=function(y){return fy?H-y:y};
+ return P.map(function(p){
+  if(p.t==='r')return {t:'r',x:fx?W-p.x-p.w:p.x,y:fy?H-p.y-p.h:p.y,w:p.w,h:p.h,f:p.f};
+  if(p.t==='l')return {t:'l',x1:X(p.x1),y1:Y(p.y1),x2:X(p.x2),y2:Y(p.y2)};
+  if(p.t==='p')return {t:'p',pts:p.pts.map(function(q){return [X(q[0]),Y(q[1])]}),f:p.f};
+  return {t:'c',x:X(p.x),y:Y(p.y),r:p.r,f:p.f}})}
+function rd(v){return Math.round(v*100)/100}
+function canon(P){return P.map(function(p){
+  if(p.t==='r')return 'r'+rd(p.x)+','+rd(p.y)+','+rd(p.w)+','+rd(p.h)+(p.f||'');
+  if(p.t==='l'){var a=rd(p.x1)+','+rd(p.y1),b=rd(p.x2)+','+rd(p.y2);return 'l'+(a<b?a+'|'+b:b+'|'+a)}
+  if(p.t==='p')return 'p'+p.pts.map(function(q){return rd(q[0])+','+rd(q[1])}).sort().join('|')+(p.f||'');
+  return 'c'+rd(p.x)+','+rd(p.y)+','+rd(p.r)+(p.f||'')}).sort().join(';')}
+function distinct4(P){var s={};['i','h','v','r'].forEach(function(m){s[canon(tf(P,m))]=1});return Object.keys(s).length===4}
+
+/* ---------- 5×7 अक्षर/अंक नकाशे ---------- */
+var GL={
+'2':['.###.','#...#','....#','...#.','..#..','.#...','#####'],
+'3':['.###.','#...#','....#','..##.','....#','#...#','.###.'],
+'4':['...#.','..##.','.#.#.','#..#.','#####','...#.','...#.'],
+'5':['#####','#....','####.','....#','....#','#...#','.###.'],
+'6':['..##.','.#...','#....','####.','#...#','#...#','.###.'],
+'7':['#####','....#','...#.','..#..','.#...','.#...','.#...'],
+'9':['.###.','#...#','#...#','.####','....#','...#.','.##..'],
+'F':['#####','#....','#....','####.','#....','#....','#....'],
+'G':['.###.','#...#','#....','#.###','#...#','#...#','.###.'],
+'J':['..###','...#.','...#.','...#.','...#.','#..#.','.##..'],
+'K':['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],
+'L':['#....','#....','#....','#....','#....','#....','#####'],
+'P':['####.','#...#','#...#','####.','#....','#....','#....'],
+'Q':['.###.','#...#','#...#','#...#','#.#.#','#..#.','.##.#'],
+'R':['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],
+'S':['.####','#....','#....','.###.','....#','....#','####.']};
+function bmp(rows){var P=[];rows.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==='#')P.push({t:'r',x:20+x*12,y:8+y*12,w:12,h:12,f:INK})});return P}
+function figGlyph(set){var ks=Object.keys(GL).filter(function(k){return set.indexOf(k)>=0&&distinct4(bmp(GL[k]))});return bmp(GL[pick(ks)])}
+function figCells(){for(var t=0;t<400;t++){var n=5+R(3),cs=[[R(4),R(4)]],k;
+  while(cs.length<n){var c=pick(cs),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=c[0]+d[0],y=c[1]+d[1];if(x<0||y<0||x>3||y>3)continue;if(cs.some(function(q){return q[0]===x&&q[1]===y}))continue;cs.push([x,y])}
+  var P=cs.map(function(q){return {t:'r',x:6+q[0]*22,y:6+q[1]*22,w:22,h:22,f:INK}});if(distinct4(P))return P}
+ return bmp(GL['F'])}
+function figPoly(){var X=[14,38,62,86];for(var t=0;t<400;t++){var cx=R(4),cy=R(4),vis=[cx+','+cy],P=[],n=4+R(2),ok=true,x=cx,y=cy;
+  for(var i=0;i<n;i++){var opts=[];for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++){if(!dx&&!dy)continue;var nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>3||ny>3)continue;if(vis.indexOf(nx+','+ny)>=0)continue;opts.push([nx,ny])}
+   if(!opts.length){ok=false;break}var o=pick(opts);P.push({t:'l',x1:X[x],y1:X[y],x2:X[o[0]],y2:X[o[1]]});vis.push(o[0]+','+o[1]);x=o[0];y=o[1]}
+  if(!ok)continue;P.push({t:'c',x:X[cx],y:X[cy],r:7,f:FILL});if(distinct4(P))return P}
+ return bmp(GL['F'])}
+function genFig(kind){return kind==='digit'?figGlyph('2345679'.split('')):kind==='letter'?figGlyph('FGJKLPQRS'.split('')):(R(2)?figCells():figPoly())}
+
+/* ---------- आकार काढणे ---------- */
+var SN={circle:'वर्तुळ',square:'चौरस',tri:'त्रिकोण',pent:'पंचकोन',hex:'षटकोन',star:'तारा'};
+function reg(n,cx,cy,r,rot){var a=[];for(var i=0;i<n;i++){var t=(-90+(rot||0)+360*i/n)*Math.PI/180;a.push([rd(cx+r*Math.cos(t)),rd(cy+r*Math.sin(t))])}return a}
+function starPts(cx,cy,r){var a=[];for(var i=0;i<10;i++){var t=(-90+36*i)*Math.PI/180,q=i%2?r*.45:r;a.push([rd(cx+q*Math.cos(t)),rd(cy+q*Math.sin(t))])}return a}
+function shp(k,cx,cy,r,fill,rot){var f=fill?FILL:'none',st=' fill="'+f+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"';
+ var pl=function(p){return '<polygon points="'+p.map(function(q){return q[0]+','+q[1]}).join(' ')+'"'+st+'/>'};
+ if(k==='circle')return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"'+st+'/>';
+ if(k==='square'){var s=r*.85;return '<rect x="'+rd(cx-s)+'" y="'+rd(cy-s)+'" width="'+rd(2*s)+'" height="'+rd(2*s)+'"'+st+'/>'}
+ if(k==='tri')return pl(reg(3,cx,cy+r*.12,r*1.05,rot));
+ if(k==='pent')return pl(reg(5,cx,cy,r,rot));
+ if(k==='hex')return pl(reg(6,cx,cy,r,rot));
+ return pl(starPts(cx,cy,r))}
+function tile(inner,x,s,q){s=s||60;var k=s/60;return '<g transform="translate('+x+' 3) scale('+k+')"><rect x="1" y="1" width="58" height="58" rx="6" fill="#fff" stroke="'+(q?'#4f46e5':GR)+'" stroke-width="2"'+(q?' stroke-dasharray="5 3"':'')+'/>'+(q?T(30,42,32,'?','#4f46e5','middle',700):inner)+'</g>'}
+function optS(inner){return svgO(inner)}
+var ARROW='<polygon points="30,7 46,27 36,27 36,51 24,51 24,27 14,27" fill="'+FILL+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+function arrowAt(deg){return '<g transform="rotate('+deg+' 30 30)">'+ARROW+'</g>'}
+function dotsIn(n){var pos=[[15,15],[30,15],[45,15],[15,30],[30,30],[45,30],[15,45],[30,45],[45,45]],h='';for(var i=0;i<n;i++)h+='<circle cx="'+pos[i][0]+'" cy="'+pos[i][1]+'" r="5.5" fill="'+FILL+'"/>';return h}
+function numOpts(ans,extra){var set=[ans],c=(extra||[]).concat([ans-1,ans+1,ans+2,ans-2,ans+3,ans-3,ans*2]);c=shuf(c);
+ for(var i=0;i<c.length&&set.length<4;i++)if(c[i]>0&&set.indexOf(c[i])<0)set.push(c[i]);
+ for(var z=ans+4;set.length<4;z++)if(set.indexOf(z)<0)set.push(z);
+ set=shuf(set);return {o:set.map(md),a:set.indexOf(ans)}}
+function mk(c,q,f,opts,a,e){return {i:'GEN',c:c,q:q,f:f||'',o:opts,a:a,e:e||'',g:1}}
+
+/* ---------- १) जलप्रतिबिंब / आरशातील प्रतिमा ---------- */
+function reflQ(mode,kind){var c=mode==='v'?'जलप्रतिबिंब':'आरशातील प्रतिमा',P=genFig(kind),what=kind==='digit'?'अंकाची':kind==='letter'?'अक्षराची':'आकृतीची',f;
+ if(mode==='h'){var left=R(2);
+  f=svgQ(250,130,left?'<rect x="92" y="6" width="8" height="118" fill="#cbd5e1"/><line x1="100" y1="6" x2="100" y2="124" stroke="#475569" stroke-width="3"/>'+T(96,128,10,'आरसा','#475569','end')+grp(P,125,15,1):grp(P,25,15,1)+'<rect x="150" y="6" width="8" height="118" fill="#cbd5e1"/><line x1="150" y1="6" x2="150" y2="124" stroke="#475569" stroke-width="3"/>'+T(158,128,10,'आरसा','#475569','start'),260);
+  var qt='खालील '+what+' आरशातील प्रतिमा कोणती? (आरसा आकृतीच्या '+(left?'डाव्या':'उजव्या')+' बाजूला उभा आहे.)'}
+ else{f=svgQ(200,175,grp(P,50,6,1)+'<rect x="0" y="112" width="200" height="58" fill="#bfdbfe"/><path d="M0 112 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#2563eb" stroke-width="2.5"/>'+T(100,150,13,'पाणी','#1d4ed8','middle',700),230);
+  var qt='खालील '+what+' पाण्यातील प्रतिमा (जलप्रतिबिंब) कोणती? (आकृती पाण्याच्या वर आहे.)'}
+ var ms=shuf(['i','h','v','r']),opts=ms.map(function(m){return optS(grp(tf(P,m),2,2,.6))}),a=ms.indexOf(mode);
+ return mk(c,qt,f,opts,a,mode==='h'?'आरशात डावी-उजवी बाजू बदलते (अक्षर/आकृती उलटी दिसते); वर-खाली तसेच राहते.':'पाण्यातील प्रतिमेत वर-खाली बदलते (आकृती उलटी होते); डावी-उजवी बाजू तशीच राहते.')}
+
+/* ---------- २) आकृत्यांची मालिका ---------- */
+function seqQ(){var T0=R(6),inner=[],ans,optsIn,a,e,shown;
+ if(T0===0){var cw=R(2)?1:-1,s0=R(4),n=3+R(2),pos=[[10,10],[30,10],[30,30],[10,30]],st=function(k){var h='';for(var i=0;i<4;i++)h+='<rect x="'+pos[i][0]+'" y="'+pos[i][1]+'" width="20" height="20" fill="'+(i===((k%4)+4)%4?FILL:'#fff')+'" stroke="'+INK+'" stroke-width="2"/>';return h};
+  for(var i=0;i<n;i++)inner.push(st(s0+cw*i));ans=st(s0+cw*n);optsIn=[0,1,2,3].map(st);e='रंगवलेला भाग दर वेळी एक कोपरा '+(cw>0?'घड्याळाच्या काट्यांच्या दिशेने':'घड्याळाच्या काट्यांच्या उलट दिशेने')+' सरकतो.'}
+ else if(T0===1){var d=R(2)?90:-90,s1=R(4),n1=3+R(2),st1=function(k){return arrowAt(((((d>0?1:-1)*k+s1)%4+4)%4)*90)};
+  for(var j=0;j<n1;j++)inner.push(st1(j));ans=st1(n1);optsIn=[0,1,2,3].map(function(z){return arrowAt(z*90)});e='बाण दर वेळी ९०° '+(d>0?'उजवीकडे (घड्याळाच्या दिशेने)':'डावीकडे (घड्याळाच्या उलट दिशेने)')+' फिरतो.'}
+ else if(T0===2){var inc=R(2),sp=1+R(2),a0=inc?1+R(3):9-R(3),sgn=inc?1:-1;
+  for(var k=0;k<3;k++)inner.push(dotsIn(a0+sgn*sp*k));var an=a0+sgn*sp*3;if(an<1||an>9){return seqQ()}
+  ans=dotsIn(an);var cs=[1,2,3,4,5,6,7,8,9].filter(function(v){return v!==an}).sort(function(u,v){return Math.abs(u-an)-Math.abs(v-an)||R(3)-1}).slice(0,3);cs.push(an);optsIn=cs.map(dotsIn);
+  e='ठिपके दर वेळी '+md(sp)+' ने '+(inc?'वाढतात':'कमी होतात')+'.'}
+ else if(T0===3){var up=R(2),sq=up?[3,4,5]:[6,5,4],nx=up?6:3,oc=up?[4,5,6,7]:[3,4,5,6],ps=function(n){return '<polygon points="'+reg(n,30,31,22).map(function(q){return q.join(',')}).join(' ')+'" fill="#e0e7ff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'};
+  sq.forEach(function(n){inner.push(ps(n))});ans=ps(nx);optsIn=oc.map(ps);e='बाजूंची संख्या दर वेळी १ ने '+(up?'वाढते':'कमी होते')+' (त्रिकोण, चौकोन, पंचकोन … ).'}
+ else if(T0===4){var L=2+R(2),ks=shuf(['circle','square','tri','pent','star']),fl=R(2),sh=ks.slice(0,L),dr=function(k){return shp(k,30,31,19,fl)};
+  for(var q=0;q<5;q++)inner.push(dr(sh[q%L]));ans=dr(sh[5%L]);optsIn=shuf(ks.slice(0,4)).map(dr);if(optsIn.indexOf(ans)<0)optsIn[0]=ans;e='आकार ठराविक क्रमाने ('+sh.map(function(k){return SN[k]}).join(', ')+') पुन्हा पुन्हा येतात.'}
+ else{var big=R(2),r0=big?6:22,stp=big?4:-4,ci=function(r){return '<circle cx="30" cy="31" r="'+r+'" fill="#e0e7ff" stroke="'+INK+'" stroke-width="2.5"/>'};
+  for(var w=0;w<3;w++)inner.push(ci(r0+stp*w));var rn=r0+stp*3,ro=[rn-8,rn-4,rn+4,rn+8].filter(function(v){return v>=3&&v<=27}).sort(function(u,v){return Math.abs(u-rn)-Math.abs(v-rn)}).slice(0,3);ro.push(rn);ans=ci(rn);optsIn=ro.map(ci);e='वर्तुळ दर वेळी '+(big?'मोठे':'लहान')+' होत जाते.'}
+ shown=inner.length;var oi=optsIn.map(function(x,ix){return ix}),ord=shuf(oi);
+ var correct=optsIn.indexOf(ans);if(correct<0){optsIn[0]=ans;correct=0}
+ var opts=ord.map(function(ix){return optS(optsIn[ix])}),ai=ord.indexOf(correct),ts=Math.min(60,Math.floor(300/(shown+1))),gap=ts+4,W=gap*(shown+1)+4;
+ var f=svgQ(W,ts+6,inner.map(function(x,i){return tile(x,4+i*gap,ts)}).join('')+tile('',4+shown*gap,ts,1),W+20);
+ return mk('आकृत्यांची मालिका','खालील आकृत्यांची मालिका पाहा. प्रश्नचिन्हाच्या जागी कोणती आकृती येईल?',f,opts,ai,e)}
+
+/* ---------- ३) वेगळी आकृती (वर्गीकरण), गटाशी जुळणारी आकृती ---------- */
+function itemSvg(it){if(it.cnt!=null)return dotsIn(it.cnt);return shp(it.s,30,31,it.big?21:11,it.fill)}
+function oddQ(){var dim=pick(['shape','fill','size','count']),sh=pick(['circle','square','tri','pent','star']),ks=Object.keys(SN),it=[],oi=R(4),i,e,A,B;
+ if(dim==='shape'){A=sh;B=pick(ks.filter(function(k){return k!==A}));var fl=R(2);for(i=0;i<4;i++)it.push({s:i===oi?B:A,fill:fl,big:1});e='तीन आकृत्या '+SN[A]+' आहेत, ही '+SN[B]+' आहे म्हणून वेगळी.'}
+ else if(dim==='fill'){var fl2=R(2);for(i=0;i<4;i++)it.push({s:sh,fill:i===oi?1-fl2:fl2,big:1});e='तीन आकृत्या '+(fl2?'रंगवलेल्या':'रिकाम्या')+' आहेत, ही '+(fl2?'रिकामी':'रंगवलेली')+' आहे म्हणून वेगळी.'}
+ else if(dim==='size'){var bg=R(2),fl3=R(2);for(i=0;i<4;i++)it.push({s:sh,fill:fl3,big:i===oi?1-bg:bg});e='तीन आकृत्या '+(bg?'मोठ्या':'लहान')+' आहेत, ही '+(bg?'लहान':'मोठी')+' आहे म्हणून वेगळी.'}
+ else{var n=2+R(4),o2=n+(R(2)?1:-1);if(o2<1)o2=n+1;for(i=0;i<4;i++)it.push({cnt:i===oi?o2:n});e='तीन चौकोनांत '+md(n)+' ठिपके आहेत, ही '+md(o2)+' ठिपक्यांची आहे म्हणून वेगळी.'}
+ return mk('वेगळी आकृती','खालीलपैकी वेगळी आकृती कोणती?','',it.map(function(x){return optS(itemSvg(x))}),oi,e)}
+function groupQ(){var byShape=R(2),ks=Object.keys(SN),grp3=[],opts=[],a=R(4),e,i;
+ if(byShape){var X=pick(ks),Y=shuf(ks.filter(function(k){return k!==X})).slice(0,3),fs=shuf([0,1,R(2)]);for(i=0;i<3;i++)grp3.push({s:X,fill:fs[i],big:R(2)});
+  var yi=0;for(i=0;i<4;i++)opts.push(i===a?{s:X,fill:R(2),big:R(2)}:{s:Y[yi++],fill:R(2),big:R(2)});e='गटातील तिन्ही आकृत्या '+SN[X]+' आहेत. त्यामुळे '+SN[X]+' हीच आकृती गटात बसते.'}
+ else{var sh3=shuf(ks).slice(0,3),f=R(2);for(i=0;i<3;i++)grp3.push({s:sh3[i],fill:f,big:1});var rest=shuf(ks);for(i=0;i<4;i++)opts.push({s:rest[i],fill:i===a?f:1-f,big:1});e='गटातील तिन्ही आकृत्या '+(f?'रंगवलेल्या':'रिकाम्या')+' आहेत. त्यामुळे '+(f?'रंगवलेली':'रिकामी')+' आकृती गटात बसते.'}
+ var fsv=svgQ(200,66,grp3.map(function(x,i){return tile(itemSvg(x),4+i*64,60)}).join(''),260);
+ return mk('गटाशी जुळणारी आकृती','वरील आकृत्यांच्या गटात बसणारी आकृती कोणती?',fsv,opts.map(function(x){return optS(itemSvg(x))}),a,e)}
+
+/* ---------- ४) समसंबंध (आकृत्या) ---------- */
+function analQ(){var rel=pick(['fill','size','rot']),ks=Object.keys(SN),e,A,Bn,Cn,Dn,opts,a,w=function(){return 1},
+ W=4+60+14+60+28+60+14+60+4,mkrow=function(a1,b1,c1){return svgQ(W,66,tile(a1,4,60)+'<path d="M68 33h10m-4 -4l4 4l-4 4" fill="none" stroke="#475569" stroke-width="2.5"/>'+tile(b1,78,60)+'<line x1="148" y1="6" x2="148" y2="60" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 3"/>'+tile(c1,162,60)+'<path d="M226 33h10m-4 -4l4 4l-4 4" fill="none" stroke="#475569" stroke-width="2.5"/>'+tile('',240,60,1),310)};
+ if(rel==='rot'){var dl=pick([90,180,270]),a0=R(4)*90,c0=((a0/90+1+R(3))%4)*90;var ord=shuf([0,90,180,270]),b0=(a0+dl)%360,ans=(c0+dl)%360;
+  var nm={90:'९०° उजवीकडे (घड्याळाच्या दिशेने)',180:'१८०° (उलटी)',270:'९०° डावीकडे (घड्याळाच्या उलट दिशेने)'};
+  return mk('समसंबंध (आकृत्या)','पहिल्या जोडीतील संबंध ओळखा आणि त्याच संबंधाने दुसऱ्या जोडीतील प्रश्नचिन्हाची आकृती निवडा.',mkrow(arrowAt(a0),arrowAt(b0),arrowAt(c0)),ord.map(function(d){return optS(arrowAt(d))}),ord.indexOf(ans),'पहिल्या आकृतीला '+nm[dl]+' फिरवले की दुसरी आकृती मिळते. तसेच तिसरीला फिरवल्यावर उत्तर मिळते.')}
+ var X=pick(ks),Y=pick(ks.filter(function(k){return k!==X})),Z=X;
+ if(rel==='fill'){var f=function(k,fl){return shp(k,30,31,21,fl)};opts=shuf([[Y,1],[Y,0],[Z,1],[Z,0]]);
+  var idx=-1;opts.forEach(function(o,i){if(o[0]===Y&&o[1]===1)idx=i});
+  return mk('समसंबंध (आकृत्या)','पहिल्या जोडीतील संबंध ओळखा आणि त्याच संबंधाने दुसऱ्या जोडीतील प्रश्नचिन्हाची आकृती निवडा.',mkrow(f(X,0),f(X,1),f(Y,0)),opts.map(function(o){return optS(f(o[0],o[1]))}),idx,'रिकामी आकृती रंगवलेली होते. म्हणून '+SN[Y]+' रंगवलेली येईल.')}
+ var g=function(k,b){return shp(k,30,31,b?22:11,0)};opts=shuf([[Y,1],[Y,0],[Z,1],[Z,0]]);var id2=-1;opts.forEach(function(o,i){if(o[0]===Y&&o[1]===1)id2=i});
+ return mk('समसंबंध (आकृत्या)','पहिल्या जोडीतील संबंध ओळखा आणि त्याच संबंधाने दुसऱ्या जोडीतील प्रश्नचिन्हाची आकृती निवडा.',mkrow(g(X,0),g(X,1),g(Y,0)),opts.map(function(o){return optS(g(o[0],o[1]))}),id2,'लहान आकृती मोठी होते. म्हणून '+SN[Y]+' मोठी येईल.')}
+
+/* ---------- ५) समान पद (फिरवलेली आकृती) ---------- */
+function cellsP(cs){return cs.map(function(q){return {t:'r',x:6+q[0]*22,y:6+q[1]*22,w:22,h:22,f:INK}})}
+function cK(cs){return cs.map(function(q){return q[0]+','+q[1]}).sort().join('|')}
+function rotC(cs){return cs.map(function(q){return [3-q[1],q[0]]})}
+function flipC(cs){return cs.map(function(q){return [3-q[0],q[1]]})}
+function sameQ(){for(var t=0;t<500;t++){var n=5+R(2),cs=[[R(4),R(4)]];
+  while(cs.length<n){var c=pick(cs),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=c[0]+d[0],y=c[1]+d[1];if(x<0||y<0||x>3||y>3)continue;if(cs.some(function(q){return q[0]===x&&q[1]===y}))continue;cs.push([x,y])}
+  var rots=[cs],m=[flipC(cs)],i;for(i=0;i<3;i++){rots.push(rotC(rots[i]));m.push(rotC(m[i]))}
+  var ks=rots.map(cK),km=m.map(cK),ok=true;
+  for(i=0;i<4;i++){if(ks.indexOf(ks[i])!==i||km.indexOf(km[i])!==i||ks.indexOf(km[i])>=0)ok=false}
+  if(!ok)continue;
+  var r=1+R(3),correct=rots[r],wrong=shuf(m).slice(0,3),all=shuf([correct].concat(wrong)),ai=all.indexOf(correct),nm=['','९०° उजवीकडे','१८०°','९०° डावीकडे'][r];
+  var f=svgQ(76,76,'<g transform="translate(4 4)"><rect width="68" height="68" rx="6" fill="#fff" stroke="'+GR+'" stroke-width="2"/>'+grp(cellsP(cs),0,0,.68)+'</g>',120);
+  return mk('समान आकृती','दिलेली आकृती '+nm+' फिरवली (उलटी/आरशासारखी केली नाही) तर कोणती आकृती दिसेल?',f,all.map(function(a){return optS(grp(cellsP(a),2,2,.6))}),ai,'आकृती फक्त फिरवली तर तिची रचना तीच राहते. आरशासारखी उलटी झालेली आकृती चुकीची.')}
+ return oddQ()}
+
+/* ---------- ६) आकृत्या मोजणे ---------- */
+function cntOpts(ans,extra){var r=numOpts(ans,extra);return r}
+function countQ(){var t=R(5),ans,f,qt,e,ex=[],L='ABCDEFG';
+ if(t===0){var m=3+R(4),xs=[];for(var i=0;i<m;i++)xs.push(20+i*(220/(m-1)));f=svgQ(260,60,'<line x1="14" y1="28" x2="246" y2="28" stroke="'+INK+'" stroke-width="4"/>'+xs.map(function(x,i){return '<circle cx="'+x+'" cy="28" r="5" fill="'+FILL+'"/>'+T(x,52,14,L[i],INK,'middle',700)}).join(''),300);
+  ans=C2(m);qt='आकृतीत एकूण किती रेषाखंड आहेत?';ex=[m-1,m];e='रेषेवर '+md(m)+' बिंदू आहेत. रेषाखंड = '+md(m)+' × '+md(m-1)+' ÷ २ = '+md(ans)+'.'}
+ else if(t===1){var m2=3+R(3),bx=[];for(var j=0;j<m2;j++)bx.push(20+j*(200/(m2-1)));var ap=[120,10];
+  f=svgQ(240,100,'<polygon points="120,10 20,90 220,90" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+bx.slice(1,-1).map(function(x){return '<line x1="120" y1="10" x2="'+x+'" y2="90" stroke="'+INK+'" stroke-width="3"/>'}).join(''),280);
+  ans=C2(m2);qt='आकृतीत एकूण किती त्रिकोण आहेत?';ex=[m2-1,m2];e='पायावर '+md(m2)+' बिंदू आहेत. त्रिकोण = '+md(m2)+' × '+md(m2-1)+' ÷ २ = '+md(ans)+'.'}
+ else if(t===2||t===3){var sqMode=t===2,a=sqMode?pick([[2,2],[3,3],[2,3],[3,2]]):pick([[2,2],[2,3],[3,2],[1,3],[1,4],[2,1]]),w=a[0],h=a[1],s=Math.min(40,Math.floor(200/Math.max(w,h)));
+  var g='';for(var x=0;x<=w;x++)g+='<line x1="'+(10+x*s)+'" y1="10" x2="'+(10+x*s)+'" y2="'+(10+h*s)+'" stroke="'+INK+'" stroke-width="3"/>';for(var y=0;y<=h;y++)g+='<line x1="10" y1="'+(10+y*s)+'" x2="'+(10+w*s)+'" y2="'+(10+y*s)+'" stroke="'+INK+'" stroke-width="3"/>';
+  f=svgQ(20+w*s,20+h*s,g,20+w*s+40);
+  if(sqMode){ans=0;var mn=Math.min(w,h);for(var k=1;k<=mn;k++)ans+=(w-k+1)*(h-k+1);qt='आकृतीत एकूण किती चौरस आहेत?';ex=[w*h,ans+w,ans-1];e='लहान चौरस '+md(w*h)+(mn>1?', मोठे चौरस मिळून एकूण '+md(ans)+'.':'.')}
+  else{ans=((w+1)*w/2)*((h+1)*h/2);qt='आकृतीत एकूण किती आयत (चौरस धरून) आहेत?';ex=[w*h,ans+w,ans-2];e='आयत = ('+md(w)+'×'+md(w+1)+'÷२) × ('+md(h)+'×'+md(h+1)+'÷२) = '+md(ans)+'.'}}
+ else{var r=3+R(3),ln='',A=[20,92];for(var q=0;q<r;q++){var ang=(q*(150/(r-1)))*Math.PI/180,x2=rd(20+190*Math.cos(ang)),y2=rd(92-190*Math.sin(ang)*0.62);ln+='<line x1="20" y1="92" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'}
+  f=svgQ(220,100,ln+'<circle cx="20" cy="92" r="4" fill="'+FILL+'"/>',260);ans=C2(r);qt='एका बिंदूतून निघालेल्या '+md(r)+' किरणांनी आकृतीत एकूण किती कोन तयार झाले आहेत?';ex=[r-1,r];e=md(r)+' किरण असल्यास कोन = '+md(r)+' × '+md(r-1)+' ÷ २ = '+md(ans)+'.'}
+ var o=cntOpts(ans,ex);return mk('आकृत्या मोजणे',qt,f,o.o,o.a,e)}
+
+/* ---------- ७) वेन आकृती ---------- */
+var VP=[['क्रिकेट','खो-खो'],['कबड्डी','क्रिकेट'],['आंबा','केळी'],['चहा','दूध'],['चित्रकला','गायन'],['वाचन','लेखन']],VV={'क्रिकेट':'खेळणारे','खो-खो':'खेळणारे','कबड्डी':'खेळणारे','आंबा':'आवडणारे','केळी':'आवडणारे','चहा':'पिणारे','दूध':'पिणारे','चित्रकला':'आवडणारे','गायन':'आवडणारे','वाचन':'आवडणारे','लेखन':'आवडणारे'};
+function vennQ(){var p=pick(VP),a=2+R(9),b=2+R(9),bo=2+R(7),out=R(2)?2+R(6):0,na=VV[p[0]],nb=VV[p[1]],tot=a+b+bo+out;
+ var f=svgQ(300,out?190:170,(out?'<rect x="4" y="4" width="292" height="182" rx="10" fill="#f8fafc" stroke="'+GR+'" stroke-width="2"/>'+T(272,176,18,md(out),INK,'middle',700):'')+'<circle cx="112" cy="'+(out?92:85)+'" r="62" fill="#c7d2fe" fill-opacity=".75" stroke="'+INK+'" stroke-width="2.5"/><circle cx="188" cy="'+(out?92:85)+'" r="62" fill="#fde68a" fill-opacity=".75" stroke="'+INK+'" stroke-width="2.5"/>'+T(84,(out?97:90),20,md(a),INK,'middle',700)+T(150,(out?97:90),20,md(bo),INK,'middle',700)+T(216,(out?97:90),20,md(b),INK,'middle',700)+T(92,(out?22:18),14,p[0],'#3730a3','middle',700)+T(208,(out?22:18),14,p[1],'#92400e','middle',700),320);
+ var ty=R(out?5:4),qt,ans,ex;
+ if(ty===0){qt='दोन्ही ('+p[0]+' व '+p[1]+') '+nb+' किती जण?';ans=bo;ex=[a,b]}
+ else if(ty===1){qt='फक्त '+p[0]+' '+na+' किती जण?';ans=a;ex=[a+bo,bo]}
+ else if(ty===2){qt='एकूण '+p[1]+' '+nb+' किती जण?';ans=b+bo;ex=[b,a+b+bo]}
+ else if(ty===3){qt=''+p[0]+' किंवा '+p[1]+' (किमान एक) '+nb+' किती जण?';ans=a+b+bo;ex=[a+bo,b+bo]}
+ else{qt='एकूण विद्यार्थी/व्यक्ती किती? (चौकटीबाहेरचा आकडा कोणत्याही गटात नसलेल्यांचा आहे.)';ans=tot;ex=[a+b+bo,tot-out+1]}
+ var o=numOpts(ans,ex);return mk('वेन आकृती',qt,f,o.o,o.a,'आकृतीतील भाग वाचा: फक्त पहिला '+md(a)+', दोन्ही '+md(bo)+', फक्त दुसरा '+md(b)+(out?', कोणत्याही गटात नाही '+md(out):'')+'. उत्तर = '+md(ans)+'.')}
+
+/* ---------- ८) दिनदर्शिका ---------- */
+var WD=['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'],WS=['रवि','सोम','मंगळ','बुध','गुरु','शुक्र','शनि'];
+function calQ(){var D=pick([28,30,31]),w0=R(7),rows=Math.ceil((w0+D)/7),cw=38,ch=26,g='',i;
+ for(i=0;i<7;i++)g+='<rect x="'+(4+i*cw)+'" y="4" width="'+cw+'" height="'+ch+'" fill="'+(i===0?'#fecaca':'#c7d2fe')+'" stroke="'+GR+'"/>'+T(4+i*cw+cw/2,22,11,WS[i],INK,'middle',700);
+ for(var d=1;d<=D;d++){var p=w0+d-1,cx=p%7,cy=1+Math.floor(p/7);g+='<rect x="'+(4+cx*cw)+'" y="'+(4+cy*ch)+'" width="'+cw+'" height="'+ch+'" fill="#fff" stroke="'+GR+'"/>'+T(4+cx*cw+cw/2,4+cy*ch+18,12,md(d),cx===0?'#dc2626':INK,'middle')}
+ var f=svgQ(8+7*cw,8+(rows+1)*ch,g,300),ty=R(3),qt,o,ai,e,dw=R(7);
+ if(ty===0){var cnt=0;for(var x=1;x<=D;x++)if((w0+x-1)%7===dw)cnt++;qt='या महिन्यात '+WD[dw]+' किती वेळा येतो?';var r=numOpts(cnt,[4,5]);o=r.o;ai=r.a;e='दिनदर्शिकेत '+WD[dw]+'च्या रकान्यातील तारखा मोजा: '+md(cnt)+'.'}
+ else if(ty===1){var lw=(w0+D-1)%7;qt='या महिन्याची शेवटची तारीख ('+md(D)+') कोणत्या वारी आहे?';var ws=shuf([lw].concat(shuf([0,1,2,3,4,5,6].filter(function(v){return v!==lw})).slice(0,3)));o=ws.map(function(v){return WD[v]});ai=ws.indexOf(lw);e=md(D)+' तारखेचा रकाना ज्या वाराखाली आहे तो वार: '+WD[lw]+'.'}
+ else{var first=1+((dw-w0+7)%7),third=first+14;qt='या महिन्यातील तिसरा '+WD[dw]+' कोणत्या तारखेला आहे?';var cs=[third,third+7,third-7,third+1,third-1].filter(function(v,ix,a){return v>=1&&v<=D&&a.indexOf(v)===ix}).slice(0,4);
+  if(cs.indexOf(third)<0)cs[0]=third;cs=shuf(cs);o=cs.map(md);ai=cs.indexOf(third);e=WD[dw]+' पहिल्यांदा '+md(first)+' तारखेला येतो; दर ७ दिवसांनी: '+md(first)+', '+md(first+7)+', '+md(third)+'.'}
+ return mk('दिनदर्शिका',qt,f,o,ai,e)}
+
+/* ---------- ९) रांगेतील स्थान ---------- */
+function rowQ(){var N=5+R(5),p=1+R(N),ty=R(2),f,qt,ans,e;
+ if(ty===0){var s='';for(var i=0;i<N;i++){var x=18+i*30,hi=i===p-1;s+='<circle cx="'+x+'" cy="20" r="9" fill="'+(hi?'#f97316':'#e0e7ff')+'" stroke="'+INK+'" stroke-width="2"/><path d="M'+(x-10)+' 52 q0 -20 10 -20 q10 0 10 20z" fill="'+(hi?'#fdba74':'#c7d2fe')+'" stroke="'+INK+'" stroke-width="2"/>'}
+  f=svgQ(8+N*30,60,s+T(8,59,9,'डावी →','#64748b','start')+T(N*30,59,9,'← उजवी','#64748b','end'),Math.min(330,8+N*30+20));
+  qt='रांगेत एकूण '+md(N)+' मुले आहेत. केशरी रंगाचा मुलगा डावीकडून '+md(p)+' वा आहे. तर तो उजवीकडून कितवा आहे?';ans=N-p+1;e='उजवीकडून क्रमांक = एकूण − डावीकडील क्रमांक + १ = '+md(N)+' − '+md(p)+' + १ = '+md(ans)+'.'}
+ else{var L=2+R(8),Rr=2+R(8);f='';qt='एका रांगेत सुरेश डावीकडून '+md(L)+' वा आणि उजवीकडून '+md(Rr)+' वा आहे. तर रांगेत एकूण किती मुले आहेत?';ans=L+Rr-1;e='एकूण = '+md(L)+' + '+md(Rr)+' − १ = '+md(ans)+'. (सुरेश दोन्ही वेळा मोजला जातो म्हणून १ कमी.)'}
+ var o=numOpts(ans,ty?[L+Rr,L+Rr-2]:[N-p,N-p+2]);return mk('रांगेतील स्थान',qt,f,o.o,o.a,e)}
+
+/* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
+var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
+function gens(c,k,g,x){if(+c!==4||!/बुद्धिमत्ता/.test(k))return null;
+ if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
+ if(g==='आरशातील प्रतिमा'&&FIGK[x])return function(){return reflQ('h',FIGK[x])};
+ if(g==='वर्गीकरण'&&x==='आकृत्या')return oddQ;
+ if(g==='समसंबंध'&&x==='आकृत्या')return analQ;
+ if(g==='क्रम ओळखणे'&&x==='आकृत्यांची मालिका')return seqQ;
+ if(g==='गटाशी जुळणारे पद'&&x==='आकृत्या')return groupQ;
+ if(g==='समान पद ओळखणे')return sameQ;
+ if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return countQ;
+ if(g==='कूटप्रश्न'&&x==='वेन आकृती')return vennQ;
+ if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
+ if(g==='कूटप्रश्न'&&x==='रांगेतील स्थान')return rowQ;
+ return null}
+function many(fn,n){var out=[],seen={},tr=0;while(out.length<n&&tr<n*8){tr++;var q=fn(),key=q.q+'|'+q.f+'|'+q.o.join('|');if(seen[key])continue;seen[key]=1;out.push(q)}return out}
+
+/* ---------- शिकवण पानांसाठी: संकल्पना चित्र, सोडवलेले उदाहरण, करून पाहा ---------- */
+var P0=[{t:'l',x1:14,y1:86,x2:14,y2:38},{t:'l',x1:14,y1:38,x2:62,y2:38},{t:'l',x1:62,y1:38,x2:62,y2:14},{t:'c',x:14,y:86,r:7,f:FILL}];
+function conceptRefl(mode,arg){var P=arg&&GL[arg]?bmp(GL[arg]):P0,G='<g opacity=".55">';
+ if(mode==='v')return svgQ(240,236,grp(P,70,4,1)+'<rect x="0" y="108" width="240" height="124" fill="#dbeafe"/><path d="M0 108 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#2563eb" stroke-width="2.5"/>'+G+grp(tf(P,'v'),70,114,1)+'</g>'+T(6,24,12,'आकृती','#475569','start',700)+T(6,224,12,'प्रतिमा','#1d4ed8','start',700)+T(228,128,12,'पाणी','#1d4ed8','end',700),260);
+ return svgQ(340,130,grp(P,10,14,1)+'<rect x="136" y="6" width="8" height="118" fill="#cbd5e1"/><line x1="140" y1="6" x2="140" y2="124" stroke="#475569" stroke-width="3"/>'+G+grp(tf(P,'h'),170,14,1)+'</g>'+T(60,10,12,'आकृती','#475569','middle',700)+T(140,128,12,'आरसा','#475569','middle',700)+T(220,10,12,'प्रतिमा','#1d4ed8','middle',700),340)}
+function optGrid(q,hi){var sv=q.o.every(function(o){return o.indexOf('<svg')===0});
+ return '<div style="display:grid;grid-template-columns:repeat('+(sv?4:2)+',1fr);gap:6px;margin:8px 0">'+q.o.map(function(o,k){var ok=hi&&k===q.a;return '<div style="text-align:center;border-radius:10px;padding:4px;background:'+(ok?'#dcfce7':'#fff')+';border:'+(ok?'3px solid #16a34a':'1px solid #cbd5e1')+'">'+(sv?o:'<span style="font-size:17px">'+o+'</span>')+'<div style="font-weight:800;font-size:14px">'+'ABCD'[k]+'</div></div>'}).join('')+'</div>'}
+var TRYQ=null;
+function tryHtml(ctx){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';TRYQ=fn();var q=TRYQ,sv=q.o.every(function(o){return o.indexOf('<svg')===0});
+ return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa"><b>✍️ तुम्ही करून पाहा</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+'<style>.sft svg{width:84px;height:84px}</style><div class="sft" style="display:grid;grid-template-columns:repeat('+(sv?2:2)+',1fr);gap:8px;margin:8px 0">'+q.o.map(function(o,k){return '<button id="sft'+k+'" onclick="SCHFIG.tryAns('+k+')" style="display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:6px;font:inherit;font-size:16px;color:inherit">'+o+'<b>'+'ABCD'[k]+'</b></button>'}).join('')+'</div><div id="sftr"></div></div>'}
+function tryAns(k){var q=TRYQ;if(!q||q.done)return;q.done=1;q.o.forEach(function(o,j){var b=document.getElementById('sft'+j);if(!b)return;if(j===q.a)b.style.background='#bbf7d0';else if(j===k)b.style.background='#fecaca'});
+ var r=document.getElementById('sftr');if(r)r.innerHTML='<p style="font-weight:800;color:'+(k===q.a?'#15803d':'#b91c1c')+';margin:4px 0">'+(k===q.a?'✅ शाबास! बरोबर.':'❌ चूक — योग्य उत्तर: '+'ABCD'[q.a])+'</p><p style="font-size:14px;margin:0">💡 '+q.e+'</p>'}
+function demo(key,ctx){var a=key.split(':'),k=a[0];
+ if(k==='water')return '<div style="text-align:center;margin-top:8px">'+conceptRefl('v',a[1])+'</div>';
+ if(k==='mirror')return '<div style="text-align:center;margin-top:8px">'+conceptRefl('h',a[1])+'</div>';
+ if(k==='try')return tryHtml(ctx);
+ if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
+ return ''}
+var ALL=[reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+window.SCHFIG={
+ has:function(c,k,g,x){return !!gens(c,k,g,x)},
+ make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
+ any:function(n){return many(function(){return pick(ALL)()},n)},
+ demo:demo,tryAns:tryAns,
+ _all:{refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
+};
+})();
