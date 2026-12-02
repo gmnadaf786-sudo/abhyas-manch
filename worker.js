@@ -1501,9 +1501,10 @@ async function stuCall(p,r){
 let PVOK=0;
 async function pvEns(env,r){if(PVOK)return;
   await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_school(udise TEXT PRIMARY KEY, name TEXT, med TEXT, kendra TEXT, mgmt TEXT, cls TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_rec(udise TEXT, dt TEXT, officer TEXT, pres TEXT, remark TEXT, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE INDEX IF NOT EXISTS pv_rec_d ON pv_rec(dt)")]);
-  const n=await env.DB.prepare('SELECT COUNT(*) c FROM pv_school').first();
-  if(!n||!n.c){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
-    for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT OR IGNORE INTO pv_school(udise,name,med,kendra,mgmt,cls) VALUES(?,?,?,?,?,?)').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]))))}
+  try{await env.DB.prepare('ALTER TABLE pv_school ADD COLUMN off TEXT').run()}catch(e){}
+  const n=await env.DB.prepare('SELECT COUNT(*) c, SUM(CASE WHEN off IS NULL THEN 1 ELSE 0 END) z FROM pv_school').first();
+  if(!n||!n.c||n.z){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
+    for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT INTO pv_school(udise,name,med,kendra,mgmt,cls,off) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise) DO UPDATE SET off=excluded.off').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]),JSON.stringify(s[6]||[]))))}
   PVOK=1}
 const pvIst=(o=0)=>new Date(Date.now()+19800000+o*864e5).toISOString().slice(0,10);
 async function pvCode(env,r,b){const ip=r.headers.get('cf-connecting-ip')||'x',fk='pvf:'+ip,f=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(fk).first(),[fn,ft]=String(f&&f.v||'0|0').split('|').map(Number);
@@ -1512,6 +1513,7 @@ async function pvCode(env,r,b){const ip=r.headers.get('cf-connecting-ip')||'x',f
   const [salt,hh]=q.v.split('|');
   if(!/^\d{4}$/.test(String(b.code||''))||(await hashPin(String(b.code),salt))!==hh){await env.DB.prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(fk,(fn+1)+'|'+Date.now()).run();return J({e:'bad'},401)}
   if(fn)await env.DB.prepare('DELETE FROM cfg WHERE k=?').bind(fk).run();return null}
+function pvArr2(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(String):[]}catch(e){return[]}}
 function pvArr(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(x=>Number(x)||0):[]}catch(e){return[]}}
 async function pvApi(p,r,env){
   if(p!=='/api/admin/pv/code'&&!p.startsWith('/api/pub/pv/'))return null;
@@ -1525,7 +1527,7 @@ async function pvApi(p,r,env){
     const s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
     const cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
     if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
-      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls},prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||''}:null})}
+      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls,o:pvArr2(s.off)},prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||''}:null})}
     if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
     const off=cl(b.officer,80);if(!off)return J({e:'off'},400);
     const pr=Array.isArray(b.pres)?b.pres:[];if(pr.length!==12)return J({e:'fmt'},400);

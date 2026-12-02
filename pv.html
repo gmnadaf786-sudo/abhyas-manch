@@ -41,7 +41,7 @@ td input{width:92px;text-align:center;padding:8px}td input.bad{border-color:#d33
       <div class="card">
         <div class="sn" id="sn"></div><div class="m" id="sm"></div>
         <div class="row"><div><label for="dt">तारीख</label><input type="date" id="dt"></div>
-        <div><label for="of">अधिकाऱ्याचे नाव</label><input id="of" placeholder="नाव"></div></div>
+        <div><label for="of">अधिकाऱ्याचे नाव</label><select id="ofs" class="hide"></select><input id="of" placeholder="नाव" style="margin-top:6px"></div></div>
         <div id="pn"></div>
       </div>
       <div class="card">
@@ -80,7 +80,7 @@ var $=function(i){return document.getElementById(i)};
 function msg(i,c,t){var e=$(i);e.innerHTML='';if(!t)return;var d=document.createElement('div');d.className='msg '+c;d.textContent=t;e.appendChild(d)}
 function api(p,b){b=b||{};b.code=CODE;return fetch('/api/pub/pv/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function ERR(j){if(j.e==='bad')return 'कोड चुकीचा आहे.';if(j.e==='locked')return 'खूप चुकीचे प्रयत्न. १५ मिनिटांनी पुन्हा करा.';if(j.e==='nocode')return 'अजून कोड सेट केलेला नाही (admin ने कोड सेट करावा).';if(j.e==='nf')return 'हा UDISE कोड यादीत नाही.';if(j.e==='udise')return 'UDISE कोड ११ अंकी असावा.';if(j.e==='off')return 'अधिकाऱ्याचे नाव टाका.';if(j.e==='date')return 'तारीख चुकीची आहे (आजपासून ४५ दिवसांपर्यंतच).';if(j.e==='max')return 'इयत्ता '+j.i+': उपस्थित संख्या पटापेक्षा (' +j.max+') जास्त आहे.';if(j.e==='num')return 'इयत्ता '+j.i+': उपस्थित संख्या चुकीची आहे.';return 'त्रुटी: '+(j.e||j._s)}
-try{CODE=sessionStorage.getItem('pvc')||'';$('of').value=localStorage.getItem('pvo')||''}catch(e){}
+try{CODE=sessionStorage.getItem('pvc')||''}catch(e){}
 
 function enter(){$('gate').className='hide';$('app').className='';$('dt').value=$('rd').value=new Date(Date.now()+19800000).toISOString().slice(0,10)}
 function gate(){CODE=$('code').value.replace(/\D/g,'');msg('gm','','');if(CODE.length!==4){msg('gm','er','४ अंकी कोड टाका.');return}
@@ -95,19 +95,24 @@ function find(){var u=$('ud').value.replace(/\D/g,'');msg('m1','','');msg('m2','
   $('find').disabled=true;api('info',{udise:u,dt:$('dt').value}).then(function(j){$('find').disabled=false;if(!j.ok){$('fm').className='hide';if(j.e==='bad'){logout();return}msg('m1','er',ERR(j));return}draw(j)}).catch(function(){$('find').disabled=false;msg('m1','er','नेटवर्क त्रुटी.')})}
 function logout(){CODE='';try{sessionStorage.removeItem('pvc')}catch(e){}$('app').className='hide';$('gate').className='card';msg('gm','er','कोड चुकीचा आहे. पुन्हा टाका.')}
 function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+' • '+S.m+' • केंद्र: '+S.k+' • '+S.g;$('dt').value=j.dt;
-  var prev=j.prev;if(prev&&prev.o&&!$('of').value)$('of').value=prev.o;
+  var prev=j.prev;setOff(S.o||[],prev&&prev.o);
   $('tb').innerHTML='';IN=[];
   S.c.forEach(function(n,i){if(n<=0){IN.push(null);return}var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td'),x=document.createElement('input');
     a.textContent=i+1;b.textContent=n;x.type='number';x.inputMode='numeric';x.min=0;x.max=n;if(prev)x.value=prev.p[i];x.oninput=tot;c.appendChild(x);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);$('tb').appendChild(tr);IN.push(x)});
   $('rm').value=prev?prev.r:'';msg('pn','in',prev?'या तारखेची नोंद आधीच आहे; बदल करून पुन्हा सेव्ह करता येईल.':'');
   $('fm').className='';tot()}
+function setOff(L,pv){var s=$('ofs'),i=$('of');s.innerHTML='';
+  if(L.length>1){L.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});var o2=document.createElement('option');o2.value='';o2.textContent='इतर (नाव टाका)';s.appendChild(o2);
+    s.className='';var hit=pv&&L.indexOf(pv)>=0;s.value=hit?pv:(pv?'':L[0]);i.value=pv&&!hit?pv:'';i.className=s.value?'hide':'';s.onchange=function(){i.className=s.value?'hide':'';if(!s.value)i.focus()}}
+  else{s.className='hide';s.onchange=null;i.className='';i.value=pv||L[0]||(function(){try{return localStorage.getItem('pvo')||''}catch(e){return ''}})()}}
+function offName(){var s=$('ofs');return s.className==='hide'?$('of').value.trim():(s.value||$('of').value.trim())}
 function tot(){var tp=0,tu=0;S.c.forEach(function(n,i){tp+=n;var x=IN[i];if(!x)return;var v=Number(x.value||0);tu+=v;x.className=(v>n||v<0)?'bad':''});
   $('tp').textContent=tp;$('tu').textContent=tu;$('sum').textContent='गैरहजर: '+(tp-tu)+' • उपस्थिती: '+(tp?(tu*100/tp).toFixed(1):0)+'%'}
 function save(){msg('m2','','');var pr=[];
   for(var i=0;i<12;i++){var x=IN[i];if(!x){pr.push(0);continue}
     if(x.value===''){msg('m2','er','इयत्ता '+(i+1)+': उपस्थित संख्या टाका (० असल्यास ० टाका).');x.focus();return}
     var v=Number(x.value);if(!(v>=0&&v<=S.c[i])||Math.floor(v)!==v){msg('m2','er','इयत्ता '+(i+1)+': उपस्थित संख्या ० ते '+S.c[i]+' दरम्यान असावी.');x.focus();return}pr.push(v)}
-  var o=$('of').value.trim();if(!o){msg('m2','er','अधिकाऱ्याचे नाव टाका.');$('of').focus();return}try{localStorage.setItem('pvo',o)}catch(e){}
+  var o=offName();if(!o){msg('m2','er','अधिकाऱ्याचे नाव टाका.');$('of').focus();return}
   $('sv').disabled=true;$('sv').textContent='सेव्ह होत आहे…';
   api('save',{udise:S.u,dt:$('dt').value,officer:o,pres:pr,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
