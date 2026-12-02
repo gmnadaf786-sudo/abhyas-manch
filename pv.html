@@ -19,6 +19,7 @@ td input[type=number]{width:74px;text-align:center;padding:8px}.cb{width:44px;he
 .kd .it{padding:6px 12px;border-top:1px solid #eef2f7;font-size:14px;display:flex;justify-content:space-between;gap:8px}.dn{color:#1b6b33}.pd{color:#b45309}
 .bar{height:8px;background:#e5e7eb;border-radius:6px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#16a34a}
 button.tk{width:auto;margin:3px 0 0;padding:4px 8px;font-size:12px;background:#eef3fa;color:#1d4f91;border:1px solid #b9c4d3;border-radius:8px;font-weight:600}.dvr{display:flex;gap:5px;align-items:center;justify-content:center}.dvr input{padding:7px 4px;text-align:center;min-width:0}.dvr input.dt{width:56px}.dvr input[type=number]{width:66px}.dvr input.bad{border-color:#d33;background:#fdecea}
+.cb2{border:1px solid #cfd9e6;border-radius:14px;padding:10px;margin:10px 0;background:#fbfdff}.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}.un{border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:6px}.cb2 .un:first-of-type{border-top:0;margin-top:4px}.uh{display:flex;gap:6px;align-items:center;justify-content:space-between}.uh input.dt{width:90px;padding:7px;text-align:center}.gr{display:grid;grid-template-columns:74px 1fr 1fr 52px;gap:4px;align-items:center;margin:3px 0}.gr input{padding:8px 4px;text-align:center;min-width:0}.gr .l{font-size:12px;text-align:left;color:#334155}.gr .t{text-align:center;font-weight:700;font-size:14px}.gr.hd2 .t,.gr.hd2 .l{font-size:12px;color:#64748b;font-weight:600}.gr input.bad{border-color:#d33;background:#fdecea}
 .hide{display:none}
 canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;touch-action:none;background:#fff;display:block}
 #psw{position:fixed;inset:0;background:#fff;overflow:auto;z-index:20;padding:10px}.pbar{display:flex;gap:8px;margin-bottom:10px}.pbar button{margin:0}
@@ -53,9 +54,8 @@ canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;t
         <div id="pn"></div>
       </div>
       <div class="card">
-        <table><thead><tr><th>इयत्ता</th><th>पट</th><th>उपस्थित</th><th>फोटो</th></tr></thead><tbody id="tb"></tbody>
-        <tfoot><tr><td>एकूण</td><td id="tp">0</td><td id="tu">0</td><td></td></tr></tfoot></table>
-        <div class="m" id="sum"></div>
+        <div id="tb"></div>
+        <div id="sum" style="margin-top:10px;padding:10px;background:#f6f9fd;border-radius:10px;font-size:14px;font-weight:600"></div>
         <label>मुख्याध्यापकाची स्वाक्षरी (ऐच्छिक) — खाली बोटाने सही घ्या</label><canvas id="sg" width="600" height="240"></canvas><button id="sgc" class="g" type="button" style="margin-top:6px">सही पुसा</button><div id="sgn" class="m"></div>
         <label for="rm">शेरा (ऐच्छिक)</label><textarea id="rm" rows="2" maxlength="300"></textarea>
         <button id="sv">सेव्ह करा</button><div id="m2"></div><button id="pb" class="g hide">🖨 पट पडताळणी तक्ता (प्रिंट / PDF)</button>
@@ -80,7 +80,7 @@ canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;t
   <label for="nc">नवीन ४ अंकी कोड</label><input id="nc" inputmode="numeric" maxlength="4">
   <button id="ac" class="g">कोड सेट करा</button><div id="am"></div>
 </details>
-<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 7 (तुकडी)</div>
+<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 8 (मुले-मुली)</div>
 </div>
 
 <script>
@@ -88,7 +88,7 @@ var CODE='',S=null,ST=[],PH={},RR=[],TKD=['अ','ब','क','ड','इ','फ','�
 var $=function(i){return document.getElementById(i)};
 function msg(i,c,t){var e=$(i);e.innerHTML='';if(!t)return;var d=document.createElement('div');d.className='msg '+c;d.textContent=t;e.appendChild(d)}
 function api(p,b){b=b||{};b.code=CODE;return fetch('/api/pub/pv/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
-function ERR(j){if(j.e==='bad')return 'कोड चुकीचा आहे.';if(j.e==='locked')return 'खूप चुकीचे प्रयत्न. १५ मिनिटांनी पुन्हा करा.';if(j.e==='nocode')return 'अजून कोड सेट केलेला नाही (admin ने कोड सेट करावा).';if(j.e==='nf')return 'हा UDISE कोड यादीत नाही.';if(j.e==='udise')return 'UDISE कोड ११ अंकी असावा.';if(j.e==='off')return 'अधिकाऱ्याचे नाव टाका.';if(j.e==='hm')return 'मुख्याध्यापकाचे नाव टाका.';if(j.e==='hmm')return 'मुख्याध्यापकाचा मोबाईल नंबर बरोबर टाका.';if(j.e==='date')return 'तारीख चुकीची आहे (आजपासून ४५ दिवसांपर्यंतच).';if(j.e==='max')return 'इयत्ता '+j.i+': उपस्थित संख्या पटापेक्षा (' +j.max+') जास्त आहे.';if(j.e==='dvsum')return 'इयत्ता '+j.i+': तुकड्यांचा पट ('+j.sp+') एकूण पटाशी ('+j.max+') जुळत नाही.';if(j.e==='dvmax')return 'इयत्ता '+j.i+' ('+j.t+'): उपस्थित पटापेक्षा जास्त आहे.';if(j.e==='dvt')return 'इयत्ता '+j.i+': तुकडीचे नाव टाका.';if(j.e==='num')return 'इयत्ता '+j.i+': उपस्थित संख्या चुकीची आहे.';return 'त्रुटी: '+(j.e||j._s)}
+function ERR(j){if(j.e==='bad')return 'कोड चुकीचा आहे.';if(j.e==='locked')return 'खूप चुकीचे प्रयत्न. १५ मिनिटांनी पुन्हा करा.';if(j.e==='nocode')return 'अजून कोड सेट केलेला नाही (admin ने कोड सेट करावा).';if(j.e==='nf')return 'हा UDISE कोड यादीत नाही.';if(j.e==='udise')return 'UDISE कोड ११ अंकी असावा.';if(j.e==='off')return 'अधिकाऱ्याचे नाव टाका.';if(j.e==='hm')return 'मुख्याध्यापकाचे नाव टाका.';if(j.e==='hmm')return 'मुख्याध्यापकाचा मोबाईल नंबर बरोबर टाका.';if(j.e==='date')return 'तारीख चुकीची आहे (आजपासून ४५ दिवसांपर्यंतच).';if(j.e==='max')return 'इयत्ता '+j.i+': उपस्थित संख्या पटापेक्षा (' +j.max+') जास्त आहे.';if(j.e==='gmax')return 'इयत्ता '+j.i+': उपस्थित पटापेक्षा जास्त आहे.';if(j.e==='amax')return 'इयत्ता '+j.i+': Adhar Valid पटापेक्षा जास्त आहे.';if(j.e==='dvsum')return 'इयत्ता '+j.i+': तुकड्यांचा पट ('+j.sp+') एकूण पटाशी ('+j.max+') जुळत नाही.';if(j.e==='dvmax')return 'इयत्ता '+j.i+' ('+j.t+'): उपस्थित पटापेक्षा जास्त आहे.';if(j.e==='dvt')return 'इयत्ता '+j.i+': तुकडीचे नाव टाका.';if(j.e==='num')return 'इयत्ता '+j.i+': उपस्थित संख्या चुकीची आहे.';return 'त्रुटी: '+(j.e||j._s)}
 try{CODE=sessionStorage.getItem('pvc')||''}catch(e){}
 
 function enter(){$('gate').className='hide';$('app').className='';$('dt').value=$('rd').value=new Date(Date.now()+19800000).toISOString().slice(0,10)}
@@ -106,8 +106,10 @@ function logout(){CODE='';try{sessionStorage.removeItem('pvc')}catch(e){}$('app'
 function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+' • '+S.m+' • केंद्र: '+S.k+' • '+S.g;$('dt').value=j.dt;
   var prev=j.prev;setOff(S.o||[],prev&&prev.o);var hh=(prev&&prev.h)?prev:(j.last?{h:j.last.h,m:j.last.m}:null);$('hm').value=hh?hh.h:'';$('hmm').value=hh?hh.m:'';
   PH={};(j.ph||[]).forEach(function(k){PH[k]=1});ST=[];
-  S.c.forEach(function(n,i){var s={u:prev&&prev.p[i]!=null?String(prev.p[i]):'',dv:null},dl=prev&&prev.d&&prev.d[i+1];
-    if(n>0&&dl&&dl.length)s.dv=dl.map(function(d){return{t:d.t,p:String(d.p),u:String(d.u)}});ST.push(s)});
+  S.c.forEach(function(n,i){var K=i+1,g=prev&&prev.g&&prev.g[K],dl=prev&&prev.d&&prev.d[K],us;
+    if(n>0&&g&&g.length)us=g.map(function(d){return{t:d.t||'',ub:String(d.ub),ug:String(d.ug),ab:String(d.ab),ag:String(d.ag),pb:String(d.pb),pg:String(d.pg)}});
+    else if(n>0&&dl&&dl.length)us=dl.map(function(d){var u=blank();u.t=d.t;return u});else us=[blank()];
+    ST.push({us:us})});
   render();
   $('rm').value=prev?prev.r:'';$('pb').className=prev?'g':'g hide';msg('pn','in',prev?'या तारखेची नोंद आधीच आहे; बदल करून पुन्हा सेव्ह करता येईल.':'');
   padClear();$('sgn').textContent=(prev&&prev.sg)?'या तारखेची स्वाक्षरी आधीच जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('fm').className='';tot();getPos()}
@@ -137,50 +139,54 @@ var POS=null;
 function getPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
   navigator.geolocation.getCurrentPosition(function(p){POS={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};res(POS)},function(){res(null)},{enableHighAccuracy:true,timeout:15000,maximumAge:20000})})}
 function shrink(file,L,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var M=1000,s=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);var cx=cv.getContext('2d');cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);var fs=Math.max(14,Math.round(cv.width/34)),ph=fs*1.45*L.length+fs*.6;cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(0,cv.height-ph,cv.width,ph);cx.fillStyle='#fff';cx.font='bold '+fs+'px system-ui,sans-serif';cx.textBaseline='top';L.forEach(function(t,i){cx.fillText(t,fs*.5,cv.height-ph+fs*.3+i*fs*1.45,cv.width-fs)});var d=cv.toDataURL('image/jpeg',0.6);cb(d.length>650000?cv.toDataURL('image/jpeg',0.4):d)};im.onerror=function(){URL.revokeObjectURL(u);cb(null)};im.src=u}
+function blank(){return{t:'',ub:'',ug:'',ab:'',ag:'',pb:'',pg:''}}
 function ci(k){return'इयत्ता '+k}
-function render(){var tb=$('tb');tb.innerHTML='';
-  S.c.forEach(function(n,i){if(n<=0)return;var s=ST[i],K=i+1;
-    var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td'),pc=document.createElement('td');
-    a.textContent=K;b.textContent=n;
-    var ab=document.createElement('button');ab.type='button';ab.className='tk';ab.textContent='＋ तुकडी';ab.onclick=function(){addDv(i)};
-    if(!s.dv){a.appendChild(document.createElement('br'));a.appendChild(ab);
-      var x=document.createElement('input');x.type='number';x.inputMode='numeric';x.min=0;x.max=n;x.value=s.u;x.oninput=function(){s.u=x.value;tot()};s.el=x;c.appendChild(x);
-      pc.appendChild(photoBtn(K,function(){return ci(K)},!!PH[K]));tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tr.appendChild(pc);tb.appendChild(tr)}
-    else{c.id='su'+i;pc.appendChild(document.createTextNode(''));tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tr.appendChild(pc);tb.appendChild(tr);
-      s.dv.forEach(function(d,k){var r2=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;var w=document.createElement('div');w.className='dvr';
-        var t=document.createElement('input');t.type='text';t.maxLength=12;t.placeholder='तुकडी';t.value=d.t;t.className='dt';t.oninput=function(){d.t=t.value};
-        var p=document.createElement('input');p.type='number';p.inputMode='numeric';p.min=0;p.placeholder='पट';p.value=d.p;p.oninput=function(){d.p=p.value;tot()};
-        var u=document.createElement('input');u.type='number';u.inputMode='numeric';u.min=0;u.placeholder='उपस्थित';u.value=d.u;u.oninput=function(){d.u=u.value;tot()};d.pe=p;d.ue=u;
-        w.appendChild(t);w.appendChild(p);w.appendChild(u);w.appendChild(photoBtn(K*100+k+1,function(){return ci(K)+' ('+(d.t||k+1)+')'},!!PH[K*100+k+1]));
-        if(k===s.dv.length-1){var x2=document.createElement('button');x2.type='button';x2.className='tk';x2.textContent='✕';x2.title='शेवटची तुकडी काढा';x2.onclick=function(){rmDv(i)};w.appendChild(x2)}
-        td.appendChild(w);r2.appendChild(td);tb.appendChild(r2)});
-      var r3=document.createElement('tr'),t3=document.createElement('td');t3.colSpan=4;t3.style.textAlign='left';var ab2=document.createElement('button');ab2.type='button';ab2.className='tk';ab2.textContent='＋ तुकडी';ab2.onclick=function(){addDv(i)};if(s.dv.length>=8)ab2.disabled=true;
-      var sp=document.createElement('span');sp.id='sd'+i;sp.className='m';sp.style.marginLeft='8px';t3.appendChild(ab2);t3.appendChild(sp);r3.appendChild(t3);tb.appendChild(r3)}});
+var ROWS=[['यु-डायस पट','ub','ug'],['Adhar Valid','ab','ag'],['उपस्थित','pb','pg']];
+function unitEl(i,u,k,multi){var K=i+1,s=ST[i],el=document.createElement('div');el.className='un';u.T={};u.E={};
+  var hd=document.createElement('div');hd.className='uh';
+  if(multi){var t=document.createElement('input');t.type='text';t.maxLength=12;t.placeholder='तुकडी';t.className='dt';t.value=u.t;t.oninput=function(){u.t=t.value};hd.appendChild(t)}else{var sp=document.createElement('span');hd.appendChild(sp)}
+  var rt=document.createElement('span');rt.style.cssText='display:flex;gap:6px;align-items:center';
+  rt.appendChild(photoBtn(multi?K*100+k+1:K,function(){return ci(K)+(multi?' ('+(u.t||k+1)+')':'')},!!PH[multi?K*100+k+1:K]));
+  if(multi&&k===s.us.length-1){var x2=document.createElement('button');x2.type='button';x2.className='tk';x2.textContent='✕';x2.title='शेवटची तुकडी काढा';x2.onclick=function(){rmDv(i)};rt.appendChild(x2)}
+  hd.appendChild(rt);el.appendChild(hd);
+  var h2=document.createElement('div');h2.className='gr hd2';['','मुले','मुली','एकूण'].forEach(function(x){var c=document.createElement('span');c.className=x&&x!=='एकूण'?'t':(x?'t':'l');c.textContent=x;h2.appendChild(c)});el.appendChild(h2);
+  ROWS.forEach(function(r){var g=document.createElement('div');g.className='gr';var l=document.createElement('span');l.className='l';l.textContent=r[0];g.appendChild(l);
+    [r[1],r[2]].forEach(function(f){var x=document.createElement('input');x.type='number';x.inputMode='numeric';x.min=0;x.value=u[f];x.oninput=function(){u[f]=x.value;tot()};u.E[f]=x;g.appendChild(x)});
+    var tt=document.createElement('span');tt.className='t';u.T[r[1]]=tt;g.appendChild(tt);el.appendChild(g)});
+  return el}
+function render(){var C=$('tb');C.innerHTML='';
+  S.c.forEach(function(n,i){if(n<=0)return;var K=i+1,s=ST[i],multi=s.us.length>1,box=document.createElement('div');box.className='cb2';
+    var ch=document.createElement('div');ch.className='ch';var nm=document.createElement('span');nm.textContent=ci(K)+' • शाळा यादीतील पट: '+n;ch.appendChild(nm);
+    var ab=document.createElement('button');ab.type='button';ab.className='tk';ab.textContent='＋ तुकडी';ab.onclick=function(){addDv(i)};if(s.us.length>=8)ab.disabled=true;ch.appendChild(ab);box.appendChild(ch);
+    s.us.forEach(function(u,k){box.appendChild(unitEl(i,u,k,multi))});
+    var sd=document.createElement('div');sd.className='m';sd.id='sd'+i;sd.style.marginTop='6px';box.appendChild(sd);C.appendChild(box)});
   tot()}
-function addDv(i){var s=ST[i],n=S.c[i];if(!s.dv){s.dv=[{t:TKD[0],p:String(n),u:s.u},{t:TKD[1],p:'',u:''}]}else if(s.dv.length<8){s.dv.push({t:TKD[s.dv.length]||String(s.dv.length+1),p:'',u:''})}render()}
-function rmDv(i){var s=ST[i];s.dv.pop();if(s.dv.length<=1){s.u=s.dv.length?s.dv[0].u:'';s.dv=null}render()}
-function tot(){var tp=0,tu=0;S.c.forEach(function(n,i){tp+=n;var s=ST[i];if(n<=0)return;
-  if(!s.dv){var v=Number(s.u||0);tu+=v;if(s.el)s.el.className=(v>n||v<0)?'bad':'';return}
-  var sp=0,su=0;s.dv.forEach(function(d){var p=Number(d.p||0),u=Number(d.u||0);sp+=p;su+=u;if(d.ue)d.ue.className=(u>p||u<0)?'bad':'';if(d.pe)d.pe.className=''});tu+=su;
-  var e=document.getElementById('su'+i);if(e)e.textContent=su;var f=document.getElementById('sd'+i);if(f){f.textContent='तुकड्यांचा पट: '+sp+' / '+n+(sp===n?' ✓':'');f.style.color=sp===n?'#1b6b33':'#a12a1f'}});
-  $('tp').textContent=tp;$('tu').textContent=tu;$('sum').textContent='गैरहजर: '+(tp-tu)+' • उपस्थिती: '+(tp?(tu*100/tp).toFixed(1):0)+'%'}
-function save(){msg('m2','','');var pr=[],dvo={};
+function addDv(i){var s=ST[i];if(s.us.length===1&&!s.us[0].t)s.us[0].t=TKD[0];if(s.us.length<8){var u=blank();u.t=TKD[s.us.length]||String(s.us.length+1);s.us.push(u)}render()}
+function rmDv(i){var s=ST[i];s.us.pop();if(s.us.length===1)s.us[0].t='';render()}
+function tot(){var tp=0,pb=0,pg=0,N=function(v){return Number(v||0)};
+  S.c.forEach(function(n,i){tp+=n;if(n<=0)return;var s=ST[i],sp=0;
+    s.us.forEach(function(u){var ub=N(u.ub),ug=N(u.ug);sp+=ub+ug;pb+=N(u.pb);pg+=N(u.pg);
+      u.T.ub.textContent=ub+ug;u.T.ab.textContent=N(u.ab)+N(u.ag);u.T.pb.textContent=N(u.pb)+N(u.pg);
+      [['ab','ub'],['pb','ub'],['ag','ug'],['pg','ug']].forEach(function(p){u.E[p[0]].className=N(u[p[0]])>N(u[p[1]])?'bad':''})});
+    var e=document.getElementById('sd'+i);if(e){var ok=sp===n;e.textContent=(s.us.length>1?'तुकड्यांचा ':'')+'यु-डायस पट बेरीज: '+sp+' / '+n+(ok?' ✓':' — शाळा यादीतील पटाशी जुळवा');e.style.color=ok?'#1b6b33':'#a12a1f'}});
+  var tu=pb+pg;$('sum').innerHTML='एकूण पट '+tp+' • उपस्थित '+tu+' (मुले '+pb+', मुली '+pg+')<br>गैरहजर '+(tp-tu)+' • उपस्थिती '+(tp?(tu*100/tp).toFixed(1):0)+'%'}
+function save(){msg('m2','','');var pr=[],gd={},F={ub:'यु-डायस पट मुले',ug:'यु-डायस पट मुली',ab:'Adhar Valid मुले',ag:'Adhar Valid मुली',pb:'उपस्थित मुले',pg:'उपस्थित मुली'};
   for(var i=0;i<12;i++){var n=S.c[i],s=ST[i];if(n<=0){pr.push(0);continue}
-    if(!s.dv){var x=s.el;if(s.u===''){msg('m2','er','इयत्ता '+(i+1)+': उपस्थित संख्या टाका (० असल्यास ० टाका).');if(x)x.focus();return}
-      var v=Number(s.u);if(!(v>=0&&v<=n)||Math.floor(v)!==v){msg('m2','er','इयत्ता '+(i+1)+': उपस्थित संख्या ० ते '+n+' दरम्यान असावी.');if(x)x.focus();return}pr.push(v);continue}
-    var sp=0,su=0,o2=[];
-    for(var k=0;k<s.dv.length;k++){var d=s.dv[k],t=String(d.t||'').trim();
-      if(!t){msg('m2','er','इयत्ता '+(i+1)+': तुकडीचे नाव टाका.');return}
-      if(d.p===''||d.u===''){msg('m2','er','इयत्ता '+(i+1)+' ('+t+'): पट आणि उपस्थित दोन्ही टाका.');return}
-      var p=Number(d.p),u=Number(d.u);if(!(p>=0)||!(u>=0)||Math.floor(p)!==p||Math.floor(u)!==u){msg('m2','er','इयत्ता '+(i+1)+' ('+t+'): संख्या चुकीची आहे.');return}
-      if(u>p){msg('m2','er','इयत्ता '+(i+1)+' ('+t+'): उपस्थित ('+u+') पटापेक्षा ('+p+') जास्त आहे.');d.ue.focus();return}
-      sp+=p;su+=u;o2.push({t:t,p:p,u:u})}
-    if(sp!==n){msg('m2','er','इयत्ता '+(i+1)+': तुकड्यांचा पट ('+sp+') एकूण पटाशी ('+n+') जुळत नाही.');return}
-    pr.push(su);dvo[i+1]=o2}
+    var sp=0,su=0,o2=[],multi=s.us.length>1;
+    for(var k=0;k<s.us.length;k++){var d=s.us[k],t=String(d.t||'').trim(),nm='इयत्ता '+(i+1)+(multi?' ('+t+')':'');
+      if(multi&&!t){msg('m2','er','इयत्ता '+(i+1)+': तुकडीचे नाव टाका.');return}
+      var o={};if(multi)o.t=t;
+      for(var f in F){if(d[f]===''){msg('m2','er',nm+': '+F[f]+' टाका (० असल्यास ० टाका).');d.E[f].focus();return}
+        var v=Number(d[f]);if(!(v>=0)||Math.floor(v)!==v){msg('m2','er',nm+': '+F[f]+' संख्या चुकीची आहे.');d.E[f].focus();return}o[f]=v}
+      if(o.pb>o.ub||o.pg>o.ug){msg('m2','er',nm+': उपस्थित संख्या यु-डायस पटापेक्षा जास्त आहे.');return}
+      if(o.ab>o.ub||o.ag>o.ug){msg('m2','er',nm+': Adhar Valid संख्या यु-डायस पटापेक्षा जास्त आहे.');return}
+      sp+=o.ub+o.ug;su+=o.pb+o.pg;o2.push(o)}
+    if(sp!==n){msg('m2','er','इयत्ता '+(i+1)+': यु-डायस पट बेरीज ('+sp+') शाळा यादीतील पटाशी ('+n+') जुळत नाही.');return}
+    pr.push(su);gd[i+1]=o2}
   var o=offName();if(!o){msg('m2','er','अधिकाऱ्याचे नाव टाका.');$('of').focus();return}
   var hm=$('hm').value.trim(),hmm=$('hmm').value.replace(/\D/g,'');if(!hm){msg('m2','er','मुख्याध्यापकाचे नाव टाका.');$('hm').focus();return}if(!/^[6-9]\d{9}$/.test(hmm)){msg('m2','er','मुख्याध्यापकाचा १० अंकी मोबाईल नंबर बरोबर टाका.');$('hmm').focus();return}
   $('sv').disabled=true;$('sv').textContent='सेव्ह होत आहे…';
-  api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,dv:dvo,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
+  api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,gd:gd,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
     $('pb').className='g';var okt=(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).';msg('m2','ok',okt);
     if(SG)api('sign',{udise:S.u,dt:$('dt').value,img:$('sg').toDataURL('image/png')}).then(function(r){msg('m2',r.ok?'ok':'er',r.ok?okt+' स्वाक्षरी जतन झाली.':okt+' पण स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+').');if(r.ok)$('sgn').textContent='स्वाक्षरी जतन झाली.'}).catch(function(){msg('m2','er',okt+' पण स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.')})}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
@@ -207,7 +213,11 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
   var ty=f>=8?2:(f>=5?1:0),T=['1 ते 4/6/7/8','5 ते 10/12','8 ते 10/12'].map(function(x,k){return(k===ty?'☑ ':'☐ ')+x}).join(' &nbsp; ');
   var q=mg(s.g),sm=function(a,idx){var t=0;idx.forEach(function(k){t+=a[k-1]});return t};
   var rows=[['इयत्ता 1 ली',[1]],['इयत्ता 2 री',[2]],['इयत्ता 3 री',[3]],['इयत्ता 4 थी',[4]],['इयत्ता 5 वी',[5]],['इयत्ता 1 ली ते 5 वी',[1,2,3,4,5],1],['इयत्ता 6 वी',[6]],['इयत्ता 7 वी',[7]],['इयत्ता 8 वी',[8]],['इयत्ता 6 वी ते 8 वी',[6,7,8],1],['इयत्ता 9 वी',[9]],['इयत्ता 10 वी',[10]],['इयत्ता 9 वी ते 10 वी',[9,10],1],['इयत्ता 11 वी',[11]],['इयत्ता 12 वी',[12]],['इयत्ता 11 वी ते 12 वी',[11,12],1],['एकूण पट',[1,2,3,4,5,6,7,8,9,10,11,12],1]];
-  var tr=rows.map(function(r){return'<tr'+(r[2]?' class="b"':'')+'><td class="l">'+r[0]+'</td><td></td><td></td><td>'+sm(c,r[1])+'</td><td></td><td></td><td></td><td></td><td></td><td>'+sm(p,r[1])+'</td></tr>'}).join('');
+  var g=j.rec.g||{},val=function(K,f){if(c[K-1]<=0)return 0;var a=g[K];if(!a||!a.length)return null;var t=0;a.forEach(function(u){t+=Number(u[f]||0)});return t},
+    grp=function(idx,f){var t=0;for(var q=0;q<idx.length;q++){var v=val(idx[q],f);if(v===null)return'';t+=v}return t},
+    add=function(x,y){return x===''||y===''?'':x+y};
+  var tr=rows.map(function(r){var I=r[1],ub=grp(I,'ub'),ug=grp(I,'ug'),ab=grp(I,'ab'),ag=grp(I,'ag'),pb=grp(I,'pb'),pg=grp(I,'pg');
+    return'<tr'+(r[2]?' class="b"':'')+'><td class="l">'+r[0]+'</td><td>'+ub+'</td><td>'+ug+'</td><td>'+sm(c,I)+'</td><td>'+ab+'</td><td>'+ag+'</td><td>'+add(ab,ag)+'</td><td>'+pb+'</td><td>'+pg+'</td><td>'+sm(p,I)+'</td></tr>'}).join('');
   var d=String(j.dt).split('-').reverse().join('/');
   var H='<div class="ps"><h2>शिक्षण विभाग - पंचायत समिती, जत</h2><h3>पट पडताळणी तक्ता</h3><div class="ref">संदर्भ - मा. शिक्षण संचालक प्राथमिक व माध्यमिक पुणे यांच्याकडील जाक्र.शिसंमा./दि.8 ब 2025-26/1820129 दि. - ३१/०३/२०२६.</div>'
    +'<table><tr><td class="l" style="width:30%"><b>केंद्राचे नाव</b></td><td class="l" colspan="2">'+esc(s.k)+'</td></tr>'
