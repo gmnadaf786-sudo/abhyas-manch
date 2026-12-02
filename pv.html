@@ -81,7 +81,7 @@ canvas#sg,canvas#sg2{width:100%;height:150px;border:1px dashed #64748b;border-ra
   <label for="nc">नवीन ४ अंकी कोड</label><input id="nc" inputmode="numeric" maxlength="4">
   <button id="ac" class="g">कोड सेट करा</button><div id="am"></div>
 </details>
-<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 11 (फोटो २ च्या ओळीत)</div>
+<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 12 (कॅमेरा झूम)</div>
 </div>
 
 <script>
@@ -121,12 +121,37 @@ function setOff(L,pv){var R=$('ofr'),i=$('of');R.innerHTML='';
     i.value=pv&&hit<0?pv:'';i.className=(hit>=0||!pv)?'hide':''}
   else{i.className='';i.value=pv||L[0]||(function(){try{return localStorage.getItem('pvo')||''}catch(e){return ''}})()}}
 function offName(){var r=document.querySelector('#ofr input:checked');return r&&r.value?r.value:$('of').value.trim()}
+function camOpen(onShot,fallback){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return}
+  var st=null,devs=[],di=-1,ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column';
+  ov.innerHTML='<video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:contain;background:#000"></video><div id="cz" style="display:none;padding:8px 14px;color:#fff;font-size:13px">झूम (डावीकडे = लहान/वाइड) <input type="range" id="czr" style="width:100%"></div><div style="display:flex;gap:8px;padding:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="cx" class="g" style="margin:0">✕ बंद</button><button type="button" id="csw" class="g" style="margin:0;display:none">🔄 कॅमेरा बदला</button><button type="button" id="cok" style="margin:0;font-size:18px">⚪ फोटो घ्या</button><button type="button" id="cnat" class="g" style="margin:0">साधा कॅमेरा</button></div><div id="cmsg" style="color:#fbbf24;font-size:12px;text-align:center;padding:0 10px 10px"></div>';
+  document.body.appendChild(ov);
+  var v=ov.querySelector('video'),track=null;
+  function stop(){if(st){st.getTracks().forEach(function(t){t.stop()});st=null}}
+  function close(){stop();ov.remove()}
+  function start(id){stop();var vc={width:{ideal:1920},height:{ideal:1080}};if(id)vc.deviceId={exact:id};else vc.facingMode={ideal:'environment'};
+    return navigator.mediaDevices.getUserMedia({video:vc,audio:false}).then(function(s){st=s;v.srcObject=s;track=s.getVideoTracks()[0];
+      var cap=track.getCapabilities?track.getCapabilities():{},z=ov.querySelector('#cz'),r=ov.querySelector('#czr');
+      if(cap.zoom&&cap.zoom.max>cap.zoom.min){z.style.display='block';r.min=cap.zoom.min;r.max=cap.zoom.max;r.step=cap.zoom.step||0.1;r.value=cap.zoom.min;try{track.applyConstraints({advanced:[{zoom:cap.zoom.min}]})}catch(e){}r.oninput=function(){try{track.applyConstraints({advanced:[{zoom:Number(r.value)}]})}catch(e){}}}else z.style.display='none';
+      return navigator.mediaDevices.enumerateDevices()}).then(function(l){devs=l.filter(function(d){return d.kind==='videoinput'});
+      var cur=track&&track.getSettings?track.getSettings().deviceId:'';di=devs.findIndex(function(d){return d.deviceId===cur});
+      ov.querySelector('#csw').style.display=devs.length>1?'':'none'})}
+  ov.querySelector('#cx').onclick=close;
+  ov.querySelector('#cnat').onclick=function(){close();fallback()};
+  ov.querySelector('#csw').onclick=function(){if(devs.length<2)return;var n=(di+1)%devs.length;if(/front|user|selfie/i.test(devs[n].label||'')&&devs.length>2)n=(n+1)%devs.length;start(devs[n].deviceId).catch(function(){ov.querySelector('#cmsg').textContent='हा कॅमेरा सुरू झाला नाही.'})};
+  ov.querySelector('#cok').onclick=function(){if(!v.videoWidth)return;var cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);cv.toBlob(function(b){close();if(b)onShot(b)},'image/jpeg',0.92)};
+  start().then(function(){
+    // शक्य असल्यास वाइड (अल्ट्रा-वाइड) कॅमेरा आपोआप निवडा
+    var w=devs.findIndex(function(d){return /ultra|wide/i.test(d.label||'')&&!/front|user|selfie/i.test(d.label||'')});
+    if(w>=0&&w!==di)return start(devs[w].deviceId).catch(function(){return start()})
+  }).catch(function(){close();fallback()})}
 function photoBtn(c,labFn,has){var bt=document.createElement('button');bt.type='button';bt.className='cb';bt.textContent=has?'✅':'📷';bt.title='फोटो';
   var f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.className='hide';
-  bt.onclick=function(){f.click()};
-  f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;bt.textContent='⏳';getPos().then(function(pos){var now=new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour12:false}).replace(',',''),L=[pos?('GPS: '+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+' (±'+Math.round(pos.acc)+'m)'):'GPS: उपलब्ध नाही',now+' • '+labFn(),S.n+' • '+S.u];shrink(fl,L,function(d){if(!d){bt.textContent='📷';msg('m2','er','फोटो वाचता आला नाही.');return}
+  bt.onclick=function(){camOpen(go,function(){f.click()})};
+  var go=function(fl){if(!fl)return;bt.textContent='⏳';getPos().then(function(pos){var now=new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour12:false}).replace(',',''),L=[pos?('GPS: '+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+' (±'+Math.round(pos.acc)+'m)'):'GPS: उपलब्ध नाही',now+' • '+labFn(),S.n+' • '+S.u];shrink(fl,L,function(d){if(!d){bt.textContent='📷';msg('m2','er','फोटो वाचता आला नाही.');return}
     if(!pos)msg('m2','in','GPS लोकेशन मिळाले नाही — फोटो सेव्ह झाला, पण लोकेशनशिवाय. फोनचे Location चालू करून पुन्हा फोटो घ्या.');
-    api('photo',{udise:S.u,dt:$('dt').value,cls:c,img:d,lat:pos?pos.lat:null,lng:pos?pos.lng:null,acc:pos?pos.acc:null}).then(function(r){if(r.ok){PH[c]=1;bt.textContent='';var im=document.createElement('img');im.src=d;bt.appendChild(im)}else{bt.textContent='📷';msg('m2','er',r.e==='bad'?'कोड चुकीचा आहे.':'फोटो सेव्ह झाला नाही ('+(r.e||r._s)+').')}}).catch(function(){bt.textContent='📷';msg('m2','er','फोटो पाठवता आला नाही — नेटवर्क तपासा.')});f.value=''})})};
+    api('photo',{udise:S.u,dt:$('dt').value,cls:c,img:d,lat:pos?pos.lat:null,lng:pos?pos.lng:null,acc:pos?pos.acc:null}).then(function(r){if(r.ok){PH[c]=1;bt.textContent='';var im=document.createElement('img');im.src=d;bt.appendChild(im)}else{bt.textContent='📷';msg('m2','er',r.e==='bad'?'कोड चुकीचा आहे.':'फोटो सेव्ह झाला नाही ('+(r.e||r._s)+').')}}).catch(function(){bt.textContent='📷';msg('m2','er','फोटो पाठवता आला नाही — नेटवर्क तपासा.')});f.value=''})})};f.onchange=function(){go(f.files&&f.files[0])};
   if(has){bt.textContent='✅'}
   var w=document.createElement('span');w.appendChild(bt);w.appendChild(f);return w}
 var SG=0,SX=null,SG2=0,SX2=null;
