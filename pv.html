@@ -21,7 +21,7 @@ td input[type=number]{width:74px;text-align:center;padding:8px}.cb{width:44px;he
 button.tk{width:auto;margin:3px 0 0;padding:4px 8px;font-size:12px;background:#eef3fa;color:#1d4f91;border:1px solid #b9c4d3;border-radius:8px;font-weight:600}.dvr{display:flex;gap:5px;align-items:center;justify-content:center}.dvr input{padding:7px 4px;text-align:center;min-width:0}.dvr input.dt{width:56px}.dvr input[type=number]{width:66px}.dvr input.bad{border-color:#d33;background:#fdecea}
 .cb2{border:1px solid #cfd9e6;border-radius:14px;padding:10px;margin:10px 0;background:#fbfdff}.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}.un{border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:6px}.cb2 .un:first-of-type{border-top:0;margin-top:4px}.uh{display:flex;gap:6px;align-items:center;justify-content:space-between}.uh input.dt{width:90px;padding:7px;text-align:center}.gr{display:grid;grid-template-columns:74px 1fr 1fr 52px;gap:4px;align-items:center;margin:3px 0}.gr input{padding:8px 4px;text-align:center;min-width:0}.gr .l{font-size:12px;text-align:left;color:#334155}.gr .t{text-align:center;font-weight:700;font-size:14px}.gr.hd2 .t,.gr.hd2 .l{font-size:12px;color:#64748b;font-weight:600}.gr input.bad{border-color:#d33;background:#fdecea}
 .hide{display:none}
-canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;touch-action:none;background:#fff;display:block}
+canvas#sg,canvas#sg2{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;touch-action:none;background:#fff;display:block}
 #psw{position:fixed;inset:0;background:#fff;overflow:auto;z-index:20;padding:10px}.pbar{display:flex;gap:8px;margin-bottom:10px}.pbar button{margin:0}
 .ps{max-width:760px;margin:0 auto;color:#000;font-size:12px;line-height:1.3}.ps h2,.ps h3{text-align:center;margin:2px 0}.ps h2{font-size:15px}.ps h3{font-size:14px}.ps .ref{text-align:center;font-size:10.5px;margin:6px 0}
 .ps table{border-collapse:collapse;width:100%;margin:0}.ps td,.ps th{border:1px solid #000;padding:3px 4px;text-align:center;font-size:12px;background:#fff;color:#000}.ps td.l,.ps th.l{text-align:left}.ps tr.b td{font-weight:700}.ps .sg{display:flex;justify-content:space-between;margin-top:34px;font-size:12px}
@@ -57,6 +57,7 @@ canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;t
         <div id="tb"></div>
         <div id="sum" style="margin-top:10px;padding:10px;background:#f6f9fd;border-radius:10px;font-size:14px;font-weight:600"></div>
         <label>मुख्याध्यापकाची स्वाक्षरी (ऐच्छिक) — खाली बोटाने सही घ्या</label><canvas id="sg" width="600" height="240"></canvas><button id="sgc" class="g" type="button" style="margin-top:6px">सही पुसा</button><div id="sgn" class="m"></div>
+        <label>तपासणी अधिकाऱ्याची स्वाक्षरी (ऐच्छिक) — खाली बोटाने सही घ्या</label><canvas id="sg2" width="600" height="240"></canvas><button id="sgc2" class="g" type="button" style="margin-top:6px">सही पुसा</button><div id="sgn2" class="m"></div>
         <label for="rm">शेरा (ऐच्छिक)</label><textarea id="rm" rows="2" maxlength="300"></textarea>
         <button id="sv">सेव्ह करा</button><div id="m2"></div><button id="pb" class="g hide">🖨 पट पडताळणी तक्ता (प्रिंट / PDF)</button>
       </div>
@@ -80,7 +81,7 @@ canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;t
   <label for="nc">नवीन ४ अंकी कोड</label><input id="nc" inputmode="numeric" maxlength="4">
   <button id="ac" class="g">कोड सेट करा</button><div id="am"></div>
 </details>
-<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 8 (मुले-मुली)</div>
+<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 9 (अधिकारी सही)</div>
 </div>
 
 <script>
@@ -112,7 +113,7 @@ function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+
     ST.push({us:us})});
   render();
   $('rm').value=prev?prev.r:'';$('pb').className=prev?'g':'g hide';msg('pn','in',prev?'या तारखेची नोंद आधीच आहे; बदल करून पुन्हा सेव्ह करता येईल.':'');
-  padClear();$('sgn').textContent=(prev&&prev.sg)?'या तारखेची स्वाक्षरी आधीच जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('fm').className='';tot();getPos()}
+  padClear();padClear2();$('sgn').textContent=(prev&&prev.sg)?'या तारखेची स्वाक्षरी आधीच जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('sgn2').textContent=(prev&&prev.s2)?'या तारखेची स्वाक्षरी आधीच जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('fm').className='';tot();getPos()}
 function setOff(L,pv){var R=$('ofr'),i=$('of');R.innerHTML='';
   if(L.length>1){var mk=function(v,t){var l=document.createElement('label');l.className='rd';var r=document.createElement('input');r.type='radio';r.name='ofx';r.value=v;r.onchange=function(){i.className=r.value?'hide':'';if(!r.value)i.focus()};var s=document.createElement('span');s.textContent=t;l.appendChild(r);l.appendChild(s);R.appendChild(l);return r};
     var hit=-1;L.forEach(function(n,k){var r=mk(n,n);if(pv===n){r.checked=true;hit=k}});var ot=mk('','इतर (नाव टाका)');
@@ -128,13 +129,15 @@ function photoBtn(c,labFn,has){var bt=document.createElement('button');bt.type='
     api('photo',{udise:S.u,dt:$('dt').value,cls:c,img:d,lat:pos?pos.lat:null,lng:pos?pos.lng:null,acc:pos?pos.acc:null}).then(function(r){if(r.ok){PH[c]=1;bt.textContent='';var im=document.createElement('img');im.src=d;bt.appendChild(im)}else{bt.textContent='📷';msg('m2','er',r.e==='bad'?'कोड चुकीचा आहे.':'फोटो सेव्ह झाला नाही ('+(r.e||r._s)+').')}}).catch(function(){bt.textContent='📷';msg('m2','er','फोटो पाठवता आला नाही — नेटवर्क तपासा.')});f.value=''})})};
   if(has){bt.textContent='✅'}
   var w=document.createElement('span');w.appendChild(bt);w.appendChild(f);return w}
-var SG=0,SX=null;
+var SG=0,SX=null,SG2=0,SX2=null;
 function padClear(){var cv=$('sg');SX.clearRect(0,0,cv.width,cv.height);SG=0}
-(function(){var cv=$('sg'),dr=false;SX=cv.getContext('2d');SX.lineWidth=4;SX.lineCap='round';SX.lineJoin='round';SX.strokeStyle='#000';
+function padClear2(){var cv=$('sg2');SX2.clearRect(0,0,cv.width,cv.height);SG2=0}
+function mkPad(id,clr,flag){var cv=$(id),dr=false,x=cv.getContext('2d');x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#000';
   function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
-  cv.onpointerdown=function(e){e.preventDefault();dr=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pt(e);SX.beginPath();SX.moveTo(p[0],p[1])};
-  cv.onpointermove=function(e){if(!dr)return;var p=pt(e);SX.lineTo(p[0],p[1]);SX.stroke();SG=1};
-  cv.onpointerup=cv.onpointercancel=function(){dr=false};$('sgc').onclick=padClear})();
+  cv.onpointerdown=function(e){e.preventDefault();dr=true;try{cv.setPointerCapture(e.pointerId)}catch(z){}var p=pt(e);x.beginPath();x.moveTo(p[0],p[1])};
+  cv.onpointermove=function(e){if(!dr)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke();flag()};
+  cv.onpointerup=cv.onpointercancel=function(){dr=false};$(clr).onclick=id==='sg'?padClear:padClear2;return x}
+SX=mkPad('sg','sgc',function(){SG=1});SX2=mkPad('sg2','sgc2',function(){SG2=1});
 var POS=null;
 function getPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
   navigator.geolocation.getCurrentPosition(function(p){POS={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};res(POS)},function(){res(null)},{enableHighAccuracy:true,timeout:15000,maximumAge:20000})})}
@@ -189,6 +192,7 @@ function save(){msg('m2','','');var pr=[],gd={},F={ub:'यु-डायस प�
   api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,gd:gd,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
     $('pb').className='g';var okt=(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).';msg('m2','ok',okt);
+    if(SG2)api('sign',{udise:S.u,dt:$('dt').value,w:'o',img:$('sg2').toDataURL('image/png')}).then(function(r){$('sgn2').textContent=r.ok?'स्वाक्षरी जतन झाली.':'अधिकाऱ्याची स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+') — पुन्हा सेव्ह करा.'}).catch(function(){$('sgn2').textContent='अधिकाऱ्याची स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.'});
     if(SG)api('sign',{udise:S.u,dt:$('dt').value,img:$('sg').toDataURL('image/png')}).then(function(r){msg('m2',r.ok?'ok':'er',r.ok?okt+' स्वाक्षरी जतन झाली.':okt+' पण स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+').');if(r.ok)$('sgn').textContent='स्वाक्षरी जतन झाली.'}).catch(function(){msg('m2','er',okt+' पण स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.')})}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
 $('pb').onclick=function(){sheet(S.u,$('dt').value)};$('find').onclick=find;$('ud').onkeydown=function(e){if(e.key==='Enter')find()};$('sv').onclick=save;
 $('dt').onchange=function(){if(S){$('ud').value=S.u.slice(6);find()}};
@@ -227,7 +231,7 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
    +'<tr><td class="l"><b>व्यवस्थापन</b><br><small>(शासकीय/जि.प./न.प./खाजगी)</small></td><td class="l" colspan="2">'+q[0]+'</td></tr>'
    +'<tr><td class="l"><b>अनुदानीत/विना अनुदानीत/स्वयंअर्थसहायीत</b></td><td class="l" colspan="2">'+q[1]+'</td></tr></table>'
    +'<table style="margin-top:-1px"><tr><th rowspan="2" style="width:22%">इयत्ता</th><th colspan="3">यु डायस पट</th><th colspan="3">Adhar Valid पट</th><th colspan="3">पटपडताळणी उपस्थिती</th></tr><tr><th>B</th><th>G</th><th>T</th><th>B</th><th>G</th><th>T</th><th>B</th><th>G</th><th>T</th></tr>'+tr+'</table>'+dvn(j.rec.d)
-   +'<div class="sg"><div>मुख्याध्यापक स्वाक्षरी<br>'+(j.rec.sg?'<img src="'+j.rec.sg+'" style="height:48px;display:block">':'<br><br>')+'<small>'+esc(j.rec.h)+(j.rec.m?' ('+esc(j.rec.m)+')':'')+'</small></div><div>स्वाक्षरी<br>तपासणी अधिकारी नाव: '+esc(j.rec.o)+'<br>पदनाम</div></div></div>';
+   +'<div class="sg"><div>मुख्याध्यापक स्वाक्षरी<br>'+(j.rec.sg?'<img src="'+j.rec.sg+'" style="height:48px;display:block">':'<br><br>')+'<small>'+esc(j.rec.h)+(j.rec.m?' ('+esc(j.rec.m)+')':'')+'</small></div><div>तपासणी अधिकारी स्वाक्षरी<br>'+(j.rec.sg2?'<img src="'+j.rec.sg2+'" style="height:48px;display:block">':'<br><br>')+'<small>नाव: '+esc(j.rec.o)+'</small><br><small>पदनाम</small></div></div></div>';
   api('pics',{udise:u,dt:j.dt}).then(function(pj){var P='';if(pj.ok&&pj.pics.length)P='<div class="pp">'+pj.pics.map(function(p){return'<div><img src="'+p.d+'"><br>'+plab(p.c,pj.dv)+'</div>'}).join('')+'</div>';openSheet(H.replace(/<\/div>$/,P+'</div>'))}).catch(function(){openSheet(H)})}).catch(function(){msg('m2','er','नेटवर्क त्रुटी.')})}
 function openSheet(H){var w=document.createElement('div');w.id='psw';w.innerHTML='<div class="pbar"><button onclick="window.print()">🖨 प्रिंट / PDF करा</button><button class="g" onclick="document.getElementById(\'psw\').remove()">बंद करा</button></div>'+H;document.body.appendChild(w)}
 function dvn(d){var L=[];for(var K=1;K<=12;K++){var a=d&&d[K];if(a&&a.length)L.push('इयत्ता '+K+': '+a.map(function(x){return esc(x.t)+' — पट '+x.p+', उपस्थित '+x.u}).join(' | '))}
