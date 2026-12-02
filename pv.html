@@ -19,6 +19,7 @@ td input[type=number]{width:74px;text-align:center;padding:8px}.cb{width:44px;he
 .kd .it{padding:6px 12px;border-top:1px solid #eef2f7;font-size:14px;display:flex;justify-content:space-between;gap:8px}.dn{color:#1b6b33}.pd{color:#b45309}
 .bar{height:8px;background:#e5e7eb;border-radius:6px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#16a34a}
 .hide{display:none}
+canvas#sg{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;touch-action:none;background:#fff;display:block}
 #psw{position:fixed;inset:0;background:#fff;overflow:auto;z-index:20;padding:10px}.pbar{display:flex;gap:8px;margin-bottom:10px}.pbar button{margin:0}
 .ps{max-width:760px;margin:0 auto;color:#000;font-size:12px;line-height:1.3}.ps h2,.ps h3{text-align:center;margin:2px 0}.ps h2{font-size:15px}.ps h3{font-size:14px}.ps .ref{text-align:center;font-size:10.5px;margin:6px 0}
 .ps table{border-collapse:collapse;width:100%;margin:0}.ps td,.ps th{border:1px solid #000;padding:3px 4px;text-align:center;font-size:12px;background:#fff;color:#000}.ps td.l,.ps th.l{text-align:left}.ps tr.b td{font-weight:700}.ps .sg{display:flex;justify-content:space-between;margin-top:34px;font-size:12px}
@@ -54,6 +55,7 @@ td input[type=number]{width:74px;text-align:center;padding:8px}.cb{width:44px;he
         <table><thead><tr><th>इयत्ता</th><th>पट</th><th>उपस्थित</th><th>फोटो</th></tr></thead><tbody id="tb"></tbody>
         <tfoot><tr><td>एकूण</td><td id="tp">0</td><td id="tu">0</td><td></td></tr></tfoot></table>
         <div class="m" id="sum"></div>
+        <label>मुख्याध्यापकाची स्वाक्षरी (ऐच्छिक) — खाली बोटाने सही घ्या</label><canvas id="sg" width="600" height="240"></canvas><button id="sgc" class="g" type="button" style="margin-top:6px">सही पुसा</button><div id="sgn" class="m"></div>
         <label for="rm">शेरा (ऐच्छिक)</label><textarea id="rm" rows="2" maxlength="300"></textarea>
         <button id="sv">सेव्ह करा</button><div id="m2"></div><button id="pb" class="g hide">🖨 पट पडताळणी तक्ता (प्रिंट / PDF)</button>
       </div>
@@ -106,7 +108,7 @@ function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+
   S.c.forEach(function(n,i){if(n<=0){IN.push(null);return}var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td'),x=document.createElement('input');
     a.textContent=i+1;b.textContent=n;x.type='number';x.inputMode='numeric';x.min=0;x.max=n;if(prev)x.value=prev.p[i];x.oninput=tot;c.appendChild(x);var pc=document.createElement('td');pc.appendChild(photoBtn(i+1,j.ph&&j.ph.indexOf(i+1)>=0));tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tr.appendChild(pc);$('tb').appendChild(tr);IN.push(x)});
   $('rm').value=prev?prev.r:'';$('pb').className=prev?'g':'g hide';msg('pn','in',prev?'या तारखेची नोंद आधीच आहे; बदल करून पुन्हा सेव्ह करता येईल.':'');
-  $('fm').className='';tot();getPos()}
+  padClear();$('sgn').textContent=(prev&&prev.sg)?'या तारखेची स्वाक्षरी आधीच जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('fm').className='';tot();getPos()}
 function setOff(L,pv){var R=$('ofr'),i=$('of');R.innerHTML='';
   if(L.length>1){var mk=function(v,t){var l=document.createElement('label');l.className='rd';var r=document.createElement('input');r.type='radio';r.name='ofx';r.value=v;r.onchange=function(){i.className=r.value?'hide':'';if(!r.value)i.focus()};var s=document.createElement('span');s.textContent=t;l.appendChild(r);l.appendChild(s);R.appendChild(l);return r};
     var hit=-1;L.forEach(function(n,k){var r=mk(n,n);if(pv===n){r.checked=true;hit=k}});var ot=mk('','इतर (नाव टाका)');
@@ -122,6 +124,13 @@ function photoBtn(c,has){var bt=document.createElement('button');bt.type='button
     api('photo',{udise:S.u,dt:$('dt').value,cls:c,img:d,lat:pos?pos.lat:null,lng:pos?pos.lng:null,acc:pos?pos.acc:null}).then(function(r){if(r.ok){bt.textContent='';var im=document.createElement('img');im.src=d;bt.appendChild(im)}else{bt.textContent='📷';msg('m2','er',r.e==='bad'?'कोड चुकीचा आहे.':'फोटो सेव्ह झाला नाही ('+(r.e||r._s)+').')}}).catch(function(){bt.textContent='📷';msg('m2','er','फोटो पाठवता आला नाही — नेटवर्क तपासा.')});f.value=''})})};
   if(has){bt.textContent='✅'}
   var w=document.createElement('span');w.appendChild(bt);w.appendChild(f);return w}
+var SG=0,SX=null;
+function padClear(){var cv=$('sg');SX.clearRect(0,0,cv.width,cv.height);SG=0}
+(function(){var cv=$('sg'),dr=false;SX=cv.getContext('2d');SX.lineWidth=4;SX.lineCap='round';SX.lineJoin='round';SX.strokeStyle='#000';
+  function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+  cv.onpointerdown=function(e){e.preventDefault();dr=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}var p=pt(e);SX.beginPath();SX.moveTo(p[0],p[1])};
+  cv.onpointermove=function(e){if(!dr)return;var p=pt(e);SX.lineTo(p[0],p[1]);SX.stroke();SG=1};
+  cv.onpointerup=cv.onpointercancel=function(){dr=false};$('sgc').onclick=padClear})();
 var POS=null;
 function getPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
   navigator.geolocation.getCurrentPosition(function(p){POS={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};res(POS)},function(){res(null)},{enableHighAccuracy:true,timeout:15000,maximumAge:20000})})}
@@ -137,7 +146,8 @@ function save(){msg('m2','','');var pr=[];
   $('sv').disabled=true;$('sv').textContent='सेव्ह होत आहे…';
   api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
-    $('pb').className='g';msg('m2','ok',(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).')}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
+    $('pb').className='g';var okt=(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).';msg('m2','ok',okt);
+    if(SG)api('sign',{udise:S.u,dt:$('dt').value,img:$('sg').toDataURL('image/png')}).then(function(r){msg('m2',r.ok?'ok':'er',r.ok?okt+' स्वाक्षरी जतन झाली.':okt+' पण स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+').');if(r.ok)$('sgn').textContent='स्वाक्षरी जतन झाली.'}).catch(function(){msg('m2','er',okt+' पण स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.')})}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
 $('pb').onclick=function(){sheet(S.u,$('dt').value)};$('find').onclick=find;$('ud').onkeydown=function(e){if(e.key==='Enter')find()};$('sv').onclick=save;
 $('dt').onchange=function(){if(S){$('ud').value=S.u.slice(6);find()}};
 
@@ -171,7 +181,7 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
    +'<tr><td class="l"><b>व्यवस्थापन</b><br><small>(शासकीय/जि.प./न.प./खाजगी)</small></td><td class="l" colspan="2">'+q[0]+'</td></tr>'
    +'<tr><td class="l"><b>अनुदानीत/विना अनुदानीत/स्वयंअर्थसहायीत</b></td><td class="l" colspan="2">'+q[1]+'</td></tr></table>'
    +'<table style="margin-top:-1px"><tr><th rowspan="2" style="width:22%">इयत्ता</th><th colspan="3">यु डायस पट</th><th colspan="3">Adhar Valid पट</th><th colspan="3">पटपडताळणी उपस्थिती</th></tr><tr><th>B</th><th>G</th><th>T</th><th>B</th><th>G</th><th>T</th><th>B</th><th>G</th><th>T</th></tr>'+tr+'</table>'
-   +'<div class="sg"><div>मुख्याध्यापक स्वाक्षरी<br><br><small>'+esc(j.rec.h)+(j.rec.m?' ('+esc(j.rec.m)+')':'')+'</small></div><div>स्वाक्षरी<br>तपासणी अधिकारी नाव: '+esc(j.rec.o)+'<br>पदनाम</div></div></div>';
+   +'<div class="sg"><div>मुख्याध्यापक स्वाक्षरी<br>'+(j.rec.sg?'<img src="'+j.rec.sg+'" style="height:48px;display:block">':'<br><br>')+'<small>'+esc(j.rec.h)+(j.rec.m?' ('+esc(j.rec.m)+')':'')+'</small></div><div>स्वाक्षरी<br>तपासणी अधिकारी नाव: '+esc(j.rec.o)+'<br>पदनाम</div></div></div>';
   var w=document.createElement('div');w.id='psw';w.innerHTML='<div class="pbar"><button onclick="window.print()">🖨 प्रिंट / PDF करा</button><button class="g" onclick="document.getElementById(\'psw\').remove()">बंद करा</button></div>'+H;document.body.appendChild(w)}).catch(function(){msg('m2','er','नेटवर्क त्रुटी.')})}
 function pics(r){var ov=document.createElement('div');ov.className='ov';var cd=document.createElement('div');cd.className='card';var t=document.createElement('b');t.textContent=r[1]+' — '+r[7];cd.appendChild(t);var pw=document.createElement('div');pw.className='pw';pw.textContent='लोड होत आहे…';cd.appendChild(pw);var cl=document.createElement('button');cl.textContent='बंद करा';cl.onclick=function(){ov.remove()};cd.appendChild(cl);ov.appendChild(cd);document.body.appendChild(ov);
   api('pics',{udise:r[0],dt:r[7]}).then(function(j){pw.textContent='';if(!j.ok||!j.pics.length){pw.textContent='फोटो मिळाले नाहीत.';return}j.pics.forEach(function(p){var d=document.createElement('div'),im=document.createElement('img');im.src=p.d;var s=document.createElement('span');s.textContent='इयत्ता '+p.c;d.appendChild(im);d.appendChild(s);if(p.lat!=null){var g=document.createElement('a');g.href='https://www.google.com/maps?q='+p.lat+','+p.lng;g.target='_blank';g.rel='noopener';g.textContent=' 📍 नकाशा';d.appendChild(g)}else{var n=document.createElement('i');n.textContent=' (GPS नाही)';d.appendChild(n)}pw.appendChild(d)})}).catch(function(){pw.textContent='त्रुटी.'})}

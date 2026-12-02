@@ -1503,7 +1503,7 @@ async function pvEns(env,r){if(PVOK)return;
   await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_school(udise TEXT PRIMARY KEY, name TEXT, med TEXT, kendra TEXT, mgmt TEXT, cls TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_rec(udise TEXT, dt TEXT, officer TEXT, pres TEXT, remark TEXT, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE INDEX IF NOT EXISTS pv_rec_d ON pv_rec(dt)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_photo(udise TEXT, dt TEXT, cls INTEGER, upd TEXT, PRIMARY KEY(udise,dt,cls))")]);
   try{await env.DB.prepare('ALTER TABLE pv_school ADD COLUMN off TEXT').run()}catch(e){}
   for(const c of['lat REAL','lng REAL','acc REAL'])try{await env.DB.prepare('ALTER TABLE pv_photo ADD COLUMN '+c).run()}catch(e){}
-  for(const c of['hm TEXT','hmm TEXT'])try{await env.DB.prepare('ALTER TABLE pv_rec ADD COLUMN '+c).run()}catch(e){}
+  for(const c of['hm TEXT','hmm TEXT','sg INTEGER'])try{await env.DB.prepare('ALTER TABLE pv_rec ADD COLUMN '+c).run()}catch(e){}
   const n=await env.DB.prepare('SELECT COUNT(*) c, SUM(CASE WHEN off IS NULL THEN 1 ELSE 0 END) z FROM pv_school').first();
   if(!n||!n.c||n.z){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
     for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT INTO pv_school(udise,name,med,kendra,mgmt,cls,off) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise) DO UPDATE SET off=excluded.off').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]),JSON.stringify(s[6]||[]))))}
@@ -1528,9 +1528,9 @@ async function pvApi(p,r,env){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);
     const s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
     const cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
-    if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark,hm,hmm FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),lt=x&&x.hm?null:await env.DB.prepare('SELECT hm,hmm FROM pv_rec WHERE udise=? AND hm IS NOT NULL ORDER BY dt DESC LIMIT 1').bind(u).first();
+    if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark,hm,hmm,sg FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),lt=x&&x.hm?null:await env.DB.prepare('SELECT hm,hmm FROM pv_rec WHERE udise=? AND hm IS NOT NULL ORDER BY dt DESC LIMIT 1').bind(u).first();
       const ph=((await env.DB.prepare('SELECT cls FROM pv_photo WHERE udise=? AND dt=?').bind(u,dt).all()).results||[]).map(y=>y.cls);
-      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls,o:pvArr2(s.off)},ph,prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||'',h:x.hm||'',m:x.hmm||''}:null,last:lt?{h:lt.hm,m:lt.hmm}:null})}
+      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls,o:pvArr2(s.off)},ph,prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||'',h:x.hm||'',m:x.hmm||'',sg:x.sg?1:0}:null,last:lt?{h:lt.hm,m:lt.hmm}:null})}
     if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
     const off=cl(b.officer,80);if(!off)return J({e:'off'},400);
     const hm=cl(b.hm,80),hmm=String(b.hmm||'').replace(/\D/g,'');if(!hm)return J({e:'hm'},400);if(!/^[6-9]\d{9}$/.test(hmm))return J({e:'hmm'},400);
@@ -1541,8 +1541,15 @@ async function pvApi(p,r,env){
     return J({ok:1,upd:ex?1:0,tp,tu,ab:tp-tu,pct:tp?Math.round(tu*1000/tp)/10:0})}
   if(p==='/api/pub/pv/sheet'){
     const u=cl(b.udise,11).replace(/\D/g,''),s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
-    const x=await env.DB.prepare('SELECT officer,pres,hm,hmm FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
-    return J({ok:1,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls},rec:x?{o:x.officer,p:pvArr(x.pres),h:x.hm||'',m:x.hmm||''}:null})}
+    const x=await env.DB.prepare('SELECT officer,pres,hm,hmm,sg FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
+    let sg='';if(x&&x.sg&&env.BOOKS){const o=await env.BOOKS.get('pv/'+u+'/'+dt+'/sign.png');if(o){const a=new Uint8Array(await o.arrayBuffer());let t='';for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode.apply(null,a.subarray(i,i+8192));sg='data:image/png;base64,'+btoa(t)}}
+    return J({ok:1,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls},rec:x?{o:x.officer,p:pvArr(x.pres),h:x.hm||'',m:x.hmm||'',sg}:null})}
+  if(p==='/api/pub/pv/sign'){
+    const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);if(!env.BOOKS)return J({e:'nostore'},503);if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
+    const m=/^data:image\/png;base64,([A-Za-z0-9+\/=]+)$/.exec(String(b.img||''));if(!m||m[1].length>300000)return J({e:'img'},400);
+    const bin=atob(m[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);if(a.length<100||a[0]!==0x89||a[1]!==0x50)return J({e:'img'},400);
+    const r=await env.DB.prepare('UPDATE pv_rec SET sg=1 WHERE udise=? AND dt=?').bind(u,dt).run();if(!r.meta||!r.meta.changes)return J({e:'norec'},404);
+    await env.BOOKS.put('pv/'+u+'/'+dt+'/sign.png',a,{httpMetadata:{contentType:'image/png'}});return J({ok:1})}
   if(p==='/api/pub/pv/photo'||p==='/api/pub/pv/pics'){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11||!(await env.DB.prepare('SELECT 1 x FROM pv_school WHERE udise=?').bind(u).first()))return J({e:'nf'},404);
     if(p==='/api/pub/pv/pics'){const cs=(await env.DB.prepare('SELECT cls,lat,lng,acc FROM pv_photo WHERE udise=? AND dt=? ORDER BY cls').bind(u,dt).all()).results||[],out=[];
