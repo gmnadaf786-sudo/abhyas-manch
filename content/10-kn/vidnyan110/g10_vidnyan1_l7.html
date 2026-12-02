@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. ಮಸೂರಗಳು ಮತ್ತು ಅವುಗಳ ಉಪಯೋಗಗಳು</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>7. ಮಸೂರಗಳು ಮತ್ತು ಅವುಗಳ ಉಪಯೋಗಗಳು</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಮಸೂರದಿಂದ ಪ್ರತಿಬಿಂಬ ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ? ಕಿರಣಗಳ ರೇಖಾಚಿತ್ರವನ್ನು ನೀವೇ ಚಲಿಸಿ ನೋಡಿ, ಕಣ್ಣಿನ ಕಾರ್ಯ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ ಮತ್ತು ಕನ್ನಡಕ ಹಾಕಿ ದೃಷ್ಟಿದೋಷ ನಿವಾರಿಸಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+function lensInit(p,type){const {x,w,h}=mk(p+'c');const cx=w/2,cy=h/2,s=(cx-22)/62,cv=type=='convex',ho=3;
+ const f=()=>{const u=-(+$('#'+p+'u').value),F=(cv?1:-1)*(+$('#'+p+'f').value),fa=Math.abs(F);let v=null,m=null;const inf=Math.abs(u+F)<1e-6;if(!inf){v=1/(1/F+1/u);m=v/u}
+  x.clearRect(0,0,w,h);x.strokeStyle='#cbd5e1';x.lineWidth=1;x.beginPath();x.moveTo(0,cy);x.lineTo(w,cy);x.stroke();
+  x.strokeStyle='#0284c7';x.lineWidth=3;x.fillStyle='rgba(186,230,253,.5)';x.beginPath();if(cv){x.moveTo(cx,cy-80);x.quadraticCurveTo(cx+14,cy,cx,cy+80);x.quadraticCurveTo(cx-14,cy,cx,cy-80)}else{x.moveTo(cx-10,cy-80);x.quadraticCurveTo(cx,cy,cx-10,cy+80);x.lineTo(cx+10,cy+80);x.quadraticCurveTo(cx,cy,cx+10,cy-80);x.closePath()}x.fill();x.stroke();
+  x.fillStyle='#64748b';x.font='11px sans-serif';x.textAlign='center';[[-fa,'F'],[fa,'F′'],[-2*fa,'2F'],[2*fa,'2F′']].forEach(a=>{const px=cx+a[0]*s;x.beginPath();x.arc(px,cy,3,0,7);x.fill();x.fillText(a[1],px,cy+16)});
+  const ox=cx+u*s,oy=cy-ho*s*2;x.strokeStyle='#16a34a';x.fillStyle='#16a34a';x.lineWidth=4;x.beginPath();x.moveTo(ox,cy);x.lineTo(ox,oy);x.stroke();x.beginPath();x.moveTo(ox,oy-6);x.lineTo(ox-5,oy+4);x.lineTo(ox+5,oy+4);x.fill();x.fillText('ವಸ್ತು',ox,cy+30);
+  const line=(a,b,c,d,col,dash)=>{x.strokeStyle=col;x.lineWidth=1.8;x.setLineDash(dash?[5,4]:[]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])};const ext=(a,b,c,d)=>{const dx=c-a,dy=d-b,t=(w-a)/dx;return[w,b+dy*t]};
+  const Fp=cx+(cv?-1:1)*fa*s;const sl=(oy-cy)/(ox-Fp),y3=cy+sl*(cx-Fp);
+  if(inf&&cv){line(ox,oy,cx,y3,'#ef4444');line(cx,y3,w,y3,'#ef4444');{const e2=ext(ox,oy,cx,cy);line(ox,oy,e2[0],e2[1],'#2563eb')}x.fillStyle='#b91c1c';x.textAlign='left';x.fillText('ಪ್ರತಿಬಿಂಬ ಅನಂತದಲ್ಲಿ',10,20)}
+  else{const xi=cx+v*s,yi=cy-m*ho*s*2;const real=v>0,ok=xi>-200&&xi<w+200&&Math.abs(yi-cy)<400;
+   // ray1: parallel then through image
+   line(ox,oy,cx,oy,'#ef4444');if(real){const e=ext(cx,oy,xi,yi);line(cx,oy,e[0],e[1],'#ef4444')}else{const e=ext(xi,yi,cx,oy);line(cx,oy,e[0],e[1],'#ef4444');line(cx,oy,xi,yi,'#ef4444',1)}
+   // ray2 central
+   const e2=ext(ox,oy,cx,cy);line(ox,oy,e2[0],e2[1]+(0),'#2563eb');
+   // ray3 via focus
+   line(ox,oy,cx,y3,'#a855f7');line(cx,y3,w,y3,'#a855f7');if(!real)line(cx,y3,xi,y3,'#a855f7',1);
+   if(ok){x.strokeStyle=real?'#dc2626':'#f59e0b';x.fillStyle=x.strokeStyle;x.lineWidth=4;x.setLineDash(real?[]:[4,3]);x.beginPath();x.moveTo(xi,cy);x.lineTo(xi,yi);x.stroke();x.setLineDash([]);const sg=yi<cy?-1:1;x.beginPath();x.moveTo(xi,yi+sg*6);x.lineTo(xi-5,yi-sg*4);x.lineTo(xi+5,yi-sg*4);x.fill();x.fillText('ಪ್ರತಿಬಿಂಬ',xi,cy+(sg>0?-8:30))}}
+  let txt;if(inf)txt='ವಸ್ತು ಪ್ರಧಾನ ಕೇಂದ್ರದಲ್ಲಿ : ಪ್ರತಿಬಿಂಬ ಅನಂತದಲ್ಲಿ, ನೈಜ, ತಲೆಕೆಳಗಾದ, ಬಹಳ ದೊಡ್ಡದು.';else{const nat=v>0?'ನೈಜ':'ಮಾಯಾ',ori=m<0?'ತಲೆಕೆಳಗಾದ':'ನೇರ',sz=Math.abs(m)>1.02?'ದೊಡ್ಡದು':Math.abs(m)<.98?'ಚಿಕ್ಕದು':'ವಸ್ತುವಿನ ಗಾತ್ರದ್ದು';txt=`u = −${(-u).toFixed(1)} cm · v = ${v.toFixed(1)} cm · m = ${m.toFixed(2)}<br><b>ಪ್ರತಿಬಿಂಬ : ${nat}, ${ori}, ${sz}</b>`}$('#'+p+'o').innerHTML=txt};bindCtl([p+'u',p+'f'],f)}
+const lensCtl=(p,type,u,f)=>`<canvas id="${p}c" class="lt" data-h="250"></canvas>${ctl('ವಸ್ತುವಿನ ದೂರ |u|',p+'u',3,60,1,u,'cm')}${ctl('ಸಂಗಮ ದೂರ |f|',p+'f',5,20,1,f,'cm')}<div class="key" id="${p}o"></div>`;
+STEPS.push({t:'ಮಸೂರ ಎಂದರೇನು? ಪೀನ ಮತ್ತು ನಿಮ್ನ',s:'ಎರಡು ಗೋಳೀಯ ಮೇಲ್ಮೈಗಳಿಂದ ಸೀಮಿತವಾದ ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮಕ್ಕೆ ಮಸೂರ ಎನ್ನುತ್ತಾರೆ. ಪೀನ ಮಸೂರ ಮಧ್ಯದಲ್ಲಿ ದಪ್ಪ ಮತ್ತು ಬೆಳಕಿನ ಕಿರಣಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಅಭಿಸರಣ. ನಿಮ್ನ ಮಸೂರ ಮಧ್ಯದಲ್ಲಿ ತೆಳು ಮತ್ತು ಕಿರಣಗಳನ್ನು ಹರಡಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಅಪಸರಣ.',
+h:()=>`<p>ಸಮಾಂತರ ಕಿರಣಗಳು ಮಸೂರದ ಮೇಲೆ ಬಿದ್ದರೆ ಏನಾಗುತ್ತದೆ ನೋಡಿ.</p><div class="row"><button class="btn sm cy" id="a0">ಪೀನ (ಅಭಿಸರಣ)</button><button class="btn sm or" id="b0">ನಿಮ್ನ (ಅಪಸರಣ)</button></div><canvas id="c0" class="lt" data-h="210"></canvas><div class="key" id="o0"></div>${chip('ದೃಕ್ ಕೇಂದ್ರ (O)','ಮಸೂರದ ಮಧ್ಯಬಿಂದು. ಇದರ ಮೂಲಕ ಹಾದುಹೋಗುವ ಕಿರಣ ಬಾಗುವುದಿಲ್ಲ.')}${chip('ಪ್ರಧಾನ ಅಕ್ಷ','ಎರಡೂ ವಕ್ರತಾ ಕೇಂದ್ರಗಳ ಮೂಲಕ ಹಾದುಹೋಗುವ ರೇಖೆ.')}${chip('ಪ್ರಧಾನ ಸಂಗಮ ಬಿಂದು (F)','ಸಮಾಂತರ ಕಿರಣಗಳು ಎಲ್ಲಿ ಒಂದುಗೂಡುತ್ತವೆಯೋ (ಅಥವಾ ಅಲ್ಲಿಂದ ಬಂದಂತೆ ಭಾಸವಾಗುತ್ತವೋ).')}${chip('ಸಂಗಮ ದೂರ (f)','O ಇಂದ F ವರೆಗಿನ ದೂರ.')}${mini('ಪೀನ ಮಸೂರ ಕಿರಣಗಳನ್ನು —',['ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ','ಹರಡಿಸುತ್ತದೆ','ಪ್ರತಿಫಲಿಸುತ್ತದೆ','ಹೀರಿಕೊಳ್ಳುತ್ತದೆ'],0,'ಅಭಿಸರಣ ಮಸೂರ.')}${mini('ಮಧ್ಯದಲ್ಲಿ ತೆಳುವಾಗಿರುವ ಮಸೂರ —',['ನಿಮ್ನ','ಪೀನ','ದ್ವಿಕೇಂದ್ರ','ಸಮತಟ್ಟು'],0,'ಅಪಸರಣ ಮಸೂರ.')}`,
+i:()=>{const {x,w,h}=mk('c0');let cv=true;$('#a0').onclick=()=>{cv=true};$('#b0').onclick=()=>{cv=false;addStar(1)};loop(dt=>{x.clearRect(0,0,w,h);const cx=w/2,cy=h/2,fa=70;x.strokeStyle='#cbd5e1';x.beginPath();x.moveTo(0,cy);x.lineTo(w,cy);x.stroke();x.strokeStyle='#0284c7';x.lineWidth=3;x.fillStyle='rgba(186,230,253,.5)';x.beginPath();if(cv){x.moveTo(cx,cy-70);x.quadraticCurveTo(cx+14,cy,cx,cy+70);x.quadraticCurveTo(cx-14,cy,cx,cy-70)}else{x.moveTo(cx-10,cy-70);x.quadraticCurveTo(cx,cy,cx-10,cy+70);x.lineTo(cx+10,cy+70);x.quadraticCurveTo(cx,cy,cx+10,cy-70);x.closePath()}x.fill();x.stroke();[-45,-25,25,45].forEach(y=>{x.strokeStyle='#f59e0b';x.lineWidth=2;x.beginPath();x.moveTo(10,cy+y);x.lineTo(cx,cy+y);x.stroke();if(cv){x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx+fa*2.2,cy+y*(1-2.2));x.stroke()}else{const t=1.9;x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx+fa*t,cy+y*(1+t*.9));x.stroke();x.setLineDash([4,4]);x.beginPath();x.moveTo(cx,cy+y);x.lineTo(cx-fa,cy+y*.0+0);x.stroke();x.setLineDash([])}});x.fillStyle='#dc2626';x.beginPath();x.arc(cx+(cv?fa:-fa),cy,4,0,7);x.fill();x.fillStyle='#334155';x.font='12px sans-serif';x.textAlign='center';x.fillText(cv?'F′ (ನೈಜ ಸಂಗಮ ಬಿಂದು)':'F (ಮಾಯಾ ಸಂಗಮ ಬಿಂದು)',cx+(cv?fa:-fa),cy+20);$('#o0').innerHTML=cv?'ಪೀನ : ಸಮಾಂತರ ಕಿರಣಗಳು F′ ಮೇಲೆ ಒಂದುಗೂಡುತ್ತವೆ.':'ನಿಮ್ನ : ಕಿರಣಗಳು ಹರಡುತ್ತವೆ, ಹಿಂದೆ ವಿಸ್ತರಿಸಿದರೆ F ಇಂದ ಬಂದಂತೆ ಕಾಣುತ್ತವೆ.'})}});
+STEPS.push({t:'ಪೀನ ಮಸೂರ : ಕಿರಣ ರೇಖನ',s:'ಪೀನ ಮಸೂರಕ್ಕೆ ಮೂರು ಕಿರಣಗಳನ್ನು ಎಳೆಯುತ್ತಾರೆ. ಪ್ರಧಾನ ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರ ಕಿರಣ ಸಂಗಮ ಬಿಂದುವಿನ ಮೂಲಕ ಹೋಗುತ್ತದೆ. ದೃಕ್ ಕೇಂದ್ರದ ಮೂಲಕ ಹೋಗುವ ಕಿರಣ ನೇರ ಹೋಗುತ್ತದೆ. ಸಂಗಮ ಬಿಂದುವಿನ ಮೂಲಕ ಬರುವ ಕಿರಣ ಮಸೂರದ ನಂತರ ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರವಾಗುತ್ತದೆ. ವಸ್ತು ಸಂಗಮ ಬಿಂದುವಿನ ಒಳಗೆ ಇದ್ದರೆ ಪ್ರತಿಬಿಂಬ ಮಾಯಾ, ನೇರ ಮತ್ತು ದೊಡ್ಡದಾಗಿರುತ್ತದೆ.',
+h:()=>`<p>ವಸ್ತುವಿನ ದೂರ ಬದಲಿಸಿ ಮತ್ತು ಪ್ರತಿಬಿಂಬ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ ನೋಡಿ.</p>${lensCtl('l1','convex',30,10)}<table class="t"><tr><th>ವಸ್ತುವಿನ ಸ್ಥಾನ</th><th>ಪ್ರತಿಬಿಂಬ</th></tr><tr><td>2F ನ ಆಚೆ</td><td>F ಮತ್ತು 2F ನಡುವೆ, ನೈಜ, ತಲೆಕೆಳಗಾದ, ಚಿಕ್ಕದು</td></tr><tr><td>2F ಮೇಲೆ</td><td>2F ಮೇಲೆ, ನೈಜ, ತಲೆಕೆಳಗಾದ, ಸಮ</td></tr><tr><td>F ಮತ್ತು 2F ನಲ್ಲಿ</td><td>2F ನ ಆಚೆ, ನೈಜ, ತಲೆಕೆಳಗಾದ, ದೊಡ್ಡದು</td></tr><tr><td>F ಮೇಲೆ</td><td>ಅನಂತದಲ್ಲಿ</td></tr><tr><td>F ನ ಒಳಗೆ</td><td>ಮಾಯಾ, ನೇರ, ದೊಡ್ಡದು (ಭೂತಗನ್ನಡಿ ಬಳಸಿದಂತೆ)</td></tr></table>`,
+i:()=>lensInit('l1','convex')});
+STEPS.push({t:'ನೈಜ ಮತ್ತು ವಸ್ತುವಿನ ಗಾತ್ರದ ಪ್ರತಿಬಿಂಬ : ಎಲ್ಲಿ?',s:'ಪೀನ ಮಸೂರದ ಮುಂದೆ ವಸ್ತುವನ್ನು ವಕ್ರತಾ ಕೇಂದ್ರದಲ್ಲಿ, ಅಂದರೆ ಸಂಗಮ ದೂರದ ದುಪ್ಪಟ್ಟು ದೂರದಲ್ಲಿ ಇಟ್ಟರೆ ನೈಜ ಮತ್ತು ವಸ್ತುವಿನ ಗಾತ್ರದಷ್ಟೇ ಪ್ರತಿಬಿಂಬ ಸಿಗುತ್ತದೆ. ಈಗ ನೀವೇ ಪ್ರಯತ್ನಿಸಿ ನೋಡಿ.',
+h:()=>`<p>ಸಂಗಮ ದೂರ 10 cm ಇದೆ. ನೈಜ, ತಲೆಕೆಳಗಾದ ಮತ್ತು ವಸ್ತುವಿನ ಗಾತ್ರದ ಪ್ರತಿಬಿಂಬ ಪಡೆಯಲು ವಸ್ತುವನ್ನು ಎಲ್ಲಿ ಇಡುವಿರಿ?</p>${lensCtl('l2','convex',40,10)}<div class="q"><b>ವಸ್ತುವನ್ನು ಮಸೂರದಿಂದ ಎಷ್ಟು cm ಮೇಲೆ ಇಡಬೇಕು?</b><div style="margin-top:6px">${numq('n2',20,.01,'cm')}</div><div class="ex">ಉತ್ತರ : 2f = 20 cm, ಪ್ರತಿಬಿಂಬವೂ 20 cm ಮೇಲೆ.</div></div>${chip('ಪ್ರೊಜೆಕ್ಟರ್','ವಸ್ತು F ಮತ್ತು 2F ನಡುವೆ : ಪರದೆಯ ಮೇಲೆ ದೊಡ್ಡ ನೈಜ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ.')}${chip('ಕ್ಯಾಮೆರಾ','ವಸ್ತು 2F ನ ಆಚೆ : ಚಿಕ್ಕ ನೈಜ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ.')}${chip('ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ (ಭೂತಗನ್ನಡಿ)','ವಸ್ತು F ನ ಒಳಗೆ : ದೊಡ್ಡ ಮಾಯಾ ನೇರ ಪ್ರತಿಬಿಂಬ.')}${mini('ವಸ್ತು F ಮತ್ತು 2F ನಡುವೆ ಇದ್ದರೆ ಪ್ರತಿಬಿಂಬ —',['2F ನ ಆಚೆ, ದೊಡ್ಡದು, ನೈಜ','F ನ ಒಳಗೆ','ಮಾಯಾ','ಚಿಕ್ಕದು'],0,'ಪ್ರೊಜೆಕ್ಟರ್‌ನ ತತ್ವ.')}`,
+i:()=>lensInit('l2','convex')});
+STEPS.push({t:'ನಿಮ್ನ ಮಸೂರ : ಕಿರಣ ರೇಖನ',s:'ನಿಮ್ನ ಮಸೂರದಿಂದ ವಸ್ತು ಎಲ್ಲಿ ಇಟ್ಟರೂ ಪ್ರತಿಬಿಂಬ ಯಾವಾಗಲೂ ಮಾಯಾ, ನೇರ ಮತ್ತು ಚಿಕ್ಕದಾಗಿರುತ್ತದೆ ಮತ್ತು ಅದು ಮಸೂರದ ವಸ್ತುವಿನ ಬದಿಯಲ್ಲೇ ಉಂಟಾಗುತ್ತದೆ. ವಸ್ತು ಮಸೂರದ ಹತ್ತಿರ ತಂದರೆ ಪ್ರತಿಬಿಂಬವೂ ಹತ್ತಿರ ಬರುತ್ತದೆ ಮತ್ತು ಸ್ವಲ್ಪ ದೊಡ್ಡದಾಗುತ್ತದೆ.',
+h:()=>`${lensCtl('l3','concave',25,10)}<div class="key">ನಿಮ್ನ ಮಸೂರ : ಪ್ರತಿಬಿಂಬ ಯಾವಾಗಲೂ ಮಾಯಾ, ನೇರ, ಚಿಕ್ಕದು ಮತ್ತು F ಮತ್ತು O ನಡುವೆ.</div>${mini('ನಿಮ್ನ ಮಸೂರದ ಪ್ರತಿಬಿಂಬ —',['ಯಾವಾಗಲೂ ಮಾಯಾ, ನೇರ, ಚಿಕ್ಕದು','ನೈಜ, ತಲೆಕೆಳಗಾದ','ದೊಡ್ಡದು, ನೈಜ','ಮಾಯವಾಗುತ್ತದೆ'],0,'ವಸ್ತು ಎಲ್ಲಿದ್ದರೂ.')}${mini('ನಿಮ್ನ ಮಸೂರದ ಉಪಯೋಗ —',['ಸಮೀಪದೃಷ್ಟಿ ನಿವಾರಣೆಯ ಕನ್ನಡಕ','ಪ್ರೊಜೆಕ್ಟರ್','ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ','ಕ್ಯಾಮೆರಾ'],0,'ಕಿರಣ ಹರಡಿಸಿ ದೂರ ಹೆಚ್ಚಿಸುತ್ತದೆ.')}`,
+i:()=>lensInit('l3','concave')});
+STEPS.push({t:'ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯ ಮತ್ತು ಮಸೂರ ಸೂತ್ರ',s:'ಕಾರ್ಟೇಶಿಯನ್ ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯದಲ್ಲಿ ಮಸೂರದ ದೃಕ್ ಕೇಂದ್ರವನ್ನು ಮೂಲಬಿಂದು ಎಂದು ಪರಿಗಣಿಸುತ್ತಾರೆ. ಬೆಳಕು ಎಡದಿಂದ ಬರುತ್ತದೆ ಎಂದು ಭಾವಿಸುತ್ತಾರೆ. ಎಡಭಾಗದ ದೂರಗಳು ಋಣ ಮತ್ತು ಬಲಭಾಗದ ದೂರಗಳು ಧನ. ಮಸೂರ ಸೂತ್ರ ಒಂದು ಭಾಗಿಸು v ಮೈನಸ್ ಒಂದು ಭಾಗಿಸು u ಸಮ ಒಂದು ಭಾಗಿಸು f. ವರ್ಧನೆ m ಸರಿ v ಭಾಗಿಸು u.',
+h:()=>`<div class="key"><b>1/v − 1/u = 1/f</b> · <b>m = v / u</b> = ಪ್ರತಿಬಿಂಬದ ಎತ್ತರ ÷ ವಸ್ತುವಿನ ಎತ್ತರ<br>ಪೀನ : f ಧನ · ನಿಮ್ನ : f ಋಣ · ವಸ್ತು ಎಡಭಾಗದಲ್ಲಿ : u ಋಣ</div><p>ಮೌಲ್ಯಗಳನ್ನು ಹಾಕಿ ಮತ್ತು ಪ್ರತಿಬಿಂಬ ಎಳೆಯಿರಿ.</p>${ctl('u (ವಸ್ತು)','u4',-60,-3,1,-25,'cm')}${ctl('f','f4',-20,20,1,10,'cm')}<div class="key" id="o4"></div>
+<div class="q"><b>5 cm ಎತ್ತರದ ವಸ್ತು, 10 cm ಸಂಗಮ ದೂರದ ಅಭಿಸರಣ ಮಸೂರ, ವಸ್ತು 25 cm ಮೇಲೆ. ಪ್ರತಿಬಿಂಬದ ದೂರ v?</b><div style="margin-top:6px">${numq('n4',16.67,.02,'cm')}</div></div><div class="q"><b>ಪ್ರತಿಬಿಂಬದ ಎತ್ತರ? (cm, ಚಿಹ್ನೆಯೊಂದಿಗೆ ಉತ್ತರಿಸಿ)</b><div style="margin-top:6px">${numq('n4b',-3.33,.03,'cm')}</div><div class="ex">ಉತ್ತರ −3.3 cm : ತಲೆಕೆಳಗಾದ ಮತ್ತು ಚಿಕ್ಕದು.</div></div><div class="q"><b>ವಸ್ತು ಮಸೂರದಿಂದ 60 cm ಮೇಲೆ, ಪ್ರತಿಬಿಂಬ ಅದೇ ಬದಿಯಲ್ಲಿ 20 cm ಮೇಲೆ. f?</b><div style="margin-top:6px">${numq('n4c',-30,.02,'cm')}</div><div class="ex">1/f = 1/v − 1/u = −1/20 + 1/60 → f = −30 cm : ಅಪಸರಣ ಮಸೂರ.</div></div>${mini('f ಋಣ ಇರುವ ಮಸೂರ —',['ನಿಮ್ನ (ಅಪಸರಣ)','ಪೀನ','ಸಮತಟ್ಟು','ದ್ವಿಕೇಂದ್ರ'],0,'ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯದಂತೆ.')}`,
+i:()=>{const f=()=>{const u=+$('#u4').value,F=+$('#f4').value;if(F==0){$('#o4').innerHTML='f ಶೂನ್ಯ ಆಗಲು ಸಾಧ್ಯವಿಲ್ಲ.';return}const d=1/F+1/u;if(Math.abs(d)<1e-9){$('#o4').innerHTML='ಪ್ರತಿಬಿಂಬ ಅನಂತದಲ್ಲಿ.';return}const v=1/d,m=v/u;$('#o4').innerHTML=`1/v = 1/${F} + 1/(${u}) → <b>v = ${v.toFixed(2)} cm</b> · m = ${m.toFixed(2)} · ${v>0?'ನೈಜ':'ಮಾಯಾ'}, ${m<0?'ತಲೆಕೆಳಗಾದ':'ನೇರ'}, ${Math.abs(m)>1?'ದೊಡ್ಡದು':'ಚಿಕ್ಕದು'}`};bindCtl(['u4','f4'],f)}});
+STEPS.push({t:'ಮಸೂರದ ಸಾಮರ್ಥ್ಯ ಮತ್ತು ಜೋಡಣೆ',s:'ಮಸೂರದ ಸಾಮರ್ಥ್ಯ ಎಂದರೆ ಸಂಗಮ ದೂರದ ವ್ಯಸ್ತ. ಸಂಗಮ ದೂರವನ್ನು ಮೀಟರ್‌ನಲ್ಲಿ ತೆಗೆದುಕೊಂಡರೆ ಸಾಮರ್ಥ್ಯದ ಮಾನ ಡಯೋಪ್ಟರ್. ಪೀನ ಮಸೂರದ ಸಾಮರ್ಥ್ಯ ಧನ ಮತ್ತು ನಿಮ್ನ ಮಸೂರದ್ದು ಋಣ. ಅನೇಕ ಮಸೂರಗಳನ್ನು ಹತ್ತಿರ ಇಟ್ಟರೆ ಒಟ್ಟು ಸಾಮರ್ಥ್ಯ ಅವುಗಳ ಸಾಮರ್ಥ್ಯಗಳ ಮೊತ್ತ.',
+h:()=>`<div class="key"><b>P = 1 / f (ಮೀಟರ್‌ನಲ್ಲಿ)</b> · ಮಾನ D · P = P₁ + P₂ + P₃</div>${ctl('f','f5',-100,100,5,50,'cm')}<div class="key" id="o5"></div><div class="q"><b>ವೈದ್ಯರು +1.5 D ನ ಮಸೂರ ಸೂಚಿಸಿದರು. ಸಂಗಮ ದೂರ ಎಷ್ಟು m?</b><div style="margin-top:6px">${numq('n5',.667,.02,'m')}</div><div class="ex">f = 1/1.5 = 0.67 m : ಪೀನ, ಆದ್ದರಿಂದ ದೂರದೃಷ್ಟಿ.</div></div><div class="q"><b>2 D, 2.5 D ಮತ್ತು 1.7 D ನ ಮಸೂರಗಳನ್ನು ಹತ್ತಿರ ಇಟ್ಟರು. ಒಟ್ಟು ಸಾಮರ್ಥ್ಯ?</b><div style="margin-top:6px">${numq('n5b',6.2,.02,'D')}</div></div>${mini('+1.5 D ಸಾಮರ್ಥ್ಯದ ಮಸೂರದ ಪ್ರಕಾರ ಮತ್ತು ದೋಷ —',['ಪೀನ, ದೂರದೃಷ್ಟಿ','ನಿಮ್ನ, ಸಮೀಪದೃಷ್ಟಿ','ಪೀನ, ಸಮೀಪದೃಷ್ಟಿ','ನಿಮ್ನ, ದೂರದೃಷ್ಟಿ'],0,'ಧನ ಸಾಮರ್ಥ್ಯ = ಪೀನ, ದೂರದೃಷ್ಟಿ ನಿವಾರಣೆ.')}${mini('−2 D ನ ಮಸೂರ —',['ನಿಮ್ನ, f = −0.5 m','ಪೀನ','f = +0.5 m','ಸಮತಟ್ಟು'],0,'f = 1/−2.')}`,
+i:()=>bindCtl(['f5'],()=>{const f=+$('#f5').value;$('#o5').innerHTML=f==0?'f = 0 ಅಸಾಧ್ಯ':`f = ${f} cm = ${f/100} m → P = <b>${(100/f).toFixed(2)} D</b> (${f>0?'ಪೀನ':'ನಿಮ್ನ'})`})});
+STEPS.push({t:'ಮಾನವ ಕಣ್ಣು ಮತ್ತು ಮಸೂರದ ಕಾರ್ಯ',s:'ಕಣ್ಣಿನಲ್ಲಿರುವ ನೇತ್ರ ಮಸೂರ ಪೀನ ಮತ್ತು ರೆಟಿನಾದ ಮೇಲೆ ನೈಜ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ ಉಂಟುಮಾಡುತ್ತದೆ. ಹತ್ತಿರದ ವಸ್ತು ನೋಡುವಾಗ ಸಿಲಿಯರಿ ಸ್ನಾಯುಗಳು ಸಂಕುಚಿತಗೊಂಡು ಮಸೂರವನ್ನು ದಪ್ಪಗೊಳಿಸುತ್ತವೆ ಮತ್ತು ದೂರದ ವಸ್ತು ನೋಡುವಾಗ ಸ್ನಾಯುಗಳು ಸಡಿಲವಾಗಿ ಮಸೂರ ತೆಳುವಾಗುತ್ತದೆ. ಐರಿಸ್ ಪಾಪೆಯ ಗಾತ್ರ ಬದಲಿಸಿ ಕಣ್ಣಿಗೆ ಬರುವ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ.',
+h:()=>`<p>ವಸ್ತುವನ್ನು ಹತ್ತಿರ ಅಥವಾ ದೂರ ಒಯ್ಯಿರಿ. ಮಸೂರದ ದಪ್ಪ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ?</p><canvas id="c6" class="lt" data-h="220"></canvas>${ctl('ವಸ್ತುವಿನ ದೂರ','d6',10,300,5,300,'cm')}<div class="key" id="o6"></div>${chip('ಕಾರ್ನಿಯಾ','ಕಣ್ಣಿನ ಪಾರದರ್ಶಕ ಮುಂಭಾಗ, ಹೆಚ್ಚಿನ ವಕ್ರೀಭವನ ಇಲ್ಲಿ.')}${chip('ಐರಿಸ್','ಪಾಪೆಯ ಗಾತ್ರ ಬದಲಿಸಿ ಬೆಳಕು ನಿಯಂತ್ರಿಸುತ್ತದೆ.')}${chip('ಸಿಲಿಯರಿ ಸ್ನಾಯು','ಮಸೂರದ ದಪ್ಪ ಬದಲಿಸುತ್ತವೆ.')}${chip('ರೆಟಿನಾ (ಅಕ್ಷಿಪಟಲ)','ಪ್ರತಿಬಿಂಬ ಉಂಟಾಗುತ್ತದೆ, ಬೆಳಕು ಸಂವೇದಿ ಕೋಶಗಳು (ಶಲಾಕೆ ಕೋಶ, ಶಂಕು ಕೋಶ).')}${mini('ಹತ್ತಿರದ ವಸ್ತು ನೋಡುವಾಗ ಮಸೂರ —',['ದಪ್ಪವಾಗುತ್ತದೆ','ತೆಳುವಾಗುತ್ತದೆ','ಹಾಗೆಯೇ ಇರುತ್ತದೆ','ತೆಗೆಯಲ್ಪಡುತ್ತದೆ'],0,'ಸಂಗಮ ದೂರ ಕಡಿಮೆಯಾಗುತ್ತದೆ.')}${mini('ಆರೋಗ್ಯವಂತ ಕಣ್ಣಿನ ಸಮೀಪ ಬಿಂದು ದೂರ —',['25 cm','10 cm','1 m','ಅನಂತ'],0,'25 cm ಗಿಂತ ಹತ್ತಿರ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುವುದಿಲ್ಲ.')}`,
+i:()=>{const {x,w,h}=mk('c6');const f=()=>{const d=+$('#d6').value,vr=2.3;const fl=1/(1/vr+1/d);const th=Math.min(1,Math.max(0,(2.285-fl)/0.17)),thick=6+th*16;x.clearRect(0,0,w,h);const ex=w*.62,cy=h/2;x.fillStyle='#f8fafc';x.strokeStyle='#334155';x.lineWidth=3;x.beginPath();x.ellipse(ex,cy,100,80,0,0,7);x.fill();x.stroke();x.strokeStyle='#dc2626';x.lineWidth=5;x.beginPath();x.arc(ex,cy,80,-1,1);x.stroke();x.fillStyle='rgba(125,211,252,.8)';x.strokeStyle='#0284c7';x.lineWidth=2;x.beginPath();x.ellipse(ex-45,cy,thick,32,0,0,7);x.fill();x.stroke();x.fillStyle='#fde68a';x.fillRect(ex-62,cy-52,8,18);x.fillRect(ex-62,cy+34,8,18);
+  const near=d<80;x.strokeStyle='#f59e0b';x.lineWidth=2;[-30,0,30].forEach(y=>{x.beginPath();x.moveTo(10,cy+(near?y*.3:y*.9));x.lineTo(ex-45,cy+y*.9);x.lineTo(ex+78,cy);x.stroke()});x.fillStyle='#16a34a';x.font='22px sans-serif';x.textAlign='left';x.fillText('🌳',6,cy-20);x.fillStyle='#334155';x.font='12px sans-serif';x.fillText('ಸಿಲಿಯರಿ ಸ್ನಾಯು',ex-90,cy-60);x.fillText('ರೆಟಿನಾ',ex+30,cy+98);
+  $('#o6').innerHTML=`ವಸ್ತು ${d} cm ಮೇಲೆ → ಮಸೂರದ ಸಂಗಮ ದೂರ ≈ <b>${(fl*10).toFixed(1)} mm</b> · ಸ್ನಾಯುಗಳು : <b>${th>.5?'ಸಂಕುಚಿತಗೊಳ್ಳುತ್ತವೆ, ಮಸೂರ ದಪ್ಪ':'ಸಡಿಲ, ಮಸೂರ ತೆಳು'}</b>${d<25?'<br>⚠ 25 cm ಗಿಂತ ಹತ್ತಿರ : ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುವುದಿಲ್ಲ.':''}`};bindCtl(['d6'],f)}});
+STEPS.push({t:'ದೃಷ್ಟಿದೋಷಗಳು ಮತ್ತು ಅವುಗಳ ಪರಿಹಾರ',s:'ಸಮೀಪದೃಷ್ಟಿ ಇರುವ ಕಣ್ಣಿಗೆ ಹತ್ತಿರದ ವಸ್ತುಗಳು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತವೆ ಆದರೆ ದೂರದವು ಕಾಣುವುದಿಲ್ಲ. ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮುಂದೆ ಉಂಟಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನಿಮ್ನ ಮಸೂರದ ಕನ್ನಡಕ ಬಳಸುತ್ತಾರೆ. ದೂರದೃಷ್ಟಿ ಇರುವ ಕಣ್ಣಿಗೆ ದೂರದ ವಸ್ತುಗಳು ಸ್ಪಷ್ಟ ಆದರೆ ಹತ್ತಿರದವು ಅಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತವೆ. ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಹಿಂದೆ ಉಂಟಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಪೀನ ಮಸೂರದ ಕನ್ನಡಕ ಬಳಸುತ್ತಾರೆ. ವೃದ್ಧದೃಷ್ಟಿ ವಯಸ್ಸಿನಿಂದ ಮಸೂರದ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಕಡಿಮೆಯಾಗುವುದರಿಂದ ಆಗುತ್ತದೆ.',
+h:()=>`<div class="row"><button class="btn sm gr" data-k="0">ಸಾಮಾನ್ಯ ಕಣ್ಣು</button><button class="btn sm cy" data-k="1">ಸಮೀಪದೃಷ್ಟಿ</button><button class="btn sm or" data-k="2">ದೂರದೃಷ್ಟಿ</button></div><canvas id="c7" class="lt" data-h="220"></canvas><div class="row"><button class="btn sm pk" id="k7">ಕನ್ನಡಕ : ಇಲ್ಲ</button></div><div class="key" id="o7"></div><table class="t"><tr><th>ದೋಷ</th><th>ಕಾಣುತ್ತದೆ</th><th>ಪರಿಹಾರ</th></tr><tr><td>ಸಮೀಪದೃಷ್ಟಿ</td><td>ಹತ್ತಿರದ</td><td>ನಿಮ್ನ ಮಸೂರ</td></tr><tr><td>ದೂರದೃಷ್ಟಿ</td><td>ದೂರದ</td><td>ಪೀನ ಮಸೂರ</td></tr><tr><td>ವೃದ್ಧದೃಷ್ಟಿ</td><td>—</td><td>ದ್ವಿಕೇಂದ್ರ (ಬೈಫೋಕಲ್)</td></tr></table>${mini('ಸಮೀಪದೃಷ್ಟಿ ನಿವಾರಣೆಗೆ —',['ನಿಮ್ನ ಮಸೂರ','ಪೀನ ಮಸೂರ','ದ್ವಿಕೇಂದ್ರ','ಸಮತಟ್ಟು ಗಾಜು'],0,'ಕಿರಣ ಸ್ವಲ್ಪ ಹರಡಿಸುತ್ತದೆ.')}${mini('ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಹಿಂದೆ ಉಂಟಾಗುತ್ತದೆ —',['ದೂರದೃಷ್ಟಿ','ಸಮೀಪದೃಷ್ಟಿ','ಸಾಮಾನ್ಯ','ಅಂಧತ್ವ'],0,'ಹತ್ತಿರದ ವಸ್ತುಗಳ.')}`,
+i:()=>{const {x,w,h}=mk('c7');let k=0,fix=false;$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;fix=false;$('#k7').textContent='ಕನ್ನಡಕ : ಇಲ್ಲ';addStar(1)});$('#k7').onclick=()=>{if(k==0)return;fix=!fix;$('#k7').textContent='ಕನ್ನಡಕ : '+(fix?(k==1?'ನಿಮ್ನ':'ಪೀನ'):'ಇಲ್ಲ')};
+ loop(dt=>{x.clearRect(0,0,w,h);const ex=w*.6,cy=h/2;x.fillStyle='#f8fafc';x.strokeStyle='#334155';x.lineWidth=3;x.beginPath();x.ellipse(ex,cy,95,75,0,0,7);x.fill();x.stroke();x.strokeStyle='#dc2626';x.lineWidth=5;x.beginPath();x.arc(ex,cy,75,-1,1);x.stroke();const ls=ex-50;x.fillStyle='rgba(125,211,252,.8)';x.beginPath();x.ellipse(ls,cy,12,30,0,0,7);x.fill();
+  const ret=ex+72;let fp=ret;if(!fix){if(k==1)fp=ret-40;if(k==2)fp=ret+36}const src=k==2?[w*.08,cy]:null;x.strokeStyle='#f59e0b';x.lineWidth=2;[-26,0,26].forEach(y=>{const sx=10,sy=src?cy+y*.15:cy+y;x.beginPath();x.moveTo(sx,sy);if(fix){const gx=w*.28;x.lineTo(gx,sy+(src?y*.6:y)*.0);x.stroke();x.fillStyle=k==1?'rgba(186,230,253,.7)':'rgba(186,230,253,.7)';x.beginPath();x.ellipse(gx,cy,k==1?6:14,40,0,0,7);x.fill();x.strokeStyle='#0284c7';x.stroke();x.strokeStyle='#f59e0b';x.beginPath();x.moveTo(gx,sy);x.lineTo(ls,cy+y*.8);x.lineTo(fp,cy);x.stroke()}else{x.lineTo(ls,cy+y*.8);x.lineTo(fp,cy);x.stroke()}});
+  x.fillStyle=Math.abs(fp-ret)<2?'#16a34a':'#dc2626';x.beginPath();x.arc(fp,cy,6,0,7);x.fill();x.fillStyle='#334155';x.font='12px sans-serif';x.textAlign='center';x.fillText('ರೆಟಿನಾ',ret,cy+95);const msg=['ಸಾಮಾನ್ಯ : ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮೇಲೆ. ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತದೆ.',fix?'ನಿಮ್ನ ಕನ್ನಡಕ : ಪ್ರತಿಬಿಂಬ ಈಗ ರೆಟಿನಾದ ಮೇಲೆ ✔':'ಸಮೀಪದೃಷ್ಟಿ : ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮುಂದೆ, ದೂರದ್ದು ಅಸ್ಪಷ್ಟ.',fix?'ಪೀನ ಕನ್ನಡಕ : ಪ್ರತಿಬಿಂಬ ಈಗ ರೆಟಿನಾದ ಮೇಲೆ ✔':'ದೂರದೃಷ್ಟಿ : ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಹಿಂದೆ, ಹತ್ತಿರದ್ದು ಅಸ್ಪಷ್ಟ.'];$('#o7').innerHTML=msg[k]})}});
+STEPS.push({t:'ಸೂಕ್ಷ್ಮದರ್ಶಕ ಮತ್ತು ದೂರದರ್ಶಕ',s:'ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಎಂದರೆ ಕಡಿಮೆ ಸಂಗಮ ದೂರದ ಪೀನ ಮಸೂರ. ವಸ್ತುವನ್ನು ಸಂಗಮ ಬಿಂದುವಿನ ಒಳಗೆ ಇಟ್ಟರೆ ದೊಡ್ಡ ಮಾಯಾ ಪ್ರತಿಬಿಂಬ ಸಿಗುತ್ತದೆ. ಸಂಯುಕ್ತ ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ವಸ್ತು ಮಸೂರ ಮತ್ತು ನೇತ್ರ ಮಸೂರ ಎಂಬ ಎರಡು ಮಸೂರಗಳಿರುತ್ತವೆ. ಖಗೋಳೀಯ ದೂರದರ್ಶಕದಲ್ಲಿ ದೊಡ್ಡ ಸಂಗಮ ದೂರದ ವಸ್ತು ಮಸೂರ ಮತ್ತು ಚಿಕ್ಕ ಸಂಗಮ ದೂರದ ನೇತ್ರ ಮಸೂರ ಇರುತ್ತದೆ.',
+h:()=>`<div class="key"><b>ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ :</b> m ≈ 1 + 25/f (f cm ನಡುವೆ) · ಗಡಿಯಾರ ದುರಸ್ತಿಯಲ್ಲಿ ಬಳಕೆ.<br><b>ಖಗೋಳೀಯ ದೂರದರ್ಶಕ :</b> M = f<sub>o</sub> / f<sub>e</sub></div>${ctl('ವಸ್ತು ಮಸೂರದ f₀','fo8',20,200,10,100,'cm')}${ctl('ನೇತ್ರ ಮಸೂರದ fₑ','fe8',2,10,1,5,'cm')}<div class="key" id="o8"></div>${chip('ಸಂಯುಕ್ತ ಸೂಕ್ಷ್ಮದರ್ಶಕ','ವಸ್ತು ಮಸೂರದಿಂದ ವಸ್ತುವಿನ ದೊಡ್ಡ ನೈಜ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ, ನೇತ್ರ ಮಸೂರ ಅದನ್ನು ಭೂತಗನ್ನಡಿಯಂತೆ ನೋಡುತ್ತದೆ : ಅಂತಿಮ ಪ್ರತಿಬಿಂಬ ಮಾಯಾ, ದೊಡ್ಡದು, ತಲೆಕೆಳಗಾದದ್ದು.')}${chip('ದೂರದರ್ಶಕದಲ್ಲಿ ವಸ್ತು ಮಸೂರ ದೊಡ್ಡದು ಏಕೆ?','ಹೆಚ್ಚು ಬೆಳಕು ಸಂಗ್ರಹಿಸಲು ಮತ್ತು ದೂರದ ವಸ್ತುವಿನ ಪ್ರತಿಬಿಂಬ ಸಂಗಮ ತಲದಲ್ಲಿ ಉಂಟಾಗಲು.')}${mini('ಗಡಿಯಾರ ದುರಸ್ತಿಯಲ್ಲಿ ಯಾವ ಉಪಕರಣ?',['ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ','ದೂರದರ್ಶಕ','ಪ್ರೊಜೆಕ್ಟರ್','ಕ್ಯಾಮೆರಾ'],0,'ಚಿಕ್ಕ ಭಾಗಗಳ ಮಾಯಾ ದೊಡ್ಡ ದರ್ಶನ.')}${mini('ದೂರದರ್ಶಕದ ವರ್ಧನಾ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚಿಸಲು —',['f₀ ಹೆಚ್ಚಿಸಿ ಅಥವಾ fₑ ಕಡಿಮೆ ಮಾಡಿ','f₀ ಕಡಿಮೆ ಮಾಡಿ','ಎರಡೂ ಸಮ','ಏನೂ ಇಲ್ಲ'],0,'M = f₀/fₑ.')}`,
+i:()=>bindCtl(['fo8','fe8'],()=>{$('#o8').innerHTML=`M = ${$('#fo8').value} / ${$('#fe8').value} = <b>${($('#fo8').value/$('#fe8').value).toFixed(1)}</b> ಪಟ್ಟು`})});
+STEPS.push({t:'ಯಾವ ಮಸೂರ ಎಲ್ಲಿ? ಆಟ ಮತ್ತು ಕಾರಣಗಳು',s:'ಓದುವ ಕನ್ನಡಕ, ಪ್ರೊಜೆಕ್ಟರ್, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ಪೀನ ಮಸೂರ ಬಳಸುತ್ತಾರೆ. ಬಾಗಿಲಿನ ಕಣ್ಣು ಮತ್ತು ಸಮೀಪದೃಷ್ಟಿ ನಿವಾರಣೆಗೆ ನಿಮ್ನ ಮಸೂರ ಬಳಸುತ್ತಾರೆ. ಬಣ್ಣಗಳ ಸಂವೇದನೆ ಬೆಳಕಿನಲ್ಲೇ ಆಗುತ್ತದೆ ಏಕೆಂದರೆ ಬಣ್ಣ ಗುರುತಿಸುವ ಶಂಕು ಕೋಶಗಳು ಬೆಳಕಿನಲ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತವೆ.',
+h:()=>`<h3>🎮 ಯಾವ ಮಸೂರ?</h3>${cg([['ವೃದ್ಧರ ಓದುವ ಕನ್ನಡಕ',0],['ಸಮೀಪದೃಷ್ಟಿ ನಿವಾರಣೆ ಕನ್ನಡಕ',1],['ದೂರದೃಷ್ಟಿ ನಿವಾರಣೆ ಕನ್ನಡಕ',0],['ಪ್ರೊಜೆಕ್ಟರ್',0],['ಬಾಗಿಲಿನ ಕಣ್ಣು (ಡೋರ್ ವ್ಯೂವರ್)',1],['ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ',0],['ಕ್ಯಾಮೆರಾದ ಮಸೂರ',0]],['ಪೀನ','ನಿಮ್ನ'])}${chip('ಬಣ್ಣಗಳು ಬೆಳಕಿನಲ್ಲಿ ಮಾತ್ರ ಏಕೆ ಕಾಣುತ್ತವೆ?','ಕಣ್ಣಿನಲ್ಲಿ ಶಲಾಕೆ ಕೋಶಗಳು (ಮಂದ ಬೆಳಕು) ಮತ್ತು ಶಂಕು ಕೋಶಗಳು (ಬಣ್ಣ) ಇರುತ್ತವೆ. ಶಂಕು ಕೋಶಗಳಿಗೆ ಸಾಕಷ್ಟು ಬೆಳಕು ಬೇಕು; ಕತ್ತಲೆಯಲ್ಲಿ ಕೇವಲ ಶಲಾಕೆ ಕೋಶಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ, ಆದ್ದರಿಂದ ಬಣ್ಣ ಗುರುತಿಸಲಾಗುವುದಿಲ್ಲ.')}${chip('25 cm ಗಿಂತ ಹತ್ತಿರ ವಸ್ತು ಏಕೆ ಕಾಣುವುದಿಲ್ಲ?','ಮಸೂರಕ್ಕೆ ದಪ್ಪ ಹೆಚ್ಚಿಸುವ ಮಿತಿ ಇರುತ್ತದೆ. 25 cm ಗಿಂತ ಹತ್ತಿರ ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮೇಲೆ ಉಂಟಾಗುವುದಿಲ್ಲ.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['ಪೀನ ಮಸೂರ','ಅಭಿಸರಣ'],['ನಿಮ್ನ ಮಸೂರ','ಅಪಸರಣ, ಪ್ರತಿಬಿಂಬ ಯಾವಾಗಲೂ ಮಾಯಾ'],['1/v − 1/u','1/f'],['m','v / u'],['P','1/f (ಮೀಟರ್), ಮಾನ D'],['ಸಮೀಪದೃಷ್ಟಿ','ನಿಮ್ನ ಮಸೂರದ ಕನ್ನಡಕ'],['ದೂರದೃಷ್ಟಿ','ಪೀನ ಮಸೂರದ ಕನ್ನಡಕ'],['ಸಿಲಿಯರಿ ಸ್ನಾಯು','ಮಸೂರದ ದಪ್ಪ ಬದಲಿಸುತ್ತವೆ']]));
+STEPS.push(checkStep(['ಪೀನ ಮತ್ತು ನಿಮ್ನ ಮಸೂರಗಳ ವಿಧಗಳು ಮತ್ತು ಸಂಜ್ಞೆಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಕಿರಣ ರೇಖನ ಮಾಡಿ ಪ್ರತಿಬಿಂಬ ಗುರುತಿಸಬಲ್ಲೆ','ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯ ಬಳಸಿ ಮಸೂರ ಸೂತ್ರ ಬಿಡಿಸಬಲ್ಲೆ','ಮಸೂರದ ಸಾಮರ್ಥ್ಯ ಮತ್ತು ಜೋಡಣೆ ಹೇಳಬಲ್ಲೆ','ಮಾನವ ಕಣ್ಣಿನ ರಚನೆ ಮತ್ತು ಕಾರ್ಯ ಹೇಳಬಲ್ಲೆ','ದೃಷ್ಟಿದೋಷಗಳು ಮತ್ತು ಪರಿಹಾರ ಹೇಳಬಲ್ಲೆ','ಸೂಕ್ಷ್ಮದರ್ಶಕ ಮತ್ತು ದೂರದರ್ಶಕದ ಕಾರ್ಯ ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 7 : ಮಸೂರಗಳು ಮತ್ತು ಅವುಗಳ ಉಪಯೋಗಗಳು';
+const MR=[
+['ಎರಡು ಗೋಳೀಯ ಮೇಲ್ಮೈಗಳಿಂದ ಸೀಮಿತವಾದ ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮಕ್ಕೆ —','ಮಸೂರ','ಕನ್ನಡಿ','ಪ್ರಿಸಂ','ಪರದೆ','lens.'],
+['ಮಧ್ಯದಲ್ಲಿ ದಪ್ಪವಾಗಿರುವ ಮಸೂರ —','ಪೀನ','ನಿಮ್ನ','ಸಮತಟ್ಟು','ದ್ವಿಕೇಂದ್ರ','ಅಭಿಸರಣ.'],
+['ಮಧ್ಯದಲ್ಲಿ ತೆಳುವಾಗಿರುವ ಮಸೂರ —','ನಿಮ್ನ','ಪೀನ','ದ್ವಿಕೇಂದ್ರ','ಸಮತಟ್ಟು','ಅಪಸರಣ.'],
+['ಪೀನ ಮಸೂರ ಕಿರಣಗಳನ್ನು —','ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ (ಅಭಿಸರಣ)','ಹರಡಿಸುತ್ತದೆ','ಹೀರುತ್ತದೆ','ಪ್ರತಿಫಲಿಸುತ್ತದೆ','ಅಭಿಸರಣ ಮಸೂರ.'],
+['ನಿಮ್ನ ಮಸೂರಕ್ಕೆ ಏನೆನ್ನುತ್ತಾರೆ?','ಅಪಸರಣ ಮಸೂರ','ಅಭಿಸರಣ ಮಸೂರ','ದರ್ಪಣ','ಪ್ರಿಸಂ','ಕಿರಣ ಹರಡಿಸುತ್ತದೆ.'],
+['ಮಸೂರದ ಮಧ್ಯಬಿಂದುವಿಗೆ —','ದೃಕ್ ಕೇಂದ್ರ','ಪ್ರಧಾನ ಸಂಗಮ ಬಿಂದು','ವಕ್ರತಾ ಕೇಂದ್ರ','ಧ್ರುವ','ಇದರ ಮೂಲಕ ಹಾದ ಕಿರಣ ಬಾಗುವುದಿಲ್ಲ.'],
+['ದೃಕ್ ಕೇಂದ್ರದ ಮೂಲಕ ಹೋಗುವ ಕಿರಣ —','ಬಾಗುವುದಿಲ್ಲ','ಸಂಗಮ ಬಿಂದುವಿನ ಮೂಲಕ ಹೋಗುತ್ತದೆ','ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರವಾಗುತ್ತದೆ','ಹಿಂತಿರುಗುತ್ತದೆ','ದಿಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ.'],
+['ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರ ಕಿರಣ ಪೀನ ಮಸೂರದ ನಂತರ —','ಸಂಗಮ ಬಿಂದುವಿನ ಮೂಲಕ ಹೋಗುತ್ತದೆ','ಬಾಗುವುದಿಲ್ಲ','ಹರಡುತ್ತದೆ','ಹಿಂತಿರುಗುತ್ತದೆ','F′ ಇಂದ.'],
+['ಸಂಗಮ ದೂರ ಎಂದರೆ —','ದೃಕ್ ಕೇಂದ್ರದಿಂದ ಪ್ರಧಾನ ಸಂಗಮ ಬಿಂದುವಿನವರೆಗಿನ ದೂರ','ವಸ್ತುವಿನ ದೂರ','ಪ್ರತಿಬಿಂಬದ ದೂರ','ಮಸೂರದ ದಪ್ಪ','f = OF.'],
+['ವಸ್ತು 2F ಮೇಲೆ ಇದ್ದರೆ ಪೀನ ಮಸೂರದ ಪ್ರತಿಬಿಂಬ —','2F ಮೇಲೆ, ನೈಜ, ತಲೆಕೆಳಗಾದ, ಸಮ','F ಮೇಲೆ','ಅನಂತದಲ್ಲಿ','ಮಾಯಾ','ವಸ್ತುವಿನ ಗಾತ್ರದ್ದು.'],
+['ವಸ್ತು F ನ ಒಳಗೆ ಇದ್ದರೆ ಪೀನ ಮಸೂರದ ಪ್ರತಿಬಿಂಬ —','ಮಾಯಾ, ನೇರ, ದೊಡ್ಡದು','ನೈಜ, ತಲೆಕೆಳಗಾದ','ಚಿಕ್ಕದು, ನೈಜ','ಅನಂತದಲ್ಲಿ','ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ.'],
+['ವಸ್ತು F ಮೇಲೆ ಇದ್ದರೆ ಪ್ರತಿಬಿಂಬ —','ಅನಂತದಲ್ಲಿ','2F ಮೇಲೆ','F ನ ಒಳಗೆ','ವಸ್ತುವಿನ ಹತ್ತಿರ','ಕಿರಣಗಳು ಸಮಾಂತರ.'],
+['ವಸ್ತು F ಮತ್ತು 2F ನಡುವೆ ಇದ್ದರೆ ಪ್ರತಿಬಿಂಬ —','2F ನ ಆಚೆ, ದೊಡ್ಡದು, ನೈಜ','F ನ ಒಳಗೆ','ಚಿಕ್ಕದು, ಮಾಯಾ','2F ಮೇಲೆ','ಪ್ರೊಜೆಕ್ಟರ್.'],
+['ನಿಮ್ನ ಮಸೂರದ ಪ್ರತಿಬಿಂಬ —','ಯಾವಾಗಲೂ ಮಾಯಾ, ನೇರ, ಚಿಕ್ಕದು','ನೈಜ ತಲೆಕೆಳಗಾದ','ದೊಡ್ಡದು ನೈಜ','ಎಂದಿಗೂ ಇಲ್ಲ','ವಸ್ತು ಎಲ್ಲಿದ್ದರೂ.'],
+['ಪ್ರೊಜೆಕ್ಟರ್‌ನಲ್ಲಿ ಯಾವ ಮಸೂರ?','ಪೀನ','ನಿಮ್ನ','ಸಮತಟ್ಟು','ಪ್ರಿಸಂ','ದೊಡ್ಡ ನೈಜ ಪ್ರತಿಬಿಂಬ.'],
+['ಕಾರ್ಟೇಶಿಯನ್ ಸಂಪ್ರದಾಯದಲ್ಲಿ ವಸ್ತುವಿನ ದೂರ u —','ಋಣ','ಧನ','ಶೂನ್ಯ','ಅನಂತ','ವಸ್ತು ಮಸೂರದ ಎಡಭಾಗದಲ್ಲಿ.'],
+['ಪೀನ ಮಸೂರದ f —','ಧನ','ಋಣ','ಶೂನ್ಯ','ಅನಂತ','ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯದಂತೆ.'],
+['ನಿಮ್ನ ಮಸೂರದ f —','ಋಣ','ಧನ','ಶೂನ್ಯ','ಅನಂತ','ಚಿಹ್ನೆ ಸಂಪ್ರದಾಯದಂತೆ.'],
+['ಮಸೂರ ಸೂತ್ರ —','1/v − 1/u = 1/f','1/v + 1/u = 1/f','v − u = f','vu = f','ಕಾರ್ಟೇಶಿಯನ್ ಸಂಪ್ರದಾಯ.'],
+['ವರ್ಧನೆ m = ?','v / u','u / v','v × u','f / u','ಪ್ರತಿಬಿಂಬ ಎತ್ತರ ÷ ವಸ್ತು ಎತ್ತರ.'],
+['m ಋಣ ಇದ್ದರೆ ಪ್ರತಿಬಿಂಬ —','ತಲೆಕೆಳಗಾದ','ನೇರ','ಮಾಯಾ','ಅನಂತದಲ್ಲಿ','ಋಣ = ತಲೆಕೆಳಗಾದ.'],
+['u = −25 cm, f = +10 cm. v = ?','16.7 cm','−16.7 cm','10 cm','25 cm','1/v = 1/10 − 1/25 = 3/50.'],
+['ವಸ್ತು 60 cm ಮೇಲೆ, ಪ್ರತಿಬಿಂಬ ಅದೇ ಬದಿಯಲ್ಲಿ 20 cm ಮೇಲೆ. ಮಸೂರ —','ಅಪಸರಣ (f = −30 cm)','ಅಭಿಸರಣ','ಸಮತಟ್ಟು','ದರ್ಪಣ','v = −20, u = −60.'],
+['ಮಸೂರದ ಸಾಮರ್ಥ್ಯದ ಮಾನ —','ಡಯೋಪ್ಟರ್','ವ್ಯಾಟ್','ಜೂಲ್','ಮೀಟರ್','D.'],
+['P = ?','1/f (m ನಲ್ಲಿ)','f','f²','1/f²','ಸಾಮರ್ಥ್ಯ = ಸಂಗಮ ದೂರದ ವ್ಯಸ್ತ.'],
+['+1.5 D ಮಸೂರದ f —','0.67 m','1.5 m','−0.67 m','15 m','1/1.5.'],
+['2 D, 2.5 D, 1.7 D ಹತ್ತಿರ ಇಟ್ಟರೆ ಒಟ್ಟು ಸಾಮರ್ಥ್ಯ —','6.2 D','2.5 D','1 D','4 D','ಮೊತ್ತ.'],
+['+1.5 D ಮಸೂರ ಸಾಮಾನ್ಯವಾಗಿ ಯಾವ ದೋಷ ಸರಿಪಡಿಸುತ್ತದೆ?','ದೂರದೃಷ್ಟಿ','ಸಮೀಪದೃಷ್ಟಿ','ವೃದ್ಧದೃಷ್ಟಿ','ಬಣ್ಣ ಕುರುಡುತನ','ಧನ ಸಾಮರ್ಥ್ಯ = ಪೀನ.'],
+['ಕಣ್ಣಿನಲ್ಲಿ ಪ್ರತಿಬಿಂಬ ಎಲ್ಲಿ ಉಂಟಾಗುತ್ತದೆ?','ರೆಟಿನಾ','ಐರಿಸ್','ಕಾರ್ನಿಯಾ','ಸಿಲಿಯರಿ ಸ್ನಾಯು','ರೆಟಿನಾ.'],
+['ಮಸೂರದ ದಪ್ಪ ಯಾರು ಬದಲಿಸುತ್ತಾರೆ?','ಸಿಲಿಯರಿ ಸ್ನಾಯು','ಐರಿಸ್','ಕಾರ್ನಿಯಾ','ರೆಟಿನಾ','ಸ್ನಾಯುಗಳು.'],
+['ದೂರದ ವಸ್ತು ನೋಡುವಾಗ ಮಸೂರ —','ತೆಳುವಾಗುತ್ತದೆ','ದಪ್ಪವಾಗುತ್ತದೆ','ಅದೇ','ತೆಗೆಯಲ್ಪಡುತ್ತದೆ','ಸ್ನಾಯು ಸಡಿಲ.'],
+['ಆರೋಗ್ಯವಂತ ಕಣ್ಣಿನ ಸಮೀಪ ಬಿಂದು —','25 cm','5 cm','1 m','ಅನಂತ','ಸ್ಪಷ್ಟ ದೃಷ್ಟಿಯ ಕನಿಷ್ಠ ದೂರ.'],
+['ಪಾಪೆಯ ಗಾತ್ರ ಯಾರು ಬದಲಿಸುತ್ತಾರೆ?','ಐರಿಸ್','ಕಾರ್ನಿಯಾ','ಮಸೂರ','ರೆಟಿನಾ','ಬೆಳಕು ನಿಯಂತ್ರಿಸುತ್ತದೆ.'],
+['ಸಮೀಪದೃಷ್ಟಿ ನಿವಾರಣೆಗೆ ಮಸೂರ —','ನಿಮ್ನ','ಪೀನ','ಸಮತಟ್ಟು','ದ್ವಿಕೇಂದ್ರ','ಕಿರಣ ಹರಡಿಸುತ್ತದೆ.'],
+['ದೂರದೃಷ್ಟಿ ನಿವಾರಣೆಗೆ ಮಸೂರ —','ಪೀನ','ನಿಮ್ನ','ಸಮತಟ್ಟು','ದ್ವಿಕೇಂದ್ರ','ಕಿರಣ ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ.'],
+['ಸಮೀಪದೃಷ್ಟಿ ಇರುವವರಿಗೆ ಏನು ಸ್ಪಷ್ಟ ಕಾಣುತ್ತದೆ?','ಹತ್ತಿರದ ವಸ್ತುಗಳು','ದೂರದ ವಸ್ತುಗಳು','ಏನೂ ಇಲ್ಲ','ಎಲ್ಲಾ','ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮುಂದೆ.'],
+['ವಯಸ್ಸಿನಿಂದ ಮಸೂರದ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಕಡಿಮೆಯಾಗಿ ಆಗುವ ದೋಷ —','ವೃದ್ಧದೃಷ್ಟಿ','ಸಮೀಪದೃಷ್ಟಿ','ದೂರದೃಷ್ಟಿ','ಬಣ್ಣ ಕುರುಡುತನ','presbyopia.'],
+['ಗಡಿಯಾರ ದುರಸ್ತಿ ಮಾಡುವಾಗ ಬಳಸುತ್ತಾರೆ —','ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ','ದೂರದರ್ಶಕ','ಪ್ರೊಜೆಕ್ಟರ್','ಕನ್ನಡಿ','ಮಾಯಾ ದೊಡ್ಡ ಪ್ರತಿಬಿಂಬ.'],
+['ದೂರದರ್ಶಕದ ವರ್ಧನಾ ಸಾಮರ್ಥ್ಯ —','f₀ / fₑ','fₑ / f₀','f₀ × fₑ','f₀ − fₑ','M.']
+];
+const S1=[['','ಕೆಳಗಿನ ಕೋಷ್ಟಕದ ಸ್ತಂಭಗಳನ್ನು ಹೊಂದಿಸಿ : ದೂರದೃಷ್ಟಿ — ?',['ಹತ್ತಿರದ ವಸ್ತುಗಳು ಅಸ್ಪಷ್ಟ, ಪೀನ ಮಸೂರ','ದೂರದ ವಸ್ತುಗಳು ಅಸ್ಪಷ್ಟ, ನಿಮ್ನ ಮಸೂರ','ವೃದ್ಧಾಪ್ಯ, ದ್ವಿಕೇಂದ್ರ ಮಸೂರ','ಎಲ್ಲಾ ಸ್ಪಷ್ಟ'],0,'ದೂರದ್ದು ಸ್ಪಷ್ಟ, ಹತ್ತಿರದ್ದು ಅಸ್ಪಷ್ಟ, ಪರಿಹಾರ ಪೀನ.'],['','ಸಮೀಪದೃಷ್ಟಿ — ?',['ದೂರದ ವಸ್ತುಗಳು ಅಸ್ಪಷ್ಟ, ನಿಮ್ನ ಮಸೂರ','ಹತ್ತಿರದ್ದು ಅಸ್ಪಷ್ಟ, ಪೀನ','ದ್ವಿಕೇಂದ್ರ','ಏನೂ ಇಲ್ಲ'],0,'ಹತ್ತಿರದ್ದು ಸ್ಪಷ್ಟ, ದೂರದ್ದು ಅಸ್ಪಷ್ಟ.'],['','ವೃದ್ಧದೃಷ್ಟಿ — ?',['ದ್ವಿಕೇಂದ್ರ ಮಸೂರ, ವೃದ್ಧಾಪ್ಯದ ಸಮಸ್ಯೆ','ನಿಮ್ನ, ಹುಟ್ಟಿನಿಂದ','ಪೀನ, ಮಕ್ಕಳಲ್ಲಿ','ಎಲ್ಲಾ ಸ್ಪಷ್ಟ'],0,'ವಯಸ್ಸಿಗನುಸಾರ ಸ್ಥಿತಿಸ್ಥಾಪಕತ್ವ ಕಡಿಮೆ.']];
+const S3=[['','ಪೀನ ಮಸೂರದ ಮುಂದೆ ವಸ್ತು ಎಲ್ಲಿ ಇಟ್ಟರೆ ನೈಜ ಮತ್ತು ವಸ್ತುವಿನ ಗಾತ್ರದ ಪ್ರತಿಬಿಂಬ ಸಿಗುತ್ತದೆ?',['2F ಮೇಲೆ (ವಕ್ರತಾ ಕೇಂದ್ರದಲ್ಲಿ)','F ಮೇಲೆ','F ನ ಒಳಗೆ','ಅನಂತದಲ್ಲಿ'],0,'u = 2f, v = 2f, m = −1.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(7)+`
+<div class="card"><h2>ಪ್ರ. 1) ಸ್ತಂಭ ಹೊಂದಿಸಿ ಮತ್ತು ವಿವರಣೆ ಬರೆಯಿರಿ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಮಸೂರದ ಬಗ್ಗೆ ಸಂಜ್ಞೆಗಳನ್ನು ವಿವರಿಸುವ ಚಿತ್ರ ಬರೆಯಿರಿ</h2>${rv('','ಚಿತ್ರದಲ್ಲಿ : ದೃಕ್ ಕೇಂದ್ರ O, ಪ್ರಧಾನ ಅಕ್ಷ, ಪ್ರಧಾನ ಸಂಗಮ ಬಿಂದು F ಮತ್ತು F′, ಸಂಗಮ ದೂರ f, ವಕ್ರತಾ ಕೇಂದ್ರಗಳು 2F ಮತ್ತು 2F′ ಹೆಸರುಗಳೊಂದಿಗೆ ತೋರಿಸಿ.','x2')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಪೀನ ಮಸೂರ : ನೈಜ, ವಸ್ತುವಿನ ಗಾತ್ರದ ಪ್ರತಿಬಿಂಬ</h2>${mc(S3)}${rv('ಚಿತ್ರ ಬರೆಯಿರಿ.','ವಸ್ತು 2F ಮೇಲೆ, ಮಸೂರದ ಇನ್ನೊಂದು ಬದಿಯಲ್ಲಿ 2F′ ಮೇಲೆ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ. ಮೂರು ಕಿರಣ : ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರ → F′ ಮೂಲಕ; O ಮೂಲಕ ನೇರ; F ಮೂಲಕ → ಅಕ್ಷಕ್ಕೆ ಸಮಾಂತರ.','x3')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಗಡಿಯಾರ ದುರಸ್ತಿಯಲ್ಲಿ ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಬಳಸುತ್ತಾರೆ.','ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಎಂದರೆ ಕಡಿಮೆ ಸಂಗಮ ದೂರದ ಪೀನ ಮಸೂರ. ವಸ್ತು F ನ ಒಳಗೆ ಇಟ್ಟರೆ ನೇರ, ದೊಡ್ಡ, ಮಾಯಾ ಪ್ರತಿಬಿಂಬ ಕಾಣುತ್ತದೆ, ಆದ್ದರಿಂದ ಗಡಿಯಾರದ ಚಿಕ್ಕ ಭಾಗಗಳು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತವೆ.','x4a')}${rv('<span class="qn">ಆ)</span> ಬಣ್ಣಗಳ ಸಂವೇದನೆ ಮತ್ತು ಅರಿವು ಬೆಳಕಿನಲ್ಲಿ ಮಾತ್ರ ಆಗುತ್ತದೆ.','ಕಣ್ಣಿನಲ್ಲಿ ಬಣ್ಣ ಗುರುತಿಸುವ ಶಂಕು ಕೋಶಗಳಿರುತ್ತವೆ. ಅವು ಸಾಕಷ್ಟು ಬೆಳಕಿನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಕತ್ತಲೆಯಲ್ಲಿ ಶಲಾಕೆ ಕೋಶಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ ಆದರೆ ಅವು ಬಣ್ಣ ಗುರುತಿಸಲಾರವು.','x4b')}${rv('<span class="qn">ಇ)</span> 25 cm ಗಿಂತ ಕಡಿಮೆ ದೂರದಲ್ಲಿರುವ ವಸ್ತುವನ್ನು ಆರೋಗ್ಯವಂತ ಕಣ್ಣು ಸ್ಪಷ್ಟವಾಗಿ ನೋಡಲಾರದು.','ಮಸೂರದ ದಪ್ಪ ಹೆಚ್ಚಿಸುವುದಕ್ಕೆ ಮಿತಿ ಇದೆ. 25 cm ಗಿಂತ ಹತ್ತಿರದ ವಸ್ತುವಿನ ಪ್ರತಿಬಿಂಬವನ್ನು ರೆಟಿನಾದ ಮೇಲೆ ಉಂಟುಮಾಡಲಾಗದು, ಆದ್ದರಿಂದ ಅದು ಅಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತದೆ.','x4c')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ಖಗೋಳೀಯ ದೂರದರ್ಶಕದ ಕಾರ್ಯವನ್ನು ವಕ್ರೀಭವನದಿಂದ ವಿವರಿಸಿ</h2>${rv('','ದೂರದ ವಸ್ತುವಿನಿಂದ ಬರುವ ಕಿರಣಗಳು ಸುಮಾರು ಸಮಾಂತರವಾಗಿರುತ್ತವೆ. ವಸ್ತು ಮಸೂರ (ದೊಡ್ಡ f) ಅವುಗಳ ವಕ್ರೀಭವನ ಮಾಡಿ ಸಂಗಮ ತಲದಲ್ಲಿ ಚಿಕ್ಕ ನೈಜ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ ಉಂಟುಮಾಡುತ್ತದೆ. ನೇತ್ರ ಮಸೂರ (ಚಿಕ್ಕ f) ಸರಳ ಮಸೂರದಂತೆ ಆ ಪ್ರತಿಬಿಂಬವನ್ನು ದೊಡ್ಡ ಮಾಯಾ ಪ್ರತಿಬಿಂಬವಾಗಿಸುತ್ತದೆ. M = f₀ / fₑ.','x5')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ವ್ಯತ್ಯಾಸ ವಿವರಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ದೂರದೃಷ್ಟಿ ಮತ್ತು ಸಮೀಪದೃಷ್ಟಿ','ಸಮೀಪದೃಷ್ಟಿ : ಹತ್ತಿರದ್ದು ಕಾಣುತ್ತದೆ, ದೂರದ್ದು ಅಸ್ಪಷ್ಟ, ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮುಂದೆ, ನಿಮ್ನ ಮಸೂರ. ದೂರದೃಷ್ಟಿ : ದೂರದ್ದು ಕಾಣುತ್ತದೆ, ಹತ್ತಿರದ್ದು ಅಸ್ಪಷ್ಟ, ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಹಿಂದೆ, ಪೀನ ಮಸೂರ.','x6a')}${rv('<span class="qn">ಆ)</span> ನಿಮ್ನ ಮತ್ತು ಪೀನ ಮಸೂರ','ಪೀನ : ಮಧ್ಯದಲ್ಲಿ ದಪ್ಪ, ಅಭಿಸರಣ, f ಧನ, ನೈಜ/ಮಾಯಾ ಪ್ರತಿಬಿಂಬ. ನಿಮ್ನ : ಮಧ್ಯದಲ್ಲಿ ತೆಳು, ಅಪಸರಣ, f ಋಣ, ಪ್ರತಿಬಿಂಬ ಯಾವಾಗಲೂ ಮಾಯಾ, ನೇರ, ಚಿಕ್ಕದು.','x6b')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಐರಿಸ್ ಮತ್ತು ಮಸೂರಕ್ಕೆ ಜೋಡಿಸಿದ ಸ್ನಾಯುವಿನ ಕಾರ್ಯ</h2>${rv('','ಐರಿಸ್ ಪಾಪೆಯ ಗಾತ್ರ ಬದಲಿಸಿ ಕಣ್ಣಿಗೆ ಬರುವ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ. ಸಿಲಿಯರಿ ಸ್ನಾಯುಗಳು ಮಸೂರದ ದಪ್ಪ ಬದಲಿಸಿ ಸಂಗಮ ದೂರ ಬದಲಿಸುತ್ತವೆ, ಆದ್ದರಿಂದ ಹತ್ತಿರದ ಮತ್ತು ದೂರದ ವಸ್ತು ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುತ್ತದೆ.','x7')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ಉದಾಹರಣೆಗಳನ್ನು ಬಿಡಿಸಿ</h2><div class="q"><b>ಅ)</b> +1.5 D ಮಸೂರದ ಸಂಗಮ ದೂರ? ಮಸೂರದ ಪ್ರಕಾರ ಮತ್ತು ದೋಷ?<div style="margin-top:6px">${numq('n8a',.667,.02,'m')}</div><div class="ex">ಪೀನ, ದೂರದೃಷ್ಟಿ.</div></div><div class="q"><b>ಆ)</b> 5 cm ಎತ್ತರದ ವಸ್ತು, f = 10 cm ಅಭಿಸರಣ, u = 25 cm. ಪ್ರತಿಬಿಂಬದ ಸ್ಥಾನ v?<div style="margin-top:6px">${numq('n8b',16.67,.02,'cm')}</div></div><div class="q"><b>ಆ-2)</b> ಪ್ರತಿಬಿಂಬದ ಎತ್ತರ?<div style="margin-top:6px">${numq('n8c',3.33,.03,'cm')}</div><div class="ex">ನೈಜ, ತಲೆಕೆಳಗಾದ, ಚಿಕ್ಕದು.</div></div><div class="q"><b>ಇ)</b> 2 D, 2.5 D, 1.7 D ಮಸೂರಗಳ ಒಟ್ಟು ಸಾಮರ್ಥ್ಯ?<div style="margin-top:6px">${numq('n8d',6.2,.02,'D')}</div></div><div class="q"><b>ಈ)</b> u = −60 cm, ಪ್ರತಿಬಿಂಬ ಅದೇ ಬದಿಯಲ್ಲಿ 20 cm ಮೇಲೆ. f?<div style="margin-top:6px">${numq('n8e',-30,.02,'cm')}</div><div class="ex">ಅಪಸರಣ ಮಸೂರ.</div></div></div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ದೂರದರ್ಶಕ ಜೋಡಿಯ (ಬೈನಾಕ್ಯುಲರ್) ರಚನೆ ಮತ್ತು ಕಾರ್ಯದ ಬಗ್ಗೆ ಕಂಪ್ಯೂಟರ್ ಪ್ರಸ್ತುತಿ ತಯಾರಿಸಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಹೊಂದಿಸಿ : ದೂರದೃಷ್ಟಿ, ವೃದ್ಧದೃಷ್ಟಿ, ಸಮೀಪದೃಷ್ಟಿ ↔ (ಹತ್ತಿರದ/ದೂರದ ವಸ್ತು ಸ್ಪಷ್ಟ, ದ್ವಿಕೇಂದ್ರ, ನಿಮ್ನ, ಪೀನ) ಮತ್ತು ವಿವರಣೆ.','2) ಮಸೂರದ ಬಗ್ಗೆ ಸಂಜ್ಞೆಗಳನ್ನು ವಿವರಿಸುವ ಚಿತ್ರ ಬರೆಯಿರಿ.','3) ಪೀನ ಮಸೂರದ ಮುಂದೆ ವಸ್ತು ಎಲ್ಲಿ ಇಟ್ಟರೆ ನೈಜ ಮತ್ತು ವಸ್ತುವಿನ ಗಾತ್ರದ ಪ್ರತಿಬಿಂಬ ಸಿಗುತ್ತದೆ? ಚಿತ್ರ ಬರೆಯಿರಿ.','4) ಕಾರಣಗಳು : ಅ) ಗಡಿಯಾರ ದುರಸ್ತಿಯಲ್ಲಿ ಸರಳ ಸೂಕ್ಷ್ಮದರ್ಶಕ ಆ) ಬಣ್ಣದ ಅರಿವು ಬೆಳಕಿನಲ್ಲಿ ಮಾತ್ರ ಇ) 25 cm ಗಿಂತ ಹತ್ತಿರದ ವಸ್ತು ಕಾಣುವುದಿಲ್ಲ','5) ಖಗೋಳೀಯ ದೂರದರ್ಶಕದ ಕಾರ್ಯವನ್ನು ವಕ್ರೀಭವನದಿಂದ ವಿವರಿಸಿ.','6) ವ್ಯತ್ಯಾಸ : ಅ) ದೂರದೃಷ್ಟಿ ಮತ್ತು ಸಮೀಪದೃಷ್ಟಿ ಆ) ನಿಮ್ನ ಮತ್ತು ಪೀನ ಮಸೂರ','7) ಐರಿಸ್ ಮತ್ತು ಮಸೂರಕ್ಕೆ ಜೋಡಿಸಿದ ಸ್ನಾಯುವಿನ ಕಾರ್ಯ ಏನು?','8) ಅ) +1.5 D ನ f ಆ) 5 cm ವಸ್ತು, f = 10 cm, u = 25 cm ಇ) 2 D + 2.5 D + 1.7 D ಈ) u = −60 cm, v = −20 cm, f?'],['<b>3)</b> 2F ಮೇಲೆ','<b>8)</b> ಅ) 0.67 m, ಪೀನ, ದೂರದೃಷ್ಟಿ; ಆ) v = 16.7 cm, ಎತ್ತರ 3.3 cm, ನೈಜ ತಲೆಕೆಳಗಾದ; ಇ) 6.2 D; ಈ) −30 cm, ಅಪಸರಣ'])}
+const HO=[
+['ಪೀನ ಮಸೂರದಿಂದ ಸೂರ್ಯನ ಕಿರಣಗಳನ್ನು ಕಾಗದದ ಮೇಲೆ ಒಟ್ಟುಗೂಡಿಸಿದರೆ ಕಾಗದ ಏಕೆ ಹತ್ತಿಕೊಳ್ಳುತ್ತದೆ?','ಸೂರ್ಯಕಿರಣಗಳು ಸಮಾಂತರ ಆದ್ದರಿಂದ ಅವು ಮಸೂರದ ಸಂಗಮ ಬಿಂದುವಿನಲ್ಲಿ ಒಂದುಗೂಡುತ್ತವೆ. ಶಕ್ತಿ ಒಂದು ಬಿಂದುವಿನಲ್ಲಿ ಕೇಂದ್ರೀಕೃತವಾಗಿ ತಾಪ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ನಿಮ್ನ ಮಸೂರದಿಂದ ಸೂರ್ಯಕಿರಣಗಳನ್ನು ಕಾಗದದ ಮೇಲೆ ಒಟ್ಟುಗೂಡಿಸಬಹುದೇ?','ಇಲ್ಲ. ನಿಮ್ನ ಮಸೂರ ಕಿರಣ ಹರಡಿಸುತ್ತದೆ, ಅವುಗಳ ನೈಜ ಪ್ರತಿಬಿಂಬ ಉಂಟಾಗುವುದಿಲ್ಲ.'],
+['f = 20 cm ನ ಮಸೂರದ ಸಾಮರ್ಥ್ಯ ಎಷ್ಟು?','P = 1/0.2 = +5 D.'],
+['ಒಂದು ವಸ್ತುವಿನ ಪ್ರತಿಬಿಂಬ 3 ಪಟ್ಟು ದೊಡ್ಡದು ಮತ್ತು ನೈಜ ಬೇಕು. ವಸ್ತು ಎಲ್ಲಿ ಇಡುವಿರಿ?','F ಮತ್ತು 2F ನಡುವೆ. m = −3 ಗಾಗಿ v = 3u... f = 10 cm ಆದರೆ u = −13.3 cm.'],
+['−3 D ಕನ್ನಡಕ ಬಳಸುವ ವ್ಯಕ್ತಿಗೆ ಯಾವ ದೋಷ ಇದೆ?','ಸಮೀಪದೃಷ್ಟಿ. ಋಣ ಸಾಮರ್ಥ್ಯ ಎಂದರೆ ನಿಮ್ನ ಮಸೂರ; f = −33 cm.'],
+['ನೇತ್ರ ಮಸೂರ ಶಾಶ್ವತವಾಗಿ ದಪ್ಪವಾಗಿ ಉಳಿದರೆ ಏನಾಗುತ್ತದೆ?','ದೂರದ ವಸ್ತುಗಳ ಪ್ರತಿಬಿಂಬ ರೆಟಿನಾದ ಮುಂದೆ ಉಂಟಾಗುತ್ತದೆ. ಸಮೀಪದೃಷ್ಟಿ ಉಂಟಾಗುತ್ತದೆ.'],
+['ಮೀನಿನ ಕಣ್ಣಿನ ಮಸೂರ ಗೋಳಾಕಾರ ಏಕೆ?','ನೀರಿನಿಂದ ಬರುವ ಕಿರಣಗಳ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಮಸೂರದ ಸೂಚ್ಯಂಕಕ್ಕೆ ಹತ್ತಿರ. ಹೆಚ್ಚು ವಕ್ರೀಭವನಕ್ಕೆ ಮಸೂರ ಹೆಚ್ಚು ವಕ್ರ ಬೇಕು.'],
+['ಕನ್ನಡಕದ ನಂಬರ್ ಹೆಚ್ಚುತ್ತ ಹೋದರೆ ಸಂಗಮ ದೂರ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ?','P = 1/f. ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚಿದರೆ f ಕಡಿಮೆಯಾಗುತ್ತದೆ.'],
+['ದೂರದರ್ಶಕದ ವಸ್ತು ಮಸೂರವನ್ನು ದೊಡ್ಡ ವ್ಯಾಸದ್ದು ಏಕೆ ಇಡುತ್ತಾರೆ?','ಹೆಚ್ಚು ಬೆಳಕು ಸಂಗ್ರಹವಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಮಂದ ನಕ್ಷತ್ರಗಳೂ ಸ್ಪಷ್ಟ ಕಾಣುತ್ತವೆ.'],
+['ಪೆರಿಸ್ಕೋಪ್ ಅಥವಾ ಬೈನಾಕ್ಯುಲರ್‌ನಲ್ಲಿ ಪ್ರತಿಬಿಂಬ ನೇರವಾಗಿ ಹೇಗೆ ಮಾಡುತ್ತಾರೆ?','ಅದರಲ್ಲಿ ಪ್ರಿಸಂ ಬಳಸಿ ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನದಿಂದ ಪ್ರತಿಬಿಂಬ ನೇರ ಮಾಡುತ್ತಾರೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

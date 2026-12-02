@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>10. ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಆಪತ್ತಿನ ವಿಧಗಳು, ಭೂಕಂಪ ಸುರಕ್ಷತೆ, CPR ಲಯ ಮತ್ತು ಅಣಕು ಅಭ್ಯಾಸ</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">47 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ಆಪತ್ತು : ನೈಸರ್ಗಿಕವೋ ಮಾನವನಿರ್ಮಿತವೋ?',s:'ಆಪತ್ತು ಎಂದರೆ ಅಚಾನಕ್ಕಾಗಿ ಘಟಿಸುವ ಘಟನೆ, ಇದು ಜೀವ ಮತ್ತು ಆಸ್ತಿಗೆ ದೊಡ್ಡ ಹಾನಿ ಮಾಡುತ್ತದೆ. ನೈಸರ್ಗಿಕ : ಪ್ರವಾಹ, ಭೂಕಂಪ, ಬರ, ಭೂಕುಸಿತ, ಚಂಡಮಾರುತ. ಮಾನವನಿರ್ಮಿತ : ವಾಹನ ಅಪಘಾತ, ಯುದ್ಧ, ಗಲಭೆ, ಕಾಡ್ಗಿಚ್ಚು (ಹಲವೊಮ್ಮೆ), ಭಯೋತ್ಪಾದನೆ, ರಾಸಾಯನಿಕ ಸೋರಿಕೆ. ಕೆಲವು ಜೈವಿಕ : ರೋಗದ ಸಾಂಕ್ರಾಮಿಕ, ಮಿಡತೆ ದಾಳಿ.',
+h:()=>`<h3>🎮 ಆಪತ್ತಿನ ವಿಧ</h3>${cg([['ಪ್ರವಾಹ',0],['ಭೂಕಂಪ',0],['ವಾಹನ ಅಪಘಾತ',1],['ಭಯೋತ್ಪಾದನೆ',1],['ಬರ',0],['ಗಲಭೆ',1],['ಭೂಕುಸಿತ',0],['ರೋಗದ ಸಾಂಕ್ರಾಮಿಕ',2],['ಮಿಡತೆ ದಾಳಿ',2],['ರಾಸಾಯನಿಕ ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಸೋರಿಕೆ',1]],['ನೈಸರ್ಗಿಕ','ಮಾನವನಿರ್ಮಿತ','ಜೈವಿಕ'])}${chip('ಸ್ವರೂಪ ಮತ್ತು ವ್ಯಾಪ್ತಿ','ಸ್ಥಳೀಯ (ಕಾಡ್ಗಿಚ್ಚು), ಪ್ರಾದೇಶಿಕ (ಪ್ರವಾಹ), ರಾಷ್ಟ್ರೀಯ (ಭೂಕಂಪ, ಮಹಾಮಾರಿ), ಜಾಗತಿಕ (ಹವಾಮಾನ ಬದಲಾವಣೆ, ಕೋವಿಡ್).')}${mini('ಆಪತ್ತು ಎಂದರೆ —',['ಜೀವ-ಆಸ್ತಿಗೆ ದೊಡ್ಡ ಹಾನಿ ಮಾಡುವ ಘಟನೆ','ಸಣ್ಣ ಅಪಘಾತ','ಹಬ್ಬ','ಆಟ'],0,'Disaster.')}${mini('ಮಣ್ಣಿನ ಸವೆತ —',['ನೈಸರ್ಗಿಕ/ಪರಿಸರೀಯ ಆಪತ್ತು','ಯುದ್ಧ','ಗಲಭೆ','ಕಳ್ಳತನ'],0,'ಕಾಡು ನಾಶ ಹೆಚ್ಚಿಸುತ್ತದೆ.')}${mini('ಕಾಮಾಲೆ —',['ಜೈವಿಕ/ಸಾಂಕ್ರಾಮಿಕ ರೋಗ','ಯುದ್ಧ','ಕಾಡ್ಗಿಚ್ಚು','ಭೂಕಂಪ'],0,'ನೀರಿನಿಂದ ಹರಡುವ.')}`});
+STEPS.push({t:'ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಚಕ್ರ : ಮೊದಲು, ನಡುವೆ, ನಂತರ',s:'ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆಯ ಮೂರು ಹಂತಗಳು : ಆಪತ್ತಿಗೆ ಮೊದಲು (ತಡೆ, ಸಿದ್ಧತೆ, ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ, ಅಣಕು ಅಭ್ಯಾಸ), ಆಪತ್ತಿನ ವೇಳೆ (ರಕ್ಷಣೆ, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ, ಸ್ಥಳಾಂತರ), ಆಪತ್ತಿನ ನಂತರ (ಪರಿಹಾರ, ಪುನರ್ವಸತಿ, ಪುನರ್ನಿರ್ಮಾಣ). ಇದೇ ಪರಿಣಾಮಕಾರಿ ವ್ಯವಸ್ಥಾಪನೆ ಭವಿಷ್ಯಕ್ಕೆ ಸಿದ್ಧತೆ ನೀಡುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾವ ಹಂತ?</h3>${cg([['ಅಪಾಯದ ನಕ್ಷೆ ತಯಾರಿಸುವುದು',0],['ಅಣಕು ಅಭ್ಯಾಸ (ಮಾಕ್ ಡ್ರಿಲ್)',0],['ಜನರನ್ನು ಸುರಕ್ಷಿತ ಸ್ಥಳಕ್ಕೆ ಸ್ಥಳಾಂತರಿಸುವುದು',1],['ಗಾಯಾಳುಗಳಿಗೆ ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ',1],['ಮನೆಗಳನ್ನು ಮತ್ತೆ ಕಟ್ಟುವುದು',2],['ಪರಿಹಾರ-ಆಶ್ರಯ',2],['ಪ್ರವಾಹ ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ',0],['ಮಾನಸಿಕ ಬೆಂಬಲ (ಸಮಾಲೋಚನೆ)',2]],['ಆಪತ್ತಿಗೆ ಮೊದಲು','ಆಪತ್ತಿನ ವೇಳೆ','ಆಪತ್ತಿನ ನಂತರ'])}${mini('ಮಾಕ್ ಡ್ರಿಲ್‌ನ ಉದ್ದೇಶ —',['ನಿಜವಾದ ಆಪತ್ತಿಗೆ ಸಿದ್ಧತೆ','ಮನರಂಜನೆ','ಪರೀಕ್ಷೆ','ಶಿಕ್ಷೆ'],0,'ಅಭ್ಯಾಸ = ಸಿದ್ಧತೆ.')}${mini('ಆಪತ್ತಿನ ನಂತರ ಅತ್ಯಗತ್ಯ —',['ಪರಿಹಾರ, ಪುನರ್ವಸತಿ','ರಜೆ','ನಿರ್ಲಕ್ಷ್ಯ','ಸ್ಪರ್ಧೆ'],0,'ಮಾನವೀಯ ಬೆಂಬಲ.')}`});
+STEPS.push({t:'ಪ್ರಾಧಿಕಾರ ರಚನೆ : ಯಾರು ಏನು ಮಾಡುತ್ತಾರೆ?',s:'ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ, 2005ರ ಅಡಿಯಲ್ಲಿ : ರಾಷ್ಟ್ರೀಯ ಮಟ್ಟದಲ್ಲಿ NDMA (ರಾಷ್ಟ್ರೀಯ ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಪ್ರಾಧಿಕಾರ; ಅಧ್ಯಕ್ಷರು ಪ್ರಧಾನಮಂತ್ರಿ), ರಾಜ್ಯ ಮಟ್ಟದಲ್ಲಿ SDMA (ಅಧ್ಯಕ್ಷರು ಮುಖ್ಯಮಂತ್ರಿ), ಜಿಲ್ಲಾ ಮಟ್ಟದಲ್ಲಿ DDMA (ಅಧ್ಯಕ್ಷರು ಜಿಲ್ಲಾಧಿಕಾರಿ). NDRF ಇದು ತರಬೇತಿ ಪಡೆದ ರಕ್ಷಣಾ ದಳ. ಶಾಲೆಯಲ್ಲೂ ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಸಮಿತಿ ಇರುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾವ ಮಟ್ಟದಲ್ಲಿ?</h3>${cg([['NDMA — ಪ್ರಧಾನಮಂತ್ರಿ',0],['SDMA — ಮುಖ್ಯಮಂತ್ರಿ',1],['DDMA — ಜಿಲ್ಲಾಧಿಕಾರಿ',2],['ರಾಷ್ಟ್ರೀಯ ನೀತಿ ರೂಪಿಸುವುದು',0],['ರಾಜ್ಯಮಟ್ಟದ ಯೋಜನೆ',1],['ಜಿಲ್ಲಾ ಆಪತ್ತು ಕೇಂದ್ರ — ತುರ್ತು ಕ್ರಮ',2]],['ರಾಷ್ಟ್ರೀಯ','ರಾಜ್ಯ','ಜಿಲ್ಲೆ'])}${chip('ಶಾಲೆಗೆ ರಚನೆ (ಉದಾಹರಣೆ)','ಅಧ್ಯಕ್ಷ : ಮುಖ್ಯೋಪಾಧ್ಯಾಯ · ಸಮನ್ವಯಕ : ಶಿಕ್ಷಕ · ತಂಡಗಳು : ಶೋಧ-ರಕ್ಷಣೆ, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ, ಅಗ್ನಿಶಾಮಕ, ಸಂಪರ್ಕ-ಸೂಚನೆ, ವಿದ್ಯಾರ್ಥಿ ಸ್ವಯಂಸೇವಕರು.')}${mini('ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ —',['2005','1986','2019','1947'],0,'DM Act.')}${mini('ಜಿಲ್ಲಾಮಟ್ಟದ ಅಧ್ಯಕ್ಷ —',['ಜಿಲ್ಲಾಧಿಕಾರಿ','ಪ್ರಧಾನಮಂತ್ರಿ','ಮುಖ್ಯಮಂತ್ರಿ','ಸರಪಂಚ'],0,'DDMA.')}${mini('NDRF —',['ರಾಷ್ಟ್ರೀಯ ಆಪತ್ತು ಪ್ರತಿಕ್ರಿಯಾ ದಳ','ಅರಣ್ಯದಳ','ಪೊಲೀಸ್','ರೈಲ್ವೆ'],0,'ತರಬೇತಿ ಪಡೆದ ರಕ್ಷಣೆ.')}`});
+STEPS.push({t:'ಭೂಕಂಪ ಸುರಕ್ಷತೆ : ಬಾಗಿ–ಮುಚ್ಚಿ–ಹಿಡಿಯಿರಿ',s:'ಭೂಕಂಪವಾದರೆ : ಬಾಗಿ (Drop), ತಲೆ ಮತ್ತು ಕತ್ತು ಮುಚ್ಚಿಕೊಳ್ಳಿ (Cover), ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿಯಿರಿ (Hold). ಕಿಟಕಿ-ಗಾಜು-ಭಾರವಾದ ವಸ್ತುಗಳಿಂದ ದೂರವಿರಿ. ಲಿಫ್ಟ್ ಬಳಸಬೇಡಿ. ಬಯಲು ಜಾಗಕ್ಕೆ ಹೋಗಿ. ಕಂಪನ ನಿಂತ ಮೇಲೆ ಶಾಂತವಾಗಿ ಹೊರಗೆ ಬನ್ನಿ.',
+h:()=>`<p>ಸರಿಯಾದ ಕ್ರಮ ಆರಿಸಿ.</p><div class="row" id="b4"></div><div class="key" id="o4">ಮೊದಲು ಏನು ಮಾಡುತ್ತೀರಿ?</div>${cg([['ಮೇಜಿನ ಕೆಳಗೆ ತಲೆ ಮುಚ್ಚಿಕೊಳ್ಳುವುದು',0],['ಲಿಫ್ಟ್‌ನಲ್ಲಿ ಓಡುವುದು',1],['ಕಿಟಕಿಯ ಬಳಿ ನಿಲ್ಲುವುದು',1],['ಬಯಲು ಮೈದಾನಕ್ಕೆ ಹೋಗುವುದು',0],['ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದುಕೊಂಡಿರುವುದು',0],['ಭಾರವಾದ ಕಪಾಟಿನ ಬಳಿ ಕೂರುವುದು',1]],['ಸರಿ','ತಪ್ಪು'])}${mini('ಭೂಕಂಪದಲ್ಲಿ ಲಿಫ್ಟ್ —',['ಬಳಸಬಾರದು','ಬಳಸಬೇಕು','ಓಡಿಸಬೇಕು','ಏನೂ ಇಲ್ಲ'],0,'ಸಿಕ್ಕಿಹಾಕಿಕೊಳ್ಳುವ ಅಪಾಯ.')}${mini('ಭೂಕಂಪದಲ್ಲಿ ಕಟ್ಟಡದ ಹೊರಗಿದ್ದರೆ —',['ಬಯಲು ಜಾಗದಲ್ಲಿ ಇರಬೇಕು','ಕಟ್ಟಡದ ಬಳಿ','ವಿದ್ಯುತ್ ಕಂಬದ ಬಳಿ','ಮರದ ಕೆಳಗೆ'],0,'ಬೀಳುವ ವಸ್ತುಗಳಿಂದ ದೂರ.')}`,
+i:()=>{const A=['ಬಾಗಿ','ತಲೆ ಮುಚ್ಚಿ','ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿಯಿರಿ'];let k=0;const sh=[2,0,1];$('#b4').innerHTML=sh.map(i=>`<button class="btn sm ${['','or','gr'][i]}" data-a="${i}">${A[i]}</button>`).join('');$$('#b4 [data-a]').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;if(a==k){k++;$('#o4').innerHTML=A.slice(0,k).join(' → ')+(k==3?'<br>✔ ಪೂರ್ಣ! ಇದೇ ಸುರಕ್ಷಿತ ವಿಧಾನ.':'');b.disabled=1;if(k==3)addStar(2)}else $('#o4').innerHTML='ಕ್ರಮ ತಪ್ಪಿತು: ಬಾಗಿ → ತಲೆ ಮುಚ್ಚಿ → ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿಯಿರಿ.'})}});
+STEPS.push({t:'ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ : CPR ಲಯ ಮತ್ತು ಗಾಯದ ಉಪಚಾರ',s:'ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ ಎಂದರೆ ವೈದ್ಯರು ಬರುವವರೆಗೆ ಮಾಡುವ ತುರ್ತು ಸಹಾಯ. ಉಸಿರು/ನಾಡಿ ಇಲ್ಲದಿದ್ದರೆ CPR : ಎದೆಯ ಮಧ್ಯದಲ್ಲಿ ನಿಮಿಷಕ್ಕೆ 100–120 ಬಾರಿ ಒತ್ತಡ; 30 ಒತ್ತಡ ಮತ್ತು 2 ಉಸಿರು (ತರಬೇತಿ ಪಡೆದವರಿಗೆ). ರಕ್ತಸ್ರಾವ : ಸ್ವಚ್ಛ ಬಟ್ಟೆಯಿಂದ ಒತ್ತಿ. ಸುಟ್ಟಗಾಯ : ಹರಿಯುವ ನೀರಿನ ಕೆಳಗೆ 10–20 ನಿಮಿಷ. ಮೂಳೆ ಮುರಿತ : ಅಲುಗಾಡಿಸಬೇಡಿ, ಆಧಾರ ನೀಡಿ. ಸಹಾಯಕ್ಕೆ 108 / 112.',
+h:()=>`<p>ಲಯ ಹಿಡಿಯಿರಿ : ಒತ್ತಡ ನೀಡಲು ಬಟನ್ ಟ್ಯಾಪ್ ಮಾಡಿ (ಸರಿಯಾದ ವೇಗ : 100–120/ನಿಮಿಷ).</p><div class="row"><button class="btn" id="cpr">❤ ಒತ್ತಡ ನೀಡಿ</button><button class="btn sm or" id="cpr0">ಮರುಹೊಂದಿಸಿ</button></div><div class="key" id="o5"></div><div class="warn">ಇದು ಕಲಿಕೆಗಾಗಿ ಮಾತ್ರ. ನಿಜವಾದ CPR ದ ತರಬೇತಿಯನ್ನು ಪ್ರಮಾಣೀಕೃತ ತರಬೇತುದಾರರಿಂದ ಪಡೆಯಿರಿ.</div><h3>🎮 ಯಾವ ಉಪಚಾರ?</h3>${cg([['ಗಾಯದಿಂದ ರಕ್ತ ಸುರಿಯುತ್ತಿದೆ — ಸ್ವಚ್ಛ ಬಟ್ಟೆಯಿಂದ ಒತ್ತಿ',0],['ಸುಟ್ಟುಕೊಂಡಿದೆ — ಹರಿಯುವ ನೀರಿನ ಕೆಳಗೆ ಹಿಡಿಯಿರಿ',1],['ಮೂಳೆ ಮುರಿದ ಅನುಮಾನ — ಅಲುಗಾಡಿಸಬೇಡಿ, ಆಧಾರ',2],['ಪ್ರಜ್ಞೆ ತಪ್ಪಿದೆ, ಉಸಿರಿಲ್ಲ — CPR ಮತ್ತು 108',3],['ಹಾವು ಕಡಿತ — ಶಾಂತವಾಗಿಟ್ಟು ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯುವುದು',4]],['ರಕ್ತಸ್ರಾವ','ಸುಟ್ಟಗಾಯ','ಮೂಳೆ ಮುರಿತ','ಹೃದಯ ಸ್ತಂಭನ','ಹಾವು ಕಡಿತ'])}${mini('ಆಂಬ್ಯುಲೆನ್ಸ್ ಸಂಖ್ಯೆ —',['108','100','101','1098'],0,'ತುರ್ತು.')}${mini('ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ ತರಬೇತಿ ಏಕೆ?',['ಜೀವ ಉಳಿಸಲು ತುರ್ತು ಸಹಾಯ','ಪರೀಕ್ಷೆಗಾಗಿ','ಮನರಂಜನೆ','ಏನೂ ಇಲ್ಲ'],0,'ಸುವರ್ಣ ಗಂಟೆ.')}${mini('ಆಪತ್ತಿಗೀಡಾದವರನ್ನು ಸಾಗಿಸುವಾಗ —',['ಸರಿಯಾದ ಸ್ಟ್ರೆಚರ್/ಆಧಾರ ಬಳಸುವುದು','ಎಳೆಯುವುದು','ಎತ್ತಿ ಎಸೆಯುವುದು','ನಿಲ್ಲಿಸುವುದು'],0,'ಬೆನ್ನುಮೂಳೆಗೆ ಗಾಯ ತಪ್ಪಿಸಿ.')}`,
+i:()=>{let T=[];const up=()=>{if(T.length<2){$('#o5').innerHTML='ಲಯ ಆರಂಭಿಸಿ…';return}const d=[];for(let i=1;i<T.length;i++)d.push(T[i]-T[i-1]);const avg=d.slice(-8).reduce((a,b)=>a+b,0)/Math.min(8,d.length),bpm=60000/avg;$('#o5').innerHTML=`ವೇಗ ≈ ${bpm.toFixed(0)} /ನಿಮಿಷ — ${bpm<100?'ಸ್ವಲ್ಪ ನಿಧಾನ; ವೇಗ ಹೆಚ್ಚಿಸಿ':bpm>120?'ತುಂಬಾ ವೇಗ; ಸ್ವಲ್ಪ ನಿಧಾನಿಸಿ':'✔ ಸರಿಯಾದ ವೇಗ (100–120)'}`;if(bpm>=100&&bpm<=120&&d.length==8)addStar(2)};$('#cpr').onclick=()=>{T.push(Date.now());if(T.length>20)T.shift();up()};$('#cpr0').onclick=()=>{T=[];up()};up()}});
+STEPS.push({t:'ಚಿಹ್ನೆ ಗುರುತಿಸಿ : ನಿರ್ಲಕ್ಷಿಸಿದರೆ?',s:'ಸುರಕ್ಷತಾ ಚಿಹ್ನೆಗಳು ಸಂಭಾವ್ಯ ಅಪಾಯ ತಿಳಿಸುತ್ತವೆ. ಅವುಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಿದರೆ ಅಪಘಾತ ಅಥವಾ ಆಪತ್ತು ಘಟಿಸಬಹುದು : ‘ಭೂಕುಸಿತ ಪ್ರವೃತ್ತ ಪ್ರದೇಶ’ ನಿರ್ಲಕ್ಷಿಸಿದರೆ ಭೂಕುಸಿತ; ‘ಧೂಮಪಾನ ನಿಷಿದ್ಧ’ ನಿರ್ಲಕ್ಷಿಸಿದರೆ ಬೆಂಕಿ; ‘ಪ್ರವಾಹದ ಎಚ್ಚರಿಕೆ’ ನಿರ್ಲಕ್ಷಿಸಿದರೆ ಜೀವಹಾನಿ; ‘ವಿದ್ಯುತ್ ಅಪಾಯ’ ನಿರ್ಲಕ್ಷಿಸಿದರೆ ವಿದ್ಯುತ್ ಆಘಾತ.',
+h:()=>`<h3>🎮 ಚಿಹ್ನೆ → ಸಂಭಾವ್ಯ ಆಪತ್ತು</h3>${cg([['⚠ ಭೂಕುಸಿತ ಪ್ರವೃತ್ತ ಪ್ರದೇಶ',0],['🚭 ಧೂಮಪಾನ/ದಹನಶೀಲ',1],['🌊 ಪ್ರವಾಹದ ಎಚ್ಚರಿಕೆ',2],['⚡ ಅಧಿಕ ವಿದ್ಯುತ್ ಒತ್ತಡ',3],['☣ ರಾಸಾಯನಿಕ ಅಪಾಯ',4]],['ಭೂಕುಸಿತ','ಬೆಂಕಿ/ಕಾಡ್ಗಿಚ್ಚು','ಪ್ರವಾಹ','ವಿದ್ಯುತ್ ಆಘಾತ','ವಿಷಬಾಧೆ/ಸೋರಿಕೆ'])}${chip('ಆಪತ್ತಿಗೆ ಮೊದಲು ಶಾಲೆಯ ತಪಾಸಣೆ','ಅಗ್ನಿಶಾಮಕ ಯಂತ್ರಗಳು, ಹೊರಹೋಗುವ ದಾರಿಗಳು, ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಪೆಟ್ಟಿಗೆ, ಕಟ್ಟಡದ ಬಲ, ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳು, ಮಾಕ್ ಡ್ರಿಲ್.')}${mini('ಬೆಂಕಿಯ ಹೊಗೆಯಲ್ಲಿ —',['ಬಾಗಿ ಹೊರಗೆ ಬನ್ನಿ','ನಿಂತುಕೊಳ್ಳಿ','ಲಿಫ್ಟ್ ಬಳಸಿ','ಅಡಗಿ ಕುಳಿತುಕೊಳ್ಳಿ'],0,'ಹೊಗೆ ಮೇಲೆ ಹೋಗುತ್ತದೆ.')}${mini('ಅಣಕು ಅಭ್ಯಾಸದ ಪ್ರಯೋಜನ —',['ಗಾಬರಿ ಕಡಿಮೆ, ಸಿದ್ಧತೆ ಹೆಚ್ಚು','ಹಣ ಉಳಿಯುತ್ತದೆ','ಸಮಯ ಹೋಗುತ್ತದೆ','ಏನೂ ಇಲ್ಲ'],0,'ಅಭ್ಯಾಸ.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಆಪತ್ತು ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಹೊಂದಿಸಿ.',[['NDMA','ರಾಷ್ಟ್ರೀಯ ಪ್ರಾಧಿಕಾರ'],['DDMA','ಜಿಲ್ಲಾಧಿಕಾರಿ ಅಧ್ಯಕ್ಷ'],['ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ','2005'],['ಮಾಕ್ ಡ್ರಿಲ್','ಅಣಕು ಅಭ್ಯಾಸ'],['ಆಂಬ್ಯುಲೆನ್ಸ್','108'],['ಭೂಕಂಪ ಸುರಕ್ಷತೆ','ಬಾಗಿ-ಮುಚ್ಚಿ-ಹಿಡಿಯಿರಿ'],['CPR ವೇಗ','100–120 ಒತ್ತಡ/ನಿಮಿಷ'],['ಆಪತ್ತಿನ ನಂತರ','ಪುನರ್ವಸತಿ']]));
+STEPS.push(checkStep(['ಆಪತ್ತಿನ ವಿಧಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ವ್ಯವಸ್ಥಾಪನೆಯ ಮೂರು ಹಂತಗಳು ತಿಳಿದಿವೆ','ಪ್ರಾಧಿಕಾರ ರಚನೆ ಹೇಳಬಲ್ಲೆ','ಭೂಕಂಪ ಸುರಕ್ಷತೆ ಅರ್ಥವಾಯಿತು','ಪ್ರಥಮ ಚಿಕಿತ್ಸೆಯ ಮೂಲ ಮಾಹಿತಿ ತಿಳಿದಿದೆ','ಸುರಕ್ಷತಾ ಚಿಹ್ನೆಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 10 : ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ';
+const MR=[
+['ಆಪತ್ತು ಎಂದರೆ —','ಜೀವ-ಆಸ್ತಿಗೆ ದೊಡ್ಡ ಹಾನಿ ಮಾಡುವ ಘಟನೆ','ಸಣ್ಣ ಘಟನೆ','ಉತ್ಸವ','ಆಟ','Disaster.'],
+['ನೈಸರ್ಗಿಕ ಆಪತ್ತು —','ಪ್ರವಾಹ','ಗಲಭೆ','ಯುದ್ಧ','ವಾಹನ ಅಪಘಾತ','ನೈಸರ್ಗಿಕ.'],
+['ಮಾನವನಿರ್ಮಿತ ಆಪತ್ತು —','ವಾಹನ ಅಪಘಾತ','ಭೂಕಂಪ','ಬರ','ಭೂಕುಸಿತ','ಮಾನವ ಕೃತ್ಯ.'],
+['ನೈಸರ್ಗಿಕ ಆಪತ್ತು ಅಲ್ಲ —','ಭಯೋತ್ಪಾದನೆ','ಭೂಕಂಪ','ಪ್ರವಾಹ','ಚಂಡಮಾರುತ','ಮಾನವನಿರ್ಮಿತ.'],
+['ಜೈವಿಕ ಆಪತ್ತು —','ರೋಗದ ಸಾಂಕ್ರಾಮಿಕ','ಪ್ರವಾಹ','ಭೂಕಂಪ','ಭೂಕುಸಿತ','ಸಾಂಕ್ರಾಮಿಕ.'],
+['ಮಿಡತೆ ದಾಳಿ —','ಕೀಟಗಳ ದಾಳಿ; ಕೃಷಿಗೆ ಅಪಾಯ','ಪ್ರವಾಹ','ಭೂಕಂಪ','ಯುದ್ಧ','ಜೈವಿಕ.'],
+['ಮಣ್ಣಿನ ಸವೆತ —','ಪರಿಸರೀಯ ಆಪತ್ತು','ಗಲಭೆ','ಕಳ್ಳತನ','ಯುದ್ಧ','ಮಣ್ಣಿನ ಪದರ ಕೊಚ್ಚಿ ಹೋಗುವುದು.'],
+['ಕಾಮಾಲೆ —','ನೀರಿನಿಂದ ಹರಡುವ ಸಾಂಕ್ರಾಮಿಕ ರೋಗ','ಪ್ರವಾಹ','ಭೂಕಂಪ','ಯುದ್ಧ','ಜೈವಿಕ.'],
+['ಬರ —','ಮಳೆ ಇಲ್ಲದೆ ನೀರಿನ ಕೊರತೆ','ಪ್ರವಾಹ','ಕಾಡ್ಗಿಚ್ಚು','ಗಲಭೆ','ನೈಸರ್ಗಿಕ.'],
+['ಕಾಡ್ಗಿಚ್ಚು —','ಕಾಡಿನ ಬೆಂಕಿ','ಪ್ರವಾಹ','ಬರ','ಸಾಂಕ್ರಾಮಿಕ','ಬೆಂಕಿ.'],
+['ಕಳ್ಳತನ — ಪ್ರಕಾರ','ಮಾನವನಿರ್ಮಿತ (ಅಪರಾಧ)','ನೈಸರ್ಗಿಕ','ಜೈವಿಕ','ಭೂಕಂಪ','ಸಾಮಾಜಿಕ ಆಪತ್ತು.'],
+['ಭೂಕುಸಿತ —','ನೈಸರ್ಗಿಕ ಆಪತ್ತು','ಕೇವಲ ಮಾನವನಿರ್ಮಿತ','ಜೈವಿಕ','ಆರ್ಥಿಕ','ಗುಡ್ಡಗಾಡು.'],
+['ಆಪತ್ತಿಗೆ ಮೊದಲಿನ ಹಂತದಲ್ಲಿ —','ಸಿದ್ಧತೆ, ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ','ಪರಿಹಾರ ವಿತರಣೆ','ಪುನರ್ನಿರ್ಮಾಣ','ಸಮಾಲೋಚನೆ','ಪೂರ್ವಸಿದ್ಧತೆ.'],
+['ಆಪತ್ತಿನ ವೇಳೆ —','ರಕ್ಷಣೆ, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ','ಅಭ್ಯಾಸ','ನಕ್ಷೆಗಳು','ಯೋಜನೆ','ತಕ್ಷಣ.'],
+['ಆಪತ್ತಿನ ನಂತರ —','ಪುನರ್ವಸತಿ','ಅಭ್ಯಾಸ','ಮಾಕ್ ಡ್ರಿಲ್','ನಕ್ಷೆಗಳು','ಪುನರ್ನಿರ್ಮಾಣ.'],
+['ಅಣಕು ಅಭ್ಯಾಸ —','ಮಾಕ್ ಡ್ರಿಲ್','ಪರೀಕ್ಷೆ','ಆಟ','ಸ್ಪರ್ಧೆ','Mock drill.'],
+['ಮಾಕ್ ಡ್ರಿಲ್‌ನ ಉದ್ದೇಶ —','ನಿಜವಾದ ಆಪತ್ತಿಗೆ ಸಿದ್ಧತೆ','ಮನರಂಜನೆ','ಶಿಕ್ಷೆ','ಪರೀಕ್ಷೆ','ಸಿದ್ಧತೆ.'],
+['ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ —','2005','1947','1986','2019','DM Act.'],
+['NDMA ಅಧ್ಯಕ್ಷರು —','ಪ್ರಧಾನಮಂತ್ರಿ','ಮುಖ್ಯಮಂತ್ರಿ','ಜಿಲ್ಲಾಧಿಕಾರಿ','ರಾಷ್ಟ್ರಪತಿ','ರಾಷ್ಟ್ರೀಯ.'],
+['SDMA ಅಧ್ಯಕ್ಷರು —','ಮುಖ್ಯಮಂತ್ರಿ','ಪ್ರಧಾನಮಂತ್ರಿ','ಜಿಲ್ಲಾಧಿಕಾರಿ','ಸರಪಂಚ','ರಾಜ್ಯ.'],
+['DDMA ಅಧ್ಯಕ್ಷರು —','ಜಿಲ್ಲಾಧಿಕಾರಿ','ಮುಖ್ಯಮಂತ್ರಿ','ಪ್ರಧಾನಮಂತ್ರಿ','ತಹಶೀಲ್ದಾರ','ಜಿಲ್ಲೆ.'],
+['NDRF —','ರಾಷ್ಟ್ರೀಯ ಆಪತ್ತು ಪ್ರತಿಕ್ರಿಯಾ ದಳ','ಪೊಲೀಸ್ ದಳ','ಸೇನೆ','ಅರಣ್ಯದಳ','ರಕ್ಷಣೆ.'],
+['ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆಯ ಉದ್ದೇಶ —','ಹಾನಿ ಕಡಿಮೆ ಮಾಡುವುದು','ಹಾನಿ ಹೆಚ್ಚಿಸುವುದು','ಖರ್ಚು ಹೆಚ್ಚಿಸುವುದು','ನಿರ್ಲಕ್ಷ್ಯ','ಸುರಕ್ಷತೆ.'],
+['ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ —','ವೈದ್ಯರು ಬರುವವರೆಗೆ ತುರ್ತು ಸಹಾಯ','ಪೂರ್ಣ ಚಿಕಿತ್ಸೆ','ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ','ಔಷಧಿ ಮಾರಾಟ','First aid.'],
+['ಆಂಬ್ಯುಲೆನ್ಸ್ ಸಂಖ್ಯೆ —','108','100','101','1098','ತುರ್ತು.'],
+['ಒಂದೇ ತುರ್ತು ಸಂಖ್ಯೆ —','112','108','100','101','ಎಲ್ಲ ಸೇವೆಗಳು.'],
+['ಪೊಲೀಸ್ ಸಂಖ್ಯೆ —','100','108','101','102','ಪೊಲೀಸ್.'],
+['ಅಗ್ನಿಶಾಮಕ ಸಂಖ್ಯೆ —','101','108','100','102','Fire.'],
+['ಭೂಕಂಪದಲ್ಲಿ ಸರಿಯಾದ ಕ್ರಮ —','ಬಾಗಿ, ತಲೆ ಮುಚ್ಚಿ, ಹಿಡಿಯಿರಿ','ಲಿಫ್ಟ್ ಬಳಸಿ','ಓಡಿ','ಕಿಟಕಿ ಬಳಿ ನಿಲ್ಲಿ','ಸುರಕ್ಷೆ.'],
+['ಭೂಕಂಪದಲ್ಲಿ ಲಿಫ್ಟ್ —','ಬಳಸಬಾರದು','ಬಳಸಬೇಕು','ಸದಾ ಬಳಸಬೇಕು','ಓಡಿ ಹೋಗಬೇಕು','ಸಿಕ್ಕಿಹಾಕಿಕೊಳ್ಳುವ ಅಪಾಯ.'],
+['ಬೆಂಕಿಯಲ್ಲಿ ಹೊಗೆಯಾದರೆ —','ಬಾಗಿ ಹೊರಗೆ ಬರಬೇಕು','ನಿಲ್ಲಬೇಕು','ಅಡಗಿಕೊಳ್ಳಬೇಕು','ಲಿಫ್ಟ್‌ನಲ್ಲಿ ಹೋಗಬೇಕು','ಹೊಗೆ ಮೇಲೆ.'],
+['ಸುಟ್ಟಾಗ ಮೊದಲು —','ಹರಿಯುವ ನೀರಿನ ಕೆಳಗೆ ಹಿಡಿಯುವುದು','ಎಣ್ಣೆ ಹಚ್ಚುವುದು','ಮಂಜುಗಡ್ಡೆ ಉಜ್ಜುವುದು','ಗುಳ್ಳೆ ಒಡೆಯುವುದು','ತಣ್ಣೀರು.'],
+['ಗಾಯದಿಂದ ರಕ್ತ ಸುರಿಯುತ್ತಿದ್ದರೆ —','ಸ್ವಚ್ಛ ಬಟ್ಟೆಯಿಂದ ಒತ್ತಿ','ಉಜ್ಜಬೇಕು','ತೆರೆದಿಡಬೇಕು','ನೀರು ಸುರಿಯಬೇಕು','ರಕ್ತಸ್ರಾವ ನಿಲ್ಲಿಸಿ.'],
+['CPR ನ ಒತ್ತಡ —','ನಿಮಿಷಕ್ಕೆ 100–120','ನಿಮಿಷಕ್ಕೆ 20','ನಿಮಿಷಕ್ಕೆ 200','ನಿಮಿಷಕ್ಕೆ 50','ಸರಿಯಾದ ವೇಗ.'],
+['ಮೂಳೆ ಮುರಿತದ ಅನುಮಾನವಿದ್ದರೆ —','ಅಲುಗಾಡಿಸಬಾರದು, ಆಧಾರ ನೀಡಬೇಕು','ಜೋರಾಗಿ ಎಳೆಯಬೇಕು','ನಡೆಸಬೇಕು','ಮಸಾಜ್ ಮಾಡಬೇಕು','ಸ್ಥಿರವಾಗಿಡಿ.'],
+['ಹಾವು ಕಡಿದರೆ —','ಶಾಂತವಾಗಿಟ್ಟು ಆಸ್ಪತ್ರೆಗೆ ಕರೆದೊಯ್ಯುವುದು','ಹೊಡೆಯಬೇಕು','ಗೀರು ಹಾಕುವುದು','ಬಾಯಿಯಿಂದ ವಿಷ ಹೀರುವುದು','ಶಾಂತ.'],
+['ಆಪತ್ತಿಗೀಡಾದವರ ಸಾಗಣೆ —','ಸ್ಟ್ರೆಚರ್/ಆಧಾರ ಬಳಸಿ','ಎಳೆದು','ಎತ್ತಿ ಎಸೆದು','ನಿಲ್ಲಿಸಿ','ಸುರಕ್ಷಿತವಾಗಿ.'],
+['ಪ್ರವಾಹ ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ —','ಆಪತ್ತಿಗೆ ಮೊದಲಿನ ಕ್ರಮ','ಆಪತ್ತಿನ ನಂತರ','ಕ್ರಮವಿಲ್ಲ','ಆಟ','ಮುನ್ಸೂಚನೆ.'],
+['ಶಾಲೆಯ ಆಪತ್ತು ಸಮಿತಿಯ ಅಧ್ಯಕ್ಷ —','ಮುಖ್ಯೋಪಾಧ್ಯಾಯ','ವಿದ್ಯಾರ್ಥಿ','ಜವಾನ','ಪೋಷಕ','ಮುಖ್ಯಸ್ಥ.'],
+['ಅಗ್ನಿಶಾಮಕ ಯಂತ್ರಗಳು —','ಆಪತ್ತಿಗೆ ಮೊದಲಿನ ತಪಾಸಣೆಯಲ್ಲಿ','ಆಪತ್ತಿನ ನಂತರ','ಬೇಡ','ಅಲಂಕಾರ','ಸಿದ್ಧತೆ.'],
+['ಆಪತ್ತಿನಲ್ಲಿ ಗಾಳಿಸುದ್ದಿ —','ತಪ್ಪಿಸಬೇಕು','ಹರಡಬೇಕು','ಅಗತ್ಯ','ಉಪಯುಕ್ತ','ಗಾಬರಿ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಆಪತ್ತಿನ ನಂತರ ಮಾನಸಿಕ ಬೆಂಬಲ —','ಸಮಾಲೋಚನೆ','ನಿರ್ಲಕ್ಷ್ಯ','ಶಿಕ್ಷೆ','ರಜೆ','ಪುನರ್ವಸತಿಯ ಭಾಗ.'],
+['ಅಪಾಯದ ಚಿಹ್ನೆ ನಿರ್ಲಕ್ಷಿಸಿದರೆ —','ಅಪಘಾತ/ಆಪತ್ತು ಸಂಭವ','ಏನೂ ಇಲ್ಲ','ಲಾಭ','ಮಜಾ','ಸುರಕ್ಷೆ.'],
+['ಪರಿಣಾಮಕಾರಿ ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ —','ಭವಿಷ್ಯಕ್ಕೆ ಸಿದ್ಧತೆ','ಖರ್ಚು','ನಿರ್ಲಕ್ಷ್ಯ','ಸಮಯ ವ್ಯರ್ಥ','ಸಿದ್ಧತೆ.'],
+['ಎರಡನೇ ಮಹಾಯುದ್ಧದ ನಂತರ ಆಪತ್ತು ಹೆಚ್ಚಲು ಕಾರಣ —','ಕೈಗಾರಿಕೀಕರಣ, ನಗರೀಕರಣ, ಅಣ್ವಸ್ತ್ರಗಳು','ಕೇವಲ ಪ್ರಕೃತಿ','ಆಟ','ಶಿಕ್ಷಣ','ಮಾನವ ಹಸ್ತಕ್ಷೇಪ.'],
+['ಪ್ರವಾಹ ಪರಿಸ್ಥಿತಿಯಲ್ಲಿ —','ಎತ್ತರದ ಸುರಕ್ಷಿತ ಜಾಗಕ್ಕೆ ಹೋಗಬೇಕು','ಪ್ರವಾಹದ ನೀರಿನಲ್ಲಿ ಹೋಗಬೇಕು','ವಿದ್ಯುತ್ ಕಂಬ ಹಿಡಿಯಬೇಕು','ವಾಹನ ಓಡಿಸಬೇಕು','ಸುರಕ್ಷೆ.'],
+['ಸಿಡಿಲು ಬಡಿಯುವಾಗ —','ಬಯಲಿನಲ್ಲಿ ಮರದ ಕೆಳಗೆ ನಿಲ್ಲದಿರುವುದು','ಮರದ ಕೆಳಗೆ ನಿಲ್ಲುವುದು','ನೀರಿನಲ್ಲಿ ಇರುವುದು','ಛತ್ರಿ ಎತ್ತರ ಹಿಡಿಯುವುದು','ಸುರಕ್ಷೆ.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(10)+`
+<div class="card"><h2>ಪ್ರ. 1) ಕೋಷ್ಟಕ ಪೂರ್ಣಗೊಳಿಸಿ</h2>${rv('ವಾಹನ ಅಪಘಾತ, ಭೂಕುಸಿತ, ಕಾಡ್ಗಿಚ್ಚು, ಕಳ್ಳತನ, ಗಲಭೆ, ಯುದ್ಧ, ಸಾಂಕ್ರಾಮಿಕ, ನೀರಿನ ಕೊರತೆ, ಮಿಡತೆ ದಾಳಿ, ಆರ್ಥಿಕ ಹಿಂಜರಿತ, ಪ್ರವಾಹ, ಬರ','ವಾಹನ ಅಪಘಾತ — ಮಾನವನಿರ್ಮಿತ; ಪರಿಣಾಮ : ಜೀವಹಾನಿ; ಉಪಾಯ : ಸಂಚಾರ ನಿಯಮ. ಭೂಕುಸಿತ — ನೈಸರ್ಗಿಕ; ಪರಿಣಾಮ : ರಸ್ತೆ ಬಂದ್, ಜೀವಹಾನಿ; ಉಪಾಯ : ಮರ ನೆಡುವುದು, ಎಚ್ಚರಿಕೆ. ಕಾಡ್ಗಿಚ್ಚು — ಕಾಡು ನಾಶ; ಉಪಾಯ : ಬೆಂಕಿ ತಡೆ ರೇಖೆ, ಜನಜಾಗೃತಿ. ಕಳ್ಳತನ/ಗಲಭೆ/ಯುದ್ಧ — ಸಾಮಾಜಿಕ/ಮಾನವನಿರ್ಮಿತ; ಉಪಾಯ : ಕಾನೂನು, ಶಾಂತಿ. ಸಾಂಕ್ರಾಮಿಕ — ಜೈವಿಕ; ಉಪಾಯ : ಲಸಿಕೆ, ಸ್ವಚ್ಛತೆ. ನೀರಿನ ಕೊರತೆ/ಬರ — ಜಲ ಸಂರಕ್ಷಣೆ. ಮಿಡತೆ ದಾಳಿ — ಕೀಟನಾಶಕ/ಜೈವಿಕ ನಿಯಂತ್ರಣ. ಆರ್ಥಿಕ ಹಿಂಜರಿತ — ಆರ್ಥಿಕ ನೀತಿ. ಪ್ರವಾಹ — ಅಣೆಕಟ್ಟು ನಿರ್ವಹಣೆ, ಎಚ್ಚರಿಕೆ.','d1')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಟಿಪ್ಪಣಿಗಳು</h2>${rv('ಅ) ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಪ್ರಾಧಿಕಾರ','ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ 2005ರ ಅಡಿಯಲ್ಲಿ NDMA (ರಾಷ್ಟ್ರೀಯ), SDMA (ರಾಜ್ಯ), DDMA (ಜಿಲ್ಲೆ) ಎಂಬ ಪ್ರಾಧಿಕಾರಗಳು.','d2a')}${rv('ಆ) ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆಯ ಸ್ವರೂಪ','ಆಪತ್ತಿಗೆ ಮೊದಲು, ನಡುವೆ ಮತ್ತು ನಂತರ ಎಂಬ ಮೂರು ಹಂತಗಳು; ನಿರಂತರ ಪ್ರಕ್ರಿಯೆ.','d2b')}${rv('ಇ) ಅಣಕು ಅಭ್ಯಾಸ','ಆಪತ್ತಿನಂತೆಯೇ ನಾಟಕ ಮಾಡಿ ಸಿದ್ಧತೆ ಪರೀಕ್ಷಿಸುವುದು; ಗಾಬರಿ ಕಡಿಮೆ.','d2c')}${rv('ಈ) ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನಾ ಕಾಯ್ದೆ 2005','NDMA/SDMA/DDMA ಸ್ಥಾಪನೆ; ಸಿದ್ಧತೆ, ಪ್ರತಿಕ್ರಿಯೆ, ಪುನರ್ವಸತಿಗೆ ಕಾನೂನಿನ ಆಧಾರ.','d2d')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಉತ್ತರಗಳು</h2>${rv('ಅ) ಜಿಲ್ಲಾ ಆಪತ್ತು ಕೇಂದ್ರದ ಪಾತ್ರ','ಜಿಲ್ಲಾಧಿಕಾರಿ ಅಧ್ಯಕ್ಷ; ರಕ್ಷಣೆ-ಪರಿಹಾರ ಸಮನ್ವಯ, ಆಶ್ರಯ, ಆಹಾರ, ಆರೋಗ್ಯ ಸೇವೆ, ಸಂಪರ್ಕ.','d3a')}${rv('ಆ) ಮಹಾಯುದ್ಧದ ನಂತರ ಮಾನವ ಆಪತ್ತುಗಳ ಕಾರಣಗಳು','ಕೈಗಾರಿಕೀಕರಣ, ನಗರೀಕರಣ, ಅಣ್ವಸ್ತ್ರಗಳು, ಜನಸಂಖ್ಯೆ ಹೆಚ್ಚಳ, ವಾಹನಗಳು, ಮಾಲಿನ್ಯ.','d3b')}${rv('ಇ) ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆಯ ಉದ್ದೇಶಗಳು','ಜೀವ-ಆಸ್ತಿ ಹಾನಿ ಕಡಿಮೆ ಮಾಡುವುದು, ಸಿದ್ಧತೆ, ವೇಗದ ಪ್ರತಿಕ್ರಿಯೆ, ಪುನರ್ವಸತಿ.','d3c')}${rv('ಈ) ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ತರಬೇತಿ ಏಕೆ?','ತಕ್ಷಣದ ಸಹಾಯದಿಂದ ಜೀವ ಉಳಿಯಬಹುದು; ಗಾಬರಿ ತಪ್ಪುತ್ತದೆ.','d3d')}${rv('ಉ) ಆಪತ್ತಿಗೀಡಾದವರ ಸಾಗಣೆ ವಿಧಾನಗಳು','ಸ್ಟ್ರೆಚರ್, ಕುರ್ಚಿಯ ತೊಟ್ಟಿಲು, ಬೆನ್ನ ಮೇಲೆ ಎತ್ತುವುದು, ಇಬ್ಬರ ಕೈ ತೊಟ್ಟಿಲು; ಗಾಯ/ಬೆನ್ನುಮೂಳೆಗೆ ಅನುಗುಣವಾಗಿ.','d3e')}</div>
+<div class="card"><h2>ಪ್ರ. 4–11)</h2>${rv('4) ಶಾಲೆಯ ಪ್ರಾಧಿಕಾರ ರಚನೆ','ಮುಖ್ಯೋಪಾಧ್ಯಾಯ ಅಧ್ಯಕ್ಷ; ಸಮನ್ವಯಕ ಶಿಕ್ಷಕ; ಶೋಧ-ರಕ್ಷಣೆ, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ, ಅಗ್ನಿಶಾಮಕ, ಸಂಪರ್ಕ ತಂಡಗಳು.','d4')}${rv('5) ಅನುಭವಿಸಿದ ಆಪತ್ತುಗಳು','ನಿಮ್ಮ ಸ್ವಂತ ಅನುಭವದಂತೆ : ಕಾರಣ, ಪರಿಣಾಮ, ಉಪಾಯಗಳನ್ನು ಬರೆಯಿರಿ.','d5')}${rv('6) ಶಾಲೆಯಲ್ಲಿ ಆಪತ್ತಿಗೆ ಮೊದಲಿನ ತಪಾಸಣೆ','ಅಗ್ನಿಶಾಮಕ ಯಂತ್ರ, ಹೊರಹೋಗುವ ದಾರಿಗಳು, ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಪೆಟ್ಟಿಗೆ, ಕಟ್ಟಡ, ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳು, ಮಾಕ್ ಡ್ರಿಲ್.','d6')}${rv('7) ಆಪತ್ತಿನ ವಿಧ ಮತ್ತು ಪರಿಣಾಮ','ಭಯೋತ್ಪಾದನೆ — ಮಾನವನಿರ್ಮಿತ, ಜೀವಹಾನಿ, ಭಯ. ಸವೆತ — ಪರಿಸರೀಯ, ಫಲವತ್ತತೆ ಇಳಿಕೆ. ಕಾಮಾಲೆ — ಜೈವಿಕ, ಆರೋಗ್ಯ ಹಾನಿ. ಕಾಡ್ಗಿಚ್ಚು — ಕಾಡು ನಾಶ. ಬರ — ಆಹಾರ-ನೀರಿನ ಕೊರತೆ. ಕಳ್ಳತನ — ಸಾಮಾಜಿಕ.','d7')}${rv('9) ಹೀಗೆ ಏಕೆ ಹೇಳುತ್ತಾರೆ','ಅ) ಮಾಕ್ ಡ್ರಿಲ್‌ನಿಂದ ನಿಜವಾದ ಸಂದರ್ಭದಲ್ಲಿ ಗಾಬರಿಯಾಗದೆ ಸರಿಯಾದ ಕ್ರಮ ಸಾಧ್ಯ. ಆ) ಪರಿಣಾಮಕಾರಿ ವ್ಯವಸ್ಥಾಪನೆಯಿಂದ ಭವಿಷ್ಯದಲ್ಲಿ ಹಾನಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ.','d9')}</div>`}
+function SWPDF(){return mkPdf(['1) ಕೋಷ್ಟಕ ಪೂರ್ಣಗೊಳಿಸಿ.','2) ಟಿಪ್ಪಣಿಗಳು (ಅ–ಈ).','3) ಉತ್ತರಗಳು (ಅ–ಉ).','4) ಶಾಲೆಯ ರಚನೆ.','6) ತಪಾಸಣೆ.','7) ಆಪತ್ತಿನ ವಿಧ.','9) ಹೀಗೆ ಏಕೆ ಹೇಳುತ್ತಾರೆ.'],['1) ಪಾಠದ ಪ್ರಕಾರ.','2) ಪಾಠದ ಪ್ರಕಾರ.','3) ಪಾಠದ ಪ್ರಕಾರ.','4) ಮುಖ್ಯೋಪಾಧ್ಯಾಯ ಅಧ್ಯಕ್ಷ + ತಂಡಗಳು.','6) ಅಗ್ನಿಶಾಮಕ, ದಾರಿ, ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ.','7) ಪಾಠದ ಪ್ರಕಾರ.','9) ಅಭ್ಯಾಸ = ಸಿದ್ಧತೆ.'])}
+const HO=[
+['ಪ್ರವಾಹದ ನೀರಿನಲ್ಲಿ ನಡೆಯುವುದು ಏಕೆ ಅಪಾಯಕಾರಿ?','ಆಳ/ಹರಿವು ಗೊತ್ತಿಲ್ಲ, ವಿದ್ಯುತ್ ಪ್ರವಾಹ, ರೋಗಾಣುಗಳು, ಗುಂಡಿಗಳು.'],
+['ಶಾಲೆಯಲ್ಲಿ ಬೆಂಕಿ ಬಿದ್ದರೆ ನಿಮ್ಮ ಪಾತ್ರವೇನು?','ಗಾಬರಿಯಾಗಬೇಡಿ, ಶಿಕ್ಷಕರಿಗೆ ಹೇಳಿ, ಶಿಸ್ತಿನಿಂದ ಹೊರಗೆ ಬನ್ನಿ, ಲಿಫ್ಟ್ ತಪ್ಪಿಸಿ.'],
+['ಭೂಕಂಪ ಪೀಡಿತ ಪ್ರದೇಶದಲ್ಲಿ ಮನೆಗಳು ಹೇಗಿರಬೇಕು?','ಭೂಕಂಪ ನಿರೋಧಕ ನಿರ್ಮಾಣ, ಕಡಿಮೆ ಎತ್ತರ, ಹಗುರ ಸಾಮಗ್ರಿ.'],
+['ಕಾಡು ನಾಶದಿಂದ ಭೂಕುಸಿತ ಹೇಗೆ ಹೆಚ್ಚುತ್ತದೆ?','ಬೇರುಗಳ ಹಿಡಿತ ಹೋಗಿ ಮಣ್ಣು ಸಡಿಲವಾಗುತ್ತದೆ.'],
+['ಸಾಂಕ್ರಾಮಿಕ ರೋಗಗಳಲ್ಲಿ ಯಾವ ಎಚ್ಚರಿಕೆ ವಹಿಸುತ್ತೀರಿ?','ಸ್ವಚ್ಛತೆ, ಮಾಸ್ಕ್, ಲಸಿಕೆ, ಕುದಿಸಿದ ನೀರು.'],
+['ಗಾಳಿಸುದ್ದಿ ಆಪತ್ತಿನಲ್ಲಿ ಏಕೆ ಅಪಾಯಕಾರಿ?','ಗಾಬರಿ, ತಪ್ಪು ಕ್ರಮ, ಪರಿಹಾರ ಕಾರ್ಯಕ್ಕೆ ಅಡ್ಡಿ.'],
+['ಪರಿಹಾರ ತಂಡಕ್ಕೆ ನೀವು ಯಾವ ಕೆಲಸಗಳನ್ನು ಮಾಡುತ್ತೀರಿ?','ಪ್ರಥಮ ಚಿಕಿತ್ಸೆ, ಮಾಹಿತಿ ಸೂಚನೆ, ನೀರು-ಆಹಾರ ವಿತರಣೆ.'],
+['ಆಪತ್ತಿಗೆ ಮೊದಲಿನ ಸಿದ್ಧತೆಯ 3 ಲಾಭಗಳನ್ನು ಹೇಳಿ.','ಕಡಿಮೆ ಹಾನಿ, ವೇಗದ ಪ್ರತಿಕ್ರಿಯೆ, ಜೀವರಕ್ಷಣೆ.'],
+['ಮನೆಯಲ್ಲಿ ತುರ್ತು ಕಿಟ್ (Go-bag) ನಲ್ಲಿ ಏನಿರಬೇಕು?','ನೀರು, ಔಷಧಿಗಳು, ಟಾರ್ಚ್, ಬ್ಯಾಟರಿ, ಪ್ರಥಮ ಚಿಕಿತ್ಸಾ ಪೆಟ್ಟಿಗೆ, ಮುಖ್ಯ ಕಾಗದಗಳು, ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳು.'],
+['ಸಿಡಿಲು ಬಡಿಯುವಾಗ ಏನು ಮಾಡುತ್ತೀರಿ?','ಕಟ್ಟಡದಲ್ಲಿ ಆಶ್ರಯ, ಮರದ ಕೆಳಗೆ-ನೀರಿನಲ್ಲಿ ಇರಬೇಡಿ, ಲೋಹ ತಪ್ಪಿಸಿ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. ಜೀವಿಗಳಲ್ಲಿನ ಜೀವನ ಪ್ರಕ್ರಿಯೆ ಭಾಗ-1</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>2. ಜೀವಿಗಳಲ್ಲಿನ ಜೀವನ ಪ್ರಕ್ರಿಯೆ ಭಾಗ-1</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಉಸಿರಾಟ, ATP ಮತ್ತು ಕೋಶ ವಿಭಜನೆಯ ಆಕರ್ಷಕ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">44 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+function XC(x,cx,cy,l,c,a){x.strokeStyle=c;x.lineWidth=5;x.lineCap='round';[1,-1].forEach(s=>{x.beginPath();x.moveTo(cx-Math.cos(a+s*.35)*l/2,cy-Math.sin(a+s*.35)*l/2);x.lineTo(cx+Math.cos(a+s*.35)*l/2,cy+Math.sin(a+s*.35)*l/2);x.stroke()})}
+function IC(x,cx,cy,l,c,a){x.strokeStyle=c;x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(cx-Math.cos(a)*l/2,cy-Math.sin(a)*l/2);x.lineTo(cx+Math.cos(a)*l/2,cy+Math.sin(a)*l/2);x.stroke()}
+function CELL(x,cx,cy,rx,ry,dash){x.fillStyle='#fef9c3';x.strokeStyle='#a16207';x.lineWidth=2;x.setLineDash(dash?[5,4]:[]);x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.stroke();x.setLineDash([])}
+const R='#dc2626',B='#2563eb';
+STEPS.push({t:'ಆಹಾರ, ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಶಕ್ತಿ',s:'ಕಾರ್ಬೋಹೈಡ್ರೇಟ್‌ಗಳು, ಪ್ರೋಟೀನ್‌ಗಳು ಮತ್ತು ಕೊಬ್ಬುಗಳು ದೇಹಕ್ಕೆ ಶಕ್ತಿ ಕೊಡುವ ಪೋಷಕಾಂಶಗಳು. ಕಾರ್ಬೋಹೈಡ್ರೇಟ್‌ಗಳ ಉತ್ಕರ್ಷಣದಿಂದ ಶಕ್ತಿ ಸಿಗುತ್ತದೆ. ಉಪವಾಸದಂತಹ ಸ್ಥಿತಿಯಲ್ಲಿ ದೇಹ ಕೊಬ್ಬು ಮತ್ತು ಪ್ರೋಟೀನ್‌ಗಳನ್ನೂ ಬಳಸುತ್ತದೆ. ಪ್ರೋಟೀನ್‌ಗಳಿಂದ ಅಮೈನೋ ಆಮ್ಲಗಳು ಮತ್ತು ಕೊಬ್ಬುಗಳಿಂದ ಕೊಬ್ಬಿನಾಮ್ಲಗಳು ಉಂಟಾಗಿ ಅವು ಕ್ರೆಬ್ಸ್ ಚಕ್ರಕ್ಕೆ ಹೋಗುತ್ತವೆ.',
+h:()=>`<p>ಒಂದು ಊಟದ ಘಟಕಗಳನ್ನು ಆರಿಸಿ ಮತ್ತು ಶಕ್ತಿ ನೋಡಿ. (ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ಮತ್ತು ಪ್ರೋಟೀನ್ 4 kcal/g, ಕೊಬ್ಬು 9 kcal/g)</p>${ctl('ಕಾರ್ಬೋಹೈಡ್ರೇಟ್','c1',0,150,5,50,'g')}${ctl('ಪ್ರೋಟೀನ್','p1',0,100,5,20,'g')}${ctl('ಕೊಬ್ಬು','f1',0,80,5,10,'g')}<div class="key" id="o1"></div><div class="q"><b>ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ 50 g, ಪ್ರೋಟೀನ್ 20 g, ಕೊಬ್ಬು 10 g ಇದ್ದರೆ ಒಟ್ಟು ಶಕ್ತಿ ಎಷ್ಟು kcal?</b><div style="margin-top:6px">${numq('n1a',370,.01,'kcal')}</div></div><h3>🎮 ಯಾವ ಆಹಾರ ಘಟಕದ ಮೂಲ?</h3>${cg([['ಅನ್ನ, ರೊಟ್ಟಿ',0],['ಬೇಳೆಕಾಳು, ಮೊಟ್ಟೆ',1],['ಎಣ್ಣೆ, ತುಪ್ಪ',2],['ಆಲೂಗಡ್ಡೆ, ಸಕ್ಕರೆ',0],['ಮೀನು, ಚೀಸ್',1],['ಬೆಣ್ಣೆ, ಒಣಹಣ್ಣು',2]],['ಕಾರ್ಬೋಹೈಡ್ರೇಟ್','ಪ್ರೋಟೀನ್','ಕೊಬ್ಬು'])}${mini('ಪ್ರತಿ ಗ್ರಾಂಗೆ ಅತಿ ಹೆಚ್ಚು ಶಕ್ತಿ —',['ಕೊಬ್ಬು','ಕಾರ್ಬೋಹೈಡ್ರೇಟ್','ಪ್ರೋಟೀನ್','ನೀರು'],0,'9 kcal/g.')}${mini('ಉಪವಾಸದಲ್ಲಿ ದೇಹ ಯಾವುದನ್ನು ಬಳಸುತ್ತದೆ?',['ಕೊಬ್ಬು ಮತ್ತು ಪ್ರೋಟೀನ್','ನೀರು ಮಾತ್ರ','ಕೇವಲ ಎಲುಬು','ಏನೂ ಇಲ್ಲ'],0,'ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ಮುಗಿದ ನಂತರ.')}`,
+i:()=>{bindCtl(['c1','p1','f1'],()=>{const c=+$('#c1').value,p=+$('#p1').value,f=+$('#f1').value;$('#o1').innerHTML=`ಶಕ್ತಿ = ${c}×4 + ${p}×4 + ${f}×9 = <b>${c*4+p*4+f*9} kcal</b>`})}});
+STEPS.push({t:'ಕೋಶಮಟ್ಟದ ಉಸಿರಾಟ : ATP ನ ಲೆಕ್ಕ',s:'ವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ಗ್ಲುಕೋಸ್‌ನ ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ ಆಗುತ್ತದೆ. ಮೊದಲು ಕೋಶದ್ರವ್ಯದಲ್ಲಿ ಗ್ಲೈಕೋಲೈಸಿಸ್ ಆಗಿ ಪೈರುವಿಕ್ ಆಮ್ಲದ 2 ಅಣುಗಳು ಸಿಗುತ್ತವೆ. ನಂತರ ಮೈಟೊಕಾಂಡ್ರಿಯಾದಲ್ಲಿ ಅಸಿಟೈಲ್ ಕೋ-ಎಂಜೈಮ್ A, ಕ್ರೆಬ್ಸ್ ಚಕ್ರ ಮತ್ತು ಎಲೆಕ್ಟ್ರಾನ್ ಸಾಗಣೆ ಸರಪಳಿ ನಡೆಯುತ್ತದೆ. NADH₂ ಇಂದ ತಲಾ 3 ATP ಮತ್ತು FADH₂ ಇಂದ 2 ATP ಸಿಗುತ್ತವೆ. ಒಟ್ಟು 38 ATP ದೊರೆಯುತ್ತವೆ.',
+h:()=>`<p>ಹಂತಗಳ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ATP ಸಂಗ್ರಹಿಸಿ.</p><div id="l2"></div><canvas id="c2" class="lt" data-h="120"></canvas><div class="key" id="o2">ATP : 0 / 38</div><div class="row"><button class="btn sm or" id="r2">ಮತ್ತೆ</button></div>${chip('ಗ್ಲೈಕೋಲೈಸಿಸ್','ಸ್ಥಳ : ಕೋಶದ್ರವ್ಯ. ಗ್ಲುಕೋಸ್ (6C) → 2 ಪೈರುವಿಕ್ ಆಮ್ಲ (3C) + 2 ATP (ನಿವ್ವಳ) + 2 NADH₂. ಆಮ್ಲಜನಕ ಬೇಡ.')}${chip('ಕ್ರೆಬ್ಸ್ ಚಕ್ರ','ಸ್ಥಳ : ಮೈಟೊಕಾಂಡ್ರಿಯಾ. ಅಸಿಟೈಲ್-CoA ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ : 2 CO₂ (ಪ್ರತಿ ಅಣು), NADH₂, FADH₂ ಮತ್ತು ATP.')}${chip('ETC','ಮೈಟೊಕಾಂಡ್ರಿಯಾದ ಒಳಪೊರೆಯ ಮೇಲೆ. NADH₂ → 3 ATP, FADH₂ → 2 ATP ಮತ್ತು ನೀರು.')}${mini('ಗ್ಲೈಕೋಲೈಸಿಸ್ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ?',['ಕೋಶದ್ರವ್ಯ','ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಕೇಂದ್ರಕ','ಹರಿತ್ತುಕಣ'],0,'ಆಮ್ಲಜನಕ ಬೇಡ.')}${mini('ಕ್ರೆಬ್ಸ್ ಚಕ್ರ ಎಲ್ಲಿ?',['ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಕೋಶದ್ರವ್ಯ','ಕೇಂದ್ರಕ','ಗಾಲ್ಗಿ'],0,'Mitochondria.')}${mini('ಒಂದು ಗ್ಲುಕೋಸ್ ಅಣುವಿನಿಂದ ವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ಒಟ್ಟು ATP —',['38','2','8','24'],0,'8 + 6 + 24.')}${mini('ಗ್ಲೈಕೋಲೈಸಿಸ್‌ನ ಶೋಧ —',['ಎಂಬ್ಡೆನ್, ಮೇಯರ್‌ಹಾಫ್, ಪರ್ನಾಸ್','ಮೆಂಡಲ್','ಲಿಬ್ಬಿ','ಕ್ರೆಬ್ಸ್ ಕೇವಲ'],0,'EMP ಮಾರ್ಗ.')}`,
+i:()=>{const S=[['ಗ್ಲೈಕೋಲೈಸಿಸ್','2 ATP + 2 NADH₂ (×3 = 6)',8],['ಪೈರುವೇಟ್ → ಅಸಿಟೈಲ್-CoA','2 NADH₂ (×3 = 6)',6],['ಕ್ರೆಬ್ಸ್ ಚಕ್ರ','2 ATP + 6 NADH₂ (18) + 2 FADH₂ (4)',24]];let tot=0,used=[0,0,0];$('#l2').innerHTML=S.map((s,i)=>`<div data-s="${i}" style="padding:10px;margin:6px 0;border-radius:10px;background:#eef2ff;cursor:pointer;font-weight:700">${i+1}. ${s[0]}<br><small style="font-weight:400">${s[1]}</small></div>`).join('');const {x,w,h}=mk('c2');const dr=()=>{x.clearRect(0,0,w,h);for(let i=0;i<38;i++){x.fillStyle=i<tot?'#f59e0b':'#e2e8f0';x.beginPath();x.arc(14+(i%19)*((w-28)/18),35+Math.floor(i/19)*40,9,0,7);x.fill()}};dr();$$('#l2 [data-s]').forEach(d=>d.onclick=()=>{const i=+d.dataset.s;if(used[i])return;used[i]=1;tot+=S[i][2];d.style.background='#bbf7d0';dr();$('#o2').innerHTML=`ATP : ${tot} / 38${tot==38?' 🎉 ಪೂರ್ಣ!':''}`;if(tot==38)addStar(2)});$('#r2').onclick=()=>{tot=0;used=[0,0,0];$$('#l2 [data-s]').forEach(d=>d.style.background='#eef2ff');dr();$('#o2').innerHTML='ATP : 0 / 38'}}});
+STEPS.push({t:'ಕ್ರೆಬ್ಸ್ ಚಕ್ರ : ಕಾರ್ಬನ್ ಲೆಕ್ಕ',s:'ಕ್ರೆಬ್ಸ್ ಚಕ್ರಕ್ಕೆ ಟ್ರೈಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ ಚಕ್ರ ಅಥವಾ ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಚಕ್ರ ಎಂದೂ ಕರೆಯುತ್ತಾರೆ. 2 ಕಾರ್ಬನ್‌ನ ಅಸಿಟೈಲ್-CoA 4 ಕಾರ್ಬನ್‌ನ ಆಕ್ಸಾಲೋಅಸಿಟಿಕ್ ಆಮ್ಲದೊಂದಿಗೆ ಸೇರಿ 6 ಕಾರ್ಬನ್‌ನ ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಆಗುತ್ತದೆ. ನಂತರ ಎರಡು ಬಾರಿ CO₂ ಹೊರಬಂದು ಮತ್ತೆ 4 ಕಾರ್ಬನ್‌ನ ಸಂಯುಕ್ತ ಉಂಟಾಗುತ್ತದೆ.',
+h:()=>`${ctl('ಚಕ್ರದ ಹಂತ','s3',0,5,1,0,'')}<canvas id="c3" class="lt" data-h="240"></canvas><div class="key" id="o3"></div>${mini('ಕ್ರೆಬ್ಸ್ ಚಕ್ರದ ಇನ್ನೊಂದು ಹೆಸರು —',['ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಚಕ್ರ','ಕ್ಯಾಲ್ವಿನ್ ಚಕ್ರ','ಜಲ ಚಕ್ರ','ಸಾರಜನಕ ಚಕ್ರ'],0,'ಮೊದಲು ಉಂಟಾಗುವ ಆಮ್ಲ ಸಿಟ್ರಿಕ್.')}${mini('ಅಸಿಟೈಲ್-CoA ನಲ್ಲಿ ಎಷ್ಟು ಕಾರ್ಬನ್?',['2','3','4','6'],0,'2C.')}${mini('ಒಂದು ಸುತ್ತಿನಲ್ಲಿ ಒಟ್ಟು CO₂ ಹೊರಬರುತ್ತದೆ —',['2 ಅಣು','1 ಅಣು','6 ಅಣು','0'],0,'6C → 5C → 4C.')}`,
+i:()=>{const {x,w,h}=mk('c3');const N=[['ಆಕ್ಸಾಲೋ-\nಅಸಿಟಿಕ್',4],['ಸಿಟ್ರಿಕ್',6],['5C ಸಂಯುಕ್ತ',5],['4C ಸಂಯುಕ್ತ',4],['4C ಸಂಯುಕ್ತ',4],['4C ಸಂಯುಕ್ತ',4]];const M=['ಆಕ್ಸಾಲೋಅಸಿಟಿಕ್ ಆಮ್ಲ (4C) ಸಿದ್ಧವಿರುತ್ತದೆ.','+ ಅಸಿಟೈಲ್-CoA (2C) → ಸಿಟ್ರಿಕ್ ಆಮ್ಲ (6C).','CO₂ ಹೊರಬರುತ್ತದೆ → 5C. NADH₂ ಸಿಗುತ್ತದೆ.','ಮತ್ತೆ CO₂ ಹೊರಗೆ → 4C. NADH₂ ಮತ್ತು ATP.','FADH₂ ಸಿಗುತ್ತದೆ.','NADH₂ ಸೇರಿ 4C ಆಕ್ಸಾಲೋಅಸಿಟಿಕ್ ಆಮ್ಲ ಮತ್ತೆ ಉಂಟಾಗುತ್ತದೆ. ಚಕ್ರ ಮತ್ತೆ ಆರಂಭ!'];bindCtl(['s3'],()=>{const s=+$('#s3').value;x.clearRect(0,0,w,h);const cx=w/2,cy=120,R=80;N.forEach((n,i)=>{const a=-Math.PI/2+i*Math.PI/3,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;x.fillStyle=i==s?'#f59e0b':'#e0e7ff';x.beginPath();x.arc(px,py,26,0,7);x.fill();x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(n[1]+'C',px,py+5)});x.strokeStyle='#94a3b8';x.setLineDash([4,4]);x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.setLineDash([]);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('ಕ್ರೆಬ್ಸ್ ಚಕ್ರ',cx,cy+4);$('#o3').innerHTML=M[s];if(s==2||s==3)addStar(1)})}});
+STEPS.push({t:'ಆಮ್ಲಜನಕ ಕಡಿಮೆಯಾದರೆ : ಅವಾಯುವೀಯ ಉಸಿರಾಟ',s:'ಆಮ್ಲಜನಕ ಇಲ್ಲದಾಗ ಪೈರುವಿಕ್ ಆಮ್ಲದ ಅಪೂರ್ಣ ವಿಘಟನೆ ಆಗುತ್ತದೆ, ಇದಕ್ಕೆ ಅವಾಯುವೀಯ ಉಸಿರಾಟ ಎನ್ನುತ್ತಾರೆ. ಅದರಲ್ಲಿ ಕೇವಲ 2 ATP ಸಿಗುತ್ತವೆ. ವ್ಯಾಯಾಮ ಮಾಡುವಾಗ ಸ್ನಾಯುಗಳಲ್ಲಿ ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ ಉಂಟಾಗಿ ನೋವು ಅನುಭವವಾಗುತ್ತದೆ. ಯೀಸ್ಟ್‌ನಲ್ಲಿ ಈಥನಾಲ್ ಮತ್ತು CO₂ ಉಂಟಾಗುತ್ತವೆ. ಕೆಲವು ಉನ್ನತ ಸಸ್ಯಗಳು ಮತ್ತು ಪ್ರಾಣಿಗಳೂ ಕೆಲವೊಮ್ಮೆ ಅವಾಯುವೀಯ ಉಸಿರಾಟ ಮಾಡುತ್ತವೆ.',
+h:()=>`${ctl('ವ್ಯಾಯಾಮದ ತೀವ್ರತೆ','e4',1,10,1,3,'')}<canvas id="c4" class="lt" data-h="170"></canvas><div class="key" id="o4"></div><h3>🎮 ವಾಯುವೀಯವೋ ಅವಾಯುವೀಯವೋ?</h3>${cg([['38 ATP ಸಿಗುತ್ತವೆ',0],['ಸ್ನಾಯುವಿನಲ್ಲಿ ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ',1],['CO₂ ಮತ್ತು H₂O ಉಂಟಾಗುತ್ತದೆ',0],['ಯೀಸ್ಟ್‌ನಲ್ಲಿ ಈಥನಾಲ್',1],['ಕೇವಲ 2 ATP',1],['ಮೈಟೊಕಾಂಡ್ರಿಯಾದಲ್ಲಿ ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ',0]],['ವಾಯುವೀಯ ಉಸಿರಾಟ','ಅವಾಯುವೀಯ ಉಸಿರಾಟ'])}${mini('ಸ್ನಾಯುಗಳ ಆಯಾಸದ ಕಾರಣ —',['ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ಗ್ಲುಕೋಸ್','ನೀರು','ಆಮ್ಲಜನಕ'],0,'ಅವಾಯುವೀಯ ಉಸಿರಾಟದ ಉತ್ಪನ್ನ.')}${mini('ಯೀಸ್ಟ್‌ನ ಅವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ಉಂಟಾಗುವುದು —',['ಈಥನಾಲ್ + CO₂','ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ನೀರು + CO₂','ಗ್ಲುಕೋಸ್'],0,'ಹುದುಗುವಿಕೆ.')}`,
+i:()=>{const {x,w,h}=mk('c4');let la=0;bindCtl(['e4'],()=>{});loop(dt=>{const e=+$('#e4').value;const dem=e*10,sup=Math.min(60,dem);const lack=Math.max(0,dem-60);la=Math.max(0,la+(lack>0?lack:-8)*dt*.12);x.clearRect(0,0,w,h);x.fillStyle='#e2e8f0';x.fillRect(20,20,w-40,18);x.fillStyle='#f59e0b';x.fillRect(20,20,(w-40)*Math.min(1,dem/100),18);x.fillStyle='#e2e8f0';x.fillRect(20,70,w-40,18);x.fillStyle='#16a34a';x.fillRect(20,70,(w-40)*sup/100,18);x.fillStyle='#e2e8f0';x.fillRect(20,120,w-40,18);x.fillStyle='#dc2626';x.fillRect(20,120,(w-40)*Math.min(1,la/100),18);x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='left';x.fillText('ಶಕ್ತಿಯ ಬೇಡಿಕೆ',20,16);x.fillText('ಆಮ್ಲಜನಕ ಪೂರೈಕೆ (ಗರಿಷ್ಠ ಮಿತಿ)',20,66);x.fillText('ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ ಸಂಗ್ರಹ',20,116);$('#o4').innerHTML=lack>0?'⚠ ಆಮ್ಲಜನಕ ಅಪೂರ್ಣ : ಅವಾಯುವೀಯ ಉಸಿರಾಟ ಆರಂಭ, ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ ಹೆಚ್ಚುತ್ತದೆ.':'ಆಮ್ಲಜನಕ ಸಾಕು : ವಾಯುವೀಯ ಉಸಿರಾಟ.'})}});
+STEPS.push({t:'ಕೋಶ ವಿಭಜನೆ : ಸಮವಿಭಜನೆ (ಮೈಟೋಸಿಸ್)',s:'ಸಮವಿಭಜನೆಯಲ್ಲಿ ಒಂದು ಕೋಶದಿಂದ ಅದರಂತಹ ಎರಡು ಕೋಶಗಳು ಉಂಟಾಗುತ್ತವೆ. ವರ್ಣತಂತುಗಳ ಸಂಖ್ಯೆ ಅದೇ ಇರುತ್ತದೆ. ಪೂರ್ವಾವಸ್ಥೆ, ಮಧ್ಯಾವಸ್ಥೆ, ಪಶ್ಚಾವಸ್ಥೆ ಮತ್ತು ಅಂತ್ಯಾವಸ್ಥೆ ಎಂಬ ಅವಸ್ಥೆಗಳಿರುತ್ತವೆ. ಮಧ್ಯಾವಸ್ಥೆಯಲ್ಲಿ ವರ್ಣತಂತುಗಳು ಕೋಶದ ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ ಬರುತ್ತವೆ. ಬೆಳವಣಿಗೆ, ಗಾಯ ಮಾಯುವುದು ಮತ್ತು ಸಸ್ಯಗಳ ಬೆಳವಣಿಗೆಗೆ ಈ ವಿಭಜನೆ ಅಗತ್ಯ.',
+h:()=>`<p>ಅವಸ್ಥೆ ಆರಿಸಿ.</p><div class="row" id="m5"></div><canvas id="c5" class="lt" data-h="200"></canvas><div class="key" id="o5"></div>${mini('ಸಮವಿಭಜನೆಯಲ್ಲಿ ವರ್ಣತಂತುಗಳ ಸಂಖ್ಯೆ —',['ಅದೇ ಇರುತ್ತದೆ','ಅರ್ಧವಾಗುತ್ತದೆ','ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ','ಶೂನ್ಯ'],0,'2n → 2n.')}${mini('ವರ್ಣತಂತುಗಳು ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ ಬರುತ್ತವೆ —',['ಮಧ್ಯಾವಸ್ಥೆ','ಪೂರ್ವಾವಸ್ಥೆ','ಅಂತ್ಯಾವಸ್ಥೆ','ಪಶ್ಚಾವಸ್ಥೆ'],0,'Metaphase.')}${mini('ಸಮವಿಭಜನೆಯಿಂದ ಎಷ್ಟು ಕೋಶಗಳು?',['2','4','1','8'],0,'ಎರಡು ಮಗಳು ಕೋಶಗಳು.')}${mini('ಸಮವಿಭಜನೆಯ ಮಹತ್ವ —',['ಬೆಳವಣಿಗೆ, ಗಾಯ ಮಾಯುವುದು','ಯುಗ್ಮಕ ಉತ್ಪತ್ತಿ','ಕೇವಲ ರಕ್ತ ಉತ್ಪತ್ತಿ','ವೈವಿಧ್ಯ ಉಂಟಾಗುವುದು'],0,'ದೇಹಕೋಶಗಳ ಉತ್ಪತ್ತಿ.')}`,
+i:()=>{const {x,w,h}=mk('c5');const L=['ಅಂತರಾವಸ್ಥೆ','ಪೂರ್ವಾವಸ್ಥೆ','ಮಧ್ಯಾವಸ್ಥೆ','ಪಶ್ಚಾವಸ್ಥೆ','ಅಂತ್ಯಾವಸ್ಥೆ'],T=['ವರ್ಣತಂತುಗಳು ದ್ವಿಗುಣಗೊಳ್ಳುತ್ತವೆ (DNA ಪ್ರತಿಕೃತಿ).','ವರ್ಣತಂತುಗಳು ದಪ್ಪವಾಗಿ ಕಾಣತೊಡಗುತ್ತವೆ; ಕೇಂದ್ರಕ ಪೊರೆ ಮಾಯವಾಗುತ್ತದೆ.','ವರ್ಣತಂತುಗಳು ಕೋಶದ ಮಧ್ಯದಲ್ಲಿ ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ ಸಾಲಾಗಿ ಬರುತ್ತವೆ; ಸ್ಪಿಂಡಲ್ ತಂತುಗಳು ಜೋಡಿಸಲ್ಪಡುತ್ತವೆ.','ಸೆಂಟ್ರೋಮಿಯರ್ ವಿಭಜನೆಯಾಗುತ್ತದೆ; ಕ್ರೊಮ್ಯಾಟಿಡ್‌ಗಳು ಎರಡು ಧ್ರುವಗಳತ್ತ ಎಳೆಯಲ್ಪಡುತ್ತವೆ.','ಎರಡು ಕೇಂದ್ರಕಗಳು ಉಂಟಾಗುತ್ತವೆ; ಕೋಶದ್ರವ್ಯ ವಿಭಜನೆ; ಎರಡು ಮಗಳು ಕೋಶಗಳು.'];$('#m5').innerHTML=L.map((l,i)=>`<button class="btn sm ${['','or','gr','cy','pk'][i]}" data-s="${i}">${l}</button>`).join('');const cx=w/2,cy=100;const dr=s=>{x.clearRect(0,0,w,h);const C=[[R,70],[B,70],[R,45],[B,45]],px=[-45,-15,15,45];if(s<4)CELL(x,cx,cy,95,85);
+ if(s==0){x.strokeStyle='#a855f7';x.lineWidth=1;x.beginPath();x.arc(cx,cy,45,0,7);x.stroke();for(let i=0;i<8;i++){x.strokeStyle=i%2?R:B;x.lineWidth=2;x.beginPath();x.moveTo(cx-30+i*7,cy-25);x.bezierCurveTo(cx-20+i*7,cy,cx-40+i*7,cy+10,cx-30+i*7,cy+25);x.stroke()}}
+ if(s==1){x.strokeStyle='#c4b5fd';x.setLineDash([3,4]);x.beginPath();x.arc(cx,cy,48,0,7);x.stroke();x.setLineDash([]);XC(x,cx-25,cy-18,36,R,.8);XC(x,cx+20,cy-22,28,B,-.5);XC(x,cx-8,cy+22,36,B,2);XC(x,cx+28,cy+14,28,R,.2)}
+ if(s==2){x.strokeStyle='#94a3b8';x.lineWidth=1;[-45,-15,15,45].forEach(p=>{x.beginPath();x.moveTo(cx,cy-80);x.lineTo(cx+p,cy);x.lineTo(cx,cy+80);x.stroke()});x.strokeStyle='#cbd5e1';x.setLineDash([4,3]);x.beginPath();x.moveTo(cx-85,cy);x.lineTo(cx+85,cy);x.stroke();x.setLineDash([]);C.forEach((c,i)=>XC(x,cx+px[i],cy,c[1]/1.8,c[0],Math.PI/2))}
+ if(s==3){x.strokeStyle='#94a3b8';x.lineWidth=1;px.forEach(p=>{x.beginPath();x.moveTo(cx,cy-80);x.lineTo(cx+p,cy-30);x.moveTo(cx,cy+80);x.lineTo(cx+p,cy+30);x.stroke()});C.forEach((c,i)=>{IC(x,cx+px[i],cy-38,c[1]/2,c[0],Math.PI/2+.3*(i%2?1:-1));IC(x,cx+px[i],cy+38,c[1]/2,c[0],Math.PI/2+.3*(i%2?1:-1))})}
+ if(s==4){CELL(x,cx,cy-45,80,48);CELL(x,cx,cy+45,80,48);[-1,1].forEach(k=>{const y=cy+k*45;x.strokeStyle='#a855f7';x.lineWidth=2;x.beginPath();x.arc(cx,y,30,0,7);x.stroke();C.forEach((c,i)=>IC(x,cx-20+i*13,y,c[1]/3,c[0],Math.PI/2))})}
+ $('#o5').innerHTML=`<b>${L[s]}</b> : ${T[s]}`};dr(0);$$('#m5 [data-s]').forEach(b=>b.onclick=()=>{dr(+b.dataset.s);addStar(1);$('#o5')})}});
+STEPS.push({t:'ಅರ್ಧವಿಭಜನೆ (ಮಿಯೋಸಿಸ್) : ಯುಗ್ಮಕ ಉತ್ಪತ್ತಿ',s:'ಅರ್ಧವಿಭಜನೆಯಲ್ಲಿ ಒಂದು ದ್ವಿಗುಣಿತ (2n) ಕೋಶದಿಂದ ನಾಲ್ಕು ಏಕಗುಣಿತ (n) ಕೋಶಗಳು ಉಂಟಾಗುತ್ತವೆ. ಭಾಗ-I ರ ಪೂರ್ವಾವಸ್ಥೆಯಲ್ಲಿ ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು ಜೋಡಿ ಮಾಡುತ್ತವೆ ಮತ್ತು ಅವುಗಳಲ್ಲಿ ಜೀನ್ ವಿನಿಮಯ (ಕ್ರಾಸಿಂಗ್ ಓವರ್) ಆಗುತ್ತದೆ. ಪಶ್ಚಾವಸ್ಥೆ-I ರಲ್ಲಿ ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು ಬೇರ್ಪಡುತ್ತವೆ ಮತ್ತು ಪಶ್ಚಾವಸ್ಥೆ-II ರಲ್ಲಿ ಕ್ರೊಮ್ಯಾಟಿಡ್‌ಗಳು ಬೇರ್ಪಡುತ್ತವೆ.',
+h:()=>`<p>ಅವಸ್ಥೆ ಆರಿಸಿ.</p><div class="row" id="m6"></div><canvas id="c6" class="lt" data-h="210"></canvas><div class="key" id="o6"></div><div class="row"><span class="ex">ಕೆಂಪು = ತಾಯಿಯಿಂದ, ನೀಲಿ = ತಂದೆಯಿಂದ ಬಂದ ವರ್ಣತಂತುಗಳು</span></div>${chip('ಪೂರ್ವಾವಸ್ಥೆ-I ರ ಐದು ಉಪಅವಸ್ಥೆಗಳು','ಲೆಪ್ಟೋಟೀನ್, ಜೈಗೋಟೀನ್, ಪ್ಯಾಕಿಟೀನ್ (ಜೀನ್ ವಿನಿಮಯ), ಡಿಪ್ಲೋಟೀನ್, ಡಯಾಕೈನೆಸಿಸ್.')}${mini('ಅರ್ಧವಿಭಜನೆಯಲ್ಲಿ ಮಗಳು ಕೋಶಗಳು —',['4, n','2, 2n','2, n','4, 2n'],0,'ನಾಲ್ಕು ಏಕಗುಣಿತ ಕೋಶಗಳು.')}${mini('ಜೀನ್ ವಿನಿಮಯ ಯಾವ ಅವಸ್ಥೆಯಲ್ಲಿ?',['ಪೂರ್ವಾವಸ್ಥೆ-I (ಪ್ಯಾಕಿಟೀನ್)','ಮಧ್ಯಾವಸ್ಥೆ-II','ಅಂತ್ಯಾವಸ್ಥೆ-II','ಅಂತರಾವಸ್ಥೆ'],0,'ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳ ಭಾಗಗಳ ವಿನಿಮಯ.')}${mini('ಯುಗ್ಮಕ ಕೋಶಗಳು ಇರುತ್ತವೆ —',['n','2n','3n','4n'],0,'ಏಕಗುಣಿತ.')}${mini('ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು ಎಂದರೆ —',['ತಾಯಿ ಮತ್ತು ತಂದೆಯಿಂದ ಬಂದ ಸಮಾನ ವರ್ಣತಂತುಗಳ ಜೋಡಿ','ಎರಡು ಕ್ರೊಮ್ಯಾಟಿಡ್','ಎರಡು ಕೋಶಗಳು','ಎರಡು ಕೇಂದ್ರಕಗಳು'],0,'Homologous chromosomes.')}`,
+i:()=>{const {x,w,h}=mk('c6');const L=['ಪೂರ್ವಾವಸ್ಥೆ I','ಮಧ್ಯಾವಸ್ಥೆ I','ಪಶ್ಚಾವಸ್ಥೆ I','ಅಂತ್ಯಾವಸ್ಥೆ I','ಮಧ್ಯಾವಸ್ಥೆ II','ಪಶ್ಚಾವಸ್ಥೆ II','ನಾಲ್ಕು ಕೋಶಗಳು (n)'],T=['ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು ಜೋಡಿ ಮಾಡುತ್ತವೆ; ಜೀನ್ ವಿನಿಮಯ (ಹಳದಿ ಬಿಂದುಗಳು).','ಜೋಡಿಗಳು ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ.','ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು ಬೇರ್ಪಟ್ಟು ಧ್ರುವಗಳತ್ತ ಹೋಗುತ್ತವೆ (ಕ್ರೊಮ್ಯಾಟಿಡ್ ಜೋಡಿಸಿದಂತೆಯೇ).','ಎರಡು ಕೋಶಗಳು, ಪ್ರತಿಯೊಂದರಲ್ಲಿ n ವರ್ಣತಂತುಗಳು (ಪ್ರತಿಕೃತಿ).','ಪ್ರತಿ ಕೋಶದಲ್ಲಿ ವರ್ಣತಂತುಗಳು ಮಧ್ಯದಲ್ಲಿ ಸಾಲಾಗಿ.','ಕ್ರೊಮ್ಯಾಟಿಡ್ ಬೇರ್ಪಟ್ಟು ಧ್ರುವಗಳತ್ತ.','ನಾಲ್ಕು ಏಕಗುಣಿತ ಮಗಳು ಕೋಶಗಳು : ಯುಗ್ಮಕಗಳು!'];$('#m6').innerHTML=L.map((l,i)=>`<button class="btn sm ${['','or','gr','cy','pk','','or'][i]}" data-s="${i}">${l}</button>`).join('');const cx=w/2,cy=105;const dr=s=>{x.clearRect(0,0,w,h);
+ if(s<=2)CELL(x,cx,cy,100,90);
+ if(s==0){[-1,1].forEach(k=>{const bx=cx+k*38;XC(x,bx-9,cy-5,52-12*(k>0),R,Math.PI/2+.1);XC(x,bx+9,cy+5,52-12*(k>0),B,Math.PI/2-.1);x.fillStyle='#facc15';x.beginPath();x.arc(bx,cy,5,0,7);x.fill()})}
+ if(s==1){x.strokeStyle='#94a3b8';x.lineWidth=1;[-1,1].forEach(k=>{x.beginPath();x.moveTo(cx,cy-88);x.lineTo(cx+k*38-9,cy);x.moveTo(cx,cy+88);x.lineTo(cx+k*38+9,cy);x.stroke();XC(x,cx+k*38-9,cy,50-12*(k>0),R,Math.PI/2);XC(x,cx+k*38+9,cy,50-12*(k>0),B,Math.PI/2)})}
+ if(s==2){[-1,1].forEach(k=>{XC(x,cx+k*26,cy-42,46-12*(k>0),R,Math.PI/2);XC(x,cx+k*26,cy+42,46-12*(k>0),B,Math.PI/2);x.fillStyle=B;x.fillRect(cx+k*26-3,cy-60,6,10);x.fillStyle=R;x.fillRect(cx+k*26-3,cy+50,6,10)})}
+ if(s==3){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);XC(x,cx-14,y,34,k<0?R:B,Math.PI/2);XC(x,cx+16,y,26,k<0?R:B,Math.PI/2)})}
+ if(s==4){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);x.strokeStyle='#cbd5e1';x.setLineDash([4,3]);x.beginPath();x.moveTo(cx-85,y);x.lineTo(cx+85,y);x.stroke();x.setLineDash([]);XC(x,cx-14,y,34,k<0?R:B,Math.PI/2);XC(x,cx+16,y,26,k<0?R:B,Math.PI/2)})}
+ if(s==5){[-1,1].forEach(k=>{const y=cy+k*48;CELL(x,cx,y,90,44);[-1,1].forEach(m=>{IC(x,cx+m*50,y-9,32,k<0?R:B,Math.PI/2);IC(x,cx+m*50,y+9,24,k<0?R:B,Math.PI/2)})})}
+ if(s==6){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const px=cx+a*50,py=cy+b*48;CELL(x,px,py,42,40);IC(x,px-8,py,26,b<0?R:B,Math.PI/2);IC(x,px+10,py,20,b<0?R:B,Math.PI/2)})}
+ $('#o6').innerHTML=`<b>${L[s]}</b> : ${T[s]}`};dr(0);$$('#m6 [data-s]').forEach(b=>b.onclick=()=>{dr(+b.dataset.s);addStar(1)})}});
+STEPS.push({t:'ಸಮವಿಭಜನೆಯೋ ಅರ್ಧವಿಭಜನೆಯೋ?',s:'ಎರಡೂ ವಿಭಜನೆಗಳ ವ್ಯತ್ಯಾಸ ನೆನಪಿಡಿ. ಸಮ : ದೇಹಕೋಶ, 2 ಕೋಶ, 2n. ಅರ್ಧ : ಜನನಕೋಶ, 4 ಕೋಶ, n. ಅರ್ಧವಿಭಜನೆಯಲ್ಲಿ ಜೀನ್ ವಿನಿಮಯ ಆಗುತ್ತದೆ ಮತ್ತು ವೈವಿಧ್ಯ ಹೆಚ್ಚುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾವ ವಿಭಜನೆ?</h3>${cg([['2 ಮಗಳು ಕೋಶಗಳು ಉಂಟಾಗುತ್ತವೆ',0],['4 ಮಗಳು ಕೋಶಗಳು ಉಂಟಾಗುತ್ತವೆ',1],['ವರ್ಣತಂತುಗಳ ಸಂಖ್ಯೆ ಅರ್ಧ',1],['ವರ್ಣತಂತುಗಳ ಸಂಖ್ಯೆ ಅದೇ',0],['ಜೀನ್ ವಿನಿಮಯ ಆಗುತ್ತದೆ',1],['ಬೆಳವಣಿಗೆ ಮತ್ತು ಗಾಯ ಮಾಯುವುದು',0],['ಯುಗ್ಮಕ ಉತ್ಪತ್ತಿ',1],['ಒಂದೇ ವಿಭಜನಾ ಚಕ್ರ',0],['ಎರಡು ವಿಭಜನೆಗಳು ಕ್ರಮವಾಗಿ',1]],['ಸಮ','ಅರ್ಧ'])}${mini('ಜೀನ್ ವಿನಿಮಯದ ಲಾಭ —',['ಸಂತತಿಯಲ್ಲಿ ವೈವಿಧ್ಯ','ಕೋಶಗಳು ಬೆಳೆಯುತ್ತವೆ','ಬಣ್ಣ ಬದಲಾಗುತ್ತದೆ','ಶಕ್ತಿ'],0,'ಹೊಸ ಜೀನ್ ಸಂಯೋಜನೆಗಳ ನಿರ್ಮಾಣ.')}${mini('2n (ದ್ವಿಗುಣಿತ) ಕೋಶ ಎಂದರೆ —',['ವರ್ಣತಂತುಗಳ ಎರಡು ಗುಂಪುಗಳಿರುವ ಕೋಶ','ಒಂದು ವರ್ಣತಂತು','ಎರಡು ಕೇಂದ್ರಕಗಳು','ಎರಡು ಕೋಶಗಳು'],0,'ಜೋಡಿಗಳಲ್ಲಿ ವರ್ಣತಂತುಗಳು.')}${mini('ಏಕಗುಣಿತ ಕೋಶಗಳ ಮಹತ್ವ —',['ಲೈಂಗಿಕ ಸಂತಾನೋತ್ಪತ್ತಿಯಲ್ಲಿ ಸಂಖ್ಯೆ ಸ್ಥಿರವಾಗಿಡುವುದು','ಆಹಾರ','ಉಸಿರಾಟ','ಹೊರಹಾಕುವಿಕೆ'],0,'ಫಲನದ ನಂತರ 2n.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಮುಖ್ಯ ಕಲ್ಪನೆಗಳ ಜೋಡಿ ಹೊಂದಿಸಿ ಗಟ್ಟಿಗೊಳಿಸಿ.',[['ATP','ಶಕ್ತಿಯ ಕರೆನ್ಸಿ'],['ಗ್ಲೈಕೋಲೈಸಿಸ್','ಕೋಶದ್ರವ್ಯದಲ್ಲಿ, 2 ATP'],['ಕ್ರೆಬ್ಸ್ ಚಕ್ರ','ಮೈಟೊಕಾಂಡ್ರಿಯಾದಲ್ಲಿ, ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಚಕ್ರ'],['ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ಸ್ನಾಯುಗಳ ಅವಾಯುವೀಯ ಉಸಿರಾಟ'],['ಸಮವಿಭಜನೆ','2 ಮಗಳು ಕೋಶಗಳು, 2n'],['ಅರ್ಧ','4 ಮಗಳು ಕೋಶಗಳು, n'],['ಜೀನ್ ವಿನಿಮಯ','ಪೂರ್ವಾವಸ್ಥೆ I'],['38','ವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ಒಟ್ಟು ATP']]));
+STEPS.push(checkStep(['ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಶಕ್ತಿ ಮೌಲ್ಯ ಹೇಳಬಲ್ಲೆ','ಗ್ಲೈಕೋಲೈಸಿಸ್ ಮತ್ತು ಕ್ರೆಬ್ಸ್ ಚಕ್ರ ಹೇಳಬಲ್ಲೆ','ATP ನ ಮಹತ್ವ ಹೇಳಬಲ್ಲೆ','ವಾಯುವೀಯ ಮತ್ತು ಅವಾಯುವೀಯ ಉಸಿರಾಟದ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಸಮವಿಭಜನೆಯ ಅವಸ್ಥೆಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಅರ್ಧವಿಭಜನೆಯ ಅವಸ್ಥೆಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಎರಡೂ ವಿಭಜನೆಗಳನ್ನು ಹೋಲಿಸಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 2 : ಜೀವಿಗಳಲ್ಲಿನ ಜೀವನ ಪ್ರಕ್ರಿಯೆ ಭಾಗ-1';
+const MR=[
+['ಶಕ್ತಿ ಕೊಡುವ ಆಹಾರ ಘಟಕಗಳು —','ಕಾರ್ಬೋಹೈಡ್ರೇಟ್, ಪ್ರೋಟೀನ್, ಕೊಬ್ಬು','ಜೀವಸತ್ವಗಳು','ನೀರು','ಖನಿಜ ಲವಣಗಳು','ಮುಖ್ಯ ಪೋಷಕಾಂಶಗಳು.'],
+['ಕಾರ್ಬೋಹೈಡ್ರೇಟ್‌ಗಳ ಶಕ್ತಿ (kcal/g) —','4','9','2','0','4.'],
+['ಕೊಬ್ಬುಗಳ ಶಕ್ತಿ (kcal/g) —','9','4','2','1','9.'],
+['ಕೋಶಮಟ್ಟದ ಉಸಿರಾಟದಲ್ಲಿ ಗ್ಲುಕೋಸ್ ವಿಘಟನೆಯಾಗಿ ಸಿಗುವುದು —','ಶಕ್ತಿ','ಪ್ರೋಟೀನ್','ಕೇವಲ ನೀರು','ಕೊಬ್ಬು','ATP.'],
+['ವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ಆಮ್ಲಜನಕದ ಅಗತ್ಯ —','ಇರುತ್ತದೆ','ಇರುವುದಿಲ್ಲ','ಕೆಲವೊಮ್ಮೆ','ಕೇವಲ ರಾತ್ರಿ','ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ.'],
+['ವಾಯುವೀಯ ಉಸಿರಾಟದ ಅಂತಿಮ ಉತ್ಪನ್ನ —','CO₂ + H₂O + ಶಕ್ತಿ','ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ಈಥನಾಲ್','ಗ್ಲುಕೋಸ್','ಪೂರ್ಣ ವಿಘಟನೆ.'],
+['ಗ್ಲೈಕೋಲೈಸಿಸ್ ನಡೆಯುವುದು —','ಕೋಶದ್ರವ್ಯದಲ್ಲಿ','ಮೈಟೊಕಾಂಡ್ರಿಯಾದಲ್ಲಿ','ಕೇಂದ್ರಕದಲ್ಲಿ','ಹರಿತ್ತುಕಣದಲ್ಲಿ','ಆಮ್ಲಜನಕ ಬೇಡ.'],
+['ಗ್ಲೈಕೋಲೈಸಿಸ್‌ನ ಕೊನೆಯಲ್ಲಿ —','ಪೈರುವಿಕ್ ಆಮ್ಲ (2 ಅಣುಗಳು)','CO₂','ನೀರು','ಗ್ಲುಕೋಸ್','3C ಸಂಯುಕ್ತ.'],
+['ಗ್ಲೈಕೋಲೈಸಿಸ್‌ನಲ್ಲಿ ನಿವ್ವಳ ATP —','2','4','38','0','2.'],
+['ಗ್ಲೈಕೋಲೈಸಿಸ್ ಶೋಧದಲ್ಲಿ ಭಾಗಿಯಾದವರು —','ಎಂಬ್ಡೆನ್, ಮೇಯರ್‌ಹಾಫ್, ಪರ್ನಾಸ್','ಮೆಂಡಲ್','ಡಾರ್ವಿನ್','ಲಿಬ್ಬಿ','ಸ್ನಾಯುಗಳ ಮೇಲಿನ ಪ್ರಯೋಗ.'],
+['ಕ್ರೆಬ್ಸ್ ಚಕ್ರ ನಡೆಯುವುದು —','ಮೈಟೊಕಾಂಡ್ರಿಯಾದಲ್ಲಿ','ಕೋಶದ್ರವ್ಯದಲ್ಲಿ','ಕೇಂದ್ರಕದಲ್ಲಿ','ಕೋಶಭಿತ್ತಿಯಲ್ಲಿ','Matrix.'],
+['ಕ್ರೆಬ್ಸ್ ಚಕ್ರದ ಇನ್ನೊಂದು ಹೆಸರು —','ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಚಕ್ರ','ಕ್ಯಾಲ್ವಿನ್ ಚಕ್ರ','ಕಾರ್ಬನ್ ಚಕ್ರ','ಸಾರಜನಕ ಚಕ್ರ','TCA.'],
+['ಕ್ರೆಬ್ಸ್ ಚಕ್ರಕ್ಕೆ ಪ್ರವೇಶಿಸುವ ಸಂಯುಕ್ತ —','ಅಸಿಟೈಲ್-CoA','ಗ್ಲುಕೋಸ್','CO₂','ನೀರು','2 ಕಾರ್ಬನ್.'],
+['NADH₂ ಇಂದ ಸಿಗುವ ATP —','3','2','1','4','ETC.'],
+['FADH₂ ಇಂದ ಸಿಗುವ ATP —','2','3','1','4','ETC.'],
+['ಒಂದು ಗ್ಲುಕೋಸ್‌ನಿಂದ ಒಟ್ಟು ATP —','38','2','8','24','ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ.'],
+['ETC ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ?','ಮೈಟೊಕಾಂಡ್ರಿಯಾದ ಒಳಪೊರೆಯ ಮೇಲೆ','ಕೋಶದ್ರವ್ಯದಲ್ಲಿ','ಕೇಂದ್ರಕದಲ್ಲಿ','ಗಾಲ್ಗಿ','Mitochondria.'],
+['ATP ನ ಪೂರ್ಣ ರೂಪ —','ಅಡಿನೋಸಿನ್ ಟ್ರೈಫಾಸ್ಫೇಟ್','ಆಸಿಡ್ ಟ್ರೈ ಫಾಸ್ಫೇಟ್','ಅಮೈನೋ ಟ್ರಾನ್ಸ್‌ಫರ್','ಅಡಿನಾಲ್','ATP.'],
+['ATP ಕ್ಕೆ ಕರೆಯುತ್ತಾರೆ —','ಶಕ್ತಿಯ ಕರೆನ್ಸಿ','ಪ್ರೋಟೀನ್','ಕಿಣ್ವ','ಹಾರ್ಮೋನ್','Currency.'],
+['ATP ನಲ್ಲಿ ಫಾಸ್ಫೇಟ್‌ನ ಎಷ್ಟು ಅಣುಗಳು?','3','2','1','4','Triphosphate.'],
+['ATP ನಲ್ಲಿನ ಸಾರಜನಕಯುಕ್ತ ಅಣು —','ಅಡೆನಿನ್','ಯುರಾಸಿಲ್','ಥೈಮಿನ್','ಗ್ವಾನಿನ್','ಅಡೆನಿನ್ + ರೈಬೋಸ್.'],
+['ATP ಒಡೆದು ಸಿಗುತ್ತದೆ —','ADP + P + ಶಕ್ತಿ','ಪ್ರೋಟೀನ್','ನೀರು','ಗ್ಲುಕೋಸ್','ಶಕ್ತಿ ಬಿಡುಗಡೆ.'],
+['NAD ನ ಪೂರ್ಣ ರೂಪ —','ನಿಕೋಟಿನಮೈಡ್ ಅಡೆನೈನ್ ಡೈನ್ಯೂಕ್ಲಿಯೋಟೈಡ್','ನ್ಯೂಕ್ಲಿಕ್ ಆಸಿಡ್ ಡಿಪಾಸಿಟ್','ನವೀನ ATP ಡೆರಿವೇಟಿವ್','ನೈಟ್ರಿಕ್ ಆಸಿಡ್','ಸಹಕಿಣ್ವ.'],
+['ಆಮ್ಲಜನಕ ಇಲ್ಲದಾಗ ನಡೆಯುವ ಉಸಿರಾಟ —','ಅವಾಯುವೀಯ ಉಸಿರಾಟ','ವಾಯುವೀಯ ಉಸಿರಾಟ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ','ಬಾಷ್ಪವಿಸರ್ಜನೆ','ಅನಾಕ್ಸಿಕ್.'],
+['ಅವಾಯುವೀಯ ಉಸಿರಾಟದಲ್ಲಿ ATP —','2','38','0','100','ಕಡಿಮೆ ಶಕ್ತಿ.'],
+['ಸ್ನಾಯುಗಳಲ್ಲಿ ಅವಾಯುವೀಯ ಉಸಿರಾಟದಿಂದ ಉಂಟಾಗುವುದು —','ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ಈಥನಾಲ್','ನೀರು','CO₂ ಕೇವಲ','ಆಯಾಸ.'],
+['ಯೀಸ್ಟ್‌ನಲ್ಲಿ ಅವಾಯುವೀಯ ಉಸಿರಾಟದಿಂದ —','ಈಥನಾಲ್ + CO₂','ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ','ಗ್ಲುಕೋಸ್','ನೀರು','ಹುದುಗುವಿಕೆ.'],
+['ಕೋಶಗಳ ಪ್ಲಾಸ್ಮಾಪೊರೆಗೆ ಅವಶ್ಯಕ —','ಫಾಸ್ಫೋಲಿಪಿಡ್ (ಕೊಬ್ಬು)','ಗ್ಲುಕೋಸ್','ನ್ಯೂಕ್ಲಿಕ್ ಆಮ್ಲ','ನೀರು','ಕೊಬ್ಬುಗಳು.'],
+['ಪ್ರೋಟೀನ್‌ಗಳು ಶಕ್ತಿಗಾಗಿ ರೂಪಾಂತರಗೊಳ್ಳುವುದು —','ಅಮೈನೋ ಆಮ್ಲಗಳಾಗಿ','ಗ್ಲುಕೋಸ್‌ನಲ್ಲಿ ಮಾತ್ರ','ನೀರಿನಲ್ಲಿ','ATP ನಲ್ಲಿ ನೇರವಾಗಿ','ನಂತರ ಕ್ರೆಬ್ಸ್ ಚಕ್ರದಲ್ಲಿ.'],
+['ಕೊಬ್ಬುಗಳ ರೂಪಾಂತರ —','ಕೊಬ್ಬಿನಾಮ್ಲ','ಅಮೈನೋ ಆಮ್ಲ','ಗ್ಲುಕೋಸ್','ಪೈರುವಿಕ್ ಆಮ್ಲ ನೇರವಾಗಿ','ನಂತರ ಅಸಿಟೈಲ್-CoA.'],
+['ಸಮವಿಭಜನೆಯಲ್ಲಿ ಮಗಳು ಕೋಶಗಳು —','2','4','1','8','2n.'],
+['ಅರ್ಧವಿಭಜನೆಯಲ್ಲಿ ಮಗಳು ಕೋಶಗಳು —','4','2','1','8','n.'],
+['ಸಮವಿಭಜನೆಯಲ್ಲಿ ವರ್ಣತಂತು ಸಂಖ್ಯೆ —','ಅದೇ','ಅರ್ಧ','ದುಪ್ಪಟ್ಟು','ಶೂನ್ಯ','2n → 2n.'],
+['ಅರ್ಧವಿಭಜನೆಯಲ್ಲಿ ವರ್ಣತಂತು ಸಂಖ್ಯೆ —','ಅರ್ಧ','ಅದೇ','ದುಪ್ಪಟ್ಟು','ಶೂನ್ಯ','2n → n.'],
+['ಸಮವಿಭಜನೆಯ ಅವಸ್ಥೆಗಳು —','ಪೂರ್ವ, ಮಧ್ಯ, ಪಶ್ಚ, ಅಂತ್ಯ','ಕೇವಲ ಎರಡು','ಐದು','ಮೂರು','ನಾಲ್ಕು.'],
+['ವರ್ಣತಂತುಗಳು ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ —','ಮಧ್ಯಾವಸ್ಥೆ','ಪಶ್ಚಾವಸ್ಥೆ','ಅಂತ್ಯಾವಸ್ಥೆ','ಪೂರ್ವಾವಸ್ಥೆ','Metaphase.'],
+['ಕ್ರೊಮ್ಯಾಟಿಡ್ ಬೇರ್ಪಟ್ಟು ಧ್ರುವಗಳತ್ತ —','ಪಶ್ಚಾವಸ್ಥೆ','ಮಧ್ಯಾವಸ್ಥೆ','ಪೂರ್ವಾವಸ್ಥೆ','ಅಂತರಾವಸ್ಥೆ','Anaphase.'],
+['ಜೀನ್ ವಿನಿಮಯ (ಕ್ರಾಸಿಂಗ್ ಓವರ್) —','ಪೂರ್ವಾವಸ್ಥೆ I (ಪ್ಯಾಕಿಟೀನ್)','ಮಧ್ಯಾವಸ್ಥೆ I','ಪಶ್ಚಾವಸ್ಥೆ II','ಅಂತರಾವಸ್ಥೆ','ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು.'],
+['ಪೂರ್ವಾವಸ್ಥೆ I ರ ಉಪಅವಸ್ಥೆಗಳು —','5','3','2','4','ಲೆಪ್ಟೋ ಇಂದ ಡಯಾಕೈನೆಸಿಸ್.'],
+['ಯುಗ್ಮಕ ಕೋಶ —','ಏಕಗುಣಿತ (n)','ದ್ವಿಗುಣಿತ','ತ್ರಿಗುಣಿತ','ಚತುರ್ಗುಣಿತ','n.'],
+['ಬೆಳವಣಿಗೆ ಮತ್ತು ಗಾಯ ಮಾಯುವುದಕ್ಕಾಗಿ —','ಸಮವಿಭಜನೆ','ಅರ್ಧ','ಎರಡೂ ಅಲ್ಲ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ','ದೇಹಕೋಶಗಳು.'],
+['ಸಜಾತೀಯ ವರ್ಣತಂತುಗಳು —','ತಾಯಿ-ತಂದೆಯಿಂದ ಬಂದ ಜೋಡಿ','ಎರಡು ಕ್ರೊಮ್ಯಾಟಿಡ್','ಎರಡು ಕೋಶಗಳು','ಎರಡು ಕೇಂದ್ರಕಗಳು','Homologous.'],
+['ಜನನಕೋಶ (ಯುಗ್ಮಕ) ಉತ್ಪಾದಿಸುವ ವಿಭಜನೆ —','ಅರ್ಧ','ಸಮ','ದ್ವಿವಿಭಜನೆ','ಮೊಳಕೆಯೊಡೆಯುವಿಕೆ','Meiosis.'],
+['ಈರುಳ್ಳಿ ಬೇರಿನ ತುದಿಯಲ್ಲಿ — ವಿಭಜನೆ —','ಸಮ','ಅರ್ಧ','ದ್ವಿವಿಭಜನೆ','ಖಂಡೀಭವನ','ಸೂಕ್ಷ್ಮದರ್ಶಕದಿಂದ ನೋಡಬಹುದು.']
+];
+const S1=[['ಅ','ಒಂದು ಗ್ಲುಕೋಸ್‌ನ ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ ಆದಾಗ ಒಟ್ಟು ATP ಅಣು —',['38','2','12','8'],0,'8 + 6 + 24.'],['ಆ','ಗ್ಲೈಕೋಲೈಸಿಸ್ ಕೊನೆಯಲ್ಲಿ ಸಿಗುತ್ತವೆ —',['ಪೈರುವಿಕ್ ಆಮ್ಲದ ಅಣುಗಳು','CO₂ ರ ಅಣುಗಳು','ಗ್ಲುಕೋಸ್ ಅಣುಗಳು','ಅಮೈನೋ ಆಮ್ಲಗಳು'],0,'2 ಅಣುಗಳು.'],['ಇ','ಪೂರ್ವಾವಸ್ಥೆ I ನ ಯಾವ ಅವಸ್ಥೆಯಲ್ಲಿ ಜೀನ್ ವಿನಿಮಯ?',['ಪ್ಯಾಕಿಟೀನ್','ಲೆಪ್ಟೋಟೀನ್','ಡಿಪ್ಲೋಟೀನ್','ಡಯಾಕೈನೆಸಿಸ್'],0,'ಕ್ರಾಸಿಂಗ್ ಓವರ್.'],['ಈ','ಎಲ್ಲಾ ವರ್ಣತಂತುಗಳು ಭೂಮಧ್ಯರೇಖೀಯ ತಲದ ಮೇಲೆ —',['ಮಧ್ಯಾವಸ್ಥೆ','ಪೂರ್ವಾವಸ್ಥೆ','ಪಶ್ಚಾವಸ್ಥೆ','ಅಂತ್ಯಾವಸ್ಥೆ'],0,'ಸಮವಿಭಜನೆ.'],['ಊ','ವ್ಯಾಯಾಮದಲ್ಲಿ ಸ್ನಾಯುಗಳು ಯಾವ ಉಸಿರಾಟ ಮಾಡುತ್ತವೆ?',['ಅವಾಯುವೀಯ ಉಸಿರಾಟ','ವಾಯುವೀಯ ಉಸಿರಾಟ ಮಾತ್ರ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ','ಬಾಷ್ಪವಿಸರ್ಜನೆ'],0,'ಆಮ್ಲಜನಕ ಅಪೂರ್ಣ.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(2)+`
+<div class="card"><h2>ಪ್ರ. 1) ಖಾಲಿ ಜಾಗ (ಸರಿಯಾದ ಆಯ್ಕೆ)</h2>${mc(S1)}${rv('<span class="qn">ಉ)</span> ಕೋಶದ ಪ್ಲಾಸ್ಮಾಪೊರೆ ತಯಾರಿಸಲು ____ ಅಣುಗಳ ಅಗತ್ಯ.','ಫಾಸ್ಫೋಲಿಪಿಡ್ (ಕೊಬ್ಬು/ಕೊಬ್ಬಿನಾಮ್ಲಗಳು).','b1u')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ವ್ಯಾಖ್ಯೆ</h2>${rv('<span class="qn">ಅ)</span> ಪೋಷಣೆ','ಆಹಾರ ಪಡೆದು ಅದನ್ನು ದೇಹದ ಬೆಳವಣಿಗೆ, ಶಕ್ತಿ ಮತ್ತು ದುರಸ್ತಿಗೆ ಬಳಸುವ ಕ್ರಿಯೆ.','b2a')}${rv('<span class="qn">ಆ)</span> ಪೋಷಕಾಂಶಗಳು','ಆಹಾರದಲ್ಲಿರುವ, ದೇಹಕ್ಕೆ ಶಕ್ತಿ, ಬೆಳವಣಿಗೆ ಮತ್ತು ರಕ್ಷಣೆ ನೀಡುವ ಘಟಕಗಳು.','b2b')}${rv('<span class="qn">ಇ)</span> ಪ್ರೋಟೀನ್','ಅಮೈನೋ ಆಮ್ಲಗಳಿಂದ ಆದ, ಬೆಳವಣಿಗೆ ಮತ್ತು ದುರಸ್ತಿಗೆ ಅಗತ್ಯವಾದ ಪೋಷಕಾಂಶ.','b2c')}${rv('<span class="qn">ಈ)</span> ಕೋಶಮಟ್ಟದ ಉಸಿರಾಟ','ಕೋಶದಲ್ಲಿ ಆಹಾರದ (ಗ್ಲುಕೋಸ್) ವಿಘಟನೆಯಾಗಿ ATP ರೂಪದಲ್ಲಿ ಶಕ್ತಿ ಪಡೆಯುವ ಕ್ರಿಯೆ.','b2d')}${rv('<span class="qn">ಉ)</span> ವಾಯುವೀಯ ಉಸಿರಾಟ','ಆಮ್ಲಜನಕದ ಉಪಸ್ಥಿತಿಯಲ್ಲಿ ಗ್ಲುಕೋಸ್‌ನ ಪೂರ್ಣ ಉತ್ಕರ್ಷಣ; CO₂, H₂O ಮತ್ತು ಶಕ್ತಿ.','b2e')}${rv('<span class="qn">ಊ)</span> ಗ್ಲೈಕೋಲೈಸಿಸ್','ಕೋಶದ್ರವ್ಯದಲ್ಲಿ ಗ್ಲುಕೋಸ್‌ನ 2 ಅಣುಗಳು ಪೈರುವಿಕ್ ಆಮ್ಲವಾಗಿ ವಿಘಟನೆ; 2 ATP ನಿವ್ವಳ.','b2f')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ವ್ಯತ್ಯಾಸ</h2>${rv('<span class="qn">ಅ)</span> ಗ್ಲೈಕೋಲೈಸಿಸ್ ಮತ್ತು ಕ್ರೆಬ್ಸ್ ಚಕ್ರ','ಗ್ಲೈಕೋಲೈಸಿಸ್ : ಕೋಶದ್ರವ್ಯ, ಆಮ್ಲಜನಕ ಬೇಡ, 2 ATP. ಕ್ರೆಬ್ಸ್ : ಮೈಟೊಕಾಂಡ್ರಿಯಾ, ಚಕ್ರೀಯ, CO₂ ಸಿಗುತ್ತದೆ.','b3a')}${rv('<span class="qn">ಆ)</span> ಸಮ ಮತ್ತು ಅರ್ಧವಿಭಜನೆ','ಸಮ : 2 ಕೋಶ, 2n, ದೇಹಕೋಶಗಳು. ಅರ್ಧ : 4 ಕೋಶ, n, ಜನನಕೋಶ, ಜೀನ್ ವಿನಿಮಯ.','b3b')}${rv('<span class="qn">ಇ)</span> ವಾಯುವೀಯ ಮತ್ತು ಅವಾಯುವೀಯ ಉಸಿರಾಟ','ವಾಯುವೀಯ : O₂ ಅಗತ್ಯ, 38 ATP, CO₂ + H₂O. ಅವಾಯುವೀಯ : O₂ ಬೇಡ, 2 ATP, ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ/ಈಥನಾಲ್.','b3c')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಗ್ಲುಕೋಸ್‌ನ ಪೂರ್ಣ ಉತ್ಕರ್ಷಣಕ್ಕೆ ಆಮ್ಲಜನಕ ಬೇಕು.','ETC ನಲ್ಲಿ ಅಂತಿಮ ಎಲೆಕ್ಟ್ರಾನ್ ಸ್ವೀಕಾರಕ ಆಮ್ಲಜನಕ; ಅದು ಇಲ್ಲದಿದ್ದರೆ ಚಕ್ರ ಮುಂದುವರಿಯುವುದಿಲ್ಲ.','b4a')}${rv('<span class="qn">ಆ)</span> ನಾರಿನ ಪದಾರ್ಥಗಳು ಮುಖ್ಯ ಪೋಷಕಾಂಶಗಳು.','ಜೀರ್ಣಕ್ರಿಯೆ ಸರಿಯಾಗಿ ನಡೆಯುತ್ತದೆ, ಮಲಬದ್ಧತೆ ತಪ್ಪುತ್ತದೆ, ಕೊಲೆಸ್ಟರಾಲ್ ಕಡಿಮೆಯಾಗಲು ಸಹಾಯ.','b4b')}${rv('<span class="qn">ಇ)</span> ಕೋಶ ವಿಭಜನೆ ಮುಖ್ಯ ಗುಣಧರ್ಮ.','ಬೆಳವಣಿಗೆ, ದುರಸ್ತಿ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿಗೆ ಅಗತ್ಯ.','b4c')}${rv('<span class="qn">ಈ)</span> ಕೆಲವು ಉನ್ನತ ಸಸ್ಯ-ಪ್ರಾಣಿಗಳು ಅವಾಯುವೀಯ ಉಸಿರಾಟ ಮಾಡುತ್ತವೆ.','ಆಮ್ಲಜನಕ ಅಪೂರ್ಣವಿದ್ದರೆ (ಉದಾ. ಸ್ನಾಯು, ನೀರಿನಡಿಯ ಬೇರುಗಳು) ಶಕ್ತಿಗಾಗಿ ಅವಾಯುವೀಯ ಉಸಿರಾಟ ನಡೆಯುತ್ತದೆ.','b4d')}${rv('<span class="qn">ಉ)</span> ಕ್ರೆಬ್ಸ್ ಚಕ್ರವನ್ನು ಸಿಟ್ರಿಕ್ ಆಮ್ಲ ಚಕ್ರ ಎನ್ನುತ್ತಾರೆ.','ಚಕ್ರದಲ್ಲಿ ಸಿಟ್ರಿಕ್ ಆಮ್ಲ (6C) ಇದು ಮೊದಲು ಉಂಟಾಗುವ ಸಂಯುಕ್ತ.','b4e')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ವಿವರವಾದ ಉತ್ತರಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಗ್ಲೈಕೋಲೈಸಿಸ್','ಗ್ಲುಕೋಸ್ (6C) → 2 ಪೈರುವಿಕ್ ಆಮ್ಲ (3C); 2 ATP ನಿವ್ವಳ, 2 NADH₂; ಕೋಶದ್ರವ್ಯದಲ್ಲಿ; ಆಮ್ಲಜನಕ ಬೇಡ.','b5a')}${rv('<span class="qn">ಆ)</span> ಸಮವಿಭಜನೆಯ ವರ್ಣನೆ (ಚಿತ್ರ)','ಅಂತರಾವಸ್ಥೆ → ಪೂರ್ವಾವಸ್ಥೆ (ವರ್ಣತಂತುಗಳು ಕಾಣುತ್ತವೆ) → ಮಧ್ಯಾವಸ್ಥೆ (ಭೂಮಧ್ಯರೇಖೆಯ ಮೇಲೆ) → ಪಶ್ಚಾವಸ್ಥೆ (ಕ್ರೊಮ್ಯಾಟಿಡ್ ಬೇರ್ಪಡುತ್ತವೆ) → ಅಂತ್ಯಾವಸ್ಥೆ (ಎರಡು ಕೋಶಗಳು).','b5b')}${rv('<span class="qn">ಇ)</span> ಅರ್ಧವಿಭಜನೆ ಭಾಗ-I ಪೂರ್ವಾವಸ್ಥೆಯ ಐದು ಅವಸ್ಥೆಗಳು','ಲೆಪ್ಟೋಟೀನ್ : ವರ್ಣತಂತುಗಳು ದಾರದಂತೆ. ಜೈಗೋಟೀನ್ : ಜೋಡಿಗಳು. ಪ್ಯಾಕಿಟೀನ್ : ಜೀನ್ ವಿನಿಮಯ. ಡಿಪ್ಲೋಟೀನ್ : ಜೋಡಿಗಳು ಬೇರ್ಪಡಲು ಆರಂಭ. ಡಯಾಕೈನೆಸಿಸ್ : ವರ್ಣತಂತುಗಳು ದಪ್ಪ, ಕೇಂದ್ರಕ ಪೊರೆ ಮಾಯ.','b5c')}${rv('<span class="qn">ಈ)</span> ಬೆಳವಣಿಗೆ ಮತ್ತು ವಿಕಾಸದಲ್ಲಿ ಜೀವನ ಪ್ರಕ್ರಿಯೆಗಳ ಕೊಡುಗೆ','ಪೋಷಣೆ ಶಕ್ತಿ ಮತ್ತು ಕಚ್ಚಾ ವಸ್ತು ಕೊಡುತ್ತದೆ, ಉಸಿರಾಟ ATP ಕೊಡುತ್ತದೆ, ಕೋಶ ವಿಭಜನೆ ಕೋಶಗಳ ಸಂಖ್ಯೆ ಹೆಚ್ಚಿಸುತ್ತದೆ.','b5d')}${rv('<span class="qn">ಉ)</span> ಕ್ರೆಬ್ಸ್ ಚಕ್ರ','ಅಸಿಟೈಲ್-CoA (2C) + ಆಕ್ಸಾಲೋಅಸಿಟಿಕ್ (4C) → ಸಿಟ್ರಿಕ್ (6C); ಎರಡು CO₂ ಹೊರಗೆ; NADH₂, FADH₂, ATP ಸಿಗುತ್ತವೆ; 4C ಮತ್ತೆ ಉಂಟಾಗುತ್ತದೆ.','b5e')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಕಾರ್ಬೋಹೈಡ್ರೇಟ್, ಕೊಬ್ಬು, ಪ್ರೋಟೀನ್‌ಗಳ ಉತ್ಕರ್ಷಣ</h2>${rv('','ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ → ಗ್ಲುಕೋಸ್ → ಪೈರುವಿಕ್ ಆಮ್ಲ. ಕೊಬ್ಬು → ಕೊಬ್ಬಿನಾಮ್ಲಗಳು; ಪ್ರೋಟೀನ್ → ಅಮೈನೋ ಆಮ್ಲಗಳು; ಇವುಗಳಿಂದ ಅಸಿಟೈಲ್-CoA → ಕ್ರೆಬ್ಸ್ ಚಕ್ರ → ಶಕ್ತಿ.','b6')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಈರುಳ್ಳಿ ಬೇರಿನ ತುದಿಯ ಸ್ಲೈಡ್ ತಯಾರಿಸಿ ಸಮವಿಭಜನೆಯ ಅವಸ್ಥೆಗಳನ್ನು ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ನೋಡಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಖಾಲಿ ಜಾಗಗಳು : ATP ಸಂಖ್ಯೆ, ಗ್ಲೈಕೋಲೈಸಿಸ್‌ನ ಉತ್ಪನ್ನ, ಜೀನ್ ವಿನಿಮಯ ಅವಸ್ಥೆ, ಸಮವಿಭಜನೆಯ ಅವಸ್ಥೆ, ಪ್ಲಾಸ್ಮಾಪೊರೆಯ ಘಟಕ, ವ್ಯಾಯಾಮದಲ್ಲಿನ ಉಸಿರಾಟ.','2) ವ್ಯಾಖ್ಯೆ : ಪೋಷಣೆ, ಪೋಷಕಾಂಶಗಳು, ಪ್ರೋಟೀನ್, ಕೋಶಮಟ್ಟದ ಉಸಿರಾಟ, ವಾಯುವೀಯ ಉಸಿರಾಟ, ಗ್ಲೈಕೋಲೈಸಿಸ್.','3) ವ್ಯತ್ಯಾಸ : ಗ್ಲೈಕೋಲೈಸಿಸ್/ಕ್ರೆಬ್ಸ್; ಸಮ/ಅರ್ಧವಿಭಜನೆ; ವಾಯುವೀಯ/ಅವಾಯುವೀಯ.','4) ಕಾರಣಗಳು : ಅ ರಿಂದ ಉ.','5) ವಿವರವಾಗಿ : ಗ್ಲೈಕೋಲೈಸಿಸ್; ಸಮವಿಭಜನೆ; ಪೂರ್ವಾವಸ್ಥೆ I; ಜೀವನ ಪ್ರಕ್ರಿಯೆಗಳ ಕೊಡುಗೆ; ಕ್ರೆಬ್ಸ್ ಚಕ್ರ.','6) ಆಹಾರ ಘಟಕಗಳ ಉತ್ಕರ್ಷಣ.'],['1) 38; ಪೈರುವಿಕ್ ಆಮ್ಲ; ಪ್ಯಾಕಿಟೀನ್; ಮಧ್ಯಾವಸ್ಥೆ; ಫಾಸ್ಫೋಲಿಪಿಡ್; ಅವಾಯುವೀಯ ಉಸಿರಾಟ.','2) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','3) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','4) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','5) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','6) ಆಹಾರ ಘಟಕ → ಅಸಿಟೈಲ್-CoA → ಕ್ರೆಬ್ಸ್ ಚಕ್ರ.'])}
+const HO=[
+['ಮ್ಯಾರಥಾನ್ ನಂತರ ಸ್ನಾಯುಗಳು ಏಕೆ ನೋಯುತ್ತವೆ?','ಆಮ್ಲಜನಕ ಕೊರತೆಯಿಂದ ಅವಾಯುವೀಯ ಉಸಿರಾಟವಾಗಿ ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ ಸಂಗ್ರಹವಾಗುತ್ತದೆ.'],
+['ಬ್ರೆಡ್ ಹಿಟ್ಟು ಹೇಗೆ ಉಬ್ಬುತ್ತದೆ?','ಯೀಸ್ಟ್ ಅವಾಯುವೀಯ ಉಸಿರಾಟದಿಂದ CO₂ ಉತ್ಪಾದಿಸುತ್ತದೆ ಮತ್ತು ಹಿಟ್ಟು ಉಬ್ಬುತ್ತದೆ.'],
+['ಮೈಟೊಕಾಂಡ್ರಿಯಾವನ್ನು ಕೋಶದ ಶಕ್ತಿ ಕೇಂದ್ರ ಎಂದು ಏಕೆ ಕರೆಯುತ್ತಾರೆ?','ಹೆಚ್ಚಿನ ATP ಇಲ್ಲಿ ಉಂಟಾಗುತ್ತವೆ (ಕ್ರೆಬ್ಸ್ ಚಕ್ರ ಮತ್ತು ETC).'],
+['ಅರ್ಧವಿಭಜನೆ ಇಲ್ಲದಿದ್ದರೆ ಏನಾಗುತ್ತಿತ್ತು?','ಪ್ರತಿ ಪೀಳಿಗೆಯಲ್ಲಿ ವರ್ಣತಂತುಗಳು ದ್ವಿಗುಣವಾಗುತ್ತ ಹೋಗುತ್ತಿದ್ದವು; ಸಂಖ್ಯೆ ಸ್ಥಿರವಾಗಿರುತ್ತಿರಲಿಲ್ಲ.'],
+['ಕ್ಯಾನ್ಸರ್‌ನಲ್ಲಿ ಕೋಶ ವಿಭಜನೆಯಲ್ಲಿ ಏನು ಕೆಡುತ್ತದೆ?','ಸಮವಿಭಜನೆಯ ಮೇಲಿನ ನಿಯಂತ್ರಣ ಹೋಗಿ ಕೋಶಗಳು ಅನಿಯಂತ್ರಿತವಾಗಿ ವಿಭಜಿಸುತ್ತವೆ.'],
+['ATP ಸಂಗ್ರಹಿಸಿ ಇಡುವುದಿಲ್ಲ ಏಕೆ?','ATP ನ ಸಂಗ್ರಹ ಕಡಿಮೆ ಇರುತ್ತದೆ ಮತ್ತು ನಿರಂತರ ಮರುನಿರ್ಮಾಣವಾಗುತ್ತದೆ; ದೊಡ್ಡ ಸಂಗ್ರಹ ಕೊಬ್ಬು/ಗ್ಲೈಕೋಜನ್‌ನಲ್ಲಿ.'],
+['ಅವಳಿ ಮಕ್ಕಳು (ಒಂದೇ ಅಂಡದಿಂದ) ಒಂದೇ ರೀತಿ ಏಕೆ? ಸಮವೋ ಅರ್ಧವೋ?','ಸಮವಿಭಜನೆ : ಎರಡೂ ಕೋಶಗಳ ಜೀನ್‌ಗಳು ಸಮಾನ.'],
+['ಜೀನ್ ವಿನಿಮಯದಿಂದ ಒಡಹುಟ್ಟಿದವರು ಬೇರೆ ಏಕೆ?','ಯುಗ್ಮಕಗಳಲ್ಲಿ ಜೀನ್ ಸಂಯೋಜನೆಗಳು ವಿಭಿನ್ನವಾಗಿ ಉಂಟಾಗುತ್ತವೆ.'],
+['ಸಕ್ಕರೆ ತಿಂದಾಗ ತಕ್ಷಣ ಶಕ್ತಿ ಏಕೆ ಸಿಗುತ್ತದೆ?','ಸಕ್ಕರೆ ಸುಲಭವಾಗಿ ಗ್ಲುಕೋಸ್ ಆಗಿ ಪರಿವರ್ತನೆಗೊಂಡು ಗ್ಲೈಕೋಲೈಸಿಸ್‌ಗೆ ಹೋಗುತ್ತದೆ.'],
+['ಉಪವಾಸ ಇದ್ದರೆ ತೂಕ ಏಕೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ?','ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ಮುಗಿದ ನಂತರ ದೇಹ ಕೊಬ್ಬು ಮತ್ತು ಪ್ರೋಟೀನ್ ಉತ್ಕರ್ಷಿಸಿ ಶಕ್ತಿ ಪಡೆಯುತ್ತದೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

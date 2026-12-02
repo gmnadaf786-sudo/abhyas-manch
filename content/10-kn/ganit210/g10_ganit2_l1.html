@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. ಸಮರೂಪತೆ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>1. ಸಮರೂಪತೆ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಥೇಲ್ಸ್ ಪ್ರಮೇಯ ಮತ್ತು ಸಮರೂಪ ತ್ರಿಭುಜಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">0 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+/* ---- math helpers ---- */
+const fr=(n,d)=>{const g=gcd(Math.abs(n),Math.abs(d))||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return d==1?String(n):n+'/'+d};
+const rn=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f2=v=>(Math.round(v*100)/100).toString();
+function gAxes(g,sc,ox,oy){const x=g.x;x.clearRect(0,0,g.w,g.h);x.strokeStyle='#e5e7eb';x.lineWidth=1;x.font='10px sans-serif';x.fillStyle='#6b7280';
+for(let i=-Math.floor(ox/sc);i<=Math.floor((g.w-ox)/sc);i++){const px=ox+i*sc;x.beginPath();x.moveTo(px,0);x.lineTo(px,g.h);x.stroke();if(i%2==0&&i!=0)x.fillText(i,px+2,oy+11)}
+for(let j=-Math.floor((g.h-oy)/sc);j<=Math.floor(oy/sc);j++){const py=oy-j*sc;x.beginPath();x.moveTo(0,py);x.lineTo(g.w,py);x.stroke();if(j%2==0&&j!=0)x.fillText(j,ox+3,py-2)}
+x.strokeStyle='#111827';x.lineWidth=1.6;x.beginPath();x.moveTo(0,oy);x.lineTo(g.w,oy);x.moveTo(ox,0);x.lineTo(ox,g.h);x.stroke()}
+function gFn(g,sc,ox,oy,f,col){const x=g.x;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();let st=false;for(let px=0;px<=g.w;px+=2){const v=f((px-ox)/sc);if(!isFinite(v)||Math.abs(v)>100){st=false;continue}const py=oy-v*sc;if(!st){x.moveTo(px,py);st=true}else x.lineTo(px,py)}x.stroke()}
+function gVert(g,sc,ox,k,col){const x=g.x;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();x.moveTo(ox+k*sc,0);x.lineTo(ox+k*sc,g.h);x.stroke()}
+function gDot(g,sc,ox,oy,px,py,col,lab){const x=g.x;x.fillStyle=col;x.beginPath();x.arc(ox+px*sc,oy-py*sc,5,0,6.3);x.fill();if(lab){x.font='bold 11px sans-serif';x.fillStyle='#111827';x.fillText(lab,ox+px*sc+7,oy-py*sc-7)}}
+const sg=(v,first)=>v<0?'− '+Math.abs(v):(first?'':'+ ')+v;
+function poly(g,P,col,fill,lw){const x=g.x;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();if(fill){x.fillStyle=fill;x.fill()}x.strokeStyle=col;x.lineWidth=lw||2.5;x.stroke()}
+function txt(g,s,px,py,col,sz){const x=g.x;x.fillStyle=col||'#111827';x.font='bold '+(sz||13)+'px sans-serif';x.fillText(s,px,py)}
+function seg(g,a,b,col,lw){const x=g.x;x.strokeStyle=col;x.lineWidth=lw||2;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function dot(g,p,col,r){const x=g.x;x.fillStyle=col||'#111827';x.beginPath();x.arc(p[0],p[1],r||4,0,6.3);x.fill()}
+
+
+function bpt(){const t=+$('#bt').value/100,g=mk('bc'),A=[g.w/2,25],Bp=[g.w*.15,g.h-30],C=[g.w*.85,g.h-30],D=[A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t],E=[A[0]+(C[0]-A[0])*t,A[1]+(C[1]-A[1])*t];
+poly(g,[A,Bp,C],'#2563eb','rgba(37,99,235,.08)');seg(g,D,E,'#ea580c',3);[[A,'A'],[Bp,'B'],[C,'C'],[D,'D'],[E,'E']].forEach(([p,l])=>{dot(g,p,'#111827');txt(g,l,p[0]+(l=='B'||l=='D'?-16:8),p[1]+(l=='A'?-8:14))});
+const ab=10,ac=12,AD=ab*t,DB=ab-AD,AE=ac*t,EC=ac-AE;$('#bo').innerHTML=`AB = 10, AC = 12 (ಸೆಂಮೀ) ಎಂದು ಪರಿಗಣಿಸಿ : AD = ${f2(AD)}, DB = ${f2(DB)}, AE = ${f2(AE)}, EC = ${f2(EC)}<br>AD/DB = <b>${f2(AD/DB)}</b> &nbsp; AE/EC = <b>${f2(AE/EC)}</b> ⇒ <b>ಸಮಾನ!</b> (DE ∥ BC)`}
+STEPS.push({t:'ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ ಪ್ರಮೇಯ (ಥೇಲ್ಸ್)',s:'△ABC ನಲ್ಲಿ DE ∥ BC ಆಗಿದ್ದರೆ AD/DB = AE/EC. D ಬಿಂದು AB ಮೇಲೆ ಜಾರಿಸಿ ಎರಡು ಅನುಪಾತಗಳು ಯಾವಾಗಲೂ ಸಮಾನವಾಗಿರುತ್ತವೆಯೇ ಎಂದು ಪರೀಕ್ಷಿಸಿ.',
+h:()=>`<canvas id="bc" data-h="260" style="width:100%"></canvas>${ctl('D ನ ಸ್ಥಾನ (%)','bt',10,90,5,40,'')}<div class="good" id="bo"></div>`,i:()=>bindCtl(['bt'],bpt)});
+function sim(){const k=+$('#sk').value/10,g=mk('sc'),x=g.x;x.clearRect(0,0,g.w,g.h);const a=3,b=4,c=5,u=16,y0=g.h-20;
+poly(g,[[20,y0],[20+b*u,y0],[20+b*u,y0-a*u]],'#2563eb','rgba(37,99,235,.1)');poly(g,[[200,y0],[200+b*u*k,y0],[200+b*u*k,y0-a*u*k]],'#ea580c','rgba(234,88,12,.1)');
+txt(g,'△ABC (3, 4, 5)',20,20);txt(g,'△PQR (k = '+k+')',200,20);$('#so').innerHTML=`ಸಂಗತ ಬಾಹುಗಳು : ${f2(3*k)}, ${f2(4*k)}, ${f2(5*k)}<br>ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = <b>${k}</b><br>ವಿಸ್ತೀರ್ಣ : 6 ಮತ್ತು ${f2(6*k*k)} ⇒ ಅನುಪಾತ = <b>${f2(k*k)}</b> (k² !)`}
+STEPS.push({t:'ಸಮರೂಪ ತ್ರಿಭುಜಗಳು : ಬಾಹು, ಸುತ್ತಳತೆ ಮತ್ತು ವಿಸ್ತೀರ್ಣ',s:'ಸಮರೂಪ ತ್ರಿಭುಜಗಳಲ್ಲಿ ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ k ಆಗಿದ್ದರೆ ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ k ಮತ್ತು ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ k² ಇರುತ್ತದೆ. k ಬದಲಿಸಿ ನೋಡಿ.',
+h:()=>`<canvas id="sc" data-h="200" style="width:100%"></canvas>${ctl('k × 10','sk',5,30,1,20,'')}<div class="good" id="so"></div>`,i:()=>bindCtl(['sk'],sim)});
+function bq(){const ad=rn(2,8),db=rn(2,8),k=rn(2,4);window.BQP={ad,db,ae:ad*k,ec:db*k};$('#bqp').innerHTML=`<div class="eq">△ABC ನಲ್ಲಿ DE ∥ BC. AD = ${ad}, DB = ${db}, AE = ${ad*k}. ಆದರೆ EC = ?</div>${numq('bqa',db*k,.001)}`}
+STEPS.push({t:'ನೀವೇ ಬಿಡಿಸಿ : BPT',s:'AD/DB = AE/EC ಬಳಸಿ ತಿಳಿಯದ ಬಾಹು ಕಂಡುಹಿಡಿಯಿರಿ. ಉತ್ತರ ಸರಿಯಾದರೆ ನಕ್ಷತ್ರಗಳು ಸಿಗುತ್ತವೆ.',
+h:()=>`<div class="warn">AD/DB = AE/EC ⇒ EC = AE × DB / AD</div><div id="bqp"></div><button class="btn sm or" onclick="bq()">🎲 ಹೊಸ ಉದಾಹರಣೆ</button>`,i:()=>bq()});
+STEPS.push({t:'ಸಮರೂಪತೆಯ ಕಸೋಟಿಗಳನ್ನು ಗುರುತಿಸಿ (ಆಟ)',s:'ಕೊಟ್ಟ ಮಾಹಿತಿಯಿಂದ ಯಾವ ಕಸೋಟಿ ಬಳಸಬಹುದು ಎಂದು ನಿರ್ಧರಿಸಿ. AA : ಎರಡು ಕೋನಗಳು ಸಮಾನ. SAS : ಎರಡು ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ ಮತ್ತು ಅಂತರ್ಗತ ಕೋನ ಸಮಾನ. SSS : ಮೂರೂ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ.',
+h:()=>`${cg([['∠A = ∠P ಮತ್ತು ∠B = ∠Q',0,'ಎರಡು ಕೋನಗಳು ಸಮಾನ ⇒ AA'],['AB/PQ = BC/QR = AC/PR',2,'ಮೂರೂ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ ⇒ SSS'],['AB/PQ = AC/PR ಮತ್ತು ∠A = ∠P',1,'ಎರಡು ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ + ಅಂತರ್ಗತ ಕೋನ ⇒ SAS'],['∠B = ∠Q = 90° ಮತ್ತು ∠A = ∠P',0,'AA'],['ಬಾಹುಗಳು 3, 4, 5 ಮತ್ತು 6, 8, 10',2,'ಎಲ್ಲ ಅನುಪಾತಗಳು 1:2 ⇒ SSS'],['AB/PQ = BC/QR ಮತ್ತು ∠B = ∠Q',1,'SAS']],['AA','SAS','SSS'])}`});
+
+STEPS.push(matchStep("ಸಾರಾಂಶ : ಜೋಡಿಸಿ","ಸೂತ್ರ / ಸಂಜ್ಞೆ ಮತ್ತು ಅರ್ಥ ಜೋಡಿಸಿ.",[["BPT", "AD/DB = AE/EC"], ["ಸಮರೂಪ, k", "ವಿಸ್ತೀರ್ಣ ಅನುಪಾತ k²"], ["ಸಮರೂಪ, k", "ಸುತ್ತಳತೆ ಅನುಪಾತ k"], ["AA", "ಎರಡು ಕೋನಗಳು ಸಮಾನ"], ["SAS", "ಅಂತರ್ಗತ ಕೋನ ಸಮಾನ"], ["SSS", "ಮೂರೂ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"]]));
+STEPS.push(checkStep(["BPT ಅರ್ಥವಾಯಿತು", "ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ಅನುಪಾತ ಅರ್ಥವಾಯಿತು", "ಕಸೋಟಿಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ", "ವಿಸ್ತೀರ್ಣ-ಬಾಹು ಸಂಬಂಧ ಬಳಸಬಲ್ಲೆ"]));
+
+const LT="ಗಣಿತ ಭಾಗ-2 (ಇಯತ್ತೆ ಹತ್ತನೇ) · ಪಾಠ 1 : ಸಮರೂಪತೆ";
+const MR=[
+["ಎಲ್ಲ ಸರ್ವಸಮ ತ್ರಿಭುಜಗಳು —","ಸಮರೂಪವಾಗಿರುತ್ತವೆ","ಸಮರೂಪವಾಗಿರುವುದಿಲ್ಲ","ಕೇವಲ ಲಂಬಕೋನ","ಕೇವಲ ಸಮದ್ವಿಬಾಹು","ಸರ್ವಸಮ ⇒ ಸಮರೂಪ."],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 180 ಮತ್ತು 405 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","6 : 9","36 : 81","9 : 6","30 : 225","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["DE ∥ BC, AD/DB = 8/7 ಆದರೆ AE/EC = ?","8/7","7/8","8/15","15/7","BPT : AD/DB = AE/EC"],
+["△ABC ~ △PQR, AB = 10 ಸೆಂಮೀ, PQ = 14 ಸೆಂಮೀ, BC = 15 ಸೆಂಮೀ ಆದರೆ QR = ?","21","16","14","35","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 16 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 2 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","32","18","64","8","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["△ABC ~ △PQR, AB = 10 ಸೆಂಮೀ, PQ = 12 ಸೆಂಮೀ, BC = 15 ಸೆಂಮೀ ಆದರೆ QR = ?","18","16","12","30","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 45 ಮತ್ತು 405 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","3 : 9","9 : 81","9 : 3","15 : 225","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 6 : 9. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","36 : 81","6 : 9","81 : 36","36 : 9","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["ಕೋನ ಸಮದ್ವಿಭಾಜಕ ಪ್ರಮೇಯ : AD ಇದು ∠A ನ ಸಮದ್ವಿಭಾಜಕ ಆದರೆ BD/DC =","AB/AC","AC/AB","BD/AB","AB × AC","ಕೋನ ಸಮದ್ವಿಭಾಜಕ ಪ್ರಮೇಯ."],
+["△ABC ~ △PQR, AB = 12 ಸೆಂಮೀ, PQ = 18 ಸೆಂಮೀ, BC = 18 ಸೆಂಮೀ ಆದರೆ QR = ?","27","19","18","54","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["DE ∥ BC, AD/DB = 2/6 ಆದರೆ AE/EC = ?","1/3","3","1/4","4/3","BPT : AD/DB = AE/EC"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 50 ಮತ್ತು 72 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","5 : 6","25 : 36","6 : 5","10 : 24","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 20 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 4 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","80","24","320","5","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 5 : 6. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","25 : 36","5 : 6","36 : 25","25 : 6","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["DE ∥ BC, AD/DB = 6/4 ಆದರೆ AE/EC = ?","3/2","2/3","3/5","5/2","BPT : AD/DB = AE/EC"],
+["△ABC ~ △PQR, AB = 12 ಸೆಂಮೀ, PQ = 14 ಸೆಂಮೀ, BC = 18 ಸೆಂಮೀ ಆದರೆ QR = ?","21","19","14","42","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["DE ∥ BC, AD/DB = 3/5 ಆದರೆ AE/EC = ?","3/5","5/3","3/8","8/5","BPT : AD/DB = AE/EC"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 180 ಮತ್ತು 245 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","6 : 7","36 : 49","7 : 6","30 : 175","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["△ABC ~ △PQR, AB = 10 ಸೆಂಮೀ, PQ = 12 ಸೆಂಮೀ, BC = 15 ಸೆಂಮೀ ಆದರೆ QR = ?","18","16","12","30","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 3 : 9. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","9 : 81","3 : 9","81 : 9","9 : 9","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 20 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 2 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","40","22","80","10","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["ಎರಡು ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ಸಂಗತ ಬಾಹುಗಳು 1 : 3 ಆದರೆ ವಿಸ್ತೀರ್ಣ ಅನುಪಾತ —","1 : 9","1 : 3","1 : 6","3 : 1","ವರ್ಗ."],
+["△ABC ~ △PQR, AB = 6 ಸೆಂಮೀ, PQ = 18 ಸೆಂಮೀ, BC = 9 ಸೆಂಮೀ ಆದರೆ QR = ?","27","10","18","28","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["AA ಕಸೋಟಿ ಎಂದರೆ —","ಎರಡು ಸಂಗತ ಕೋನಗಳು ಸಮಾನವಾದರೆ ತ್ರಿಭುಜ ಸಮರೂಪ","ಮೂರು ಬಾಹುಗಳು ಸಮಾನ","ಒಂದು ಕೋನ ಸಮಾನ","ಲಂಬಕೋನ ಇದ್ದರೆ ಎಲ್ಲವೂ ಸಮರೂಪ","AA (ಕೋನ-ಕೋನ)."],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 125 ಮತ್ತು 180 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","5 : 6","25 : 36","6 : 5","25 : 150","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["DE ∥ BC, AD/DB = 3/4 ಆದರೆ AE/EC = ?","3/4","4/3","3/7","7/4","BPT : AD/DB = AE/EC"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 8, DB = 2, AE = 24 ಆದರೆ EC = ?","6","7","26","16","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["SAS ಕಸೋಟಿ —","ಎರಡು ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ ಮತ್ತು ಅಂತರ್ಗತ ಕೋನ ಸಮಾನ","ಎರಡು ಕೋನಗಳು ಸಮಾನ","ಮೂರು ಕೋನಗಳು ಸಮಾನ","ಎರಡು ಬಾಹುಗಳು ಸಮಾನ","ಬಾಹು-ಕೋನ-ಬಾಹು."],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 8, DB = 7, AE = 24 ಆದರೆ EC = ?","21","22","31","56","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 5 : 7. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","25 : 49","5 : 7","49 : 25","25 : 7","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 6 : 7. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","36 : 49","6 : 7","49 : 36","36 : 7","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["DE ∥ BC, AD/DB = 5/9 ಆದರೆ AE/EC = ?","5/9","9/5","5/14","14/9","BPT : AD/DB = AE/EC"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 6 : 9. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","36 : 81","6 : 9","81 : 36","36 : 9","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 2 : 8. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","4 : 64","2 : 8","64 : 4","4 : 8","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ ಪ್ರಮೇಯ (ಥೇಲ್ಸ್) —","ತ್ರಿಭುಜದ ಒಂದು ಬಾಹುವಿಗೆ ಸಮಾಂತರ ರೇಖೆ ಉಳಿದ ಬಾಹುಗಳನ್ನು ಸಮಾನ ಪ್ರಮಾಣದಲ್ಲಿ ವಿಭಾಗಿಸುತ್ತದೆ","ರೇಖೆ ಯಾವಾಗಲೂ ಬಾಹುವನ್ನು ಅರ್ಧಿಸುತ್ತದೆ","ತ್ರಿಭುಜ ಸಮಬಾಹುವಾಗುತ್ತದೆ","ಕರ್ಣ = ಬಾಹು","BPT."],
+["DE ∥ BC, AD/DB = 6/9 ಆದರೆ AE/EC = ?","2/3","3/2","2/5","5/3","BPT : AD/DB = AE/EC"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 72 ಮತ್ತು 162 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","6 : 9","36 : 81","9 : 6","12 : 36","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 16 ಮತ್ತು 256 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","2 : 8","4 : 64","8 : 2","8 : 128","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 20 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 2 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","40","22","80","10","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["△ABC ~ △PQR, AB = 12 ಸೆಂಮೀ, PQ = 18 ಸೆಂಮೀ, BC = 18 ಸೆಂಮೀ ಆದರೆ QR = ?","27","19","18","54","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["△ABC ~ △PQR, AB = 6 ಸೆಂಮೀ, PQ = 8 ಸೆಂಮೀ, BC = 9 ಸೆಂಮೀ ಆದರೆ QR = ?","12","10","8","13","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 24 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 4 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","96","28","384","6","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 6, DB = 9, AE = 12 ಆದರೆ EC = ?","18","19","21","54","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ~ △PQR, AB = 4 ಸೆಂಮೀ, PQ = 16 ಸೆಂಮೀ, BC = 6 ಸೆಂಮೀ ಆದರೆ QR = ?","24","7","16","25","ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ"],
+["ಎರಡು ತ್ರಿಭುಜಗಳು ಸಮರೂಪವಾಗಿರುತ್ತವೆ ಯಾವಾಗ —","ಸಂಗತ ಕೋನಗಳು ಸಮಾನ ಮತ್ತು ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ","ಕೇವಲ ವಿಸ್ತೀರ್ಣ ಸಮಾನ","ಕೇವಲ ಸುತ್ತಳತೆ ಸಮಾನ","ಒಂದು ಬಾಹು ಸಮಾನ","ಸಮರೂಪತೆಯ ವ್ಯಾಖ್ಯೆ."],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 3, DB = 4, AE = 12 ಆದರೆ EC = ?","16","17","12","15","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 2, DB = 6, AE = 4 ಆದರೆ EC = ?","12","13","10","11","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 5, DB = 9, AE = 20 ಆದರೆ EC = ?","36","37","29","45","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 6, DB = 4, AE = 24 ಆದರೆ EC = ?","16","17","28","24","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["ಎಲ್ಲ ಸಮಬಾಹು ತ್ರಿಭುಜಗಳು —","ಸಮರೂಪವಾಗಿರುತ್ತವೆ","ಕೇವಲ ಸರ್ವಸಮವಾಗಿರುತ್ತವೆ","ಸಮರೂಪವಾಗಿರುವುದಿಲ್ಲ","ಲಂಬಕೋನ ಹೊಂದಿರುತ್ತವೆ","ಕೋನ 60° ತಲಾ."],
+["DE ∥ BC, AD/DB = 6/6 ಆದರೆ AE/EC = ?","1","1/2","2","0","BPT : AD/DB = AE/EC"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 5 : 6. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","25 : 36","5 : 6","36 : 25","25 : 6","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 3, DB = 5, AE = 12 ಆದರೆ EC = ?","20","21","17","15","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 18 ಮತ್ತು 32 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","3 : 4","9 : 16","4 : 3","6 : 16","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["SSS ಕಸೋಟಿ —","ಮೂರೂ ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ","ಮೂರೂ ಕೋನಗಳು ಸಮಾನ ಮಾತ್ರ","ಒಂದು ಬಾಹು ಸಮಾನ","ಒಂದು ಕೋನ ಸಮಾನ","ಬಾಹು-ಬಾಹು-ಬಾಹು."],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 20 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 4 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","80","24","320","5","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"],
+["ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 125 ಮತ್ತು 245 ಚ.ಸೆಂಮೀ ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ —","5 : 7","25 : 49","7 : 5","25 : 175","√(ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ)"],
+["DE ∥ BC, AD/DB = 8/2 ಆದರೆ AE/EC = ?","4","1/4","4/5","5","BPT : AD/DB = AE/EC"],
+["△ABC ~ △PQR ಮತ್ತು AB : PQ = 3 : 4. ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ A(△ABC) : A(△PQR) —","9 : 16","3 : 4","16 : 9","9 : 4","ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗ"],
+["△ABC ನಲ್ಲಿ DE ∥ BC; D ಬಿಂದು AB ಮೇಲೆ, E ಬಿಂದು AC ಮೇಲೆ. AD = 6, DB = 6, AE = 12 ಆದರೆ EC = ?","12","13","18","36","ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ : AD/DB = AE/EC"],
+["△ABC ~ △DEF, △ABC ನ ಸುತ್ತಳತೆ 24 ಸೆಂಮೀ ಮತ್ತು ಬಾಹುಗಳ ಅನುಪಾತ 1 : 3 ಆದರೆ △DEF ನ ಸುತ್ತಳತೆ —","72","27","216","8","ಸುತ್ತಳತೆಗಳ ಅನುಪಾತ = ಬಾಹುಗಳ ಅನುಪಾತ"]
+];
+function swa(){done.C=1;$('#vC').innerHTML=swHead(1)+`<div class="card"><h2>ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ ಪ್ರಮೇಯ ಬರೆಯಿರಿ.</h2>${rv("","△ABC ದಲ್ಲಿ ರೇಖೆ DE ∥ BC ಇದ್ದರೆ (D, E ಕ್ರಮವಾಗಿ AB, AC ಮೇಲೆ) ಆದರೆ AD/DB = AE/EC.",'d0')}</div><div class="card"><h2>ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ ಹೇಗಿರುತ್ತದೆ?</h2>${rv("","ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗದಷ್ಟು.",'d1')}</div><div class="card"><h2>ಸಮರೂಪತೆಯ ಮೂರು ಕಸೋಟಿಗಳನ್ನು ಬರೆಯಿರಿ.</h2>${rv("","AA, SAS, SSS.",'d2')}</div><div class="card"><h2>△ABC ನಲ್ಲಿ DE ∥ BC, AD = 3, DB = 6, AE = 4 ಆದರೆ EC ಕಂಡುಹಿಡಿಯಿರಿ.</h2>${rv("","EC = AE × DB / AD = 4 × 6 / 3 = 8.",'d3')}</div><div class="card"><h2>ಎರಡು ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 25 ಮತ್ತು 49 ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ ಕಂಡುಹಿಡಿಯಿರಿ.</h2>${rv("","√25 : √49 = 5 : 7.",'d4')}</div><div class="card"><h2>ಕೋನ ಸಮದ್ವಿಭಾಜಕ ಪ್ರಮೇಯ ಬರೆಯಿರಿ.</h2>${rv("","ತ್ರಿಭುಜದ ಕೋನದ ಸಮದ್ವಿಭಾಜಕ ಎದುರು ಬಾಹುವನ್ನು ಉಳಿದ ಎರಡು ಬಾಹುಗಳ ಅನುಪಾತದಲ್ಲಿ ವಿಭಾಗಿಸುತ್ತದೆ.",'d5')}</div>`}
+function SWPDF(){return mkPdf(["ಆಧಾರಭೂತ ಸಮಾನುಪಾತತ್ವ ಪ್ರಮೇಯ ಬರೆಯಿರಿ.", "ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳ ಅನುಪಾತ ಹೇಗಿರುತ್ತದೆ?", "ಸಮರೂಪತೆಯ ಮೂರು ಕಸೋಟಿಗಳನ್ನು ಬರೆಯಿರಿ.", "△ABC ನಲ್ಲಿ DE ∥ BC, AD = 3, DB = 6, AE = 4 ಆದರೆ EC ಕಂಡುಹಿಡಿಯಿರಿ.", "ಎರಡು ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ವಿಸ್ತೀರ್ಣಗಳು 25 ಮತ್ತು 49 ಆಗಿವೆ. ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತ ಕಂಡುಹಿಡಿಯಿರಿ.", "ಕೋನ ಸಮದ್ವಿಭಾಜಕ ಪ್ರಮೇಯ ಬರೆಯಿರಿ."],["△ABC ದಲ್ಲಿ ರೇಖೆ DE ∥ BC ಇದ್ದರೆ (D, E ಕ್ರಮವಾಗಿ AB, AC ಮೇಲೆ) ಆದರೆ AD/DB = AE/EC.", "ಸಂಗತ ಬಾಹುಗಳ ಅನುಪಾತದ ವರ್ಗದಷ್ಟು.", "AA, SAS, SSS.", "EC = AE × DB / AD = 4 × 6 / 3 = 8.", "√25 : √49 = 5 : 7.", "ತ್ರಿಭುಜದ ಕೋನದ ಸಮದ್ವಿಭಾಜಕ ಎದುರು ಬಾಹುವನ್ನು ಉಳಿದ ಎರಡು ಬಾಹುಗಳ ಅನುಪಾತದಲ್ಲಿ ವಿಭಾಗಿಸುತ್ತದೆ."])}
+const HO=[["ಒಂದು ಮರದ ನೆರಳು 12 ಮೀ ಮತ್ತು 2 ಮೀ ಕೋಲಿನ ನೆರಳು 3 ಮೀ ಆದರೆ ಮರದ ಎತ್ತರ ಕಂಡುಹಿಡಿಯಿರಿ.", "ಸಮರೂಪ ತ್ರಿಭುಜಗಳು : h/12 = 2/3 ⇒ h = 8 ಮೀ."], ["ಅರ್ಧಚಂದ್ರಾಕಾರದ ಚತುರ್ಭುಜದ (ಟ್ರೆಪೀಜಿಯಂ) ಕರ್ಣಗಳ ಛೇದನ ಬಿಂದುವಿನ ಬಗ್ಗೆ AO/OC = BO/OD ಏಕೆ ಇರುತ್ತದೆ?", "△AOB ~ △COD (AA) ⇒ ಸಂಗತ ಬಾಹುಗಳು ಸಮಾನುಪಾತಿ."], ["△ABC ~ △DEF, A(△ABC) = 64, A(△DEF) = 100, DE = 10 ಆದರೆ AB ಕಂಡುಹಿಡಿಯಿರಿ.", "AB/DE = √(64/100) = 8/10 ⇒ AB = 8."], ["ಎರಡು ಸಮರೂಪ ತ್ರಿಭುಜಗಳ ಸುತ್ತಳತೆಗಳು 30 ಮತ್ತು 20 ಆದರೆ ವಿಸ್ತೀರ್ಣ ಅನುಪಾತ ಕಂಡುಹಿಡಿಯಿರಿ.", "ಬಾಹು ಅನುಪಾತ 3 : 2 ⇒ ವಿಸ್ತೀರ್ಣ 9 : 4."], ["ನೀವು ನಕ್ಷೆಯಲ್ಲಿ 1 ಸೆಂಮೀ = 5 ಕಿಮೀ ಎಂದು ಪರಿಗಣಿಸಿದರೆ 4 ಸೆಂಮೀ² ವಿಸ್ತೀರ್ಣ ವಾಸ್ತವದಲ್ಲಿ ಎಷ್ಟು?", "ರೇಖೀಯ ಅನುಪಾತ 1 : 5 ⇒ ವಿಸ್ತೀರ್ಣ 1 : 25 ⇒ 100 ಕಿಮೀ²."], ["ಎಲ್ಲ ಚೌಕಗಳು ಸಮರೂಪವೇ? ಎಲ್ಲ ಆಯತಗಳು?", "ಚೌಕಗಳು ಸಮರೂಪ (ಕೋನ 90°, ಬಾಹು ಅನುಪಾತ ಸಮಾನ); ಆಯತಗಳು ಅಲ್ಲ, ಏಕೆಂದರೆ ಬಾಹುಗಳ ಅನುಪಾತ ಬೇರೆಯಾಗಿರಬಹುದು."]];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

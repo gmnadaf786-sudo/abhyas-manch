@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. ಉಷ್ಣತೆ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>5. ಉಷ್ಣತೆ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಮಂಜುಗಡ್ಡೆ ಕರಗುವಾಗ ತಾಪ ಏಕೆ ಹೆಚ್ಚುವುದಿಲ್ಲ? ನೀರು 4°C ಗೆ ಏಕೆ ಸಂಕುಚಿತವಾಗುತ್ತದೆ? ಇವೆಲ್ಲವನ್ನೂ ಸಿಮ್ಯುಲೇಶನ್‌ನಲ್ಲಿ ನೀವೇ ಮಾಡಿ ನೋಡಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const HC=[[0,-20],[10,0],[90,0],[190,100],[730,100],[742,120]];
+const SAT=[[0,4.8],[5,6.8],[10,9.4],[15,12.8],[20,17.3],[25,23],[30,30.4],[35,39.6],[40,51]];
+const satOf=T=>{for(let i=0;i<SAT.length-1;i++)if(T<=SAT[i+1][0]){const a=SAT[i],b=SAT[i+1];return a[1]+(b[1]-a[1])*(T-a[0])/(b[0]-a[0])}return SAT[SAT.length-1][1]};
+const dewOf=v=>{if(v<=SAT[0][1])return 0;for(let i=0;i<SAT.length-1;i++)if(v<=SAT[i+1][1]){const a=SAT[i],b=SAT[i+1];return a[0]+(b[0]-a[0])*(v-a[1])/(b[1]-a[1])}return 40};
+const SPH=[['ನೀರು',4186,'#3b82f6'],['ಕಬ್ಬಿಣ',450,'#64748b'],['ತಾಮ್ರ',390,'#ea580c'],['ಅಲ್ಯುಮಿನಿಯಂ',900,'#94a3b8'],['ಗಾಜು',840,'#06b6d4']];
+STEPS.push({t:'ಗುಪ್ತೋಷ್ಣ : ಮಂಜುಗಡ್ಡೆಯಿಂದ ಹಬೆಯವರೆಗೆ',s:'ಮಂಜುಗಡ್ಡೆಗೆ ಉಷ್ಣತೆ ಕೊಟ್ಟಾಗ ಅದು ಸೊನ್ನೆ ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್‌ನಲ್ಲಿ ಕರಗುತ್ತದೆ. ಕರಗುವಾಗ ತಾಪ ಹೆಚ್ಚುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಹೀರಿಕೊಂಡ ಎಲ್ಲಾ ಉಷ್ಣತೆ ಅಣುಗಳ ನಡುವಿನ ಬಂಧ ದುರ್ಬಲಗೊಳಿಸಲು ಬಳಕೆಯಾಗುತ್ತದೆ. ನೀರು ನೂರು ಡಿಗ್ರಿಯಲ್ಲಿ ಕುದಿಯುವಾಗಲೂ ತಾಪ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ. ಈ ಅಡಗಿದ ಉಷ್ಣತೆಯನ್ನು ಗುಪ್ತೋಷ್ಣ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>1 g ಮಂಜುಗಡ್ಡೆಗೆ (−20°C) ನಿರಂತರ ಉಷ್ಣತೆ ಕೊಡಿ. ಸ್ಲೈಡರ್ ಜರುಗಿಸಿ ಮತ್ತು ತಾಪ-ಉಷ್ಣತೆ ಗ್ರಾಫ್ ನೋಡಿ.</p><canvas id="c1" class="lt" data-h="240"></canvas>${ctl('ಕೊಟ್ಟ ಉಷ್ಣತೆ','q1',0,742,2,0,'cal')}<div class="key" id="o1"></div><div class="key">ಕರಗುವಿಕೆಯ ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ = <b>80 cal/g</b> · ಬಾಷ್ಪೀಕರಣದ ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ = <b>540 cal/g</b></div>${mini('ಮಂಜುಗಡ್ಡೆ ಕರಗುತ್ತಿರುವಾಗ ತಾಪ —',['0°C ನಲ್ಲಿ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','100°C ಆಗುತ್ತದೆ'],0,'ಎಲ್ಲಾ ಉಷ್ಣತೆ ಅವಸ್ಥೆ ಬದಲಾವಣೆಗಾಗಿ ಬಳಕೆಯಾಗುತ್ತದೆ.')}${mini('ಸ್ಥಿರ ತಾಪದಲ್ಲಿ ದ್ರವ ಅನಿಲವಾಗಿ ಬದಲಾಗುವಾಗ ಹೀರಿಕೊಂಡ ಉಷ್ಣತೆಯನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?',['ಬಾಷ್ಪೀಕರಣದ ಗುಪ್ತೋಷ್ಣ','ಕರಗುವಿಕೆಯ ಗುಪ್ತೋಷ್ಣ','ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ','ಆರ್ದ್ರತೆ'],0,'ದ್ರವ → ಅನಿಲ.')}`,
+i:()=>{const {x,w,h}=mk('c1');const X=q=>40+q/742*(w-60),Y=t=>h-30-(t+20)/140*(h-50);const tOf=q=>{for(let i=0;i<HC.length-1;i++){if(q<=HC[i+1][0]){const a=HC[i],b=HC[i+1];return a[1]+(b[1]-a[1])*(q-a[0])/(b[0]-a[0])}}return 120};
+ const f=()=>{const q=+$('#q1').value,t=tOf(q);x.clearRect(0,0,w,h);x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(40,10);x.lineTo(40,h-30);x.lineTo(w-10,h-30);x.stroke();x.fillStyle='#64748b';x.font='11px sans-serif';x.fillText('ತಾಪ °C',44,14);x.fillText('ಉಷ್ಣತೆ →',w-60,h-14);[0,100].forEach(v=>{x.fillText(v+'',14,Y(v)+4);x.setLineDash([3,4]);x.beginPath();x.moveTo(40,Y(v));x.lineTo(w-10,Y(v));x.stroke();x.setLineDash([])});
+  x.strokeStyle='#2563eb';x.lineWidth=3;x.beginPath();HC.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));x.stroke();x.fillStyle='#dc2626';x.beginPath();x.arc(X(q),Y(t),7,0,7);x.fill();
+  const st=q<10?'ಮಂಜುಗಡ್ಡೆ (ಘನ)':q<90?'ಮಂಜುಗಡ್ಡೆ + ನೀರು (ಕರಗುತ್ತದೆ)':q<190?'ನೀರು (ದ್ರವ)':q<730?'ನೀರು + ಹಬೆ (ಕುದಿಯುತ್ತದೆ)':'ಹಬೆ (ಅನಿಲ)';$('#o1').innerHTML=`ತಾಪ = <b>${t.toFixed(0)} °C</b> · ಅವಸ್ಥೆ : <b>${st}</b>`+((q>10&&q<90)||(q>190&&q<730)?'<br>⚠ ಉಷ್ಣತೆ ಸಿಗುತ್ತಿದೆ ಆದರೆ ತಾಪ ಸ್ಥಿರ : ಇದೇ ಗುಪ್ತೋಷ್ಣ.':'')};bindCtl(['q1'],f)}});
+STEPS.push({t:'ಎಷ್ಟು ಉಷ್ಣತೆ ಬೇಕು? Q = m L',s:'ಕರಗಲು ಅಥವಾ ಕುದಿಯಲು ಬೇಕಾಗುವ ಉಷ್ಣತೆ ದ್ರವ್ಯರಾಶಿ ಗುಣಿಸು ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ. ಮಂಜುಗಡ್ಡೆಗೆ 80 ಕ್ಯಾಲೋರಿ ಪ್ರತಿ ಗ್ರಾಂ ಮತ್ತು ನೀರಿನ ಹಬೆಗೆ 540 ಕ್ಯಾಲೋರಿ ಪ್ರತಿ ಗ್ರಾಂ. ಕುದಿಯುವ ನೀರಿಗಿಂತ ಹಬೆಯ ಸುಡುವಿಕೆ ಹೆಚ್ಚು ಕೆಟ್ಟದು.',
+h:()=>`<div class="key"><b>Q = m × L</b> (L : 80 cal/g ಮಂಜುಗಡ್ಡೆ ಕರಗುವುದು · 540 cal/g ನೀರು ಕುದಿಯುವುದು)</div>${ctl('ದ್ರವ್ಯರಾಶಿ m','m2',10,500,10,100,'g')}<div class="row"><button class="btn sm cy" id="a2">ಮಂಜುಗಡ್ಡೆ ಕರಗಿಸುವುದು</button><button class="btn sm or" id="b2">ನೀರನ್ನು ಹಬೆ ಮಾಡುವುದು</button></div><div class="key" id="o2"></div>
+<div class="q"><b>200 g ಮಂಜುಗಡ್ಡೆ 0°C ಅನ್ನು ಕರಗಿಸಲು ಎಷ್ಟು ಕ್ಯಾಲೋರಿ?</b><div style="margin-top:6px">${numq('n2',16000,.01,'cal')}</div></div>${chip('ಹಬೆಯ ಸುಡುವಿಕೆ ಹೆಚ್ಚು ಏಕೆ?','100°C ನ ಹಬೆ ನೀರಾಗಿ ಬದಲಾಗುವಾಗ ಪ್ರತಿ ಗ್ರಾಂಗೆ 540 cal ಉಷ್ಣತೆ ಚರ್ಮಕ್ಕೆ ಸಿಗುತ್ತದೆ. ಕುದಿಯುವ ನೀರಿಗೆ ಈ ಹೆಚ್ಚುವರಿ ಉಷ್ಣತೆ ಇರುವುದಿಲ್ಲ.')}${chip('ಬೆವರು ಒಣಗಿದಾಗ ತಂಪು ಏಕೆ?','ಬೆವರಿನ ಬಾಷ್ಪೀಭವನದಲ್ಲಿ ದೇಹದ ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ.')}${mini('ಅವಸ್ಥೆ ಬದಲಾಗುವಾಗ ಉಷ್ಣತೆ ಹೊರಗೆ ಹಾಕಿದರೆ ವಸ್ತುಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ?',['ಅನಿಲ → ದ್ರವ → ಘನ','ಘನ → ದ್ರವ → ಅನಿಲ','ಅದೇ ಉಳಿಯುತ್ತವೆ','ನಾಶವಾಗುತ್ತವೆ'],0,'ಉಷ್ಣತೆ ತೆಗೆದರೆ ಅಣುಗಳು ಹತ್ತಿರ ಬರುತ್ತವೆ.')}`,
+i:()=>{let L=80,nm='ಮಂಜುಗಡ್ಡೆ ಕರಗಿಸುವುದು';const f=()=>{const m=+$('#m2').value;$('#o2').innerHTML=`${nm} : Q = ${m} × ${L} = <b>${m*L} cal</b> (≈ ${(m*L*4.18/1000).toFixed(1)} kJ)`};$('#a2').onclick=()=>{L=80;nm='ಮಂಜುಗಡ್ಡೆ ಕರಗಿಸುವುದು';f()};$('#b2').onclick=()=>{L=540;nm='ನೀರನ್ನು ಹಬೆ ಮಾಡುವುದು';f()};bindCtl(['m2'],f)}});
+STEPS.push({t:'ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ',s:'ಏಕಮಾನ ದ್ರವ್ಯರಾಶಿಯ ವಸ್ತುವಿನ ತಾಪವನ್ನು ಒಂದು ಡಿಗ್ರಿ ಹೆಚ್ಚಿಸಲು ಬೇಕಾಗುವ ಉಷ್ಣತೆಯೇ ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ. ಸಮ ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ಸಮ ಉಷ್ಣತೆ ಕೊಟ್ಟಾಗ ಬೇರೆ ಬೇರೆ ವಸ್ತುಗಳ ತಾಪ ಬೇರೆ ಬೇರೆಯಾಗಿ ಹೆಚ್ಚುತ್ತದೆ. ನೀರಿನ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅತಿ ಹೆಚ್ಚು.',
+h:()=>`<p>ಎಲ್ಲಾ ವಸ್ತುಗಳಿಗೆ 100 g ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ಸಮ ಉಷ್ಣತೆ ಕೊಡಿ. ಯಾವುದು ಬೇಗ ಕಾಯುತ್ತದೆ?</p><canvas id="c3" class="lt" data-h="230"></canvas>${ctl('ಉಷ್ಣತೆ Q','q3',1000,20000,1000,8000,'J')}<div class="key"><b>Q = m c ΔT</b> → ΔT = Q / (m c)</div><div class="key" id="o3"></div>
+<div class="q"><b>1 g ನ ಎರಡು ವಸ್ತುಗಳು ಅ, ಬ ಗೆ ಸಮ ಉಷ್ಣತೆ ಕೊಟ್ಟೆವು. ಅ ನ ತಾಪ 3°C ಮತ್ತು ಬ ನದು 5°C ಹೆಚ್ಚಿತು. c(ಅ) : c(ಬ) = ?</b><div style="margin-top:6px">${numq('n3',1.667,.02,'ಪಟ್ಟು')}</div></div>${mini('ಯಾರ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅತಿ ಹೆಚ್ಚು?',['ನೀರು','ಕಬ್ಬಿಣ','ತಾಮ್ರ','ಅಲ್ಯುಮಿನಿಯಂ'],0,'ನೀರು ಅತಿ ನಿಧಾನವಾಗಿ ಕಾಯುತ್ತದೆ ಮತ್ತು ತಣ್ಣಗಾಗುತ್ತದೆ.')}${mini('ಸಮುದ್ರ ತೀರದ ಹವಾಮಾನ ಸೌಮ್ಯ ಏಕೆ?',['ನೀರಿನ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚು','ನೀರು ಹಗುರ','ಗಾಳಿ ಹೆಚ್ಚು','ಮರಳು ತಂಪು'],0,'ನೀರು ನಿಧಾನವಾಗಿ ಕಾಯುತ್ತದೆ ಮತ್ತು ನಿಧಾನವಾಗಿ ತಣ್ಣಗಾಗುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c3');const f=()=>{const Q=+$('#q3').value,m=.1;x.clearRect(0,0,w,h);const bw=(w-40)/SPH.length;SPH.forEach((s,i)=>{const dT=Q/(m*s[1]),bh=Math.min(h-60,dT/ 150*(h-60));x.fillStyle=s[2];x.fillRect(20+i*bw+8,h-30-bh,bw-16,bh);x.fillStyle='#1e293b';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText(s[0],20+i*bw+bw/2,h-12);x.fillText(dT.toFixed(0)+'°',20+i*bw+bw/2,h-34-bh)});$('#o3').innerHTML=`100 g ಗೆ ${Q} J ಕೊಟ್ಟಾಗ ತಾಪ ಹೆಚ್ಚಳ ΔT (°C) ಮೇಲೆ ತೋರಿಸಲಾಗಿದೆ.`};bindCtl(['q3'],f)}});
+STEPS.push({t:'ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ (ಮಿಶ್ರಣ)',s:'ಬಿಸಿ ಮತ್ತು ತಂಪು ವಸ್ತುಗಳು ಒಟ್ಟಿಗೆ ಬಂದಾಗ ಬಿಸಿ ವಸ್ತು ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ ತಂಪು ವಸ್ತು ತೆಗೆದುಕೊಂಡ ಉಷ್ಣತೆಗೆ ಸಮ. ಇದಕ್ಕೆ ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ ಎನ್ನುತ್ತಾರೆ. ಇದನ್ನು ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅಳೆಯಲು ಬಳಸುತ್ತಾರೆ.',
+h:()=>`<p>ಬಿಸಿ ಮತ್ತು ತಂಪು ನೀರು ಬೆರೆಸಿದಾಗ ಅಂತಿಮ ತಾಪ ಎಷ್ಟು?</p><canvas id="c4" class="lt" data-h="170"></canvas>${ctl('ಬಿಸಿ ನೀರಿನ ದ್ರವ್ಯರಾಶಿ','m14',50,500,10,200,'g')}${ctl('ಬಿಸಿ ನೀರಿನ ತಾಪ','t14',40,100,5,80,'°C')}${ctl('ತಂಪು ನೀರಿನ ದ್ರವ್ಯರಾಶಿ','m24',50,500,10,200,'g')}${ctl('ತಂಪು ನೀರಿನ ತಾಪ','t24',0,35,5,20,'°C')}<div class="key" id="o4"></div><div class="key"><b>ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ = ಪಡೆದ ಉಷ್ಣತೆ</b><br>m₁c(T₁ − T) = m₂c(T − T₂)</div>
+<div class="q"><b>150 g, 0°C ಮಂಜುಗಡ್ಡೆಯಲ್ಲಿ ಎಷ್ಟು ಗ್ರಾಂ 100°C ಹಬೆ ಬೆರೆಸಿದರೆ 50°C ನ ನೀರು ಸಿಗುತ್ತದೆ? (80, 540, 1 cal/g°C)</b><div style="margin-top:6px">${numq('n4',33.05,.02,'g')}</div></div><div class="ex">ಸಹಾಯ : ಹಬೆ ಕಳೆದುಕೊಂಡದ್ದು = m(540 + 50) · ಮಂಜುಗಡ್ಡೆ ತೆಗೆದುಕೊಂಡದ್ದು = 150 × (80 + 50)</div>${mini('ಎರಡೂ ವಸ್ತುಗಳು ಕೇವಲ ಒಂದಕ್ಕೊಂದು ಶಕ್ತಿ ಕೊಡುಕೊಳ್ಳುತ್ತವೆ. ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ —',['= ಪಡೆದ ಉಷ್ಣತೆ','> ಪಡೆದ','< ಪಡೆದ','ಶೂನ್ಯ'],0,'ಶಕ್ತಿಯ ಸಂರಕ್ಷಣೆ.')}`,
+i:()=>{const {x,w,h}=mk('c4');const f=()=>{const a=+$('#m14').value,b=+$('#t14').value,c=+$('#m24').value,d=+$('#t24').value,T=(a*b+c*d)/(a+c);$('#o4').innerHTML=`T = (${a}×${b} + ${c}×${d}) / (${a}+${c}) = <b>${T.toFixed(1)} °C</b>`;x.clearRect(0,0,w,h);const col=t=>`rgb(${Math.round(60+t*1.9)},${Math.round(130-t*.5)},${Math.round(240-t*2.2)})`;[[w*.2,a,b],[w*.5,c,d],[w*.8,a+c,T]].forEach((p,i)=>{const bh=30+p[1]/500*90;x.fillStyle=col(p[2]);x.fillRect(p[0]-35,h-30-bh,70,bh);x.strokeStyle='#334155';x.lineWidth=2;x.strokeRect(p[0]-35,h-30-bh-10,70,bh+10);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(p[2].toFixed(0)+'°C',p[0],h-34-bh-14);x.fillText(['ಬಿಸಿ','ತಂಪು','ಮಿಶ್ರಣ'][i],p[0],h-10)});x.font='24px sans-serif';x.fillText('+',w*.35,h/2);x.fillText('→',w*.65,h/2)};bindCtl(['m14','t14','m24','t24'],f)}});
+STEPS.push({t:'ನೀರಿನ ಅಸಂಗತ ವರ್ತನೆ',s:'ಇತರ ವಸ್ತುಗಳು ಕಾಯಿಸಿದಾಗ ವಿಸ್ತರಿಸುತ್ತವೆ, ಆದರೆ ನೀರಿನ ತಾಪ ಸೊನ್ನೆಯಿಂದ ನಾಲ್ಕು ಡಿಗ್ರಿಗೆ ಹೆಚ್ಚಿಸಿದರೆ ಅದರ ಗಾತ್ರ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ನಾಲ್ಕು ಡಿಗ್ರಿಯಲ್ಲಿ ನೀರಿನ ಗಾತ್ರ ಅತಿ ಕಡಿಮೆ ಮತ್ತು ಸಾಂದ್ರತೆ ಅತಿ ಹೆಚ್ಚು. ಈ ವಿಭಿನ್ನ ವರ್ತನೆಯನ್ನು ನೀರಿನ ಅಸಂಗತ ವರ್ತನೆ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>ತಾಪವನ್ನು ಸ್ಲೈಡರ್‌ನಿಂದ ಬದಲಿಸಿ. 1 kg ನೀರಿನ ಗಾತ್ರ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ?</p><canvas id="c5" class="lt" data-h="220"></canvas>${ctl('ತಾಪ','t5',0,10,.5,10,'°C')}<div class="key" id="o5"></div>${mini('ಯಾವ ತಾಪದಲ್ಲಿ ನೀರಿನ ಸಾಂದ್ರತೆ ಅತಿ ಹೆಚ್ಚು?',['4°C','0°C','10°C','100°C'],0,'ಗಾತ್ರ ಅತಿ ಕಡಿಮೆ ಅಂದರೆ ಸಾಂದ್ರತೆ ಅತಿ ಹೆಚ್ಚು.')}${mini('0°C ರಿಂದ 4°C ರ ನಡುವೆ ನೀರು ಕಾಯಿಸಿದರೆ ಗಾತ್ರ —',['ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅದೇ ಉಳಿಯುತ್ತದೆ','ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ'],0,'ಇದೇ ಅಸಂಗತ ವರ್ತನೆ.')}`,
+i:()=>{const {x,w,h}=mk('c5');const V=t=>1000+0.0078*Math.pow(t-4,2)*(t<4?1.0:1.0)*1000/1000*1;const vol=t=>1.00000+0.0000078*Math.pow(t-3.98,2)*(t>4?1:1.1);const f=()=>{const t=+$('#t5').value;x.clearRect(0,0,w,h);const L=40,R=w-20,T0=20,B=h-40;x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(L,T0);x.lineTo(L,B);x.lineTo(R,B);x.stroke();const xp=tt=>L+tt/10*(R-L),yp=v=>B-(v-1.0)/0.00080*(B-T0)*.9-10;x.strokeStyle='#2563eb';x.lineWidth=3;x.beginPath();for(let k=0;k<=100;k++){const tt=k/10,v=1+0.0000078*Math.pow(tt-4,2)*(tt<4?1.55:1);x[k?'lineTo':'moveTo'](xp(tt),yp(v))}x.stroke();const v=1+0.0000078*Math.pow(t-4,2)*(t<4?1.55:1);x.fillStyle='#dc2626';x.beginPath();x.arc(xp(t),yp(v),7,0,7);x.fill();x.fillStyle='#475569';x.font='12px sans-serif';x.textAlign='center';x.fillText('ತಾಪ °C',w/2,h-8);x.fillText('4°C : ಕನಿಷ್ಠ ಗಾತ್ರ',xp(4),B+16);x.fillText('0',xp(0),B+16);x.fillText('10',xp(10),B+16);x.save();x.translate(14,h/2);x.rotate(-Math.PI/2);x.fillText('ಗಾತ್ರ',0,0);x.restore();$('#o5').innerHTML=t<4?`0 → 4°C : ತಾಪ ಹೆಚ್ಚುತ್ತದೆ, ಗಾತ್ರ <b>ಕಡಿಮೆ</b> ಆಗುತ್ತದೆ (ಅಸಂಗತ).`:t==4?'<b>4°C : ಗಾತ್ರ ಅತಿ ಕಡಿಮೆ, ಸಾಂದ್ರತೆ ಅತಿ ಹೆಚ್ಚು.</b>':`4°C ನಂತರ : ತಾಪ ಹೆಚ್ಚುತ್ತದೆ, ಗಾತ್ರ <b>ಹೆಚ್ಚುತ್ತದೆ</b> (ಸಾಮಾನ್ಯ).`};bindCtl(['t5'],f)}});
+STEPS.push({t:'ತಣ್ಣನೆಯ ಪ್ರದೇಶದ ಕೆರೆ ಮತ್ತು ಮೀನುಗಳು',s:'ತಣ್ಣನೆ ಹವೆಯಲ್ಲಿ ಕೆರೆಯ ಮೇಲಿನ ನೀರು ತಣ್ಣಗಾಗುತ್ತದೆ. ನಾಲ್ಕು ಡಿಗ್ರಿಯ ನೀರು ಅತಿ ಭಾರವಾದ್ದರಿಂದ ಅದು ತಳಕ್ಕೆ ಹೋಗುತ್ತದೆ. ಮೇಲ್ಮೈಯಲ್ಲಿ ಮಂಜುಗಡ್ಡೆಯ ಪದರ ಉಂಟಾಗುತ್ತದೆ. ಈ ಪದರ ಉಷ್ಣ ನಿರೋಧಕ ಮತ್ತು ಕೆಳಗಿನ ನೀರು ನಾಲ್ಕು ಡಿಗ್ರಿಯಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. ಆದ್ದರಿಂದ ಮೀನುಗಳು ಜೀವಂತವಾಗಿರುತ್ತವೆ.',
+h:()=>`<canvas id="c6" class="lt" data-h="240"></canvas>${ctl('ಗಾಳಿಯ ತಾಪ','a6',0,5,1,0,'')}<div class="key" id="o6"></div>${chip('ಬಂಡೆಗಳು ಹೇಗೆ ಒಡೆಯುತ್ತವೆ?','ಬಂಡೆಯ ಬಿರುಕಿಗೆ ನೀರು ಹೋಗಿ ಹೆಪ್ಪುಗಟ್ಟಿದರೆ ಗಾತ್ರ ಹೆಚ್ಚುತ್ತದೆ (ಮಂಜುಗಡ್ಡೆ ನೀರಿಗಿಂತ ಹಗುರ). ಒತ್ತಡದಿಂದ ಬಂಡೆ ಒಡೆಯುತ್ತದೆ.')}${chip('ನೀರಿನ ನಲ್ಲಿ ಒಡೆಯುತ್ತದೆಯೇ?','ಹೌದು, ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿ ವಿಸ್ತರಿಸುವುದರಿಂದ ನಲ್ಲಿಯ ಮೇಲೆ ಒತ್ತಡ ಬರುತ್ತದೆ.')}${mini('ಕೆರೆಯ ತಳದ ನೀರು ತೀವ್ರ ಚಳಿಯಲ್ಲೂ —',['4°C ನಲ್ಲಿರುತ್ತದೆ','0°C ನಲ್ಲಿ ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ','−10°C ಆಗುತ್ತದೆ','ಕುದಿಯುತ್ತದೆ'],0,'4°C ನ ನೀರು ಅತಿ ಭಾರ, ತಳದಲ್ಲಿ.')}${mini('ಮಂಜುಗಡ್ಡೆ ನೀರಿನ ಮೇಲೆ ತೇಲುತ್ತದೆ ಏಕೆಂದರೆ —',['ಮಂಜುಗಡ್ಡೆಯ ಸಾಂದ್ರತೆ ಕಡಿಮೆ','ಮಂಜುಗಡ್ಡೆ ಭಾರ','ನೀರು ಭಾರ','ಗಾಳಿ ಒಳಗೆ'],0,'ಹೆಪ್ಪುಗಟ್ಟುವಾಗ ಗಾತ್ರ ಹೆಚ್ಚುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c6');const S=[['20°C',[20,18,16,14,12],0],['10°C',[10,10,10,10,10],0],['4°C',[4,4,4,4,4],0],['0°C',[0,2,3,4,4],1],['−5°C',[0,1,3,4,4],2],['−10°C',[0,1,2,4,4],3]];bindCtl(['a6'],()=>{});
+ loop(dt=>{const s=S[+$('#a6').value];x.clearRect(0,0,w,h);x.fillStyle='#e0f2fe';x.fillRect(0,0,w,30);x.fillStyle='#334155';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText('ಗಾಳಿ '+s[0],w/2,20);const ly=(h-60)/5;s[1].forEach((t,i)=>{const y=30+i*ly;const col=t>=15?'#60a5fa':t>=8?'#3b82f6':t>=3?'#1d4ed8':'#1e3a8a';x.fillStyle=i==0&&s[2]?'#e0f2fe':col;x.fillRect(40,y,w-80,ly);x.fillStyle='#fff';x.font='13px sans-serif';x.fillText(i==0&&s[2]?'ಮಂಜುಗಡ್ಡೆಯ ಪದರ':t+'°C',w/2,y+ly/2+4)});if(s[2]){x.fillStyle='#fff';x.fillRect(40,30,w-80,6*s[2])}
+  const fx=w/2+Math.sin(Date.now()/600)*50;x.font='22px sans-serif';x.fillText('🐟',fx,h-22);$('#o6').innerHTML=s[2]?'ಮೇಲ್ಮೈ ಹೆಪ್ಪುಗಟ್ಟಿತು, ಆದರೆ ತಳದ ನೀರು <b>4°C</b>. ಮೀನುಗಳು ಸುರಕ್ಷಿತ.':'ತಾಪ ಇಳಿಯುತ್ತಿದೆ. ಭಾರ 4°C ನ ನೀರು ತಳದ ಕಡೆ ಹೋಗುತ್ತದೆ.'})}});
+STEPS.push({t:'ಆರ್ದ್ರತೆ, ಸಂತೃಪ್ತ ಗಾಳಿ ಮತ್ತು ಇಬ್ಬನಿ ಬಿಂದು',s:'ಗಾಳಿಯಲ್ಲಿನ ನೀರಿನ ಹಬೆಯ ಪ್ರಮಾಣ ಆರ್ದ್ರತೆ. ಕೊಟ್ಟ ತಾಪದಲ್ಲಿ ಗಾಳಿ ಗರಿಷ್ಠ ಎಷ್ಟು ಹಬೆ ಹಿಡಿಯಬಲ್ಲದೋ ಅಷ್ಟು ಹಬೆ ಇದ್ದರೆ ಅದು ಸಂತೃಪ್ತ. ಯಾವ ತಾಪದಲ್ಲಿ ಗಾಳಿ ಸಂತೃಪ್ತವಾಗುತ್ತದೋ ಅದನ್ನು ಇಬ್ಬನಿ ಬಿಂದು ತಾಪ ಎನ್ನುತ್ತಾರೆ. ಅದರ ಕೆಳಗೆ ಹಬೆ ನೀರಾಗಿ ಬದಲಾಗುತ್ತದೆ.',
+h:()=>`<p>ಗಾಳಿಯಲ್ಲಿನ ಹಬೆ ಮತ್ತು ತಂಪು ಪಾನೀಯದ ಬಾಟಲಿಯ ತಾಪ ಬದಲಿಸಿ. ಹನಿಗಳು ಯಾವಾಗ ಸೇರುತ್ತವೆ?</p><canvas id="c7" class="lt" data-h="210"></canvas>${ctl('ಗಾಳಿಯ ತಾಪ','a7',10,40,1,30,'°C')}${ctl('ಗಾಳಿಯಲ್ಲಿನ ಹಬೆ (g/m³)','v7',2,30,1,14,'g/m³')}${ctl('ಬಾಟಲಿಯ ತಾಪ','b7',0,30,1,8,'°C')}<div class="key" id="o7"></div><div class="key"><b>ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ = ಗಾಳಿಯಲ್ಲಿನ ಹಬೆ ÷ ಸಂತೃಪ್ತ ಹಬೆ × 100 %</b></div>${mini('ಬಾಟಲಿಯನ್ನು ಫ್ರಿಜ್‌ನಿಂದ ತೆಗೆದಾಗ ಹೊರಗೆ ಹನಿಗಳು ಬರುತ್ತವೆ ಏಕೆಂದರೆ —',['ಮೇಲ್ಮೈಯ ತಾಪ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ಕೆಳಗೆ ಹೋಗುತ್ತದೆ','ಬಾಟಲಿ ಸೋರುತ್ತದೆ','ಗಾಜು ನೀರು ಬಿಡುತ್ತದೆ','ಗಾಳಿ ಬಿಸಿಯಾಗುತ್ತದೆ'],0,'ಸುತ್ತಲಿನ ಗಾಳಿಯ ಹಬೆ ತಂಪು ಮೇಲ್ಮೈಯಲ್ಲಿ ಸಾಂದ್ರೀಕರಣವಾಗುತ್ತದೆ.')}${mini('ಸಂತೃಪ್ತ ಗಾಳಿಯ ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ —',['100%','0%','50%','200%'],0,'ಗಾಳಿ ಇನ್ನಷ್ಟು ಹಬೆ ತೆಗೆದುಕೊಳ್ಳಲಾರದು.')}`,
+i:()=>{const {x,w,h}=mk('c7');const f=()=>{const Ta=+$('#a7').value,sat=satOf(Ta),v=Math.min(+$('#v7').value,sat),RH=v/sat*100,Td=dewOf(v),Tb=+$('#b7').value,drops=Tb<=Td;x.clearRect(0,0,w,h);x.fillStyle=`rgba(250,204,21,${Ta/80})`;x.fillRect(0,0,w,h);x.fillStyle='#38bdf8';x.fillRect(w/2-30,40,60,150);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(w/2-30,40,60,22);x.strokeStyle='#0369a1';x.lineWidth=3;x.strokeRect(w/2-30,40,60,150);if(drops){x.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<26;k++)x.beginPath(),x.arc(w/2-27+(k*37%54),62+(k*53%120),3,0,7),x.fill()}
+  x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(Tb+'°C',w/2,30);x.textAlign='left';x.fillText('ಗಾಳಿ '+Ta+'°C',10,24);$('#o7').innerHTML=`ಸಂತೃಪ್ತ ಹಬೆ ${sat.toFixed(1)} g/m³ · ನಿಜವಾದ ${v} g/m³ → ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ <b>${RH.toFixed(0)}%</b> · ಇಬ್ಬನಿ ಬಿಂದು ≈ <b>${Td.toFixed(1)}°C</b><br>${drops?'✔ ಬಾಟಲಿಯ ತಾಪ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ಕೆಳಗೆ : <b>ಹನಿಗಳು ಸೇರುತ್ತವೆ</b>':'ಬಾಟಲಿ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ಬಿಸಿ : ಹನಿಗಳಿಲ್ಲ'}`};bindCtl(['a7','v7','b7'],f)}});
+STEPS.push({t:'ಅವಸ್ಥೆ ಬದಲಾವಣೆ : ಉಷ್ಣತೆ ಹೀರಿತೇ ಅಥವಾ ಹೊರಹಾಕಿತೇ?',s:'ಕರಗುವಿಕೆ, ಕುದಿಯುವಿಕೆ ಮತ್ತು ಬಾಷ್ಪೀಭವನದಲ್ಲಿ ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ. ಹೆಪ್ಪುಗಟ್ಟುವಿಕೆ ಮತ್ತು ಸಾಂದ್ರೀಕರಣದಲ್ಲಿ ಉಷ್ಣತೆ ಹೊರಗೆ ಹೋಗುತ್ತದೆ. ಆಟ ಆಡಿ ಗುರುತಿಸಿ.',
+h:()=>`<h3>🎮 ಉಷ್ಣತೆ ಹೀರಲ್ಪಟ್ಟಿತೇ ಅಥವಾ ಹೊರಬಂದಿತೇ?</h3>${cg([['ಮಂಜುಗಡ್ಡೆ ಕರಗುವುದು',0],['ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿ ಮಂಜುಗಡ್ಡೆ ಆಗುವುದು',1],['ನೀರು ಕುದಿಯುವುದು',0],['ಹಬೆ ನೀರಾಗುವುದು (ಸಾಂದ್ರೀಕರಣ)',1],['ಬೆವರಿನ ಬಾಷ್ಪೀಭವನ',0],['ಇಬ್ಬನಿ ಹನಿ ಉಂಟಾಗುವುದು',1],['ಕರಗಿದ ಮೇಣ ತಣ್ಣಗಾಗಿ ಗಟ್ಟಿಯಾಗುವುದು',1],['ಕರ್ಪೂರ ಹಾರಿಹೋಗುವುದು',0]],['ಉಷ್ಣತೆ ಹೀರಲ್ಪಟ್ಟಿತು','ಉಷ್ಣತೆ ಹೊರಬಂದಿತು'])}${mini('ರೆಫ್ರಿಜರೇಟರ್‌ನಲ್ಲಿ ತಂಪು ಕೊಡುವ ದ್ರವ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?',['ಬಾಷ್ಪೀಭವನವಾಗುವಾಗ ಉಷ್ಣತೆ ಹೀರುತ್ತದೆ','ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ','ಉಷ್ಣತೆ ಉತ್ಪಾದಿಸುತ್ತದೆ','ಘನವಾಗುತ್ತದೆ'],0,'ದ್ರವ ಅಮೋನಿಯಾ / ಗ್ಯಾಸ್ ಬಾಷ್ಪೀಭವನದಿಂದ ಉಷ್ಣತೆ ಹೀರಿಕೊಳ್ಳುತ್ತದೆ.')}${mini('ಮಂಜುಗಡ್ಡೆ ನೀರಾಗುವಾಗ 80 cal/g ಹೀರಲ್ಪಟ್ಟರೆ, ನೀರು ಮಂಜುಗಡ್ಡೆಯಾಗುವಾಗ —',['80 cal/g ಹೊರಹಾಕಲ್ಪಡುತ್ತವೆ','80 cal/g ಹೀರಲ್ಪಡುತ್ತವೆ','ಏನೂ ಇಲ್ಲ','540 cal/g'],0,'ವಿರುದ್ಧ ಕ್ರಿಯೆಯಲ್ಲಿ ಅಷ್ಟೇ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.')}`});
+STEPS.push({t:'ಲೆಕ್ಕಗಳನ್ನು ಬಿಡಿಸಿ',s:'ಈಗ ಪುಸ್ತಕದ ಉದಾಹರಣೆಗಳನ್ನು ಬಿಡಿಸೋಣ. ಮಂಜುಗಡ್ಡೆ ತಯಾರಿಸುವ ಕಾರ್ಖಾನೆ, ಮಂಜುಗಡ್ಡೆಯಲ್ಲಿ ಹಬೆ ಬೆರೆಸುವುದು ಮತ್ತು ಕ್ಯಾಲೋರಿಮೀಟರ್.',
+h:()=>`<div class="q"><b>1) 20°C ನ 2 kg ನೀರು 0°C ನ ಮಂಜುಗಡ್ಡೆಯಾಗಿ ಬದಲಿಸಬೇಕಿದೆ. ಎಷ್ಟು ಗ್ರಾಂ ಅಮೋನಿಯಾ ಬಾಷ್ಪೀಕರಣ ಮಾಡಬೇಕು? (ಅಮೋನಿಯಾದ ಗುಪ್ತೋಷ್ಣ 341 cal/g)</b><div class="ex">ಸಹಾಯ : ಉಷ್ಣತೆ = 2000 × 20 × 1 + 2000 × 80 = 200000 cal. ನಂತರ ÷ 341.</div><div style="margin-top:6px">${numq('p1',586.5,.02,'g')}</div></div>
+<div class="q"><b>2) 150 g ಮಂಜುಗಡ್ಡೆ (0°C) ರಲ್ಲಿ ಎಷ್ಟು ಗ್ರಾಂ 100°C ಹಬೆ ಬೆರೆಸಿದರೆ 50°C ನ ನೀರಾಗುತ್ತದೆ?</b><div class="ex">ಸಹಾಯ : m(540 + 1×50) = 150(80 + 50)</div><div style="margin-top:6px">${numq('p2',33.05,.02,'g')}</div></div>
+<div class="q"><b>3) 100 g ಕ್ಯಾಲೋರಿಮೀಟರ್ (c = 0.1 kcal/kg°C), 250 g ದ್ರವ (c = 0.4 kcal/kg°C, 30°C), 10 g ಮಂಜುಗಡ್ಡೆ (0°C). ಅಂತಿಮ ತಾಪ ಎಷ್ಟು?</b><div class="ex">ಸಹಾಯ : (0.1×0.1 + 0.25×0.4)(30 − T) = 0.01×80 + 0.01×T (kcal) → T ≈ 20.8°C</div><div style="margin-top:6px">${numq('p3',20.8,.02,'°C')}</div></div>
+<div class="q"><b>4) 1 g ನ ಎರಡು ವಸ್ತುಗಳು ಅ ಮತ್ತು ಬ. ಸಮ ಉಷ್ಣತೆಯಿಂದ ತಾಪ ಅ ನದು 3°C, ಬ ನದು 5°C ಹೆಚ್ಚಿತು. ಯಾರ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚು ಮತ್ತು ಎಷ್ಟು ಪಟ್ಟು?</b>${mini('',['ಅ, 5/3 ಪಟ್ಟು','ಬ, 5/3 ಪಟ್ಟು','ಅ, 3/5 ಪಟ್ಟು','ಎರಡೂ ಸಮ'],0,'Q = m c ΔT, ಸಮ Q ಮತ್ತು m, ಆದ್ದರಿಂದ c ∝ 1/ΔT. c(ಅ)/c(ಬ) = 5/3.')}</div>`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['ಗುಪ್ತೋಷ್ಣ','ಅವಸ್ಥೆ ಬದಲಾಗುವಾಗ ತಾಪ ಹೆಚ್ಚಿಸದೆ ಹೀರಿಕೊಂಡ ಉಷ್ಣತೆ'],['ಮಂಜುಗಡ್ಡೆ ಕರಗುವುದು','80 cal/g'],['ನೀರು ಹಬೆಯಾಗುವುದು','540 cal/g'],['ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ','1 ಡಿಗ್ರಿ ತಾಪ ಹೆಚ್ಚಿಸಲು ಬೇಕಾದ ಉಷ್ಣತೆ (ಪ್ರತಿ ಏಕಮಾನ ದ್ರವ್ಯರಾಶಿ)'],['ಅಸಂಗತ ವರ್ತನೆ','0 ರಿಂದ 4°C ನಲ್ಲಿ ನೀರಿನ ಗಾತ್ರ ಕಡಿಮೆಯಾಗುವುದು'],['ಇಬ್ಬನಿ ಬಿಂದು','ಯಾವ ತಾಪದಲ್ಲಿ ಗಾಳಿ ಸಂತೃಪ್ತವಾಗುತ್ತದೋ'],['ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ','ಗಾಳಿಯಲ್ಲಿನ ಹಬೆ ÷ ಸಂತೃಪ್ತ ಹಬೆ'],['ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ','ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ = ಪಡೆದ ಉಷ್ಣತೆ']]));
+STEPS.push(checkStep(['ಗುಪ್ತೋಷ್ಣ ಮತ್ತು ತಾಪ-ಕಾಲ ಗ್ರಾಫ್ ಹೇಳಬಲ್ಲೆ','Q = m L ಮತ್ತು Q = m c ΔT ಬಳಸಬಲ್ಲೆ','ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಹೇಳಬಲ್ಲೆ','ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ ಬಳಸಿ ಮಿಶ್ರಣದ ತಾಪ ಕಂಡುಹಿಡಿಯಬಲ್ಲೆ','ನೀರಿನ ಅಸಂಗತ ವರ್ತನೆ ಮತ್ತು ಅದರ ಪರಿಣಾಮಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಆರ್ದ್ರತೆ, ಸಂತೃಪ್ತ ಗಾಳಿ, ಇಬ್ಬನಿ ಬಿಂದು ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 5 : ಉಷ್ಣತೆ';
+const MR=[
+['ವಸ್ತುವಿನ ಅವಸ್ಥೆ ಬದಲಾಗುವಾಗ ಹೀರಲ್ಪಡುವ, ಆದರೆ ತಾಪ ಹೆಚ್ಚಿಸದ ಉಷ್ಣತೆ —','ಗುಪ್ತೋಷ್ಣ','ವಿಶಿಷ್ಟ ಉಷ್ಣ','ಆರ್ದ್ರತೆ','ಇಬ್ಬನಿ ಬಿಂದು','ಅವಸ್ಥೆ ಬದಲಾವಣೆಯಲ್ಲಿ ತಾಪ ಸ್ಥಿರ.'],
+['ಮಂಜುಗಡ್ಡೆ ಕರಗುವಾಗ ಮಿಶ್ರಣದ ತಾಪ —','0°C ಸ್ಥಿರ','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','100°C','ಎಲ್ಲಾ ಉಷ್ಣತೆ ಅವಸ್ಥೆ ಬದಲಾವಣೆಗಾಗಿ.'],
+['ಮಂಜುಗಡ್ಡೆಯ ದ್ರವನ ಬಿಂದು —','0°C','4°C','100°C','−10°C','ಘನ ದ್ರವವಾಗುವ ತಾಪ.'],
+['ನೀರಿನ ಕುದಿಯುವ ಬಿಂದು —','100°C','0°C','4°C','37°C','ಸಾಮಾನ್ಯ ಒತ್ತಡದಲ್ಲಿ.'],
+['ಕರಗುವಿಕೆಯ ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ (ಮಂಜುಗಡ್ಡೆ) —','80 cal/g','540 cal/g','1 cal/g','4 cal/g','ಮಂಜುಗಡ್ಡೆಗೆ 80 cal/g.'],
+['ಬಾಷ್ಪೀಕರಣದ ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ (ನೀರು) —','540 cal/g','80 cal/g','100 cal/g','1 cal/g','ನೀರು → ಹಬೆ.'],
+['Q = m L ನಲ್ಲಿ L ಅಂದರೆ —','ವಿಶಿಷ್ಟ ಗುಪ್ತೋಷ್ಣ','ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ','ಉದ್ದ','ಬೆಳಕು','L = latent heat.'],
+['100 g ಮಂಜುಗಡ್ಡೆ 0°C ಅನ್ನು ಕರಗಿಸಲು ಎಷ್ಟು ಉಷ್ಣತೆ?','8000 cal','100 cal','540 cal','80 cal','100 × 80.'],
+['ಕುದಿಯುವ ನೀರಿಗಿಂತ ಹಬೆಯಿಂದ ಹೆಚ್ಚು ಸುಡುತ್ತದೆ ಏಕೆಂದರೆ —','ಹಬೆಯ ಸಾಂದ್ರೀಕರಣದಲ್ಲಿ 540 cal/g ಉಷ್ಣತೆ ಸಿಗುತ್ತದೆ','ಹಬೆ ಹೆಚ್ಚು ತಾಪದ್ದು','ಹಬೆ ಭಾರ','ಹಬೆ ಹಗುರ','ಗುಪ್ತೋಷ್ಣ.'],
+['ಸ್ಥಿರ ತಾಪದಲ್ಲಿ ದ್ರವ ಅನಿಲವಾಗುವಾಗ ಉಷ್ಣತೆ —','ಹೀರಲ್ಪಡುತ್ತದೆ','ಹೊರಬರುತ್ತದೆ','ಉಂಟಾಗುತ್ತದೆ','ಶೂನ್ಯ','ಗುಪ್ತೋಷ್ಣ.'],
+['ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿ ಮಂಜುಗಡ್ಡೆಯಾಗುವಾಗ ಉಷ್ಣತೆ —','ಹೊರಹಾಕಲ್ಪಡುತ್ತದೆ','ಹೀರಲ್ಪಡುತ್ತದೆ','ಉತ್ಪತ್ತಿಯಾಗುವುದಿಲ್ಲ','ಹೆಚ್ಚುತ್ತದೆ','ವಿರುದ್ಧ ಕ್ರಿಯೆ.'],
+['ಬೆವರು ಒಣಗುವಾಗ ತಂಪೆನಿಸುವುದು ಏಕೆ?','ಬಾಷ್ಪೀಭವನದಲ್ಲಿ ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ','ಗಾಳಿ ತಂಪು ಆದ್ದರಿಂದ','ಬೆವರು ತಂಪು ಆದ್ದರಿಂದ','ಉಷ್ಣತೆ ಹೊರಹೋಗುತ್ತದೆ','ದೇಹದ ಉಷ್ಣತೆ ಬಳಕೆಯಾಗುತ್ತದೆ.'],
+['ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಎಂದರೆ —','ಏಕಮಾನ ದ್ರವ್ಯರಾಶಿಯ ತಾಪವನ್ನು 1° ಹೆಚ್ಚಿಸಲು ಬೇಕಾದ ಉಷ್ಣತೆ','ವಸ್ತುವಿನ ಒಟ್ಟು ಉಷ್ಣತೆ','ತಾಪ','ಸಾಂದ್ರತೆ','c = Q / (m ΔT).'],
+['Q = m c ΔT ನಲ್ಲಿ ΔT ಅಂದರೆ —','ತಾಪ ಬದಲಾವಣೆ','ಸಮಯ','ಸಾಂದ್ರತೆ','ಉಷ್ಣತೆ','ತಾಪದಲ್ಲಿನ ವ್ಯತ್ಯಾಸ.'],
+['ಯಾರ ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅತಿ ಹೆಚ್ಚು?','ನೀರು','ಕಬ್ಬಿಣ','ತಾಮ್ರ','ಅಲ್ಯುಮಿನಿಯಂ','4186 J/kg°C.'],
+['ಸಮ ಉಷ್ಣತೆ ಕೊಟ್ಟಾಗ ಕಡಿಮೆ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯದ ವಸ್ತು —','ಹೆಚ್ಚು ಕಾಯುತ್ತದೆ','ಕಡಿಮೆ ಕಾಯುತ್ತದೆ','ಅಷ್ಟೇ','ತಣ್ಣಗಾಗುತ್ತದೆ','ΔT = Q/(m c).'],
+['ಸಮುದ್ರ ತೀರದಲ್ಲಿ ಹವಾಮಾನ ಸೌಮ್ಯವಾಗಿರುತ್ತದೆ ಏಕೆಂದರೆ —','ನೀರಿನ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚು','ನೀರು ಹಗುರ','ಗಾಳಿ','ಸಮುದ್ರ ತಂಪು','ನೀರು ನಿಧಾನವಾಗಿ ಕಾಯುತ್ತದೆ ಮತ್ತು ತಣ್ಣಗಾಗುತ್ತದೆ.'],
+['ಉಷ್ಣ ವಿನಿಮಯದ ತತ್ವ —','ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ = ಪಡೆದ ಉಷ್ಣತೆ','ಉಷ್ಣತೆ ನಾಶವಾಗುತ್ತದೆ','ಉಷ್ಣತೆ ಉತ್ಪತ್ತಿಯಾಗುತ್ತದೆ','ಕಳೆದುಕೊಂಡ > ಪಡೆದ','ಶಕ್ತಿಯ ಸಂರಕ್ಷಣೆ.'],
+['200 g, 80°C ಮತ್ತು 200 g, 20°C ನೀರು ಬೆರೆಸಿದಾಗ ಅಂತಿಮ ತಾಪ —','50°C','60°C','40°C','100°C','ಸಮ ದ್ರವ್ಯರಾಶಿಗಳು : ಸರಾಸರಿ.'],
+['ನೀರಿನ ಗಾತ್ರ ಯಾವ ತಾಪದಲ್ಲಿ ಅತಿ ಕಡಿಮೆ?','4°C','0°C','10°C','100°C','ಅಸಂಗತ ವರ್ತನೆ.'],
+['0°C ರಿಂದ 4°C ರ ನಡುವೆ ನೀರು ಕಾಯಿಸಿದರೆ ಗಾತ್ರ —','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅದೇ','ಶೂನ್ಯ','ಅಸಂಗತ ವರ್ತನೆ.'],
+['4°C ನಲ್ಲಿ ನೀರಿನ ಸಾಂದ್ರತೆ —','ಅತಿ ಹೆಚ್ಚು','ಅತಿ ಕಡಿಮೆ','ಶೂನ್ಯ','1 g/cm³ ಗಿಂತ ಕಡಿಮೆ','ಗಾತ್ರ ಕನಿಷ್ಠ ಆದ್ದರಿಂದ.'],
+['ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿದಾಗ ಗಾತ್ರ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅದೇ','ಶೂನ್ಯ','ಆದ್ದರಿಂದ ಮಂಜುಗಡ್ಡೆ ತೇಲುತ್ತದೆ.'],
+['ಕೆರೆಯ ಮೇಲ್ಮೈಯಲ್ಲಿ ಮಂಜುಗಡ್ಡೆ ಉಂಟಾದರೂ ತಳದ ನೀರು —','4°C ಉಳಿಯುತ್ತದೆ','0°C','−4°C','ಕುದಿಯುತ್ತದೆ','ಭಾರ ನೀರು ತಳದಲ್ಲಿ.'],
+['ಬಂಡೆ ಒಡೆಯಲು ಕಾರಣ —','ಬಿರುಕಿನ ನೀರು ಹೆಪ್ಪುಗಟ್ಟಿ ವಿಸ್ತರಿಸುತ್ತದೆ','ಉಷ್ಣತೆ','ಗಾಳಿ','ಮಳೆ ಕರಗಿಸುತ್ತದೆ','ಹೆಪ್ಪುಗಟ್ಟುವಾಗ ಗಾತ್ರ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಗಾಳಿಯಲ್ಲಿನ ನೀರಿನ ಹಬೆಯ ಪ್ರಮಾಣವನ್ನು ಯಾವುದರಿಂದ ಅಳೆಯುತ್ತಾರೆ?','ಆರ್ದ್ರತೆ','ಇಬ್ಬನಿ ಬಿಂದು','ತಾಪ','ಒತ್ತಡ','ಗಾಳಿಯಲ್ಲಿನ ಹಬೆ = ಆರ್ದ್ರತೆ.'],
+['ಸಂತೃಪ್ತ ಗಾಳಿಯ ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ —','100%','0%','50%','200%','ಇನ್ನಷ್ಟು ಹಬೆ ತೆಗೆದುಕೊಳ್ಳಲಾರದು.'],
+['ಯಾವ ತಾಪದಲ್ಲಿ ಗಾಳಿ ಸಂತೃಪ್ತವಾಗುತ್ತದೋ ಅದಕ್ಕೆ —','ಇಬ್ಬನಿ ಬಿಂದು ತಾಪ','ದ್ರವನ ಬಿಂದು','ಕುದಿಯುವ ಬಿಂದು','ಹೆಪ್ಪುಗಟ್ಟುವ ಬಿಂದು','ಆಗ ಹಬೆ ಸಾಂದ್ರೀಕರಣವಾಗುತ್ತದೆ.'],
+['ಫ್ರಿಜ್‌ನಿಂದ ತೆಗೆದ ಬಾಟಲಿಯ ಮೇಲೆ ಹನಿಗಳು ಬರುತ್ತವೆ ಏಕೆಂದರೆ —','ಮೇಲ್ಮೈ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ತಂಪು','ಬಾಟಲಿ ಸೋರುತ್ತದೆ','ಗಾಜು ಬೆವರುತ್ತದೆ','ಗಾಳಿ ಬಿಸಿ','ಹಬೆಯ ಸಾಂದ್ರೀಕರಣ.'],
+['ಗಾಳಿಯ ತಾಪ ಹೆಚ್ಚಿದಾಗ ಸಂತೃಪ್ತ ಹಬೆ ಧಾರಣ ಸಾಮರ್ಥ್ಯ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅದೇ','ಶೂನ್ಯ','ಬಿಸಿ ಗಾಳಿ ಹೆಚ್ಚು ಹಬೆ ಹಿಡಿಯುತ್ತದೆ.'],
+['ಅಸಂತೃಪ್ತ ಗಾಳಿಯ ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ —','100% ಗಿಂತ ಕಡಿಮೆ','100%','200%','ಯಾವಾಗಲೂ ಶೂನ್ಯ','ಹಬೆ ಸಾಮರ್ಥ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ.'],
+['0°C ನ 10 g ನೀರು 0°C ನ ಮಂಜುಗಡ್ಡೆಯಾಗಿ ಬದಲಾಗುವಾಗ —','800 cal ಹೊರಬರುತ್ತವೆ','800 cal ಹೀರಲ್ಪಡುತ್ತವೆ','0','540 cal','10 × 80.'],
+['ನೀರು, ಕಬ್ಬಿಣ ಸಮ ದ್ರವ್ಯರಾಶಿ, ಸಮ ಉಷ್ಣತೆ, ಯಾರ ತಾಪ ಹೆಚ್ಚು ಹೆಚ್ಚುತ್ತದೆ?','ಕಬ್ಬಿಣ','ನೀರು','ಸಮ','ಹೇಳಲಾಗದು','ಕಬ್ಬಿಣದ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಕಡಿಮೆ.'],
+['ಹಬೆಯನ್ನು ಕ್ಯಾಲೋರಿಮೀಟರ್‌ನಲ್ಲಿ ದಾಖಲಿಸುವಾಗ ಯಾವುದನ್ನು ಪರಿಗಣಿಸುತ್ತಾರೆ?','ಬಾಷ್ಪೀಕರಣದ ಗುಪ್ತೋಷ್ಣ','ಕೇವಲ ತಾಪ','ಒತ್ತಡ','ಸಾಂದ್ರತೆ','ಹಬೆ ಸಾಂದ್ರೀಕರಣವಾಗುವಾಗ ಉಷ್ಣತೆ ಕೊಡುತ್ತದೆ.'],
+['ಉಷ್ಣತೆಯ CGS ಮಾನ —','ಕ್ಯಾಲೋರಿ','ಜೂಲ್','ವ್ಯಾಟ್','ಕೆಲ್ವಿನ್','1 cal = 4.18 J.'],
+['1 cal = ?','4.18 J','1 J','0.24 J','100 J','ಪ್ರಮಾಣಿತ ರೂಪಾಂತರ.'],
+['ತಂಪು ಪಾನೀಯದ ಬಾಟಲಿಯ ಮೇಲಿನ ನೀರಿನ ಹನಿಗಳು ಯಾವುದರ ಉದಾಹರಣೆ?','ಸಾಂದ್ರೀಕರಣ','ಬಾಷ್ಪೀಭವನ','ಕರಗುವಿಕೆ','ಊರ್ಧ್ವಪಾತನ','ಗಾಳಿಯ ಹಬೆ ನೀರಾಯಿತು.'],
+['ಜಲಚರಗಳು ತಣ್ಣನೆ ಪ್ರದೇಶದಲ್ಲಿ ಬದುಕುತ್ತವೆ ಏಕೆಂದರೆ —','ನೀರಿನ ಅಸಂಗತ ವರ್ತನೆ','ನೀರು ಬೆಚ್ಚಗಿದೆ','ಮಂಜುಗಡ್ಡೆ ಬಿಸಿ','ಗಾಳಿ ಬಿಸಿ','ತಳದಲ್ಲಿ 4°C ನೀರು.'],
+['ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವದ ಉಪಯೋಗ ಯಾವುದರ ಅಳತೆಯಲ್ಲಿ ಆಗುತ್ತದೆ?','ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ','ಸಾಂದ್ರತೆ','ಉದ್ದ','ಸಮಯ','ಕ್ಯಾಲೋರಿಮೀಟರ್.']
+];
+const S1=[['ಅ','ಗಾಳಿಯಲ್ಲಿನ ನೀರಿನ ಪ್ರಮಾಣವನ್ನು ಯಾವ ರಾಶಿಯ ಸಹಾಯದಿಂದ ಅಳೆಯುತ್ತಾರೋ ಅದಕ್ಕೆ ............ ಎನ್ನುತ್ತಾರೆ.',['ಆರ್ದ್ರತೆ','ಇಬ್ಬನಿ ಬಿಂದು','ಗುಪ್ತೋಷ್ಣ','ವಿಶಿಷ್ಟ ಉಷ್ಣ'],0,'ಗಾಳಿಯಲ್ಲಿನ ನೀರಿನ ಪ್ರಮಾಣವೇ ಆರ್ದ್ರತೆ.'],['ಆ','ಸಮ ದ್ರವ್ಯರಾಶಿಯ ಬೇರೆ ಬೇರೆ ವಸ್ತುಗಳಿಗೆ ಸಮ ಉಷ್ಣತೆ ಕೊಟ್ಟಾಗ ಅವುಗಳ ತಾಪ ಹೆಚ್ಚಳ ಅವುಗಳ ............ ಗುಣಧರ್ಮದಿಂದ ಸಮವಾಗಿರುವುದಿಲ್ಲ.',['ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ','ಸಾಂದ್ರತೆ','ದ್ರವನ ಬಿಂದು','ಆರ್ದ್ರತೆ'],0,'Q = m c ΔT.'],['ಇ','ವಸ್ತುವು ದ್ರವದಿಂದ ಘನವಾಗಿ ಬದಲಾಗುವಾಗ ಗುಪ್ತೋಷ್ಣ ............',['ಹೊರಹಾಕಲ್ಪಡುತ್ತದೆ','ಹೀರಲ್ಪಡುತ್ತದೆ','ಶೂನ್ಯ ಇರುತ್ತದೆ','ಉತ್ಪತ್ತಿಯಾಗುತ್ತದೆ'],0,'ಹೆಪ್ಪುಗಟ್ಟುವಾಗ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(5)+`
+<div class="card"><h2>ಪ್ರ. 1) ಖಾಲಿ ಜಾಗಕ್ಕೆ ಸರಿಯಾದ ಪದ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 2) ನೀರಿನ ವರ್ತನೆ ಮತ್ತು ಇತರ ವಸ್ತುಗಳು : ವ್ಯತ್ಯಾಸ ಏನು? ಇದಕ್ಕೆ ಏನೆನ್ನುತ್ತಾರೆ?</h2>${rv('','ಸಾಮಾನ್ಯ ವಸ್ತುಗಳು ಕಾಯಿಸಿದಾಗ ವಿಸ್ತರಿಸುತ್ತವೆ. ಆದರೆ 0°C ರಿಂದ 4°C ನಡುವೆ ನೀರಿನ ತಾಪ ಹೆಚ್ಚಿಸಿದರೆ ಗಾತ್ರ ಕಡಿಮೆಯಾಗುತ್ತದೆ; 4°C ನಲ್ಲಿ ಗಾತ್ರ ಅತಿ ಕಡಿಮೆ (ಸಾಂದ್ರತೆ ಅತಿ ಹೆಚ್ಚು) ಇರುತ್ತದೆ ಮತ್ತು ನಂತರ ಹೆಚ್ಚುತ್ತದೆ. ಇದಕ್ಕೆ <b>ನೀರಿನ ಅಸಂಗತ ವರ್ತನೆ</b> ಎನ್ನುತ್ತಾರೆ.','x2')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಎಂದರೇನು? ಅದು ಬೇರೆ ಬೇರೆ ಇರುತ್ತದೆ ಎಂದು ಪ್ರಯೋಗದಿಂದ ಹೇಗೆ ಸಾಬೀತು ಮಾಡುವಿರಿ?</h2>${rv('','ಏಕಮಾನ ದ್ರವ್ಯರಾಶಿಯ ವಸ್ತುವಿನ ತಾಪ 1°C ಹೆಚ್ಚಿಸಲು ಬೇಕಾದ ಉಷ್ಣತೆ. <b>ಪ್ರಯೋಗ :</b> ಸಮ ದ್ರವ್ಯರಾಶಿಯ ನೀರು, ಎಣ್ಣೆ, ಮರಳನ್ನು ಬೇರೆ ಬೇರೆ ಪಾತ್ರೆಗಳಲ್ಲಿ ತೆಗೆದುಕೊಂಡು ಅಷ್ಟೇ ಸಮಯ ಸಮ ಜ್ವಾಲೆಯ ಮೇಲೆ ಕಾಯಿಸಿ. ತಾಪ ಅಳೆಯಿರಿ. ಬೇರೆ ಬೇರೆ ವಸ್ತುಗಳು ಬೇರೆ ಬೇರೆಯಾಗಿ ಕಾಯುತ್ತವೆ, ಆದ್ದರಿಂದ c ಬೇರೆ ಇರುತ್ತದೆ.','x3')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಉಷ್ಣತೆಯ ಮಾನ ನಿರ್ಧರಿಸುವಾಗ ಯಾವ ತಾಪ ಖಂಡ ಆರಿಸುತ್ತಾರೆ? ಏಕೆ?</h2>${rv('','ಸಾಮಾನ್ಯವಾಗಿ 14.5°C ರಿಂದ 15.5°C. ಏಕೆಂದರೆ ನೀರಿನ ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ತಾಪಕ್ಕನುಸಾರ ಸ್ವಲ್ಪ ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಮಾನ ನಿಶ್ಚಿತವಾಗಿಡಲು ನಿಶ್ಚಿತ ಖಂಡ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ.','x4')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ತಾಪ-ಕಾಲ ಗ್ರಾಫ್ ವಿವರಿಸಿ</h2>${rv('','AB : ಮಂಜುಗಡ್ಡೆ 0°C ನಲ್ಲಿ ಕರಗುತ್ತದೆ, ತಾಪ ಸ್ಥಿರ (ಕರಗುವಿಕೆಯ ಗುಪ್ತೋಷ್ಣ). BC : ನೀರಿನ ತಾಪ 0 ರಿಂದ 100°C. CD : 100°C ನಲ್ಲಿ ನೀರು ಕುದಿಯುತ್ತದೆ, ತಾಪ ಸ್ಥಿರ (ಬಾಷ್ಪೀಕರಣದ ಗುಪ್ತೋಷ್ಣ). ನಂತರ ಹಬೆಯ ತಾಪ ಹೆಚ್ಚುತ್ತದೆ.','x5')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ವಿವರಣೆ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ತಣ್ಣನೆ ಪ್ರದೇಶದಲ್ಲಿ ಜಲಚರಗಳು ಬದುಕುವುದರಲ್ಲಿ ಅಸಂಗತ ವರ್ತನೆಯ ಪಾತ್ರ','ಚಳಿಯಲ್ಲಿ ಮೇಲ್ಮೈ ನೀರು ತಣ್ಣಗಾಗುತ್ತದೆ. 4°C ನ ನೀರು ಅತಿ ಭಾರವಾದ್ದರಿಂದ ತಳಕ್ಕೆ ಹೋಗುತ್ತದೆ. ಮೇಲ್ಮೈಯಲ್ಲಿ ಮಂಜುಗಡ್ಡೆಯ ಪದರ ಉಂಟಾಗುತ್ತದೆ, ಅದು ಉಷ್ಣ ನಿರೋಧಕ. ತಳದ ನೀರು 4°C ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಜಲಚರಗಳು ಬದುಕುತ್ತವೆ.','x6a')}${rv('<span class="qn">ಆ)</span> ತಂಪು ಪಾನೀಯದ ಬಾಟಲಿಯ ಮೇಲೆ ನೀರಿನ ಹನಿಗಳು','ಬಾಟಲಿಯನ್ನು ಫ್ರಿಜ್‌ನಿಂದ ತೆಗೆದಾಗ ಅದರ ತಾಪ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ಕೆಳಗೆ ಇರುತ್ತದೆ. ಸುತ್ತಲಿನ ಗಾಳಿಯ ಹಬೆ ತಂಪು ಮೇಲ್ಮೈಯಲ್ಲಿ ಸಾಂದ್ರೀಕರಣವಾಗಿ ಹನಿಗಳಾಗುತ್ತವೆ.','x6b')}${rv('<span class="qn">ಇ)</span> ಅಸಂಗತ ವರ್ತನೆಯಿಂದ ಬಂಡೆಗಳು ಒಡೆಯುತ್ತವೆ','ಬಂಡೆಯ ಬಿರುಕಿಗೆ ಹೋದ ನೀರು ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ. ಹೆಪ್ಪುಗಟ್ಟುವಾಗ ಅದರ ಗಾತ್ರ ಹೆಚ್ಚಿ ಬಿರುಕಿನ ಮೇಲೆ ದೊಡ್ಡ ಒತ್ತಡ ಬರುತ್ತದೆ. ಒತ್ತಡದಿಂದ ಬಂಡೆ ಒಡೆಯುತ್ತದೆ.','x6c')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಗುಪ್ತೋಷ್ಣ ಎಂದರೇನು? ಅದನ್ನು ವಸ್ತುವಿನಿಂದ ಹೊರಹಾಕಿದರೆ ಅವಸ್ಥೆಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ?','ಅವಸ್ಥೆ ಬದಲಾಗುವಾಗ ಸ್ಥಿರ ತಾಪದಲ್ಲಿ ಹೀರಲ್ಪಟ್ಟ/ಹೊರಹಾಕಿದ ಉಷ್ಣತೆಗೆ ಗುಪ್ತೋಷ್ಣ ಎನ್ನುತ್ತಾರೆ. ಹೊರಹಾಕಿದರೆ ಅನಿಲ → ದ್ರವ → ಘನ ಎಂಬ ಬದಲಾವಣೆ ಆಗುತ್ತದೆ.','x7a')}${rv('<span class="qn">ಆ)</span> ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅಳೆಯಲು ಯಾವ ತತ್ವ?','ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ : ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ = ಪಡೆದ ಉಷ್ಣತೆ.','x7b')}${rv('<span class="qn">ಇ)</span> ಅವಸ್ಥೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಗುಪ್ತೋಷ್ಣದ ಪಾತ್ರ','ಗುಪ್ತೋಷ್ಣ ಅಣುಗಳ ನಡುವಿನ ಬಂಧ ದುರ್ಬಲ ಅಥವಾ ಬಲಗೊಳಿಸಲು ಬಳಕೆಯಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಅವಸ್ಥೆ ಬದಲಾಗುತ್ತದೆ ಆದರೆ ತಾಪ ಬದಲಾಗುವುದಿಲ್ಲ.','x7c')}${rv('<span class="qn">ಈ)</span> ಗಾಳಿ ಸಂತೃಪ್ತವೋ ಅಸಂತೃಪ್ತವೋ ಎಂದು ಹೇಗೆ ನಿರ್ಧರಿಸುವಿರಿ?','ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆಯಿಂದ. 100% ಇದ್ದರೆ ಸಂತೃಪ್ತ, ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ ಅಸಂತೃಪ್ತ. ಹಾಗೆಯೇ ಸುತ್ತಲಿನ ತಾಪ ಇಬ್ಬನಿ ಬಿಂದುವಿನಷ್ಟಾದರೆ ಗಾಳಿ ಸಂತೃಪ್ತವಾಗುತ್ತದೆ.','x7d')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ಗದ್ಯಾಂಶದ ಪ್ರಶ್ನೆಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಉಷ್ಣತೆಯ ವರ್ಗಾವಣೆ ಎಲ್ಲಿಂದ ಎಲ್ಲಿಗೆ?','ಬಿಸಿ ವಸ್ತುವಿನಿಂದ ತಂಪು ವಸ್ತುವಿಗೆ.','x8a')}${rv('<span class="qn">ಆ)</span> ಯಾವ ತತ್ವದ ಬೋಧೆ?','ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ.','x8b')}${rv('<span class="qn">ಇ)</span> ತತ್ವ ಸಂಕ್ಷೇಪದಲ್ಲಿ','ಬಿಸಿ ವಸ್ತು ಕಳೆದುಕೊಂಡ ಉಷ್ಣತೆ = ತಂಪು ವಸ್ತು ಪಡೆದ ಉಷ್ಣತೆ.','x8c')}${rv('<span class="qn">ಈ)</span> ಉಪಯೋಗ ಯಾವುದರ ಅಳತೆಗೆ?','ವಸ್ತುವಿನ ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅಳೆಯಲು.','x8d')}</div>
+<div class="card"><h2>ಪ್ರ. 9) ಉದಾಹರಣೆಗಳನ್ನು ಬಿಡಿಸಿ</h2><div class="q"><b>ಅ)</b> ಅ ಮತ್ತು ಬ (1 g) ಗೆ ಸಮ ಉಷ್ಣತೆ. ಅ +3°C, ಬ +5°C. ಯಾರ c ಹೆಚ್ಚು? ಎಷ್ಟು ಪಟ್ಟು?${mini('',['ಅ, 5/3 ಪಟ್ಟು','ಬ, 5/3 ಪಟ್ಟು','ಅ, 3/5 ಪಟ್ಟು','ಸಮ'],0,'c ∝ 1/ΔT.')}</div><div class="q"><b>ಆ)</b> 20°C ನ 2 kg ನೀರು 0°C ನ ಮಂಜುಗಡ್ಡೆಯಲ್ಲಿ. ಅಮೋನಿಯಾ (341 cal/g) ಎಷ್ಟು ಗ್ರಾಂ ಬಾಷ್ಪೀಕರಿಸಬೇಕು?<div style="margin-top:6px">${numq('n9a',586.5,.02,'g')}</div></div><div class="q"><b>ಇ)</b> 150 g, 0°C ಮಂಜುಗಡ್ಡೆ. 100°C ನ ಎಷ್ಟು ಗ್ರಾಂ ಹಬೆ ಬೆರೆಸಿದರೆ 50°C ನ ನೀರು?<div style="margin-top:6px">${numq('n9b',33.05,.02,'g')}</div></div><div class="q"><b>ಈ)</b> ಕ್ಯಾಲೋರಿಮೀಟರ್ 100 g (0.1 kcal/kg°C) + 250 g ದ್ರವ (0.4 kcal/kg°C, 30°C) + 10 g ಮಂಜುಗಡ್ಡೆ (0°C). ಅಂತಿಮ ತಾಪ?<div style="margin-top:6px">${numq('n9c',20.8,.02,'°C')}</div></div><div class="key">ಉತ್ತರಗಳು : ಆ) 586.4 g · ಇ) 33 g · ಈ) 20.8°C</div></div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಶಿಕ್ಷಕರ ಸಹಾಯದಿಂದ ಗುಂಪಿನಲ್ಲಿ ಹೋಪ್‌ನ ಉಪಕರಣದ ಕಾರ್ಯನಿರತ ಮಾದರಿ ತಯಾರಿಸಿ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಪರೀಕ್ಷೆಯಿಂದ ನಿಷ್ಕರ್ಷೆ ಪರಿಶೀಲಿಸಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಅ) ಗಾಳಿಯಲ್ಲಿನ ನೀರಿನ ಪ್ರಮಾಣವನ್ನು ಯಾವ ರಾಶಿಯಿಂದ ಅಳೆಯುತ್ತಾರೋ ಅದಕ್ಕೆ ...... ಆ) ಸಮ ದ್ರವ್ಯರಾಶಿ, ಸಮ ಉಷ್ಣತೆ, ತಾಪ ಹೆಚ್ಚಳ ಬೇರೆ ಇದು ...... ಗುಣಧರ್ಮದಿಂದ ಇ) ದ್ರವದಿಂದ ಘನಕ್ಕೆ ರೂಪಾಂತರ, ಗುಪ್ತೋಷ್ಣ ......','2) ನೀರಿನ ವರ್ತನೆ ಇತರ ವಸ್ತುಗಳಿಗಿಂತ ಹೇಗೆ ಬೇರೆ? ಇದಕ್ಕೆ ಏನೆನ್ನುತ್ತಾರೆ?','3) ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಎಂದರೇನು? ಅದು ಬೇರೆ ಬೇರೆ ಇರುತ್ತದೆ ಎಂದು ಪ್ರಯೋಗದಿಂದ ಸಾಬೀತುಪಡಿಸಿ.','4) ಉಷ್ಣತೆಯ ಮಾನ ನಿರ್ಧರಿಸುವಾಗ ಯಾವ ತಾಪ ಖಂಡ ಆರಿಸುತ್ತಾರೆ? ಏಕೆ?','5) ತಾಪ-ಕಾಲ ಗ್ರಾಫ್ ವಿವರಿಸಿ.','6) ವಿವರಣೆ : ಅ) ತಣ್ಣನೆ ಪ್ರದೇಶದ ಜಲಚರಗಳು ಆ) ತಂಪು ಪಾನೀಯ ಬಾಟಲಿಯ ಹನಿಗಳು ಇ) ಬಂಡೆಗಳು ಒಡೆಯುತ್ತವೆ','7) ಅ) ಗುಪ್ತೋಷ್ಣ ಆ) ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅಳತೆಯ ತತ್ವ ಇ) ಗುಪ್ತೋಷ್ಣದ ಪಾತ್ರ ಈ) ಸಂತೃಪ್ತ ಅಥವಾ ಅಸಂತೃಪ್ತ ಗಾಳಿ','8) ಗದ್ಯಾಂಶದ ಪ್ರಶ್ನೆಗಳು (ಅ ರಿಂದ ಈ).','9) ಉದಾಹರಣೆಗಳು : ಅ) c ಯಾರದು ಹೆಚ್ಚು? ಆ) ಅಮೋನಿಯಾ 586.4 g ಇ) ಹಬೆ 33 g ಈ) 20.8°C (ಹಂತಗಳೊಂದಿಗೆ ಬಿಡಿಸಿ)'],['<b>1)</b> ಆರ್ದ್ರತೆ; ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ; ಹೊರಹಾಕಲ್ಪಡುತ್ತದೆ','<b>2)</b> ಅಸಂಗತ ವರ್ತನೆ (0–4°C ನಲ್ಲಿ ಗಾತ್ರ ಕಡಿಮೆ)','<b>4)</b> 14.5°C ರಿಂದ 15.5°C','<b>7)</b> ಇ) ಅವಸ್ಥೆ ಬದಲಾವಣೆಯಲ್ಲಿ ಬಂಧ ಬದಲಾಗುತ್ತದೆ, ತಾಪ ಅಲ್ಲ; ಈ) ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ 100% = ಸಂತೃಪ್ತ','<b>8)</b> ಬಿಸಿ → ತಂಪು; ಉಷ್ಣ ವಿನಿಮಯ ತತ್ವ; ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಅಳೆಯುವುದು','<b>9)</b> ಅ-ಅ, 5/3 ಪಟ್ಟು; ಆ) 586.4 g; ಇ) 33 g; ಈ) 20.8°C'])}
+const HO=[
+['ಪಾನೀಯದಲ್ಲಿ ಮಂಜುಗಡ್ಡೆಯ ತುಂಡು ಏಕೆ ಹಾಕುತ್ತಾರೆ, ನೀರು ಏಕೆ ಇಲ್ಲ?','ಮಂಜುಗಡ್ಡೆ ಕರಗುವಾಗ 80 cal/g ಹೀರುತ್ತದೆ, ಆದ್ದರಿಂದ ಪಾನೀಯದಿಂದ ಹೆಚ್ಚು ಉಷ್ಣತೆ ತೆಗೆಯಲ್ಪಡುತ್ತದೆ. 0°C ನ ನೀರು ಅಷ್ಟು ಉಷ್ಣತೆ ಹೀರುವುದಿಲ್ಲ.'],
+['ಮರುಭೂಮಿಯಲ್ಲಿ ಹಗಲು ಹೆಚ್ಚು ಬಿಸಿ ಮತ್ತು ರಾತ್ರಿ ಬಹಳ ಚಳಿ ಏಕೆ?','ಮರಳಿನ ವಿಶಿಷ್ಟ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಕಡಿಮೆ ಆದ್ದರಿಂದ ಅದು ಬೇಗ ಕಾಯುತ್ತದೆ ಮತ್ತು ಬೇಗ ತಣ್ಣಗಾಗುತ್ತದೆ. ನೀರು ಇದ್ದರೆ ತಾಪದ ವ್ಯತ್ಯಾಸ ಕಡಿಮೆ ಇರುತ್ತಿತ್ತು.'],
+['ಹಾಟ್ ವಾಟರ್ ಬ್ಯಾಗ್‌ನಲ್ಲಿ ನೀರೇ ಏಕೆ?','ನೀರಿನ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚು ಆದ್ದರಿಂದ ತಾಪ ಇಳಿಯುವಾಗ ಅದು ಹೆಚ್ಚು ಉಷ್ಣತೆ ಕೊಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಶಾಖ ಕೊಡಲು ಒಳ್ಳೆಯದು.'],
+['ಒಂದು ಪಾತ್ರೆಯಲ್ಲಿ 100 g ನೀರು (80°C) ಮತ್ತು ಇನ್ನೊಂದರಲ್ಲಿ 100 g ನೀರು (20°C) ಬೆರೆಸಿದರು. ಅಂತಿಮ ತಾಪ? ಮತ್ತು ಮಂಜುಗಡ್ಡೆ ಬಳಸಿದರೆ?','ನೀರು + ನೀರು : 50°C. 100 g ಮಂಜುಗಡ್ಡೆ (0°C) ಜೊತೆ 80°C ನ 100 g ನೀರು : ಮಂಜುಗಡ್ಡೆ ಕರಗಲು 8000 cal ಬೇಕು, ಆದರೆ ನೀರು 100 × 80 = 8000 cal ಕೊಡಬಲ್ಲದು. ಆದ್ದರಿಂದ ಎಲ್ಲಾ ಮಂಜುಗಡ್ಡೆ ಕರಗಿ ಮಿಶ್ರಣ 0°C ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ.'],
+['ಕೆರೆ ಹೆಪ್ಪುಗಟ್ಟುವಾಗ ಮೊದಲು ಮೇಲಿನ ಪದರ ಏಕೆ ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ?','4°C ಗಿಂತ ತಣ್ಣನೆಯ ನೀರು ಹಗುರ ಆದ್ದರಿಂದ ಮೇಲೆ ಬಂದು ಅಲ್ಲೇ ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ, ಆದ್ದರಿಂದ ಮಂಜುಗಡ್ಡೆ ಮೇಲೆ ಉಂಟಾಗುತ್ತದೆ.'],
+['ಮಳೆಗಾಲದಲ್ಲಿ ಬಟ್ಟೆ ತಡವಾಗಿ ಏಕೆ ಒಣಗುತ್ತವೆ?','ಸಾಪೇಕ್ಷ ಆರ್ದ್ರತೆ ಹೆಚ್ಚು ಆದ್ದರಿಂದ ಗಾಳಿ ಈಗಾಗಲೇ ಹಬೆಯಿಂದ ಸುಮಾರು ಸಂತೃಪ್ತ ಇರುತ್ತದೆ ಮತ್ತು ಬಾಷ್ಪೀಭವನ ನಿಧಾನವಾಗುತ್ತದೆ.'],
+['ಚಳಿಯಲ್ಲಿ ಬೆಳಿಗ್ಗೆ ಹುಲ್ಲಿನ ಮೇಲೆ ಇಬ್ಬನಿ ಏಕೆ ಕಾಣುತ್ತದೆ?','ರಾತ್ರಿ ನೆಲದ ತಾಪ ಇಬ್ಬನಿ ಬಿಂದುವಿಗಿಂತ ಕೆಳಗೆ ಹೋಗುತ್ತದೆ ಮತ್ತು ಗಾಳಿಯ ಹಬೆ ಹುಲ್ಲಿನ ಮೇಲೆ ಸಾಂದ್ರೀಕರಣವಾಗುತ್ತದೆ.'],
+['ನೀರಿನ ಉಷ್ಣ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ ಕಡಿಮೆ ಇದ್ದರೆ ಸಮುದ್ರ ಹವಾಮಾನದ ಮೇಲೆ ಏನು ಪರಿಣಾಮ ಬೀರುತ್ತಿತ್ತು?','ಸಮುದ್ರ ಬೇಗ ಕಾಯುತ್ತಿತ್ತು ಮತ್ತು ಬೇಗ ತಣ್ಣಗಾಗುತ್ತಿತ್ತು, ಕರಾವಳಿಯ ಹವಾಮಾನ ತೀವ್ರವಾಗುತ್ತಿತ್ತು.'],
+['ಪ್ರೆಷರ್ ಕುಕ್ಕರ್‌ನಲ್ಲಿ ಆಹಾರ ಬೇಗ ಏಕೆ ಬೇಯುತ್ತದೆ?','ಒತ್ತಡ ಹೆಚ್ಚಿದ್ದರಿಂದ ನೀರಿನ ಕುದಿಯುವ ಬಿಂದು 100°C ಗಿಂತ ಹೆಚ್ಚಾಗುತ್ತದೆ, ಹೆಚ್ಚು ತಾಪದಲ್ಲಿ ಅಭಿಕ್ರಿಯೆಗಳ ದರ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಸೈಕಲ್‌ನ ನೀರಿನ ಬಾಟಲಿಯನ್ನು ಒದ್ದೆ ಬಟ್ಟೆಯಲ್ಲಿ ಸುತ್ತಿದರೆ ನೀರು ತಣ್ಣಗೆ ಏಕೆ ಇರುತ್ತದೆ?','ಒದ್ದೆ ಬಟ್ಟೆಯಲ್ಲಿನ ನೀರಿನ ಬಾಷ್ಪೀಭವನವಾಗುವಾಗ ಬಾಟಲಿಯ ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

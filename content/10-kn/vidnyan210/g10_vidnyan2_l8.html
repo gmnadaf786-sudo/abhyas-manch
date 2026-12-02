@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. ಕೋಶ ವಿಜ್ಞಾನ ಮತ್ತು ಜೈವ ತಂತ್ರಜ್ಞಾನ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>8. ಕೋಶ ವಿಜ್ಞಾನ ಮತ್ತು ಜೈವ ತಂತ್ರಜ್ಞಾನ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಕೋಶ, ಕಾಂಡಕೋಶ, ಜೀನ್ ವರ್ಗಾವಣೆ ಮತ್ತು ಔಷಧಿಗಳ ಆಟಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">47 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ಕೋಶ : ಅಂಗಕಗಳು ಮತ್ತು ಅವುಗಳ ಕೆಲಸಗಳು',s:'ಕೋಶ ಜೀವಿಯ ಮೂಲಭೂತ ಘಟಕ. ಕೇಂದ್ರಕ (ಜೀನ್‌ಗಳು, DNA), ಮೈಟೊಕಾಂಡ್ರಿಯಾ (ಶಕ್ತಿ), ರೈಬೋಸೋಮ್ (ಪ್ರೋಟೀನ್), ಗಾಲ್ಗಿ (ಸ್ರಾವ), ಲೈಸೋಸೋಮ್ (ವಿಘಟನೆ), ಹರಿತ್ತುಕಣಗಳು (ಸಸ್ಯ; ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ). ಕೋಶ ವಿಜ್ಞಾನ ಎಂದರೆ ಕೋಶಗಳ ಅಧ್ಯಯನ (Cytology).',
+h:()=>`<canvas id="c1" class="lt" data-h="230"></canvas><div class="key" id="o1">ಅಂಗಕದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</div><h3>🎮 ಕಾರ್ಯ ಆರಿಸಿ</h3>${cg([['ಕೇಂದ್ರಕ',0],['ಮೈಟೊಕಾಂಡ್ರಿಯಾ',1],['ರೈಬೋಸೋಮ್',2],['ಲೈಸೋಸೋಮ್',3],['ಹರಿತ್ತುಕಣಗಳು',4]],['ಜೀನ್ ನಿಯಂತ್ರಣ','ಶಕ್ತಿ (ATP)','ಪ್ರೋಟೀನ್ ನಿರ್ಮಾಣ','ವಿಘಟನೆ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ'])}${mini('ಕೋಶದ ಶಕ್ತಿ ಕೇಂದ್ರ —',['ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಕೇಂದ್ರಕ','ಲೈಸೋಸೋಮ್','ಗಾಲ್ಗಿ'],0,'ATP.')}${mini('ಪ್ರೋಟೀನ್ ಕಾರ್ಖಾನೆ —',['ರೈಬೋಸೋಮ್','ಲೈಸೋಸೋಮ್','ಹರಿತ್ತುಕಣ','ರಸದಾನಿ'],0,'ಭಾಷಾಂತರ.')}`,
+i:()=>{const {c,x,w,h}=mk('c1');const O=[{n:'ಕೇಂದ್ರಕ',f:'ಜೀನ್‌ಗಳು, DNA; ಕೋಶದ ನಿಯಂತ್ರಣ',c:'#7c3aed',x:.5,y:.5,r:32},{n:'ಮೈಟೊಕಾಂಡ್ರಿಯಾ',f:'ಶಕ್ತಿ ಉತ್ಪತ್ತಿ (ATP)',c:'#ea580c',x:.25,y:.3,r:20},{n:'ರೈಬೋಸೋಮ್',f:'ಪ್ರೋಟೀನ್ ನಿರ್ಮಾಣ',c:'#0ea5e9',x:.75,y:.3,r:14},{n:'ಲೈಸೋಸೋಮ್',f:'ಹಳೆಯ/ಬೇಡದ ಪದಾರ್ಥಗಳ ವಿಘಟನೆ',c:'#dc2626',x:.28,y:.75,r:16},{n:'ಹರಿತ್ತುಕಣಗಳು',f:'ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ (ಸಸ್ಯ)',c:'#16a34a',x:.76,y:.72,r:20}];const dr=s=>{x.clearRect(0,0,w,h);x.fillStyle='#fef3c7';x.strokeStyle='#92400e';x.lineWidth=3;x.beginPath();x.ellipse(w/2,115,w/2-10,105,0,0,6.3);x.fill();x.stroke();O.forEach((o,i)=>{x.fillStyle=o.c;x.beginPath();x.arc(o.x*w,o.y*230,o.r+(i==s?5:0),0,6.3);x.fill();x.fillStyle='#fff';x.font='10px sans-serif';x.textAlign='center';x.fillText(o.n.slice(0,8),o.x*w,o.y*230+3)})};dr(-1);c.onclick=e=>{const R=e.target.getBoundingClientRect(),px=(e.clientX-R.left)*w/R.width,py=(e.clientY-R.top)*230/R.height;const k=O.findIndex(o=>Math.hypot(px-o.x*w,py-o.y*230)<o.r+6);if(k>=0){dr(k);$('#o1').innerHTML=`<b>${O[k].n}</b> : ${O[k].f}`;addStar(1)}}}});
+STEPS.push({t:'ಕಾಂಡಕೋಶ : ಏನನ್ನಾದರೂ ಆಗಬಲ್ಲ ಕೋಶಗಳು',s:'ಕಾಂಡಕೋಶ (ಸ್ಟೆಮ್ ಸೆಲ್) ತಮ್ಮಂತಹ ಕೋಶಗಳನ್ನು ಮಾಡಬಲ್ಲ ಮತ್ತು ಇತರ ವಿಶಿಷ್ಟ ಕೋಶಗಳಾಗಿ ರೂಪಾಂತರಗೊಳ್ಳಬಲ್ಲ ಕೋಶಗಳು. ವಿಧಗಳು : ಭ್ರೂಣೀಯ (ಅತಿ ಹೆಚ್ಚು ಸಾಮರ್ಥ್ಯ), ವಯಸ್ಕ (ಮೂಳೆಮಜ್ಜೆ) ಮತ್ತು ಹೊಕ್ಕುಳಬಳ್ಳಿ-ರಕ್ತದ ಕಾಂಡಕೋಶಗಳು. ಉಪಯೋಗ : ರಕ್ತದೋಷ, ಸುಟ್ಟಗಾಯ, ಮಧುಮೇಹ, ಪಾರ್ಶ್ವವಾಯು. ಹೊಕ್ಕುಳಬಳ್ಳಿ ರಕ್ತವನ್ನು ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತಾರೆ.',
+h:()=>`<p>ಕಾಂಡಕೋಶಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ರೂಪಾಂತರ ಮಾಡಿ.</p><div class="row" id="b2"></div><canvas id="c2" class="lt" data-h="160"></canvas><div class="key" id="o2"></div>${mini('ಕಾಂಡಕೋಶದ ವೈಶಿಷ್ಟ್ಯ —',['ತಮ್ಮಂತಹ ಕೋಶಗಳು + ಇತರ ಕೋಶಗಳಾಗಿ ರೂಪಾಂತರ','ಕೇವಲ ಸಾವು','ಕೇವಲ ವಿಭಜನೆ','ಏನೂ ಇಲ್ಲ'],0,'ಸ್ವ-ನವೀಕರಣ ಮತ್ತು ವಿಭೇದನ.')}${mini('ಕಾಂಡಕೋಶ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ ಉಪಯೋಗ —',['ರಕ್ತದೋಷ, ಸುಟ್ಟಗಾಯ, ಮಧುಮೇಹ','ಕೇವಲ ನೆಗಡಿ','ಕೂದಲು ಕಪ್ಪು','ಏನೂ ಇಲ್ಲ'],0,'ಪುನರುತ್ಪಾದನೆ.')}`,
+i:()=>{const {x,w,h}=mk('c2');const T=[['ನರಕೋಶ','#7c3aed'],['ಸ್ನಾಯು ಕೋಶ','#dc2626'],['ರಕ್ತ ಕೋಶ','#ea580c'],['ಚರ್ಮ ಕೋಶ','#0ea5e9']];$('#b2').innerHTML=T.map((t,i)=>`<button class="btn sm" data-t="${i}">${t[0]}</button>`).join('');let s=-1;const dr=()=>{x.clearRect(0,0,w,h);x.fillStyle='#fbbf24';x.beginPath();x.arc(w/2-80,80,32,0,6.3);x.fill();x.fillStyle='#1e293b';x.font='11px sans-serif';x.textAlign='center';x.fillText('ಕಾಂಡಕೋಶ',w/2-80,84);if(s>=0){x.strokeStyle='#64748b';x.beginPath();x.moveTo(w/2-45,80);x.lineTo(w/2+25,80);x.stroke();x.fillStyle=T[s][1];x.beginPath();x.arc(w/2+70,80,32,0,6.3);x.fill();x.fillStyle='#fff';x.fillText(T[s][0],w/2+70,84)}$('#o2').innerHTML=s<0?'ಕಾಂಡಕೋಶ ಇನ್ನೂ ವಿಶಿಷ್ಟವಾಗಿಲ್ಲ.':`ಕಾಂಡಕೋಶದ ರೂಪಾಂತರ : ${T[s][0]}`};dr();$$('#b2 [data-t]').forEach(b=>b.onclick=()=>{s=+b.dataset.t;dr();addStar(1)})}});
+STEPS.push({t:'ಜೀನ್ ವರ್ಗಾವಣೆ : Bt ಬೆಳೆ ಹೇಗೆ ತಯಾರಾಗುತ್ತದೆ?',s:'ಜೀನ್ ಎಂಜಿನಿಯರಿಂಗ್‌ನಲ್ಲಿ ಒಂದು ಜೀವಿಯ ಉಪಯುಕ್ತ ಜೀನ್ ತೆಗೆದು ಇನ್ನೊಂದು ಜೀವಿಯ DNA ಯಲ್ಲಿ ಸೇರಿಸುತ್ತಾರೆ. Bacillus thuringiensis (Bt) ಬ್ಯಾಕ್ಟೀರಿಯಾದ ಜೀನ್ ಬೆಳೆಯಲ್ಲಿ ಸೇರಿಸಿದರೆ ಬೆಳೆ ತಾನೇ ಕೀಟಗಳಿಗೆ ವಿಷಕಾರಿ ಪ್ರೋಟೀನ್ ತಯಾರಿಸುತ್ತದೆ. ಇದರಿಂದ ಕೀಟನಾಶಕ ಕಡಿಮೆ ಬೇಕು. GM (ಜೀನ್ ವರ್ಗಾಯಿತ) ಆಲೂಗಡ್ಡೆ, ಹತ್ತಿ, ಬದನೆ ಉದಾಹರಣೆಗಳು.',
+h:()=>`<p>ಕ್ರಮವಾಗಿ ಮಾಡಿ :</p><div class="row"><button class="btn sm" id="p1">① ಜೀನ್ ಕತ್ತರಿಸಿ (ಕಿಣ್ವ)</button><button class="btn sm or" id="p2">② ವಾಹಕದಲ್ಲಿ ಜೋಡಿಸಿ</button><button class="btn sm gr" id="p3">③ ಬೆಳೆಗೆ ಕಳುಹಿಸಿ</button><button class="btn sm cy" id="p4">④ ಹೊಸ ಬೆಳೆ</button></div><canvas id="c3" class="lt" data-h="150"></canvas><div class="key" id="o3">ಮೊದಲ ಹಂತ ಮಾಡಿ.</div>${mini('Bt ಜೀನ್ ಎಲ್ಲಿಂದ?',['Bacillus thuringiensis ಬ್ಯಾಕ್ಟೀರಿಯಾ','ಯೀಸ್ಟ್','ವೈರಸ್','ಪಾಚಿ'],0,'ಕೀಟನಾಶಕ ಪ್ರೋಟೀನ್.')}${mini('Bt ಬೆಳೆಯ ಲಾಭ —',['ಕೀಟನಾಶಕ ಕಡಿಮೆ','ಹೆಚ್ಚು ಕೀಟನಾಶಕ','ಕಡಿಮೆ ಇಳುವರಿ','ಏನೂ ಇಲ್ಲ'],0,'ಸ್ವಂತ ರಕ್ಷಣೆ.')}${mini('ಜೀನ್ ಎಂಜಿನಿಯರಿಂಗ್‌ನಲ್ಲಿ ಜೀನ್ ಕತ್ತರಿಸುತ್ತಾರೆ —',['ಕಿಣ್ವದಿಂದ','ಕತ್ತರಿಯಿಂದ','ಚಾಕುವಿನಿಂದ','ನೀರಿನಿಂದ'],0,'restriction enzyme.')}`,
+i:()=>{const {x,w,h}=mk('c3');let st=0;const dr=()=>{x.clearRect(0,0,w,h);x.font='12px sans-serif';x.textAlign='center';const A=['ಬ್ಯಾಕ್ಟೀರಿಯಾ DNA','ಜೀನ್ ಬೇರ್ಪಡಿಸಲಾಯಿತು','ವಾಹಕದಲ್ಲಿ ಜೋಡಿಸಲಾಯಿತು','ಬೆಳೆಗೆ ಹೋಯಿತು','Bt ಬೆಳೆ'];x.fillStyle='#1e293b';x.fillText(A[st]+(st?' ✔':''),w/2,20);x.fillStyle='#94a3b8';x.fillRect(30,50,w-60,10);if(st>=1){x.fillStyle='#dc2626';x.fillRect(w/2-20,50,40,10)}if(st>=2){x.fillStyle='#dc2626';x.beginPath();x.arc(w/2,110,20,0,6.3);x.fill()}if(st>=3){x.fillStyle='#16a34a';x.fillRect(w/2+50,90,40,40)}if(st>=4){x.fillStyle='#15803d';x.fillText('🌱 ಕೀಟಗಳಿಗೆ ವಿಷಕಾರಿ, ಮನುಷ್ಯರಿಗೆ ಸುರಕ್ಷಿತ (ಅಧ್ಯಯನದ ಪ್ರಕಾರ)',w/2,145)}};dr();[1,2,3,4].forEach(k=>$('#p'+k).onclick=()=>{if(st==k-1){st=k;dr();$('#o3').innerHTML=['','ಜೀನ್ ಕತ್ತರಿಸಲಾಯಿತು.','ವಾಹಕ DNA ಯಲ್ಲಿ ಜೋಡಿಸಲಾಯಿತು.','ಬೆಳೆಯ ಕೋಶಕ್ಕೆ ಕಳುಹಿಸಲಾಯಿತು.','ಬೆಳೆ ಸಿದ್ಧ.'][k];addStar(1)}else $('#o3').innerHTML='ಕ್ರಮ ತಪ್ಪಿತು; ಮುಂದಿನ ಹಂತ ಮಾಡಿ.'})}});
+STEPS.push({t:'ಜೈವ ತಂತ್ರಜ್ಞಾನದ ಉಪಯೋಗ : ಔಷಧಿ ಮತ್ತು ಕೃಷಿ',s:'ಇನ್ಸುಲಿನ್ (ಮಧುಮೇಹ), ಇಂಟರ್‌ಫೆರಾನ್ (ವೈರಸ್ ಸೋಂಕು), ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್ (ಬೆಳವಣಿಗೆ ಹಾರ್ಮೋನ್ ನಿಯಂತ್ರಣ/ಕುಳ್ಳುತನ), ಎರಿಥ್ರೋಪಾಯಿಟಿನ್ (ರಕ್ತಹೀನತೆ), ಇಂಟರ್‌ಲ್ಯೂಕಿನ್ (ಕ್ಯಾನ್ಸರ್ ಪ್ರತಿರೋಧ), ಫ್ಯಾಕ್ಟರ್ VIII (ಹಿಮೋಫಿಲಿಯಾ). ಕೃಷಿ : ಮಿಶ್ರತಳಿ ಬೀಜ, Bt, ಅಂಗಾಂಶ ಕೃಷಿ, ಜೈವಿಕ ಗೊಬ್ಬರ. ಪಶುಪಾಲನೆ : ಕೃತಕ ವೀರ್ಯಸೇಚನ, ಭ್ರೂಣ ಕಸಿ.',
+h:()=>`<h3>🎮 ಔಷಧಿ — ರೋಗ</h3>${cg([['ಇನ್ಸುಲಿನ್',0],['ಇಂಟರ್‌ಫೆರಾನ್',1],['ಫ್ಯಾಕ್ಟರ್ VIII',2],['ಎರಿಥ್ರೋಪಾಯಿಟಿನ್',3],['ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್',4],['ಇಂಟರ್‌ಲ್ಯೂಕಿನ್',5]],['ಮಧುಮೇಹ','ವೈರಸ್ ಸೋಂಕು','ಹಿಮೋಫಿಲಿಯಾ','ರಕ್ತಹೀನತೆ','ಕುಳ್ಳುತನ','ಕ್ಯಾನ್ಸರ್'])}${chip('ಶ್ವೇತ ಕ್ರಾಂತಿ','ಹಾಲು ಉತ್ಪಾದನೆ ಹೆಚ್ಚಳ (ಆಪರೇಷನ್ ಫ್ಲಡ್, ವರ್ಗೀಸ್ ಕುರಿಯನ್). ನೀಲಿ ಕ್ರಾಂತಿ : ಮೀನು ಉತ್ಪಾದನೆ.')}${chip('ಕೃತಕ ವೀರ್ಯಸೇಚನೆ ಮತ್ತು ಭ್ರೂಣ ಕಸಿ','ಉತ್ತಮ ತಳಿಯ ಹೋರಿಯ ವೀರ್ಯ ಅಥವಾ ಭ್ರೂಣ ಬಳಸಿ ಜಾನುವಾರುಗಳ ತಳಿ ಸುಧಾರಿಸುವುದು.')}${mini('ಮಧುಮೇಹಕ್ಕೆ ಔಷಧಿ —',['ಇನ್ಸುಲಿನ್','ಇಂಟರ್‌ಫೆರಾನ್','ಫ್ಯಾಕ್ಟರ್ VIII','ಎರಿಥ್ರೋಪಾಯಿಟಿನ್'],0,'DNA ತಂತ್ರಜ್ಞಾನದಿಂದ ತಯಾರಾಗುತ್ತದೆ.')}${mini('ಶ್ವೇತ ಕ್ರಾಂತಿ —',['ಹಾಲು ಉತ್ಪಾದನೆ','ಗೋಧಿ','ಮೀನು','ಮೊಟ್ಟೆ'],0,'ಹಾಲು.')}`});
+STEPS.push({t:'ಕ್ಲೋನಿಂಗ್, ಅಂಗದಾನ, ಲಸಿಕೆ',s:'ಕ್ಲೋನಿಂಗ್ : ಒಂದೇ ರೀತಿಯ ಜೀನ್ ಪ್ರತಿ (ಡಾಲಿ ಕುರಿ). ಅಂಗದಾನ : ಮರಣದ ನಂತರ ಅಥವಾ ಜೀವಂತವಾಗಿರುವಾಗ ಅಂಗ (ಮೂತ್ರಪಿಂಡ, ಯಕೃತ್ತು, ಕಣ್ಣು) ದಾನ; ಗ್ರೀನ್ ಕಾರಿಡಾರ್‌ನಿಂದ ಅಂಗಗಳನ್ನು ಕನಿಷ್ಠ ಸಮಯದಲ್ಲಿ ಆಸ್ಪತ್ರೆಗೆ ತಲುಪಿಸುತ್ತಾರೆ. ಲಸಿಕೆ : ದುರ್ಬಲ/ಸತ್ತ ರೋಗಾಣುಗಳನ್ನು ಕೊಟ್ಟು ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಉಂಟುಮಾಡುವುದು; ಮುಂದೆ ನಿಜವಾದ ಸೋಂಕಾದರೆ ದೇಹ ಸಿದ್ಧವಾಗಿರುತ್ತದೆ.',
+h:()=>`<p>ಹಂತಗಳು : ಗ್ರೀನ್ ಕಾರಿಡಾರ್ ಸಮಯ</p>${ctl('ದೂರ','d6',5,100,5,40,'ಕಿಮೀ')}${ctl('ಗ್ರೀನ್ ಕಾರಿಡಾರ್?','g6',0,1,1,1,'(0 = ಇಲ್ಲ, 1 = ಹೌದು)')}<div class="key" id="o6"></div>${cg([['ಡಾಲಿ ಕುರಿ',0],['ಅಂಗದಾನ',1],['ಲಸಿಕೆ',2],['ಪ್ರತಿಕಾಯ ಉಂಟಾಗುವುದು',2]],['ಕ್ಲೋನಿಂಗ್','ಅಂಗ ಕಸಿ','ರೋಗನಿರೋಧಕ ಶಕ್ತಿ'])}${mini('ಡಾಲಿ —',['ಮೊದಲ ಕ್ಲೋನ್ ಮಾಡಿದ ಸಸ್ತನಿ','ನಾಯಿ','ಪಕ್ಷಿ','ಮೀನು'],0,'1996.')}${mini('ಲಸಿಕೆಯಿಂದ —',['ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಉಂಟಾಗುತ್ತದೆ','ರೋಗ ಬರುತ್ತದೆ','ತೂಕ ಹೆಚ್ಚುತ್ತದೆ','ಏನೂ ಇಲ್ಲ'],0,'ಪ್ರತಿಕಾಯಗಳು.')}`,
+i:()=>{bindCtl(['d6','g6'],()=>{const d=+$('#d6').value,g=+$('#g6').value,t=g?d/80*60:d/25*60;$('#o6').innerHTML=`ಅಂಗ ತಲುಪುವ ಸಮಯ ≈ ${t.toFixed(0)} ನಿಮಿಷಗಳು (${g?'ಗ್ರೀನ್ ಕಾರಿಡಾರ್ : ಸಿಗ್ನಲ್ ಮುಕ್ತ':'ಸಾಮಾನ್ಯ ಸಂಚಾರ'})`})}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಔಷಧಿ/ಪರಿಕಲ್ಪನೆ ಮತ್ತು ಉಪಯೋಗ ಹೊಂದಿಸಿ.',[['ಇಂಟರ್‌ಫೆರಾನ್','ವೈರಸ್ ಸೋಂಕು'],['ಫ್ಯಾಕ್ಟರ್ VIII','ಹಿಮೋಫಿಲಿಯಾ'],['ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್','ಕುಳ್ಳುತನ'],['ಇಂಟರ್‌ಲ್ಯೂಕಿನ್','ಕ್ಯಾನ್ಸರ್'],['ಇನ್ಸುಲಿನ್','ಮಧುಮೇಹ'],['ಶ್ವೇತ ಕ್ರಾಂತಿ','ಹಾಲು ಉತ್ಪಾದನೆ'],['ನೀಲಿ ಕ್ರಾಂತಿ','ಮೀನು ಉತ್ಪಾದನೆ'],['Bt ಜೀನ್','ಕೀಟ ನಿರೋಧಕ ಬೆಳೆ']]));
+STEPS.push(checkStep(['ಕೋಶದ ಅಂಗಕಗಳು ಮತ್ತು ಕಾರ್ಯ ಹೇಳಬಲ್ಲೆ','ಕಾಂಡಕೋಶ ಅರ್ಥವಾಯಿತು','ಜೀನ್ ವರ್ಗಾವಣೆಯ ಹಂತಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಜೈವ ತಂತ್ರಜ್ಞಾನದ ಔಷಧಿ ಉಪಯೋಗ ತಿಳಿದಿದೆ','ಕ್ಲೋನಿಂಗ್, ಅಂಗದಾನ, ಲಸಿಕೆ ಅರ್ಥವಾಯಿತು']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 8 : ಕೋಶ ವಿಜ್ಞಾನ ಮತ್ತು ಜೈವ ತಂತ್ರಜ್ಞಾನ';
+const MR=[
+['ಕೋಶ ಎಂದರೆ —','ಜೀವಿಯ ಮೂಲಭೂತ ಘಟಕ','ಕೇವಲ ಅಂಗ','ಕೇವಲ ಅಂಗಾಂಶ','ಕೇವಲ ರಕ್ತ','Cell.'],
+['ಕೋಶ ವಿಜ್ಞಾನ —','Cytology','Botany','Zoology','Ecology','ಕೋಶಗಳ ಅಧ್ಯಯನ.'],
+['ಕೋಶದ ನಿಯಂತ್ರಣ ಮಾಡುತ್ತದೆ —','ಕೇಂದ್ರಕ','ರೈಬೋಸೋಮ್','ಲೈಸೋಸೋಮ್','ರಸದಾನಿ','DNA.'],
+['ಕೋಶದ ಶಕ್ತಿ ಕೇಂದ್ರ —','ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಕೇಂದ್ರಕ','ಗಾಲ್ಗಿ','ಹರಿತ್ತುಕಣ','ATP.'],
+['ಪ್ರೋಟೀನ್ ನಿರ್ಮಾಣ —','ರೈಬೋಸೋಮ್','ಲೈಸೋಸೋಮ್','ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಹರಿತ್ತುಕಣ','Ribosome.'],
+['ವಿಘಟನೆ ಮಾಡುವ ಅಂಗಕ —','ಲೈಸೋಸೋಮ್','ರೈಬೋಸೋಮ್','ಕೇಂದ್ರಕ','ಹರಿತ್ತುಕಣ','ಆತ್ಮಹತ್ಯಾ ಚೀಲ.'],
+['ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ —','ಹರಿತ್ತುಕಣ','ಮೈಟೊಕಾಂಡ್ರಿಯಾ','ಲೈಸೋಸೋಮ್','ಕೇಂದ್ರಕ','ಸಸ್ಯ ಕೋಶ.'],
+['ಕಾಂಡಕೋಶ —','ವಿಭೇದನ ಮಾಡಬಲ್ಲ ಕೋಶಗಳು','ಸತ್ತ ಕೋಶಗಳು','ಕೇವಲ ರಕ್ತಕೋಶಗಳು','ಕೇವಲ ನರ','Stem cell.'],
+['ಕಾಂಡಕೋಶ ಇಲ್ಲದ —','ಸತ್ತ ಅಂಗಾಂಶ','ಭ್ರೂಣೀಯ','ವಯಸ್ಕ','ಹೊಕ್ಕುಳಬಳ್ಳಿ ರಕ್ತ','ಕಾಂಡಕೋಶ ಮೂಲ.'],
+['ಹೊಕ್ಕುಳಬಳ್ಳಿ ರಕ್ತದಲ್ಲಿನ —','ಕಾಂಡಕೋಶ','ವಿಷ','ಕೇವಲ ಪ್ರೋಟೀನ್','ಕೇವಲ ನೀರು','ಸಂಗ್ರಹಿಸುತ್ತಾರೆ.'],
+['ಅತಿ ಹೆಚ್ಚು ಸಾಮರ್ಥ್ಯದ ಕಾಂಡಕೋಶಗಳು —','ಭ್ರೂಣೀಯ','ವಯಸ್ಕ','ಚರ್ಮ','ನರ','Embryonic.'],
+['ಕಾಂಡಕೋಶ ಉಪಯೋಗ —','ಪುನರುತ್ಪಾದನೆ ಚಿಕಿತ್ಸೆ','ಕೇವಲ ಸೌಂದರ್ಯ','ಕೇವಲ ಆಹಾರ','ಏನೂ ಇಲ್ಲ','ರಕ್ತದೋಷ, ಸುಟ್ಟಗಾಯ.'],
+['ಮೂಳೆಮಜ್ಜೆಯ ಕೋಶಗಳು —','ವಯಸ್ಕ ಕಾಂಡಕೋಶ','ಭ್ರೂಣೀಯ','ನರ','ಚರ್ಮ','ರಕ್ತಕೋಶ ಉತ್ಪತ್ತಿ.'],
+['ಅಂಗಾಂಶ ಕೃಷಿ —','ಪ್ರಯೋಗಶಾಲೆಯಲ್ಲಿ ಸಸ್ಯ ತಯಾರಿ','ಕಾಡು ಬೆಳೆಸುವುದು','ಗೊಬ್ಬರ ಹಾಕುವುದು','ನೀರು ಹಾಕುವುದು','Tissue culture.'],
+['ಜೈವ ತಂತ್ರಜ್ಞಾನ —','ಜೀವಿಗಳ ತಾಂತ್ರಿಕ ಬಳಕೆ','ಕೇವಲ ಕೃಷಿ','ಕೇವಲ ಔಷಧಿ','ಕೇವಲ ಉದ್ಯಮ','Biotechnology.'],
+['ಜೀನ್ ಎಂಜಿನಿಯರಿಂಗ್ —','ಜೀನ್‌ಗಳ ಕತ್ತರಿಸುವಿಕೆ-ಜೋಡಣೆ','ಕೋಶ ಕೊಲ್ಲುವುದು','ಬೇಯಿಸುವುದು','ಕೇವಲ ಕತ್ತರಿಸುವುದು','Gene engineering.'],
+['ಜೀನ್ ಕತ್ತರಿಸಲು —','ಕಿಣ್ವ','ನೀರು','ಆಮ್ಲ','ಅನಿಲ','Restriction enzyme.'],
+['Bt ಜೀನ್ ಎಲ್ಲಿಂದ?','Bacillus thuringiensis','ಯೀಸ್ಟ್','ವೈರಸ್','ಪಾಚಿ','ಕೀಟನಾಶಕ.'],
+['Bt ಬೆಳೆಯ ಲಾಭ —','ಕೀಟನಾಶಕ ಕಡಿಮೆ','ಇಳುವರಿ ಕಡಿಮೆ','ನೀರು ಹೆಚ್ಚು','ಗೊಬ್ಬರ ಹೆಚ್ಚು','ಸ್ವರಕ್ಷಣೆ.'],
+['GM ಬೆಳೆಗಳು ಎಂದರೆ —','ಜೀನ್ ವರ್ಗಾಯಿತ','ಸಾವಯವ','ಕಾಡು','ಕೃತಕ ಗೊಬ್ಬರ','Genetically modified.'],
+['ಜೀನ್-ರಹಿತ ತಂತ್ರಜ್ಞಾನ —','ಜೀನ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಮಾಡದಿರುವುದು','ಜೀನ್ ಬದಲಿಸುವುದು','ಏನೂ ಇಲ್ಲ','ವಿಷಕಾರಿ','ಉದಾ. ಅಂಗಾಂಶ ಕೃಷಿ.'],
+['ಇನ್ಸುಲಿನ್ —','ಮಧುಮೇಹಕ್ಕೆ','ವೈರಸ್‌ಗೆ','ಕ್ಯಾನ್ಸರ್‌ಗೆ','ಹಿಮೋಫಿಲಿಯಾಗೆ','ಮೇದೋಜೀರಕ ಗ್ರಂಥಿಯ ಹಾರ್ಮೋನ್.'],
+['ಇಂಟರ್‌ಫೆರಾನ್ —','ವೈರಸ್ ಸೋಂಕು','ಮಧುಮೇಹ','ಕುಳ್ಳುತನ','ಹಿಮೋಫಿಲಿಯಾ','ಪ್ರೋಟೀನ್.'],
+['ಫ್ಯಾಕ್ಟರ್ VIII —','ಹಿಮೋಫಿಲಿಯಾ','ಮಧುಮೇಹ','ಕ್ಯಾನ್ಸರ್','ಕುಳ್ಳುತನ','ರಕ್ತ ಹೆಪ್ಪುಗಟ್ಟುವುದು.'],
+['ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್ —','ಬೆಳವಣಿಗೆ ಹಾರ್ಮೋನ್ ನಿಯಂತ್ರಣ/ಕುಳ್ಳುತನ','ಮಧುಮೇಹ','ಕ್ಯಾನ್ಸರ್','ರಕ್ತಹೀನತೆ','Growth.'],
+['ಇಂಟರ್‌ಲ್ಯೂಕಿನ್ —','ಕ್ಯಾನ್ಸರ್','ಮಧುಮೇಹ','ಕುಳ್ಳುತನ','ಹಿಮೋಫಿಲಿಯಾ','ಪ್ರತಿರೋಧ.'],
+['ಎರಿಥ್ರೋಪಾಯಿಟಿನ್ —','ರಕ್ತಹೀನತೆ','ಮಧುಮೇಹ','ಕ್ಯಾನ್ಸರ್','ಕುಳ್ಳುತನ','RBC ಬೆಳವಣಿಗೆ.'],
+['ಹಿಮೋಫಿಲಿಯಾದ ರೋಗ —','ರಕ್ತ ಹೆಪ್ಪುಗಟ್ಟುವುದಿಲ್ಲ','ರಕ್ತ ಹೆಚ್ಚು ಹೆಪ್ಪುಗಟ್ಟುತ್ತದೆ','ಎಲುಬು ಮುರಿಯುತ್ತವೆ','ಕೂದಲು ಬಿಳಿ','ಅನುವಂಶಿಕ.'],
+['ಕ್ಲೋನಿಂಗ್ —','ಜೀನ್ ಪ್ರತಿ','ಸಾವು','ಬೆಳವಣಿಗೆ','ಕಾಯಿಲೆ','Clone.'],
+['ಡಾಲಿ ಕುರಿ —','ಕ್ಲೋನ್ ಮಾಡಿದ','ಕಾಡು','ಮಿಶ್ರತಳಿ','GM','1996.'],
+['ಕೃತಕ ವೀರ್ಯಸೇಚನ —','ಉತ್ತಮ ತಳಿ ಸುಧಾರಣೆ','ಕಾಯಿಲೆ','ಆಟ','ಸೌಂದರ್ಯ','ಪಶುಸಂವರ್ಧನೆ.'],
+['ಶ್ವೇತ ಕ್ರಾಂತಿ —','ಹಾಲು ಉತ್ಪಾದನೆ','ಗೋಧಿ','ಮೀನು','ಮೊಟ್ಟೆ','ವರ್ಗೀಸ್ ಕುರಿಯನ್.'],
+['ನೀಲಿ ಕ್ರಾಂತಿ —','ಮೀನು ಉತ್ಪಾದನೆ','ಹಾಲು','ಗೋಧಿ','ಹತ್ತಿ','ಮೀನು.'],
+['ಹಸಿರು ಕ್ರಾಂತಿ —','ಆಹಾರಧಾನ್ಯ ಉತ್ಪಾದನೆ','ಹಾಲು','ಮೀನು','ಮೊಟ್ಟೆ','ಎಂ. ಎಸ್. ಸ್ವಾಮಿನಾಥನ್.'],
+['ಗ್ರೀನ್ ಕಾರಿಡಾರ್ —','ಅಂಗ ಬೇಗ ತಲುಪಿಸುವ ಮಾರ್ಗ','ಕಾಡು','ಹೊಲ','ಕ್ರೀಡಾಂಗಣ','ಸಂಚಾರ ಸಿಗ್ನಲ್ ಮುಕ್ತ.'],
+['ಅಂಗದಾನ —','ಜೀವ ಉಳಿಸುವ ದಾನ','ಅಪಾಯಕಾರಿ','ಅಪರಾಧ','ವ್ಯಾಪಾರ','ನೇತ್ರದಾನ, ಮೂತ್ರಪಿಂಡ.'],
+['ಲಸಿಕೆ —','ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಹೆಚ್ಚಿಸುವುದು','ರೋಗ ಕೊಡುವುದು','ಔಷಧಿ ತಿನ್ನುವುದು','ವ್ಯಾಯಾಮ','ದುರ್ಬಲ ರೋಗಾಣುಗಳು.'],
+['ಪ್ರತಿಕಾಯಗಳು ಉಂಟಾಗುತ್ತವೆ —','ದೇಹದಲ್ಲಿ ಸೋಂಕಿಗೆ ಪ್ರತಿಕ್ರಿಯೆಯಾಗಿ','ಕೇವಲ ಔಷಧಿಯಿಂದ','ಕೇವಲ ಆಹಾರದಿಂದ','ಎಂದಿಗೂ ಇಲ್ಲ','ರೋಗನಿರೋಧಕ ಶಕ್ತಿ.'],
+['ಹಣ್ಣು ಸಂಸ್ಕರಣಾ ಉದ್ಯಮ —','ಹಣ್ಣುಗಳಿಂದ ಜಾಮ್, ರಸ','ಲೋಹ','ಪ್ಲಾಸ್ಟಿಕ್','ಬಟ್ಟೆ','ಮಾವು ಸಂಸ್ಕರಣೆ.'],
+['ಔಷಧೀಯ ಸಸ್ಯ —','ಆಡುಸೋಗೆ, ಬೇವು','ಪೆಟ್ರೋಲ್','ಗಾಜು','ಲೋಹ','ಆಯುರ್ವೇದ.'],
+['ಸಾವಯವ ಗೊಬ್ಬರ —','ಕಾಂಪೋಸ್ಟ್, ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ','ಯೂರಿಯಾ','DDT','ಪ್ಲಾಸ್ಟಿಕ್','ಜೈವಿಕ.'],
+['ಕೀಟನಾಶಕ ಸಿಂಪಡಣೆಯಲ್ಲಿ ಎಚ್ಚರಿಕೆ —','ಮುಖವಾಡ, ಕೈಗವಸು','ಬರಿಗೈಯಲ್ಲಿ','ತಿನ್ನುವುದು','ಕುಡಿಯುವುದು','ಸುರಕ್ಷತೆ.'],
+['ಜೈವ ತಂತ್ರಜ್ಞಾನದ ಅನಾನುಕೂಲ —','ನೈತಿಕ ಮತ್ತು ಪರಿಸರೀಯ ಪ್ರಶ್ನೆಗಳು','ಏನೂ ಇಲ್ಲ','ಅಗ್ಗ','ಸುಲಭ','ದೀರ್ಘಕಾಲೀನ ಪರಿಣಾಮ.'],
+['DNA —','ಜೀನ್ ಮಾಹಿತಿ ವಾಹಕ','ಪ್ರೋಟೀನ್','ಕೊಬ್ಬು','ನೀರು','ಕೇಂದ್ರಕದಲ್ಲಿ.'],
+['ಕಾಂಡಕೋಶಗಳ ಮೂಲ ಅಲ್ಲ —','ಸತ್ತ ಸಸ್ಯದ ಎಲೆಗಳು','ಮೂಳೆಮಜ್ಜೆ','ಹೊಕ್ಕುಳಬಳ್ಳಿ ರಕ್ತ','ಭ್ರೂಣ','ಜೈವಿಕ.'],
+['ಪ್ರಯೋಗಶಾಲೆಯಲ್ಲಿ ಸಸ್ಯ ಬೆಳವಣಿಗೆ —','ಅಂಗಾಂಶ ಕೃಷಿ','ಕ್ಲೋನ್','ಜೀನ್','ಮಿಶ್ರತಳಿ','ಕೋಶದಿಂದ ಸಸಿಗಳು.'],
+['ಮಿಶ್ರತಳಿ ಬೀಜ —','ಎರಡು ತಳಿಗಳ ಮಿಶ್ರಣ','ಕಾಡು ಬೀಜ','GM','ಕೃತಕ','ಇಳುವರಿ ಹೆಚ್ಚಳ.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(8)+`
+<div class="card"><h2>ಪ್ರ. 1) ಖಾಲಿ ಜಾಗಗಳು</h2>${rv('ಅ) ...... ಮತ್ತು ...... ವಿಧಾನಗಳು ಮುಖ್ಯವಾಗಿ ಪಶುಸಂವರ್ಧನೆಯಲ್ಲಿ','ಕೃತಕ ವೀರ್ಯಸೇಚನ ಮತ್ತು ಭ್ರೂಣ ಕಸಿ.','d1a')}${rv('ಆ) ಕ್ಲೋನಿಂಗ್ ನಂತರದ ಕ್ರಾಂತಿಕಾರಿ ...... ','ಪಠ್ಯಪುಸ್ತಕದಲ್ಲಿನ ಸಂಬಂಧಿತ ಪದ ನೋಡಿ ಬರೆಯಿರಿ (ಕಾಂಡಕೋಶ ಸಂಶೋಧನೆ ಇರಬಹುದು — ಪುಸ್ತಕ ಪರಿಶೀಲಿಸಿ).','d1b')}${rv('ಇ) ಇನ್ಸುಲಿನ್ ಉತ್ಪತ್ತಿಯಾಗದ ರೋಗ','ಮಧುಮೇಹ.','d1c')}${rv('ಈ) NKM 16 ಕಾರ್ಯಕ್ರಮ','ಪಠ್ಯಪುಸ್ತಕದಲ್ಲಿ ನೋಡಿ ಬರೆಯಿರಿ.','d1d')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಜೋಡಿಗಳು</h2>${rv('ಇಂಟರ್‌ಫೆರಾನ್ / ಫ್ಯಾಕ್ಟರ್ VIII / ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್ / ಇಂಟರ್‌ಲ್ಯೂಕಿನ್','ಇಂಟರ್‌ಫೆರಾನ್ — ವೈರಸ್ ಸೋಂಕು; ಫ್ಯಾಕ್ಟರ್ VIII — ಹಿಮೋಫಿಲಿಯಾ; ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್ — ಕುಳ್ಳುತನ; ಇಂಟರ್‌ಲ್ಯೂಕಿನ್ — ಕ್ಯಾನ್ಸರ್.','d2')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ತಪ್ಪು ಹೇಳಿಕೆಗಳನ್ನು ಸರಿಪಡಿಸಿ</h2>${rv('ಅ) ಜೀನ್-ರಹಿತ ತಂತ್ರಜ್ಞಾನದಲ್ಲಿ ಜೀನ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಮಾಡಲಾಗುತ್ತದೆ.','ತಪ್ಪು. ಜೀನ್-ರಹಿತದಲ್ಲಿ ಜೀನ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಆಗುವುದಿಲ್ಲ; ಜೀನ್ ತಂತ್ರಜ್ಞಾನದಲ್ಲಿ ಆಗುತ್ತದೆ.','d3a')}${rv('ಆ) Bt ಜೀನ್ ಸೋಯಾಬೀನ್ ಬೀಜದಲ್ಲಿ ಹಾಕುತ್ತಾರೆ.','ಪಠ್ಯಪುಸ್ತಕದಲ್ಲಿ ನೀಡಿದ ಬೆಳೆಗೆ ಅನುಗುಣವಾಗಿ ಸರಿಪಡಿಸಿ; ಸಾಮಾನ್ಯವಾಗಿ Bt ಜೀನ್ ಹತ್ತಿ/ಬದನೆಯಂತಹ ಬೆಳೆಗಳಲ್ಲಿ ಸೇರಿಸುತ್ತಾರೆ.','d3b')}</div>
+<div class="card"><h2>ಪ್ರ. 4–5) ಟಿಪ್ಪಣಿಗಳು / ಉತ್ತರಗಳು</h2>${rv('4 ಅ) ಜೈವ ತಂತ್ರಜ್ಞಾನ : ವ್ಯಾವಹಾರಿಕ ಉಪಯೋಗ','ಔಷಧಿ (ಇನ್ಸುಲಿನ್), ಕೃಷಿ (Bt ಬೆಳೆ), ಪಶುಸಂವರ್ಧನೆ, ಅಂಗಾಂಶ ಕೃಷಿ, ಲಸಿಕೆಗಳು.','d4a')}${rv('4 ಆ) ಔಷಧೀಯ ಸಸ್ಯಗಳ ಮಹತ್ವ','ರೋಗಗಳಿಗೆ ನೈಸರ್ಗಿಕ ಔಷಧಿ; ಕಡಿಮೆ ಅಡ್ಡಪರಿಣಾಮ; ಉದಾ. ಆಡುಸೋಗೆ, ಬೇವು.','d4b')}${rv('5 ಆ) ಕೀಟನಾಶಕ ಸಿಂಪಡಣೆಯ ಎಚ್ಚರಿಕೆ','ಮುಖವಾಡ, ಕೈಗವಸು, ಗಾಳಿಯ ದಿಕ್ಕು, ಸಿಂಪಡಣೆಯ ನಂತರ ಕೈ ತೊಳೆಯುವುದು.','d5b')}${rv('5 ಇ) ಅಂಗಗಳು ಅಮೂಲ್ಯ ಏಕೆ?','ಬದಲಿಸುವುದು ಅಸಾಧ್ಯ; ಜೀವ ಉಳಿಸುತ್ತವೆ; ದಾನ ಮಾಡಿದರೆ ಜೀವಗಳು ಉಳಿಯುತ್ತವೆ.','d5c')}${rv('5 ಉ) ಲಸಿಕೆ','ದುರ್ಬಲ/ಸತ್ತ ರೋಗಾಣುಗಳನ್ನು ಕೊಟ್ಟು ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಉಂಟುಮಾಡುವುದು.','d5u')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ಸಹಸಂಬಂಧ</h2>${rv('ಅ–ಈ','ಇನ್ಸುಲಿನ್ : ಮಧುಮೇಹ; ಇಂಟರ್‌ಫೆರಾನ್ : ವೈರಸ್ ಸೋಂಕು :: ಎರಿಥ್ರೋಪಾಯಿಟಿನ್ : ರಕ್ತಹೀನತೆ; ಸೊಮ್ಯಾಟೋಸ್ಟ್ಯಾಟಿನ್ : ಕುಳ್ಳುತನ :: ಫ್ಯಾಕ್ಟರ್ VIII : ಹಿಮೋಫಿಲಿಯಾ; ಶ್ವೇತ ಕ್ರಾಂತಿ : ಹಾಲು ಉತ್ಪಾದನೆ :: ನೀಲಿ ಕ್ರಾಂತಿ : ಮೀನು ಉತ್ಪಾದನೆ.','d8')}</div>`}
+function SWPDF(){return mkPdf(['1) ಖಾಲಿ ಜಾಗಗಳು.','2) ಜೋಡಿಗಳು.','3) ತಪ್ಪು ಹೇಳಿಕೆಗಳನ್ನು ಸರಿಪಡಿಸಿ.','4–5) ಟಿಪ್ಪಣಿಗಳು / ಉತ್ತರಗಳು.','8) ಸಹಸಂಬಂಧ.'],['1) ಪಾಠದ ಪ್ರಕಾರ.','2) 3, 5, 2, 4 (ಇಂಟರ್‌ಫೆರಾನ್-ವೈರಸ್, ಫ್ಯಾಕ್ಟರ್-ಹಿಮೋಫಿಲಿಯಾ, ಸೊಮ್ಯಾಟೋ-ಕುಳ್ಳು, ಇಂಟರ್‌ಲ್ಯೂಕಿನ್-ಕ್ಯಾನ್ಸರ್).','3) ಪಾಠದ ಪ್ರಕಾರ.','4–5) ಪಾಠದ ಪ್ರಕಾರ.','8) ಮಧುಮೇಹ, ವೈರಸ್ ಸೋಂಕು, ಕುಳ್ಳುತನ, ಹಿಮೋಫಿಲಿಯಾ, ನೀಲಿ ಕ್ರಾಂತಿ.'])}
+const HO=[
+['ಹೊಕ್ಕುಳಬಳ್ಳಿ ರಕ್ತ ಸಂಗ್ರಹಿಸುವುದರ ಲಾಭಗಳೇನು?','ಭವಿಷ್ಯದಲ್ಲಿ ಕಾಂಡಕೋಶಗಳನ್ನು ಚಿಕಿತ್ಸೆಗೆ ಬಳಸಬಹುದು.'],
+['ಕ್ಲೋನ್ ಮಾಡಿದ ಪ್ರಾಣಿಯ ಜೀನ್ ಯಾರಂತೆ?','ಯಾವ ಕೋಶದಿಂದ ಕ್ಲೋನ್ ಮಾಡಿದ್ದೋ ಆ ದಾತನಂತೆ.'],
+['GM ಬೆಳೆಗಳ ಬಗ್ಗೆ ಕಳವಳಗಳು ಯಾವುವು?','ಪರಿಸರದ ಮೇಲಿನ ಪರಿಣಾಮ, ಆರೋಗ್ಯದ ಮೇಲೆ ದೀರ್ಘಕಾಲೀನ ಪರಿಣಾಮ, ಜೀವವೈವಿಧ್ಯ.'],
+['ಅಂಗದಾನಕ್ಕೆ ಸಮಯ ಏಕೆ ಮುಖ್ಯ?','ಅಂಗಗಳನ್ನು ಸೀಮಿತ ಸಮಯದಲ್ಲಿ ಮಾತ್ರ ಬಳಸಬಹುದು.'],
+['ಲಸಿಕೆ ಮತ್ತು ಪ್ರತಿಜೀವಕದ ವ್ಯತ್ಯಾಸ?','ಲಸಿಕೆ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಉಂಟುಮಾಡುತ್ತದೆ; ಪ್ರತಿಜೀವಕ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಕೊಲ್ಲುತ್ತದೆ.'],
+['ಅಂಗಾಂಶ ಕೃಷಿಯ ಲಾಭಗಳನ್ನು ಹೇಳಿ.','ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಅನೇಕ ಆರೋಗ್ಯವಂತ ಸಸಿಗಳು, ರೋಗಮುಕ್ತ, ಸೀಮಿತ ಜಾಗ.'],
+['ಮಧುಮೇಹಿ ರೋಗಿಗೆ ಇನ್ಸುಲಿನ್ ಹೊರಗಿನಿಂದ ಏಕೆ ಕೊಡುತ್ತಾರೆ?','ದೇಹ ಸಾಕಷ್ಟು ತಯಾರಿಸುವುದಿಲ್ಲ.'],
+['ಮಿಶ್ರತಳಿ ಬೀಜದ ಅನಾನುಕೂಲ?','ಪ್ರತಿ ವರ್ಷ ಹೊಸ ಬೀಜ ಖರೀದಿಸಬೇಕಾಗುತ್ತದೆ; ಜೀವವೈವಿಧ್ಯ ಕಡಿಮೆ.'],
+['ಹಿಮೋಫಿಲಿಯಾ ರೋಗಿ ಯಾವ ಎಚ್ಚರಿಕೆ ವಹಿಸಬೇಕು?','ಗಾಯಗಳನ್ನು ತಪ್ಪಿಸುವುದು, ಫ್ಯಾಕ್ಟರ್ VIII ಚಿಕಿತ್ಸೆ, ವೈದ್ಯರ ಸಲಹೆ.'],
+['ಕೋಶದಲ್ಲಿನ ಯಾವ ಅಂಗಕ ಇಲ್ಲದಿದ್ದರೆ ಪ್ರೋಟೀನ್ ಉತ್ಪತ್ತಿಯಾಗುವುದಿಲ್ಲ?','ರೈಬೋಸೋಮ್.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

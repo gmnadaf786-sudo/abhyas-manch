@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. ಪರ್ಯಾವರಣ ವ್ಯವಸ್ಥಾಪನೆ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>4. ಪರ್ಯಾವರಣ ವ್ಯವಸ್ಥಾಪನೆ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಆಹಾರ ಸರಪಳಿ, ಮಾಲಿನ್ಯ, ಹಸಿರುಮನೆ ಪರಿಣಾಮ ಮತ್ತು ಜೀವವೈವಿಧ್ಯದ ಆಕರ್ಷಕ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">47 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ಆಹಾರ ಸರಪಳಿ : ಸರಿಯಾದ ಕ್ರಮ ಜೋಡಿಸಿ',s:'ಪರಿಸರ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಉತ್ಪಾದಕರು (ಹಸಿರು ಸಸ್ಯಗಳು) ಸೂರ್ಯನ ಶಕ್ತಿಯಿಂದ ಆಹಾರ ತಯಾರಿಸುತ್ತಾರೆ. ಸಸ್ಯಾಹಾರಿ ಪ್ರಾಣಿಗಳು ಪ್ರಾಥಮಿಕ ಉಪಭೋಗಿಗಳು, ಅವನ್ನು ತಿನ್ನುವ ಮಾಂಸಾಹಾರಿಗಳು ದ್ವಿತೀಯಕ ಮತ್ತು ಮುಂದಿನವು ತೃತೀಯಕ ಉಪಭೋಗಿಗಳು. ಭತ್ತದ ಗದ್ದೆಯ ಸರಪಳಿ : ಭತ್ತದ ಗದ್ದೆ → ಮಿಡತೆ → ಕಪ್ಪೆ → ಹಾವು → ಗರುಡ. ಇದು ಕೃಷಿ ಪರಿಸರ ವ್ಯವಸ್ಥೆ.',
+h:()=>`<p>ಪ್ರಾಣಿಗಳ ಮೇಲೆ ಕ್ರಮವಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ : ಉತ್ಪಾದಕದಿಂದ ಅತ್ಯುಚ್ಚ ಭಕ್ಷಕದವರೆಗೆ.</p><div class="row" id="b1"></div><div class="key" id="o1">ಸರಪಳಿ : </div><div class="row"><button class="btn sm or" id="r1">ಮತ್ತೆ</button></div>${mini('ಆಹಾರ ಸರಪಳಿಯ ಆರಂಭ —',['ಉತ್ಪಾದಕ (ಹಸಿರು ಸಸ್ಯ)','ಮಾಂಸಾಹಾರಿ','ವಿಘಟಕ','ಸೂರ್ಯನ ಬೆಳಕಿಲ್ಲದ'],0,'ಸೌರಶಕ್ತಿಯ ರೂಪಾಂತರ.')}${mini('ಮಿಡತೆ ಇದು —',['ಪ್ರಾಥಮಿಕ ಉಪಭೋಗಿ','ಉತ್ಪಾದಕ','ತೃತೀಯಕ ಉಪಭೋಗಿ','ವಿಘಟಕ'],0,'ಸಸ್ಯಾಹಾರಿ.')}${mini('ಹಾವು ಇದು —',['ತೃತೀಯಕ ಉಪಭೋಗಿ (ಈ ಸರಪಳಿಯಲ್ಲಿ)','ಉತ್ಪಾದಕ','ಪ್ರಾಥಮಿಕ ಉಪಭೋಗಿ','ವಿಘಟಕ'],0,'ಕಪ್ಪೆಯನ್ನು ತಿನ್ನುವುದು.')}${mini('ಈ ಪರಿಸರ ವ್ಯವಸ್ಥೆ —',['ಕೃಷಿ (ಭತ್ತದ ಗದ್ದೆ) ಪರಿಸರ ವ್ಯವಸ್ಥೆ','ಮರುಭೂಮಿ','ಸಾಗರ','ಧ್ರುವೀಯ'],0,'ಮಾನವನಿರ್ಮಿತ.')}`,
+i:()=>{const C=['ಭತ್ತದ ಗದ್ದೆ','ಮಿಡತೆ','ಕಪ್ಪೆ','ಹಾವು','ಗರುಡ'],E=['🌾','🦗','🐸','🐍','🦅'],K=['ಉತ್ಪಾದಕ','ಪ್ರಾಥಮಿಕ ಉಪಭೋಗಿ','ದ್ವಿತೀಯಕ ಉಪಭೋಗಿ','ತೃತೀಯಕ ಉಪಭೋಗಿ','ಅತ್ಯುಚ್ಚ ಉಪಭೋಗಿ'];let ord=[];const sh=[2,0,4,1,3];$('#b1').innerHTML=sh.map(i=>`<button class="btn sm" data-i="${i}">${E[i]} ${C[i]}</button>`).join('');const up=()=>{$('#o1').innerHTML='ಸರಪಳಿ : '+(ord.map(i=>E[i]).join(' → ')||'—');if(ord.length==5){const ok=ord.every((v,k)=>v==k);$('#o1').innerHTML+=ok?'<br>✔ ಸರಿ! '+C.map((c,i)=>c+' = '+K[i]).join(' · '):'<br>✘ ಕ್ರಮ ತಪ್ಪಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';if(ok)addStar(2)}};$$('#b1 [data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(ord.includes(i)||ord.length>=5)return;ord.push(i);b.style.opacity=.4;up()});$('#r1').onclick=()=>{ord=[];$$('#b1 [data-i]').forEach(b=>b.style.opacity=1);up()}}});
+STEPS.push({t:'ಶಕ್ತಿ ಗೋಪುರ : 10 ಶೇಕಡಾ ನಿಯಮ',s:'ಒಂದು ಪೋಷಣಾ ಮಟ್ಟದಿಂದ ಮುಂದಿನ ಮಟ್ಟಕ್ಕೆ ಸುಮಾರು 10 ಶೇಕಡಾ ಶಕ್ತಿ ಹೋಗುತ್ತದೆ. ಉಳಿದದ್ದು ಉಸಿರಾಟ ಮತ್ತು ಉಷ್ಣತೆಯಲ್ಲಿ ಬಳಕೆಯಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಆಹಾರ ಸರಪಳಿ ಚಿಕ್ಕದಾಗಿರುತ್ತದೆ ಮತ್ತು ಮೇಲಿನ ಮಟ್ಟದಲ್ಲಿ ಜೀವಿಗಳ ಸಂಖ್ಯೆ ಕಡಿಮೆ ಇರುತ್ತದೆ.',
+h:()=>`${ctl('ಉತ್ಪಾದಕರಲ್ಲಿರುವ ಶಕ್ತಿ','e2',1000,100000,1000,10000,'J')}<canvas id="c2" class="lt" data-h="200"></canvas><div class="key" id="o2"></div><div class="q"><b>ಉತ್ಪಾದಕರಲ್ಲಿ 10000 J ಶಕ್ತಿ ಇದ್ದರೆ ದ್ವಿತೀಯಕ ಉಪಭೋಗಿಯವರೆಗೆ ಎಷ್ಟು J ತಲುಪುತ್ತದೆ?</b><div style="margin-top:6px">${numq('n2a',100,.01,'J')}</div></div>${mini('ಒಂದು ಮಟ್ಟದಿಂದ ಮುಂದೆ ಹೋಗುವ ಶಕ್ತಿ —',['ಸುಮಾರು 10%','ಸುಮಾರು 90%','100%','0%'],0,'ಲಿಂಡೆಮನ್‌ನ 10 ಶೇಕಡಾ ನಿಯಮ.')}${mini('ಆಹಾರ ಸರಪಳಿಯಲ್ಲಿ ಹೆಚ್ಚೆಂದರೆ 4–5 ಮಟ್ಟಗಳು ಏಕೆ?',['ಶಕ್ತಿ ವೇಗವಾಗಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಜಾಗ ಇಲ್ಲ','ನೀರು ಇಲ್ಲ','ವಿಘಟಕಗಳಿಲ್ಲ'],0,'ಪ್ರತಿ ಮಟ್ಟದಲ್ಲಿ ಶಕ್ತಿ ಕಡಿಮೆ.')}${mini('ಶಕ್ತಿ ಗೋಪುರದಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಶಕ್ತಿ —',['ಉತ್ಪಾದಕ','ಅತ್ಯುಚ್ಚ ಉಪಭೋಗಿ','ವಿಘಟಕ','ದ್ವಿತೀಯಕ'],0,'ತಳಭಾಗ ಅಗಲ.')}`,
+i:()=>{const {x,w,h}=mk('c2');const L=['ಉತ್ಪಾದಕ','ಪ್ರಾಥಮಿಕ','ದ್ವಿತೀಯಕ','ತೃತೀಯಕ'];bindCtl(['e2'],()=>{const E=+$('#e2').value;x.clearRect(0,0,w,h);const cs=['#16a34a','#65a30d','#f59e0b','#dc2626'];let v=E;const vals=[];for(let i=0;i<4;i++){vals.push(v);v/=10}vals.forEach((v,i)=>{const bw=(w-60)*(1-i*.22);x.fillStyle=cs[i];x.fillRect((w-bw)/2,10+i*46,bw,40);x.fillStyle='#fff';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(`${L[i]} : ${v>=1?v.toFixed(v%1?1:0):v.toFixed(2)} J`,w/2,35+i*46)});$('#o2').innerHTML=`${E} J → ${E/10} → ${E/100} → ${E/1000}`})}});
+STEPS.push({t:'ಆಹಾರ ಜಾಲ : ಒಂದು ಕೊಂಡಿ ತುಂಡಾದರೆ?',s:'ಅನೇಕ ಆಹಾರ ಸರಪಳಿಗಳು ಒಂದರೊಳಗೊಂದು ಹೆಣೆದು ಆಹಾರ ಜಾಲ ಉಂಟಾಗುತ್ತದೆ. ಒಂದು ಜೀವಿ ನಾಶವಾದರೆ ಅದರ ಆಹಾರ ಜೀವಿಗಳು ಹೆಚ್ಚುತ್ತವೆ, ಭಕ್ಷಕಗಳು ಕಡಿಮೆಯಾಗುತ್ತವೆ ಮತ್ತು ಇಡೀ ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಅಸಮತೋಲನಗೊಳ್ಳುತ್ತದೆ. ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದು ಜೀವಿಯೂ ಮುಖ್ಯ.',
+h:()=>`<p>ಒಂದು ಜೀವಿಯನ್ನು ತೆಗೆದು ಪರಿಣಾಮ ನೋಡಿ.</p><div class="row" id="b3"></div><canvas id="c3" class="lt" data-h="210"></canvas><div class="key" id="o3"></div>${mini('ಕಪ್ಪೆಗಳು ನಾಶವಾದರೆ ಮಿಡತೆಗಳ ಸಂಖ್ಯೆ —',['ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅದೇ ಇರುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ'],0,'ಭಕ್ಷಕ ಇಲ್ಲದ್ದರಿಂದ.')}${mini('ಪರಿಸರದ ಸಮತೋಲನ ಎಂದರೆ —',['ಎಲ್ಲಾ ಘಟಕಗಳ ಪ್ರಮಾಣ ಸ್ಥಿರ','ಕೇವಲ ಸಸ್ಯಗಳು','ಕೇವಲ ಪ್ರಾಣಿಗಳು','ನೀರು ಮಾತ್ರ'],0,'Ecological balance.')}${mini('ಆಹಾರ ಜಾಲ ಎಂದರೆ —',['ಅನೇಕ ಆಹಾರ ಸರಪಳಿಗಳ ಜಾಲ','ಒಂದೇ ಸರಪಳಿ','ಕೇವಲ ಸಸ್ಯಗಳ','ಕೇವಲ ಪ್ರಾಣಿಗಳ'],0,'Food web.')}`,
+i:()=>{const {x,w,h}=mk('c3');const C=['ಭತ್ತದ ಗದ್ದೆ','ಮಿಡತೆ','ಕಪ್ಪೆ','ಹಾವು','ಗರುಡ'],E=['🌾','🦗','🐸','🐍','🦅'];let rem=-1;$('#b3').innerHTML=C.map((c,i)=>`<button class="btn sm ${['','or','gr','cy','pk'][i]}" data-r="${i}">${E[i]} ತೆಗೆಯಿರಿ</button>`).join('')+'<button class="btn sm" data-r="-1">ಎಲ್ಲವನ್ನೂ ಮರಳಿ</button>';const dr=()=>{x.clearRect(0,0,w,h);const sg=C.map((c,i)=>{if(rem<0)return 0;if(i==rem)return -2;const d=i-rem,par=Math.abs(d)%2;return d<0?(par?1:-1):-1}); if(rem>=0){for(let i=0;i<5;i++){if(i==rem)sg[i]=-2;else if(i<rem)sg[i]=((rem-i)%2)?1:-1;else sg[i]=-1}}C.forEach((c,i)=>{const bh=sg[i]==-2?0:(60+(sg[i]==1?50:0)-(sg[i]==-1&&rem>=0?25:0)+(i==0&&rem>=0&&sg[0]==-1?-5:0));x.fillStyle=i==rem?'#e2e8f0':sg[i]==1?'#16a34a':sg[i]==-1?'#dc2626':'#6366f1';const X=14+i*((w-28)/5);x.fillRect(X+6,150-bh,(w-28)/5-12,bh);x.font='22px sans-serif';x.textAlign='center';x.fillStyle='#1e293b';x.fillText(E[i],X+(w-28)/10,175);x.font='11px sans-serif';x.fillText(sg[i]==-2?'ನಾಶ':sg[i]==1?'↑ ಹೆಚ್ಚಳ':sg[i]==-1?'↓ ಇಳಿಕೆ':'ಸಾಮಾನ್ಯ',X+(w-28)/10,195)});$('#o3').innerHTML=rem<0?'ಎಲ್ಲಾ ಜೀವಿಗಳು ಸಾಮಾನ್ಯ ಸಂಖ್ಯೆಯಲ್ಲಿ.':`${C[rem]} ನಾಶ : ಅದರ ಆಹಾರ ಜೀವಿಗಳು ಹೆಚ್ಚುತ್ತವೆ (↑), ಭಕ್ಷಕಗಳು ಕಡಿಮೆಯಾಗುತ್ತವೆ (↓) ಮತ್ತು ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಅಸಮತೋಲನಗೊಳ್ಳುತ್ತದೆ.`};dr();$$('#b3 [data-r]').forEach(b=>b.onclick=()=>{rem=+b.dataset.r;dr();addStar(1)})}});
+STEPS.push({t:'ಮಾಲಿನ್ಯ : ಕಾರಣಗಳು ಮತ್ತು ಪರಿಣಾಮಗಳು',s:'ಪರಿಸರ ಕಲುಷಿತವಾಗುವುದೇ ಮಾಲಿನ್ಯ. ಮಾಲಿನ್ಯಕಾರಕಗಳು ಗಾಳಿ, ನೀರು, ಮಣ್ಣು, ಶಬ್ದ, ಪ್ಲಾಸ್ಟಿಕ್ ಮತ್ತು ವಿಕಿರಣ ಮಾಲಿನ್ಯ ಮಾಡುತ್ತವೆ. ಕಾರ್ಖಾನೆಗಳು, ವಾಹನಗಳು, ಅರಣ್ಯ ನಾಶ ಮತ್ತು ಅನಿಯೋಜಿತ ನಗರೀಕರಣದಂತಹ ಮಾನವ ಚಟುವಟಿಕೆಗಳು ಮಾಲಿನ್ಯ ಹೆಚ್ಚಿಸುತ್ತವೆ. ಮರ ನೆಡುವುದು ಮತ್ತು ಕಡಿಮೆ ಬಳಕೆ ಮಾಲಿನ್ಯ ಕಡಿಮೆ ಮಾಡುತ್ತವೆ.',
+h:()=>`${ctl('ವಾಹನಗಳು','v4',0,100,5,50,'%')}${ctl('ಕಾರ್ಖಾನೆಗಳು','f4',0,100,5,40,'%')}${ctl('ಮರಗಳು','t4',0,100,5,30,'%')}<canvas id="c4" class="lt" data-h="120"></canvas><div class="key" id="o4"></div><div class="warn">ಇದು ಪ್ರಾತಿನಿಧಿಕ ಮಾದರಿ. ನಿಜವಾದ ವಾಯು ಗುಣಮಟ್ಟ ಸೂಚ್ಯಂಕ (AQI) ಮಾಪನದಿಂದ ನಿರ್ಧಾರವಾಗುತ್ತದೆ.</div><h3>🎮 ಯಾವ ಬಗೆಯ ಮಾಲಿನ್ಯ?</h3>${cg([['ಕಾರ್ಖಾನೆಗಳ ಹೊಗೆ',0],['ಚರಂಡಿ ನೀರನ್ನು ನದಿಗೆ ಬಿಡುವುದು',1],['ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳ ಅತಿಬಳಕೆ',2],['ಪಟಾಕಿ, ಜೋರಾದ ಸ್ಪೀಕರ್‌ಗಳು',3],['ಪ್ಲಾಸ್ಟಿಕ್ ಚೀಲಗಳನ್ನು ಎಸೆಯುವುದು',4],['ಅಣು ರಿಯಾಕ್ಟರ್‌ನ ಸೋರಿಕೆ',5]],['ಗಾಳಿ','ಜಲ','ಮೃದಾ','ಶಬ್ದ','ಪ್ಲಾಸ್ಟಿಕ್','ವಿಕಿರಣ'])}${mini('X-ray ದ ಹೆಚ್ಚಿನ ವಿಕಿರಣಗಳ ಪರಿಣಾಮ —',['ಅಂಗಾಂಶಗಳ ನಾಶ, ಜೀನ್ ಬದಲಾವಣೆ','ಹೆಚ್ಚಳ','ರುಚಿ','ಸುಗಂಧ'],0,'ವಿಕಿರಣ ಮಾಲಿನ್ಯದ ಪರಿಣಾಮಗಳು.')}${mini('ಮಾಲಿನ್ಯ ನಿಯಂತ್ರಣದ ಅತ್ಯಂತ ಪರಿಣಾಮಕಾರಿ ಉಪಾಯ —',['ಮರ ನೆಡುವುದು ಮತ್ತು ಕಡಿಮೆ ಬಳಕೆ','ಹೆಚ್ಚು ವಾಹನಗಳು','ಅರಣ್ಯ ನಾಶ','ಪ್ಲಾಸ್ಟಿಕ್ ಹೆಚ್ಚಿಸುವುದು'],0,'ಮೂಲ ಕಡಿಮೆ ಮಾಡಿ.')}`,
+i:()=>{const {x,w,h}=mk('c4');bindCtl(['v4','f4','t4'],()=>{const v=+$('#v4').value,f=+$('#f4').value,t=+$('#t4').value;let a=Math.max(0,Math.min(100,.5*v+.7*f-.5*t+10));x.clearRect(0,0,w,h);const g=x.createLinearGradient(20,0,w-20,0);g.addColorStop(0,'#16a34a');g.addColorStop(.5,'#facc15');g.addColorStop(1,'#dc2626');x.fillStyle=g;x.fillRect(20,50,w-40,22);x.fillStyle='#1e293b';x.beginPath();x.moveTo(20+(w-40)*a/100,48);x.lineTo(14+(w-40)*a/100,30);x.lineTo(26+(w-40)*a/100,30);x.fill();x.font='12px sans-serif';x.textAlign='center';x.fillText('ಒಳ್ಳೆಯದು',50,95);x.fillText('ಮಧ್ಯಮ',w/2,95);x.fillText('ಕೆಟ್ಟದು',w-50,95);$('#o4').innerHTML=`ಮಾಲಿನ್ಯ ಮಟ್ಟ ≈ ${a.toFixed(0)} / 100 : ${a<35?'ಗಾಳಿ ತುಲನಾತ್ಮಕವಾಗಿ ಶುದ್ಧ.':a<65?'ಮಧ್ಯಮ; ಸಂವೇದನಾಶೀಲ ವ್ಯಕ್ತಿಗಳಿಗೆ ತೊಂದರೆ.':'ಕೆಟ್ಟದು; ಉಸಿರಾಟದ ರೋಗಗಳು ಹೆಚ್ಚುತ್ತವೆ. ಮರ ಬೆಳೆಸಿ, ಕಾರ್ಖಾನೆಗಳ ಮೇಲೆ ನಿಯಂತ್ರಣ.'}`})}});
+STEPS.push({t:'ಹಸಿರುಮನೆ ಪರಿಣಾಮ ಮತ್ತು ಜಾಗತಿಕ ತಾಪಮಾನ ಏರಿಕೆ',s:'ಸೂರ್ಯನ ಕಿರಣಗಳು ಭೂಮಿಗೆ ಬರುತ್ತವೆ ಮತ್ತು ಭೂಮಿ ಉಷ್ಣತೆಯನ್ನು (ಅವಗೆಂಪು ಕಿರಣಗಳು) ಮರಳಿ ಬಿಡುತ್ತದೆ. CO₂, ಮೀಥೇನ್‌ನಂತಹ ಹಸಿರುಮನೆ ಅನಿಲಗಳು ಸ್ವಲ್ಪ ಉಷ್ಣತೆಯನ್ನು ತಡೆಯುತ್ತವೆ, ಅದರಿಂದ ಭೂಮಿ ಬೆಚ್ಚಗಿರುತ್ತದೆ. ಅನಿಲಗಳ ಪ್ರಮಾಣ ಹೆಚ್ಚಾದರೆ ತಾಪಮಾನ ಏರುತ್ತದೆ, ಇದಕ್ಕೆ ಜಾಗತಿಕ ತಾಪಮಾನ ಏರಿಕೆ ಎನ್ನುತ್ತಾರೆ. ಇದರಿಂದ ಹಿಮನದಿಗಳು ಕರಗಿ ಹವಾಮಾನ ಬದಲಾವಣೆ ಆಗುತ್ತದೆ.',
+h:()=>`${ctl('CO₂ ನ ಪ್ರಮಾಣ','k5',280,700,10,420,'ppm')}<canvas id="c5" class="lt" data-h="220"></canvas><div class="key" id="o5"></div>${chip('ಹಸಿರುಮನೆ ಅನಿಲಗಳು','CO₂, ಮೀಥೇನ್, ನೈಟ್ರಸ್ ಆಕ್ಸೈಡ್, ನೀರಿನ ಆವಿ.')}${chip('ಉಪಾಯ','ಪಳೆಯುಳಿಕೆ ಇಂಧನದ ಕಡಿಮೆ ಬಳಕೆ, ಸೌರ-ಪವನ ಶಕ್ತಿ, ಮರ ನೆಡುವುದು.')}${mini('ಹಸಿರುಮನೆ ಅನಿಲಗಳು —',['CO₂','O₂','N₂','He'],0,'ಉಷ್ಣತೆಯನ್ನು ತಡೆಯುತ್ತದೆ.')}${mini('ಜಾಗತಿಕ ತಾಪಮಾನ ಏರಿಕೆಯ ಪರಿಣಾಮ —',['ಹಿಮನದಿಗಳು ಕರಗುತ್ತವೆ','ಚಳಿಗಾಲ ಹೆಚ್ಚುತ್ತದೆ','ಸಮುದ್ರ ಬತ್ತುತ್ತದೆ','ಮರುಭೂಮಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ'],0,'ಸಮುದ್ರ ಮಟ್ಟ ಏರುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c5');bindCtl(['k5'],()=>{const c=+$('#k5').value,tr=Math.min(1,(c-280)/420),dT=1.5*Math.log2(c/280);x.clearRect(0,0,w,h);x.fillStyle='#38bdf8';x.beginPath();x.arc(w/2,200,80,Math.PI,0);x.fill();x.fillStyle='#bae6fd';x.fillRect(0,60,w,40);x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText('ವಾತಾವರಣ (ಹಸಿರುಮನೆ ಅನಿಲಗಳು)',w/2,84);x.strokeStyle='#f59e0b';x.lineWidth=3;[w/2-50,w/2,w/2+50].forEach(p=>{x.beginPath();x.moveTo(p,5);x.lineTo(p,120);x.stroke()});x.strokeStyle='#dc2626';[w/2-30,w/2+30].forEach(p=>{x.beginPath();x.moveTo(p,125);x.lineTo(p,105-(1-tr)*60);x.stroke()});x.strokeStyle='#dc2626';x.setLineDash([4,3]);[w/2-30,w/2+30].forEach(p=>{x.beginPath();x.moveTo(p,100);x.lineTo(p+8,125);x.stroke()});x.setLineDash([]);$('#o5').innerHTML=`CO₂ ${c} ppm : ತಡೆಯಲ್ಪಡುವ ಉಷ್ಣತೆ ${(tr*100).toFixed(0)}% ಹೆಚ್ಚು; ಸುಮಾರು ತಾಪಮಾನ ಏರಿಕೆ ≈ ${dT.toFixed(1)} °C (ಪ್ರಾತಿನಿಧಿಕ)`})}});
+STEPS.push({t:'ಜೀವವೈವಿಧ್ಯ : ವಿಧಗಳು ಮತ್ತು ಸಂರಕ್ಷಣೆ',s:'ಜೀವವೈವಿಧ್ಯ ಎಂದರೆ ಭೂಮಿಯ ಮೇಲಿನ ಎಲ್ಲ ಜೀವಿಗಳಲ್ಲಿನ ವೈವಿಧ್ಯ. ಅದರ ಮೂರು ವಿಧಗಳು : ಅನುವಂಶಿಕ, ಪ್ರಭೇದೀಯ ಮತ್ತು ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ವೈವಿಧ್ಯ. ಪ್ರಭೇದಗಳನ್ನು ಅಪಾಯದಲ್ಲಿರುವ, ಅಪರೂಪದ, ಸಂವೇದನಾಶೀಲ ಮತ್ತು ಅನಿಶ್ಚಿತ ಎಂಬ ಗುಂಪುಗಳಲ್ಲಿ ಇಡುತ್ತಾರೆ. ಸಂರಕ್ಷಣೆ ಸ್ವಸ್ಥಾನೀಯ (ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನಗಳು, ಅಭಯಾರಣ್ಯಗಳು, ಜೀವಗೋಳ ಮೀಸಲು, ದೇವರಕಾಡು) ಮತ್ತು ಪರಸ್ಥಾನೀಯ (ಮೃಗಾಲಯ, ಬೀಜ ಬ್ಯಾಂಕ್) ಎಂಬ ವಿಧಾನಗಳಿಂದ ನಡೆಯುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾವ ವೈವಿಧ್ಯದ ವಿಧ?</h3>${cg([['ಒಂದು ಮಾವಿನ ತಳಿಯಲ್ಲಿ ಅನೇಕ ಪ್ರಕಾರಗಳು (ಹಾಪುಸ್, ಕೇಸರ್)',0],['ಭಾರತದ ಹುಲಿ, ಸಿಂಹ, ಆನೆ, ನವಿಲು',1],['ಕಾಡು, ಮರುಭೂಮಿ, ಸಾಗರ, ಹುಲ್ಲುಗಾವಲು',2],['ಅಕ್ಕಿಯ ಸಾವಿರಾರು ತಳಿಗಳು',0],['ಅನೇಕ ಪ್ರಭೇದಗಳ ಭೂಮಿಯ ಮೇಲಿನ ಸಂಗ್ರಹ',1],['ಸಿಹಿನೀರಿನ ಮತ್ತು ಸಾಗರ ಪರಿಸರ ವ್ಯವಸ್ಥೆ',2]],['ಅನುವಂಶಿಕ','ಪ್ರಭೇದೀಯ','ಪರಿಸರ ವ್ಯವಸ್ಥೆ'])}<h3>🎮 ಸಂರಕ್ಷಣೆಯ ವಿಧಾನ</h3>${cg([['ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ',0],['ದೇವರಕಾಡು',0],['ಮೃಗಾಲಯ',1],['ಬೀಜ ಬ್ಯಾಂಕ್',1],['ಅಭಯಾರಣ್ಯ',0],['ಸಸ್ಯೋದ್ಯಾನ',1]],['ಸ್ವಸ್ಥಾನೀಯ (ನೈಸರ್ಗಿಕ ವಾಸಸ್ಥಾನದಲ್ಲಿ)','ಪರಸ್ಥಾನೀಯ (ಹೊರಗೆ)'])}${chip('ಪ್ರಭೇದಗಳ ಗುಂಪುಗಳು','ಅಪಾಯದಲ್ಲಿರುವ : ನಶಿಸುವ ಹಾದಿಯಲ್ಲಿ. ಅಪರೂಪದ : ಸಂಖ್ಯೆ ಕಡಿಮೆ. ಸಂವೇದನಾಶೀಲ : ಬೇಗನೆ ಅಪಾಯಕ್ಕೆ ಸಿಲುಕಬಹುದು. ಅನಿಶ್ಚಿತ : ಅಪಾಯದ ಖಚಿತತೆ ಇಲ್ಲ.')}${chip('ಸಂವೇದನಾಶೀಲ ಪ್ರದೇಶಗಳು (ಹಾಟ್‌ಸ್ಪಾಟ್)','ಭಾರತದಲ್ಲಿ : ಹಿಮಾಲಯ, ಪಶ್ಚಿಮ ಘಟ್ಟ, ಇಂಡೋ-ಬರ್ಮಾ, ಸುಂದಾಲ್ಯಾಂಡ್ (ನಿಕೋಬಾರ್).')}${chip('ಅಪಾಯದ ಕಾರಣಗಳು','ವಾಸಸ್ಥಾನ ನಾಶ, ಬೇಟೆ, ಮಾಲಿನ್ಯ, ಪರಕೀಯ ಪ್ರಭೇದಗಳು, ಹವಾಮಾನ ಬದಲಾವಣೆ.')}${mini('ದೇವರಕಾಡು ಎಂದರೆ —',['ದೇವರ ಹೆಸರಲ್ಲಿ ಕಾಯ್ದಿಟ್ಟ ಕಾಡುಗಳು','ಕಾರ್ಖಾನೆ','ಹೊಲ','ಅಣೆಕಟ್ಟು'],0,'ಪಾರಂಪರಿಕ ಸಂರಕ್ಷಣೆ. ಭಾರತದಲ್ಲಿ 13000ಕ್ಕೂ ಹೆಚ್ಚು.')}${mini('ಜೀವವೈವಿಧ್ಯದ ಸಂವೇದನಾಶೀಲ ಪ್ರದೇಶ —',['ಪಶ್ಚಿಮ ಘಟ್ಟ','ಥಾರ್ ಮರುಭೂಮಿ','ಗಂಗಾ ಕಣಿವೆ','ದಖ್ಖನ್ ಪ್ರಸ್ಥಭೂಮಿ'],0,'ಹಾಟ್‌ಸ್ಪಾಟ್.')}`});
+STEPS.push({t:'ಸಂರಕ್ಷಣೆಯ ನಾಯಕರು : ಚಳವಳಿಗಳು ಮತ್ತು ವ್ಯಕ್ತಿಗಳು',s:'ಬಿಷ್ಣೋಯಿ ಸಮಾಜ ಮರಗಳನ್ನು ಉಳಿಸಲು ಪ್ರಾಣಾರ್ಪಣೆ ಮಾಡಿತು; ಚಿಪ್ಕೊ ಚಳವಳಿಯಲ್ಲಿ ಜನರು ಮರಗಳನ್ನು ಅಪ್ಪಿಕೊಂಡು ಅವನ್ನು ರಕ್ಷಿಸಿದರು. ಜಾದವ್ ಪಯೇಂಗ್ ಒಬ್ಬರೇ ಗಿಡ ನೆಟ್ಟು ಅಸ್ಸಾಂನ ಮಾಜುಲಿ ದ್ವೀಪದಲ್ಲಿ ದಟ್ಟ ಕಾಡು ಬೆಳೆಸಿದರು. ಈ ಉದಾಹರಣೆಗಳಿಂದ ಒಬ್ಬ ವ್ಯಕ್ತಿಯೂ ದೊಡ್ಡ ಬದಲಾವಣೆ ತರಬಲ್ಲ ಎಂಬ ಪಾಠ ಸಿಗುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾರ ಕೊಡುಗೆ?</h3>${cg([['ಮರಗಳನ್ನು ಅಪ್ಪಿಕೊಂಡು ಮರ ಕಡಿಯುವುದನ್ನು ತಡೆದರು',0],['ಮರ ಉಳಿಸಲು ಬಲಿದಾನ (ಖೇಜಡ್ಲಿ)',1],['ಮಾಜುಲಿ ದ್ವೀಪದಲ್ಲಿ ಒಬ್ಬರೇ ಕಾಡು ಬೆಳೆಸಿದರು',2],['ಸುಂದರಲಾಲ್ ಬಹುಗುಣ, ಉತ್ತರಾಖಂಡ',0],['ಅಮೃತಾದೇವಿ',1],['ಜಾದವ್ ಪಯೇಂಗ್',2]],['ಚಿಪ್ಕೊ ಚಳವಳಿ','ಬಿಷ್ಣೋಯಿ','ಜಾದವ್ ಪಯೇಂಗ್'])}${chip('ಪ್ರತಿಜ್ಞೆ','ನಾನು ಸ್ವತಃ ಅಪೇಕ್ಷಿತ ಬದಲಾವಣೆ ಮಾಡಿ ತೋರಿಸುತ್ತೇನೆ; ನೈಸರ್ಗಿಕ ಸಂಪನ್ಮೂಲಗಳ ಸಂರಕ್ಷಣೆ ಮತ್ತು ಸುಸ್ಥಿರ ನಿರ್ವಹಣೆ ಮಾಡುತ್ತೇನೆ.')}${chip('ನಿಮ್ಮ ಕೊಡುಗೆ','ಕಸ ವರ್ಗೀಕರಣ, ನೀರು-ವಿದ್ಯುತ್ ಉಳಿತಾಯ, ಗಿಡ ನೆಡುವುದು, ಕಡಿಮೆ ಪ್ಲಾಸ್ಟಿಕ್.')}${mini('ಜಾದವ್ ಪಯೇಂಗ್ ಅವರ ಕಥೆಯ ಪಾಠ —',['ಒಬ್ಬ ವ್ಯಕ್ತಿಯ ಸಂಕಲ್ಪವೂ ದೊಡ್ಡ ಬದಲಾವಣೆ ತರುತ್ತದೆ','ಕಾಡುಗಳು ತಾನಾಗಿ ಬೆಳೆಯುತ್ತವೆ','ಸರ್ಕಾರವೇ ಮಾಡಬೇಕು','ಏನೂ ಮಾಡಬಾರದು'],0,'ಪರಿಶ್ರಮ.')}`});
+STEPS.push({t:'ನಿಮ್ಮ ಪರಿಸರ ಹೆಜ್ಜೆಗುರುತು ಪರೀಕ್ಷಿಸಿ',s:'ದೈನಂದಿನ ಆಯ್ಕೆಗಳು ಪರಿಸರದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ. ಕಡಿಮೆ ಬಳಕೆ, ಮರುಬಳಕೆ ಮತ್ತು ಮರುಚಕ್ರೀಕರಣ ಈ ಮೂರು R ಪರಿಣಾಮಕಾರಿ.',
+h:()=>`<p>ನಿಮ್ಮ ಅಭ್ಯಾಸಗಳನ್ನು ಆರಿಸಿ.</p><div id="q8"></div><div class="key" id="o8"></div><div class="warn">ಇದು ಅಂದಾಜು ಮಾರ್ಗದರ್ಶನ; ಪರಿಸರದ ಬಗ್ಗೆ ಯೋಚಿಸಲು.</div>${mini('3R ಎಂದರೆ —',['ಕಡಿಮೆ ಬಳಕೆ, ಮರುಬಳಕೆ, ಮರುಚಕ್ರೀಕರಣ','ರಂಗು, ರಸ, ರೇತಿ','ರೈಲು, ರಸ್ತೆ, ರಾಕೆಟ್','ರೋಗ, ರಕ್ತ, ರಕ್ಷಣೆ'],0,'Reduce, Reuse, Recycle.')}`,
+i:()=>{const Q=[['ಪ್ರಯಾಣ','ಸೈಕಲ್/ನಡಿಗೆ',0,'ಬಸ್/ರೈಲು',1,'ಸ್ವಂತ ವಾಹನ',3],['ಕಸ','ವರ್ಗೀಕರಿಸುತ್ತೇನೆ',0,'ಕೆಲವೊಮ್ಮೆ',1,'ಮಾಡುವುದಿಲ್ಲ',2],['ನೀರು/ವಿದ್ಯುತ್','ಅಗತ್ಯ ಇದ್ದಾಗ ಮಾತ್ರ',0,'ಸ್ವಲ್ಪ ಪೋಲು',1,'ತುಂಬಾ ಪೋಲು',2],['ಪ್ಲಾಸ್ಟಿಕ್ ಚೀಲ','ಬಟ್ಟೆ ಚೀಲ',0,'ಕೆಲವೊಮ್ಮೆ ಪ್ಲಾಸ್ಟಿಕ್',1,'ಯಾವಾಗಲೂ ಪ್ಲಾಸ್ಟಿಕ್',2]];const s=[0,0,0,0];$('#q8').innerHTML=Q.map((q,i)=>`<div class="q"><b>${q[0]}</b><div class="row">${[1,3,5].map(k=>`<button class="btn sm" data-q="${i}" data-v="${q[k+1]}">${q[k]}</button>`).join('')}</div></div>`).join('');const up=()=>{const t=s.reduce((a,b)=>a+b,0);$('#o8').innerHTML=`ನಿಮ್ಮ ಅಂಕ : ${t} / 9 (ಕಡಿಮೆ ಇದ್ದಷ್ಟು ಒಳ್ಳೆಯದು) — ${t<=2?'🌿 ಅತ್ಯುತ್ತಮ! ಪರಿಸರಸ್ನೇಹಿ ಅಭ್ಯಾಸಗಳು.':t<=5?'🙂 ಒಳ್ಳೆಯ ಆರಂಭ, ಇನ್ನೂ ಸುಧಾರಿಸಿ.':'⚠ ಪರಿಸರಕ್ಕಾಗಿ ಅಭ್ಯಾಸ ಬದಲಿಸುವ ಅಗತ್ಯವಿದೆ.'}`};$$('#q8 button').forEach(b=>b.onclick=()=>{s[+b.dataset.q]=+b.dataset.v;up();addStar(1)});up()}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಮುಖ್ಯ ಕಲ್ಪನೆಗಳ ಜೋಡಿ ಹೊಂದಿಸಿ ಗಟ್ಟಿಗೊಳಿಸಿ.',[['ಉತ್ಪಾದಕ','ಹಸಿರು ಸಸ್ಯಗಳು'],['10% ನಿಯಮ','ಮುಂದಿನ ಮಟ್ಟಕ್ಕೆ ಹೋಗುವ ಶಕ್ತಿ'],['CO₂, ಮೀಥೇನ್','ಹಸಿರುಮನೆ ಅನಿಲಗಳು'],['ದೇವರಕಾಡು','ಪಾರಂಪರಿಕ ಪವಿತ್ರ ವನ'],['ಜಾದವ್ ಪಯೇಂಗ್','ಮಾಜುಲಿ ದ್ವೀಪದಲ್ಲಿ ಕಾಡು'],['ಚಿಪ್ಕೊ','ಮರಗಳ ಅಪ್ಪುಗೆ'],['ಅಪಾಯದಲ್ಲಿರುವ ಪ್ರಭೇದ','ನಶಿಸುವ ಹಾದಿಯಲ್ಲಿ'],['ಪಶ್ಚಿಮ ಘಟ್ಟ','ಜೀವವೈವಿಧ್ಯ ಹಾಟ್‌ಸ್ಪಾಟ್']]));
+STEPS.push(checkStep(['ಆಹಾರ ಸರಪಳಿ ಮತ್ತು ಆಹಾರ ಜಾಲ ವಿವರಿಸಬಲ್ಲೆ','ಶಕ್ತಿಯ 10% ನಿಯಮದ ಲೆಕ್ಕ ಮಾಡಬಲ್ಲೆ','ಮಾಲಿನ್ಯದ ವಿಧಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಹಸಿರುಮನೆ ಪರಿಣಾಮ ವಿವರಿಸಬಲ್ಲೆ','ಜೀವವೈವಿಧ್ಯದ ವಿಧಗಳು ಮತ್ತು ಸಂರಕ್ಷಣೆ ಹೇಳಬಲ್ಲೆ','ಸಂರಕ್ಷಣೆಯ ಚಳವಳಿಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ನನ್ನ ಸ್ವಂತ ಅಭ್ಯಾಸ ಸುಧಾರಿಸುವ ಬಗ್ಗೆ ಯೋಚಿಸಿದೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 4 : ಪರ್ಯಾವರಣ ವ್ಯವಸ್ಥಾಪನೆ';
+const MR=[
+['ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ಜೈವಿಕ ಘಟಕಗಳು —','ಸಸ್ಯ, ಪ್ರಾಣಿ, ಸೂಕ್ಷ್ಮಜೀವಿಗಳು','ಗಾಳಿ','ಮಣ್ಣು','ನೀರು','ಜೀವಿಗಳು.'],
+['ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ಅಜೈವಿಕ ಘಟಕಗಳು —','ಗಾಳಿ, ನೀರು, ಮಣ್ಣು, ಬೆಳಕು','ಹುಲಿ','ಸಸ್ಯ','ಬ್ಯಾಕ್ಟೀರಿಯಾ','ನಿರ್ಜೀವ.'],
+['ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ಉತ್ಪಾದಕರು —','ಹಸಿರು ಸಸ್ಯಗಳು','ಹುಲಿ','ಹಾವು','ಶಿಲೀಂಧ್ರ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ.'],
+['ಪ್ರಾಥಮಿಕ ಉಪಭೋಗಿ —','ಸಸ್ಯಾಹಾರಿ ಪ್ರಾಣಿಗಳು','ಮಾಂಸಾಹಾರಿ','ವಿಘಟಕ','ಸಸ್ಯ','ಉದಾ. ಮಿಡತೆ.'],
+['ವಿಘಟಕ —','ಬ್ಯಾಕ್ಟೀರಿಯಾ ಮತ್ತು ಶಿಲೀಂಧ್ರ','ಸಿಂಹ','ಹುಲ್ಲು','ಮೀನು','ಸತ್ತ ವಸ್ತುಗಳ ವಿಘಟನೆ.'],
+['ಆಹಾರ ಸರಪಳಿಯ ಆರಂಭ —','ಉತ್ಪಾದಕ','ವಿಘಟಕ','ಮಾಂಸಾಹಾರಿ','ಸೂರ್ಯ ಇರುವುದಿಲ್ಲ','ಮೊದಲ ಮಟ್ಟ.'],
+['ಆಹಾರ ಸರಪಳಿಯಲ್ಲಿ ಮುಂದಿನ ಮಟ್ಟಕ್ಕೆ ಹೋಗುವ ಶಕ್ತಿ ಸುಮಾರು —','10%','50%','90%','100%','10 ಶೇಕಡಾ ನಿಯಮ.'],
+['ಅನೇಕ ಆಹಾರ ಸರಪಳಿಗಳ ಜಾಲ —','ಆಹಾರ ಜಾಲ','ಶಕ್ತಿ ಗೋಪುರ','ಜೀವಗೋಳ','ಪರಿಸರ ವ್ಯವಸ್ಥೆ','Food web.'],
+['ಭತ್ತದ ಗದ್ದೆಯ ಸರಪಳಿ —','ಭತ್ತದ ಗದ್ದೆ → ಮಿಡತೆ → ಕಪ್ಪೆ → ಹಾವು → ಗರುಡ','ಗರುಡ → ಹಾವು','ಕಪ್ಪೆ → ಭತ್ತ','ಹಾವು → ಮಿಡತೆ','ಸರಿಯಾದ ಕ್ರಮ.'],
+['ಭತ್ತದ ಗದ್ದೆ ಯಾವ ಪರಿಸರ ವ್ಯವಸ್ಥೆ?','ಕೃಷಿ (ಮಾನವನಿರ್ಮಿತ)','ಸಾಗರ','ಮರುಭೂಮಿ','ಪರ್ವತೀಯ','Agro-ecosystem.'],
+['ಪರಿಸರ ಕಲುಷಿತವಾಗುವುದು —','ಮಾಲಿನ್ಯ','ಸಂರಕ್ಷಣೆ','ಪರಿಸರ ವ್ಯವಸ್ಥೆ','ಹೊಂದಾಣಿಕೆ','Pollution.'],
+['ಮಾಲಿನ್ಯ ಮಾಡುವ ಪದಾರ್ಥಗಳು —','ಮಾಲಿನ್ಯಕಾರಕಗಳು','ಪೋಷಕಗಳು','ಉತ್ಪಾದಕ','ವಿಘಟಕ','Pollutants.'],
+['ವಾಹನಗಳ ಹೊಗೆ ಯಾವ ಮಾಲಿನ್ಯ?','ಅನಿಲ','ಜಲ','ಮೃದಾ','ಶಬ್ದ','CO, ಹೊಗೆ.'],
+['ಚರಂಡಿ ನೀರನ್ನು ನದಿಗೆ ಬಿಡುವುದರಿಂದ —','ಜಲ ಮಾಲಿನ್ಯ','ಅನಿಲ','ಶಬ್ದ','ಮೃದಾ','ಜಲ.'],
+['ರಾಸಾಯನಿಕ ಗೊಬ್ಬರಗಳ ಅತಿಬಳಕೆ —','ಮಣ್ಣಿನ ಮಾಲಿನ್ಯ','ಶಬ್ದ','ಅನಿಲ','ವಿಕಿರಣ','ಮಣ್ಣು ಕಲುಷಿತ.'],
+['ಪಟಾಕಿಯ ಜೋರು ಸದ್ದು —','ಶಬ್ದ ಮಾಲಿನ್ಯ','ಜಲ','ಮೃದಾ','ಪ್ಲಾಸ್ಟಿಕ್','ಶಬ್ದ.'],
+['ಅಣು ರಿಯಾಕ್ಟರ್ ಸೋರಿಕೆಯಿಂದ —','ವಿಕಿರಣ ಮಾಲಿನ್ಯ','ಅನಿಲ','ಮೃದಾ','ಶಬ್ದ','ವಿಕಿರಣಗಳು.'],
+['ವಿಕಿರಣ ಮಾಲಿನ್ಯದ ಪರಿಣಾಮ —','ಜೀನ್ ಬದಲಾವಣೆ, ಅಂಗಾಂಶಗಳ ನಾಶ','ಹೆಚ್ಚಳ','ರುಚಿ','ಬಣ್ಣ','ಹಾನಿಕಾರಕ ವಿಕಿರಣಗಳು.'],
+['ಹಸಿರುಮನೆ ಅನಿಲಗಳು —','CO₂ ಮತ್ತು ಮೀಥೇನ್','O₂ ಮತ್ತು N₂','H₂ ಮತ್ತು He','Ne','ಉಷ್ಣತೆಯನ್ನು ತಡೆಯುತ್ತವೆ.'],
+['ಜಾಗತಿಕ ತಾಪಮಾನ ಏರಿಕೆ ಆಗುತ್ತದೆ —','ಹಸಿರುಮನೆ ಅನಿಲಗಳು ಹೆಚ್ಚಿದ್ದರಿಂದ','ಮರಗಳು ಹೆಚ್ಚಿದ್ದರಿಂದ','ಮಳೆ ಹೆಚ್ಚಿದ್ದರಿಂದ','ಹಿಮನದಿಗಳು ಹೆಚ್ಚಿದ್ದರಿಂದ','ಅವಗೆಂಪು ಕಿರಣಗಳು ಸಿಕ್ಕಿಬೀಳುತ್ತವೆ.'],
+['ತಾಪಮಾನ ಏರಿಕೆಯ ಪರಿಣಾಮ —','ಹಿಮನದಿಗಳು ಕರಗುತ್ತವೆ','ಹಿಮನದಿಗಳು ಹೆಚ್ಚುತ್ತವೆ','ಸಮುದ್ರ ಬತ್ತುತ್ತದೆ','ಮರುಭೂಮಿ ಕಡಿಮೆ','ಸಮುದ್ರ ಮಟ್ಟ ಏರುತ್ತದೆ.'],
+['ಜೀವವೈವಿಧ್ಯ ಎಂದರೆ —','ಜೀವಿಗಳಲ್ಲಿನ ವೈವಿಧ್ಯ','ಕೇವಲ ಪ್ರಾಣಿಗಳು','ಕೇವಲ ಸಸ್ಯಗಳು','ಕೇವಲ ಮನುಷ್ಯರು','Biodiversity.'],
+['ಜೀವವೈವಿಧ್ಯದ ವಿಧಗಳು —','ಅನುವಂಶಿಕ, ಪ್ರಭೇದೀಯ, ಪರಿಸರ ವ್ಯವಸ್ಥೆ','ಕೇವಲ ಎರಡು','ಐದು','ಆರು','ಮೂರು ವಿಧಗಳು.'],
+['ಮಾವಿನ ಅನೇಕ ತಳಿಗಳು —','ಅನುವಂಶಿಕ ವೈವಿಧ್ಯ','ಪ್ರಭೇದೀಯ','ಪರಿಸರ ವ್ಯವಸ್ಥೆ','ಯಾವುದೂ ಅಲ್ಲ','ಒಂದು ಪ್ರಭೇದದೊಳಗಿನ ವ್ಯತ್ಯಾಸ.'],
+['ಕಾಡು, ಮರುಭೂಮಿ, ಸಾಗರ —','ಪರಿಸರ ವ್ಯವಸ್ಥೆಯ ವೈವಿಧ್ಯ','ಅನುವಂಶಿಕ','ಪ್ರಭೇದೀಯ','ಏನೂ ಇಲ್ಲ','ಬೇರೆ ಬೇರೆ ಪರಿಸರ ವ್ಯವಸ್ಥೆಗಳು.'],
+['ನಶಿಸುವ ಹಾದಿಯಲ್ಲಿರುವ ಪ್ರಭೇದಗಳು —','ಅಪಾಯದಲ್ಲಿರುವ','ಅಪರೂಪದ','ಸಂವೇದನಾಶೀಲ','ಅನಿಶ್ಚಿತ','Endangered.'],
+['ಸಂಖ್ಯೆ ಕಡಿಮೆ ಆದರೆ ಅಪಾಯದಲ್ಲಿಲ್ಲದ ಪ್ರಭೇದಗಳು —','ಅಪರೂಪದ','ಅಪಾಯದಲ್ಲಿರುವ','ಅನಿಶ್ಚಿತ','ನಶಿಸಿದ','Rare.'],
+['ಬೇಗನೆ ಅಪಾಯಕ್ಕೆ ಸಿಲುಕಬಹುದು —','ಸಂವೇದನಾಶೀಲ','ಅಪರೂಪದ','ಅನಿಶ್ಚಿತ','ಆರೋಗ್ಯವಂತ','Vulnerable.'],
+['ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನ ಮತ್ತು ಅಭಯಾರಣ್ಯ —','ಸ್ವಸ್ಥಾನೀಯ ಸಂರಕ್ಷಣೆ','ಪರಸ್ಥಾನೀಯ','ಬೀಜ ಬ್ಯಾಂಕ್','ಮೃಗಾಲಯ','ನೈಸರ್ಗಿಕ ವಾಸಸ್ಥಾನದಲ್ಲಿ.'],
+['ಮೃಗಾಲಯ ಮತ್ತು ಬೀಜ ಬ್ಯಾಂಕ್ —','ಪರಸ್ಥಾನೀಯ ಸಂರಕ್ಷಣೆ','ಸ್ವಸ್ಥಾನೀಯ','ದೇವರಕಾಡು','ಅಭಯಾರಣ್ಯ','ವಾಸಸ್ಥಾನದ ಹೊರಗೆ.'],
+['ದೇವರಕಾಡು —','ದೇವರ ಹೆಸರಲ್ಲಿ ಕಾಯ್ದಿಟ್ಟ ಕಾಡುಗಳು','ಅಣೆಕಟ್ಟು','ಕಾರ್ಖಾನೆ','ಹೊಲ','Sacred grove.'],
+['ಭಾರತದಲ್ಲಿ ದೇವರಕಾಡುಗಳು —','13000 ಕ್ಕೂ ಹೆಚ್ಚು','100','500','50','ಸಂಪ್ರದಾಯ.'],
+['ಚಿಪ್ಕೊ ಚಳವಳಿ —','ಮರಗಳನ್ನು ಅಪ್ಪಿಕೊಂಡು ರಕ್ಷಣೆ','ಮರ ಕಡಿಯುವುದು','ನೀರು ಉಳಿಸುವುದು','ಪಟಾಕಿ ನಿಷೇಧ','ಉತ್ತರಾಖಂಡ.'],
+['ಬಿಷ್ಣೋಯಿ ಸಮಾಜದ ಕೊಡುಗೆ —','ಮರ ಮತ್ತು ಪ್ರಾಣಿಗಳ ರಕ್ಷಣೆ','ಗಣಿಗಾರಿಕೆ','ಅಣೆಕಟ್ಟು','ಕಾರ್ಖಾನೆ','ಅಮೃತಾದೇವಿ.'],
+['‘ಭಾರತದ ಅರಣ್ಯ ಮನುಷ್ಯ (ಫಾರೆಸ್ಟ್ ಮ್ಯಾನ್ ಆಫ್ ಇಂಡಿಯಾ)’ —','ಜಾದವ್ ಪಯೇಂಗ್','ಸುಂದರಲಾಲ್ ಬಹುಗುಣ','ಸಾಲಿಂ ಅಲಿ','ಅಮೃತಾದೇವಿ','ಮಾಜುಲಿ ದ್ವೀಪ.'],
+['ಜಾದವ್ ಪಯೇಂಗ್ ಕಾಡು ಬೆಳೆಸಿದರು —','ಮಾಜುಲಿ ದ್ವೀಪದಲ್ಲಿ','ಥಾರ್ ಮರುಭೂಮಿಯಲ್ಲಿ','ಮುಂಬೈಯಲ್ಲಿ','ದೆಹಲಿಯಲ್ಲಿ','ಅಸ್ಸಾಂ.'],
+['ಪರ್ಯಾವರಣ ವ್ಯವಸ್ಥಾಪನೆ ಎಂದರೆ —','ಸಂಪನ್ಮೂಲಗಳ ಸುಸ್ಥಿರ ನಿರ್ವಹಣೆ','ಎಲ್ಲವನ್ನೂ ಕಡಿಯುವುದು','ಬಳಕೆ ಹೆಚ್ಚಿಸುವುದು','ಮಾಲಿನ್ಯ ಹೆಚ್ಚಿಸುವುದು','Sustainable.'],
+['3R ರಲ್ಲಿ ಇಲ್ಲ —','Rush','Reduce','Reuse','Recycle','Reduce, Reuse, Recycle.'],
+['ಭಾರತದ ಜೀವವೈವಿಧ್ಯ ಹಾಟ್‌ಸ್ಪಾಟ್ —','ಪಶ್ಚಿಮ ಘಟ್ಟ','ಗಂಗಾ','ಥಾರ್','ದಖ್ಖನ್','ಜಗತ್ತಿನ ಸಂವೇದನಾಶೀಲ ಪ್ರದೇಶ.'],
+['ಜೀವವೈವಿಧ್ಯ ಅಪಾಯಕ್ಕೆ ಸಿಲುಕಲು ಕಾರಣ —','ವಾಸಸ್ಥಾನ ನಾಶ','ಮರ ನೆಡುವುದು','ಸಂರಕ್ಷಣೆ','ಶಿಕ್ಷಣ','ಅರಣ್ಯ ನಾಶ.'],
+['ಅರಣ್ಯ ನಾಶದ ಪರಿಣಾಮ —','ಮಣ್ಣಿನ ಸವೆತ, ಮಾಲಿನ್ಯ ಹೆಚ್ಚಳ','ಮಳೆ ಹೆಚ್ಚಳ','CO₂ ಇಳಿಕೆ','ಆಮ್ಲಜನಕ ಹೆಚ್ಚಳ','ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಕೆಡುತ್ತದೆ.'],
+['ಮರ ಬೆಳೆಸುವ ಲಾಭ —','CO₂ ಹೀರಿಕೊಳ್ಳುವಿಕೆ, ಆಮ್ಲಜನಕ','CO₂ ಹೆಚ್ಚಳ','ಮಾಲಿನ್ಯ ಹೆಚ್ಚಳ','ಶಬ್ದ ಹೆಚ್ಚಳ','ಗಾಳಿ ಶುದ್ಧ.'],
+['ಪ್ಲಾಸ್ಟಿಕ್‌ನ ಅತಿಬಳಕೆ —','ಪ್ಲಾಸ್ಟಿಕ್ ಮಾಲಿನ್ಯ','ಗಾಳಿ ಶುದ್ಧ','ಮಣ್ಣು ಫಲವತ್ತು','ನೀರು ಸ್ವಚ್ಛ','ವಿಘಟನೆಯಾಗುವುದಿಲ್ಲ.'],
+['ಓಝೋನ್ ಪದರ ರಕ್ಷಿಸುತ್ತದೆ —','ನೇರಳಾತೀತ ಕಿರಣಗಳಿಂದ','ಮಳೆಯಿಂದ','ಗಾಳಿಯಿಂದ','ಶಬ್ದದಿಂದ','UV.'],
+['ಪರಿಸರದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಮುಖ್ಯ ಘಟಕ —','ಮಾನವ','ಸೂರ್ಯ ಇರುವುದಿಲ್ಲ','ಚಂದ್ರ','ನಕ್ಷತ್ರಗಳು','ಮಾನವ ಹಸ್ತಕ್ಷೇಪ.'],
+['‘ಭೂಮಿ ಮುಂದಿನ ಪೀಳಿಗೆಯಿಂದ ಎರವಲು’ — ಅರ್ಥ —','ನಾವು ಅದನ್ನು ಸಂರಕ್ಷಿಸಿ ಕೊಡಬೇಕು','ಅದು ನಮ್ಮ ಒಡೆತನ','ಅದನ್ನು ಖರ್ಚು ಮಾಡುವುದು','ಮಾರುವುದು','ವಿಶ್ವಸ್ತರ ಪಾತ್ರ.'],
+['ಸುಸ್ಥಿರ ಅಭಿವೃದ್ಧಿ ಎಂದರೆ —','ಭಾವಿ ಪೀಳಿಗೆಗಳ ಬಗ್ಗೆ ಯೋಚಿಸಿ ಮಾಡುವ ಅಭಿವೃದ್ಧಿ','ವೇಗದ ಅಭಿವೃದ್ಧಿ','ಕೇವಲ ಉದ್ಯಮ','ಕೇವಲ ಕೃಷಿ','Sustainable development.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(4)+`
+<div class="card"><h2>ಪ್ರ. 1) ಆಹಾರ ಸರಪಳಿಯನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಬರೆಯಿರಿ</h2>${rv('ಮಿಡತೆ, ಹಾವು, ಭತ್ತದ ಗದ್ದೆ, ಗರುಡ, ಕಪ್ಪೆ','ಭತ್ತದ ಗದ್ದೆ → ಮಿಡತೆ → ಕಪ್ಪೆ → ಹಾವು → ಗರುಡ. ಇದು ಕೃಷಿ ಪರಿಸರ ವ್ಯವಸ್ಥೆ. ಭತ್ತ ಉತ್ಪಾದಕ, ಮಿಡತೆ ಪ್ರಾಥಮಿಕ, ಕಪ್ಪೆ ದ್ವಿತೀಯಕ, ಹಾವು ತೃತೀಯಕ ಮತ್ತು ಗರುಡ ಅತ್ಯುಚ್ಚ ಉಪಭೋಗಿ.','d1')}</div>
+<div class="card"><h2>ಪ್ರ. 2) “ಭೂಮಿ ಮುಂದಿನ ಪೀಳಿಗೆಯಿಂದ ಎರವಲು” — ಅರ್ಥ</h2>${rv('','ನಾವು ಭೂಮಿಯ ಒಡೆಯರಲ್ಲ, ವಿಶ್ವಸ್ತರು. ಸಂಪನ್ಮೂಲಗಳನ್ನು ಜೋಪಾನವಾಗಿ ಬಳಸಿ ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಸ್ವಚ್ಛ, ಸಮೃದ್ಧ ಭೂಮಿ ಕೊಡುವುದು ನಮ್ಮ ಜವಾಬ್ದಾರಿ.','d2')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಪರಿಸರ ಸಂರಕ್ಷಣೆ','ಪರಿಸರದ ಜತನ ಮತ್ತು ಸುಸ್ಥಿರ ಬಳಕೆ : ಮರ ನೆಡುವುದು, ಮಾಲಿನ್ಯ ನಿಯಂತ್ರಣ, ಕಾನೂನುಗಳು, ಜನಜಾಗೃತಿ.','d3a')}${rv('<span class="qn">ಆ)</span> ಬಿಷ್ಣೋಯಿ ಚಿಪ್ಕೊ ಚಳವಳಿ','ಬಿಷ್ಣೋಯಿ ಸಮಾಜ ಮರಗಳನ್ನು ಉಳಿಸಲು ಬಲಿದಾನ ಮಾಡಿತು; ಚಿಪ್ಕೊ ಚಳವಳಿಯಲ್ಲಿ ಮರಗಳನ್ನು ಅಪ್ಪಿಕೊಂಡು ಕಡಿಯುವುದನ್ನು ತಡೆದರು.','d3b')}${rv('<span class="qn">ಇ)</span> ಜೀವವೈವಿಧ್ಯ','ಎಲ್ಲ ಜೀವಿಗಳಲ್ಲಿನ ವೈವಿಧ್ಯ : ಅನುವಂಶಿಕ, ಪ್ರಭೇದೀಯ, ಪರಿಸರ ವ್ಯವಸ್ಥೆ.','d3c')}${rv('<span class="qn">ಈ)</span> ದೇವರಕಾಡು','ದೇವರ ಹೆಸರಲ್ಲಿ ಕಾಯ್ದಿಟ್ಟ ಪವಿತ್ರ ವನ; ಪಾರಂಪರಿಕ ಸಂರಕ್ಷಣೆ; ಭಾರತದಲ್ಲಿ 13000ಕ್ಕೂ ಹೆಚ್ಚು.','d3d')}${rv('<span class="qn">ಉ)</span> ಆಪತ್ತು ಮತ್ತು ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ','ಆಪತ್ತು ಎಂದರೆ ಜೀವ-ಆಸ್ತಿಗೆ ದೊಡ್ಡ ಹಾನಿ ಮಾಡುವ ಘಟನೆ. ವ್ಯವಸ್ಥಾಪನೆ : ಪೂರ್ವಸಿದ್ಧತೆ, ಪ್ರತಿಕ್ರಿಯೆ, ಪುನರ್ವಸತಿ.','d3e')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಮಾಲಿನ್ಯದ ಮೇಲೆ ಜಯ — ಪರಿಣಾಮಕಾರಿ ವ್ಯವಸ್ಥಾಪನೆ ಹೇಗೆ?</h2>${rv('','ಮಾಲಿನ್ಯ ಕಡಿಮೆ ಮಾಡಿದರೆ ಆರೋಗ್ಯ ಸುಧಾರಿಸುತ್ತದೆ, ಜೀವವೈವಿಧ್ಯ ಉಳಿಯುತ್ತದೆ, ಸಂಪನ್ಮೂಲಗಳು ಉಳಿಯುತ್ತವೆ. ಉಪಾಯಗಳು : ಮರ ನೆಡುವುದು, ಸ್ವಚ್ಛ ಶಕ್ತಿ, ಕಸ ನಿರ್ವಹಣೆ, ಕಾನೂನುಗಳು, ಜನಜಾಗೃತಿ.','d4')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ಪರಿಸರ ಸಂರಕ್ಷಣೆಯ ಚಟುವಟಿಕೆಗಳು</h2>${rv('','ಮರ ನೆಡುವುದು, ಪ್ಲಾಸ್ಟಿಕ್‌ಮುಕ್ತ ಶಾಲೆ, ಕಸ ವರ್ಗೀಕರಣ, ನೀರು ಮತ್ತು ವಿದ್ಯುತ್ ಉಳಿತಾಯ, ಸೈಕಲ್ ದಿನ, ಸ್ವಚ್ಛತಾ ಅಭಿಯಾನ.','d5')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಪ್ರಶ್ನೆಗಳ ಉತ್ತರಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಪರಿಸರದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಘಟಕಗಳು','ನೈಸರ್ಗಿಕ : ಭೂಕಂಪ, ಪ್ರವಾಹ, ಜ್ವಾಲಾಮುಖಿ; ಮಾನವನಿರ್ಮಿತ : ಅರಣ್ಯ ನಾಶ, ಉದ್ಯಮ, ಮಾಲಿನ್ಯ, ನಗರೀಕರಣ.','d6a')}${rv('<span class="qn">ಆ)</span> ಮಾನವನ ಸ್ಥಾನ ಮುಖ್ಯ ಏಕೆ?','ಮಾನವ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಅತಿ ಹೆಚ್ಚು ಬಳಸುತ್ತಾನೆ ಮತ್ತು ಪರಿಸರದಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಬದಲಾವಣೆ ಮಾಡುತ್ತಾನೆ, ಆದ್ದರಿಂದ ಅವನ ಜವಾಬ್ದಾರಿ ದೊಡ್ಡದು.','d6b')}${rv('<span class="qn">ಇ)</span> ಜೀವವೈವಿಧ್ಯದ ವಿಧಗಳು','ಅನುವಂಶಿಕ : ಮಾವಿನ ತಳಿಗಳು. ಪ್ರಭೇದೀಯ : ಹುಲಿ, ನವಿಲು. ಪರಿಸರ ವ್ಯವಸ್ಥೆ : ಕಾಡು, ಸಾಗರ.','d6c')}${rv('<span class="qn">ಈ)</span> ಜೀವವೈವಿಧ್ಯ ಸಂರಕ್ಷಣೆ','ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನಗಳು, ಅಭಯಾರಣ್ಯಗಳು, ದೇವರಕಾಡು, ಬೀಜ ಬ್ಯಾಂಕ್, ಕಾನೂನುಗಳು, ಜನರ ಸಹಭಾಗಿತ್ವ.','d6d')}${rv('<span class="qn">ಉ)</span> ಜಾದವ್ ಪಯೇಂಗ್ ಅವರ ಕಥೆಯ ಪಾಠ','ಒಬ್ಬ ವ್ಯಕ್ತಿಯ ಪರಿಶ್ರಮದಿಂದ ಬಂಜರು ದ್ವೀಪದಲ್ಲಿ ಕಾಡು ಬೆಳೆಯಬಲ್ಲದು; ನಾವೂ ಏನಾದರೂ ಮಾಡಬಲ್ಲೆವು.','d6e')}${rv('<span class="qn">ಊ)</span> ಜೀವವೈವಿಧ್ಯದ ಸಂವೇದನಾಶೀಲ ಪ್ರದೇಶಗಳು','ಭಾರತದಲ್ಲಿ : ಪಶ್ಚಿಮ ಘಟ್ಟ, ಪೂರ್ವ ಹಿಮಾಲಯ, ಇಂಡೋ-ಬರ್ಮಾ, ನಿಕೋಬಾರ್ (ಸುಂದಾಲ್ಯಾಂಡ್).','d6f')}${rv('<span class="qn">ಏ)</span> ಪ್ರಭೇದಗಳು ಅಪಾಯಕ್ಕೆ ಸಿಲುಕುವ ಕಾರಣಗಳು ಮತ್ತು ಉಪಾಯಗಳು','ಕಾರಣಗಳು : ವಾಸಸ್ಥಾನ ನಾಶ, ಬೇಟೆ, ಮಾಲಿನ್ಯ, ಹವಾಮಾನ ಬದಲಾವಣೆ. ಉಪಾಯಗಳು : ಸಂರಕ್ಷಿತ ಪ್ರದೇಶಗಳು, ಕಾನೂನುಗಳು, ಜನಜಾಗೃತಿ.','d6g')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಚಿಹ್ನೆ ಸಂಕೇತ</h2>${rv('ಪರಿಸರ ಚಿಹ್ನೆಗಳು','ಚಿಹ್ನೆಗಳು : ಮರ ನೆಡಿ, ನೀರು ಉಳಿಸಿ, ಪ್ಲಾಸ್ಟಿಕ್ ಬಳಕೆ ತಪ್ಪಿಸಿ, ಕಸದ ಸರಿಯಾದ ವಿಲೇವಾರಿ, ಮರುಚಕ್ರೀಕರಣ. ನಿಮ್ಮ ಪಾತ್ರವನ್ನು ನೀವೇ ಬರೆಯಿರಿ.','d7')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಗಂಗಾ-ಯಮುನಾ ಜಲ ಮಾಲಿನ್ಯ ಮತ್ತು ತಾಜ್‌ಮಹಲ್ ಮೇಲಿನ ವಾಯು ಮಾಲಿನ್ಯದ ಪರಿಣಾಮಗಳ ಕುರಿತು ಪ್ರಸ್ತುತಿ ಮಾಡಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಆಹಾರ ಸರಪಳಿಯನ್ನು ಕ್ರಮವಾಗಿ ಬರೆಯಿರಿ, ಪರಿಸರ ವ್ಯವಸ್ಥೆಯನ್ನು ವರ್ಣಿಸಿ.','2) “ಭೂಮಿ ಎರವಲು” — ಅರ್ಥ.','3) ಟಿಪ್ಪಣಿಗಳು : ಪರಿಸರ ಸಂರಕ್ಷಣೆ, ಬಿಷ್ಣೋಯಿ-ಚಿಪ್ಕೊ, ಜೀವವೈವಿಧ್ಯ, ದೇವರಕಾಡು, ಆಪತ್ತು ವ್ಯವಸ್ಥಾಪನೆ.','4) ಮಾಲಿನ್ಯದ ಮೇಲೆ ಜಯ — ಪರಿಣಾಮಕಾರಿ ಮಾಧ್ಯಮ ಹೇಗೆ?','5) ಸಂರಕ್ಷಣೆಯ ಚಟುವಟಿಕೆಗಳು.','6) ಉತ್ತರಗಳು : ಅ ರಿಂದ ಏ.','7) ಚಿಹ್ನೆ ಸಂಕೇತ.'],['1) ಭತ್ತದ ಗದ್ದೆ → ಮಿಡತೆ → ಕಪ್ಪೆ → ಹಾವು → ಗರುಡ.','2) ನಾವು ವಿಶ್ವಸ್ತರು.','3) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','4) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','5) ಮರ ನೆಡುವುದು, ಕಸ ವರ್ಗೀಕರಣ, ಉಳಿತಾಯ.','6) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','7) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.'])}
+const HO=[
+['ನಗರದ ಕಾರ್ಖಾನೆಗಳಿಂದ ಹತ್ತಿರದ ಹೊಲಗಳ ಮೇಲೆ ಏನು ಪರಿಣಾಮ?','ಕಲುಷಿತ ಗಾಳಿ, ನೀರು, ಮಣ್ಣಿನಿಂದ ಬೆಳೆಗಳ ಉತ್ಪಾದನೆ ಮತ್ತು ಗುಣಮಟ್ಟ ಕುಸಿಯುತ್ತದೆ.'],
+['ಹುಲಿ ಸಂರಕ್ಷಣೆಯ ಪರಿಣಾಮ ಹುಲ್ಲುಗಾವಲಿನ ಮೇಲೆ ಹೇಗೆ?','ಹುಲಿಗಳು ಉಳಿದರೆ ಸಸ್ಯಾಹಾರಿಗಳು ನಿಯಂತ್ರಣದಲ್ಲಿರುತ್ತವೆ ಮತ್ತು ಸಸ್ಯಗಳು ಉಳಿಯುತ್ತವೆ.'],
+['ಕೆರೆಯಲ್ಲಿ ಜಲಕಳೆ ಬೆಳೆದರೆ ಏನು ಪರಿಣಾಮ?','ಆಮ್ಲಜನಕ ಕಡಿಮೆಯಾಗಿ ಮೀನುಗಳು ಸಾಯುತ್ತವೆ; ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಕೆಡುತ್ತದೆ.'],
+['ಪ್ಲಾಸ್ಟಿಕ್ ಚೀಲ ತಿಂದು ಹಸು ಏಕೆ ಅನಾರೋಗ್ಯಕ್ಕೆ ಒಳಗಾಗುತ್ತದೆ?','ಪ್ಲಾಸ್ಟಿಕ್ ಜೀರ್ಣವಾಗುವುದಿಲ್ಲ; ಜೀರ್ಣಮಾರ್ಗ ಕಟ್ಟಿಕೊಳ್ಳುತ್ತದೆ.'],
+['ಸೌರಶಕ್ತಿಯ ಬಳಕೆ ಪರಿಸರಕ್ಕೆ ಒಳ್ಳೆಯದು ಏಕೆ?','ಮಾಲಿನ್ಯ ಮಾಡುವುದಿಲ್ಲ ಮತ್ತು ನವೀಕರಿಸಬಹುದಾದದ್ದು.'],
+['ಸಾವಯವ ಕೃಷಿ ಪರಿಸರಸ್ನೇಹಿ ಏಕೆ?','ರಾಸಾಯನಿಕ ಗೊಬ್ಬರ-ಕೀಟನಾಶಕ ತಪ್ಪಿಸುವುದರಿಂದ ಮಣ್ಣು ಮತ್ತು ನೀರು ಕಲುಷಿತವಾಗುವುದಿಲ್ಲ.'],
+['ಜೀವವೈವಿಧ್ಯ ನಾಶವಾದರೆ ಮಾನವನ ಮೇಲೆ ಏನು ಪರಿಣಾಮ?','ಆಹಾರ, ಔಷಧಿ, ಗಾಳಿ-ನೀರಿನ ಮೂಲಗಳು ಕಡಿಮೆಯಾಗುತ್ತವೆ.'],
+['ಮರ ಕಡಿಯುವುದರಿಂದ ಮಳೆ ಏಕೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ?','ಬಾಷ್ಪವಿಸರ್ಜನೆ ಮತ್ತು ಮೋಡ ರಚನೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ.'],
+['ಶಬ್ದ ಮಾಲಿನ್ಯ ಕಡಿಮೆ ಮಾಡುವ ಉಪಾಯಗಳನ್ನು ಹೇಳಿ.','ಮಿತ ಶಬ್ದದ ಸ್ಪೀಕರ್, ಪಟಾಕಿ ತಪ್ಪಿಸುವುದು, ಮರಗಳು, ವಾಹನಗಳ ಹಾರ್ನ್ ಕಡಿಮೆ.'],
+['‘ವನಸಿರಿಯೇ ಧನಸಿರಿ’ ಈ ಘೋಷವಾಕ್ಯ ಹೇಗೆ ಅರ್ಥಪೂರ್ಣ?','ಕಾಡುಗಳು ಸಂಪತ್ತು; ಆಮ್ಲಜನಕ, ನೀರು, ಔಷಧಿ ಮತ್ತು ಜೀವನೋಪಾಯ ಕೊಡುತ್ತವೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

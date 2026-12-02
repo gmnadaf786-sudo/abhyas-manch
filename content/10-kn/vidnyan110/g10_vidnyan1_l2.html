@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. ಮೂಲವಸ್ತುಗಳ ಆವರ್ತೀ ವರ್ಗೀಕರಣ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>2. ಮೂಲವಸ್ತುಗಳ ಆವರ್ತೀ ವರ್ಗೀಕರಣ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">118 ಮೂಲವಸ್ತುಗಳಿಗೆ ಮನೆಗಳನ್ನು ಹೇಗೆ ಕೊಟ್ಟರು? ಡೋಬೆರಾಯ್ನರ್, ನ್ಯೂಲ್ಯಾಂಡ್ಸ್, ಮೆಂಡೆಲೀವ್ ಮತ್ತು ಮೋಸ್ಲೆ ಇವರ ಪ್ರಯತ್ನಗಳಿಂದ ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕ ಹೇಗೆ ರೂಪುಗೊಂಡಿತು ಎಂದು ಆಟ, ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು ಪ್ರಯೋಗಗಳ ಮೂಲಕ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">39 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- data ---- */
+const SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const MN='ಹೈಡ್ರೋಜನ್ ಹೀಲಿಯಂ ಲಿಥಿಯಂ ಬೆರಿಲಿಯಂ ಬೋರಾನ್ ಕಾರ್ಬನ್ ನೈಟ್ರೋಜನ್ ಆಕ್ಸಿಜನ್ ಫ್ಲೂರಿನ್ ನಿಯಾನ್ ಸೋಡಿಯಂ ಮೆಗ್ನೀಷಿಯಂ ಅಲ್ಯುಮಿನಿಯಂ ಸಿಲಿಕಾನ್ ರಂಜಕ ಗಂಧಕ ಕ್ಲೋರಿನ್ ಆರ್ಗಾನ್ ಪೊಟ್ಯಾಸಿಯಂ ಕ್ಯಾಲ್ಸಿಯಂ ಸ್ಕ್ಯಾಂಡಿಯಂ ಟೈಟೇನಿಯಂ ವನಾಡಿಯಂ ಕ್ರೋಮಿಯಂ ಮ್ಯಾಂಗನೀಸ್ ಕಬ್ಬಿಣ ಕೋಬಾಲ್ಟ್ ನಿಕ್ಕೆಲ್ ತಾಮ್ರ ಸತು ಗ್ಯಾಲಿಯಂ ಜರ್ಮೇನಿಯಂ ಆರ್ಸೆನಿಕ್ ಸೆಲೆನಿಯಂ ಬ್ರೋಮಿನ್ ಕ್ರಿಪ್ಟಾನ್'.split(' ');
+const AM=[1.0,4.0,6.9,9.0,10.8,12.0,14.0,16.0,19.0,20.2,23.0,24.3,27.0,28.1,31.0,32.1,35.5,39.9,39.1,40.1,45.0,47.9,50.9,52.0,54.9,55.8,58.9,58.7,63.5,65.4,69.7,72.6,74.9,79.0,79.9,83.8];
+function zpos(z){if(z<=2)return[1,z==1?1:18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=71)return['f',z-57,'L'];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return['f',z-89,'A'];return[7,z-100]}
+const METALLOID=[5,14,32,33,51,52,84],NONMET=[1,6,7,8,9,15,16,17,34,35,53];
+function ztype(z){const p=zpos(z);if(p[1]==18&&p[0]!='f')return'noble';if(METALLOID.includes(z))return'mtl';if(NONMET.includes(z))return'non';return'met'}
+function zblock(z){const p=zpos(z);if(p[0]=='f')return'f';const g=p[1];if(z==2)return'p';if(g<=2)return's';if(g<=12)return'd';return'p'}
+function cfg(z){if(z>20)return null;const sh=[2,8,8,2];const r=[];let n=z;for(const c of sh){if(n<=0)break;r.push(Math.min(c,n));n-=c}return r}
+const ZCOL={met:'#fde68a',non:'#7dd3fc',mtl:'#86efac',noble:'#c4b5fd'},BCOL={s:'#fca5a5',p:'#fde68a',d:'#93c5fd',f:'#86efac'};
+function valOf(z){const c=cfg(z);if(!c)return'—';const v=c[c.length-1];const full=(c.length==1&&c[0]==2)||v==8;return full?0:(v<=4?v:8-v)}
+const nm=z=>z<=36?MN[z-1]:SY[z-1];
+/* 0 */
+STEPS.push({t:'118 ಮೂಲವಸ್ತುಗಳಿಗೆ ಮನೆಗಳನ್ನು ಹೇಗೆ ಕೊಡಬೇಕು?',s:'ಇಂದು ನಮಗೆ 118 ಮೂಲವಸ್ತುಗಳು ತಿಳಿದಿವೆ. 1800 ರಲ್ಲಿ ಕೇವಲ 30 ತಿಳಿದಿದ್ದವು. ಮೂಲವಸ್ತುಗಳ ಅಧ್ಯಯನ ಸುಲಭವಾಗಲೆಂದು ವಿಜ್ಞಾನಿಗಳು ಅವುಗಳ ಗುಣಧರ್ಮಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ವಿನ್ಯಾಸ ಇದೆಯೇ ಎಂದು ಹುಡುಕಿದರು. ಡೋಬೆರಾಯ್ನರ್, ನ್ಯೂಲ್ಯಾಂಡ್ಸ್, ಮೆಂಡೆಲೀವ್ ಮತ್ತು ಮೋಸ್ಲೆ ಇವರ ಪ್ರಯತ್ನಗಳ ಕಥೆ ಇದು.',
+h:()=>`<p>ಒಂದು ದೊಡ್ಡ ಅಂಗಡಿಯಲ್ಲಿ 118 ವಿಭಿನ್ನ ವಸ್ತುಗಳಿವೆ ಮತ್ತು ಎಲ್ಲವನ್ನೂ ಎಲ್ಲೆಂದರಲ್ಲಿ ಎಸೆಯಲಾಗಿದೆ. ಅದರಿಂದ ಬೇಕಾದ ವಸ್ತು ಹೇಗೆ ಹುಡುಕುವಿರಿ? ಮೂಲವಸ್ತುಗಳದ್ದೂ ಹೀಗೆಯೇ. ಆದ್ದರಿಂದ ವಿಜ್ಞಾನಿಗಳು ಅವುಗಳ <b>ಸಾಲು ಮತ್ತು ಖಾನೆಗಳ</b> (ಆವರ್ತ ಕೋಷ್ಟಕ) ಮಾಡಿದರು.</p>
+<div class="g2"><div class="key"><b>ಕ್ರಿ.ಶ. 1800</b><br>ಕೇವಲ 30 ಮೂಲವಸ್ತುಗಳು ತಿಳಿದಿದ್ದವು</div><div class="good"><b>ಇಂದು</b><br>118 ಮೂಲವಸ್ತುಗಳು ತಿಳಿದಿವೆ</div></div>
+<h3>🕰 ಜೋಡಣೆಯ ಪ್ರಯಾಣ (ಟ್ಯಾಪ್ ಮಾಡಿ)</h3>
+${chip('1817 · ಡೋಬೆರಾಯ್ನರ್','ಮೂರು-ಮೂರು ಮೂಲವಸ್ತುಗಳ ಗುಂಪುಗಳು (ತ್ರಿಕಗಳು). ಮಧ್ಯದ್ದರ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ = ಉಳಿದ ಎರಡರ ಸರಾಸರಿ.')}${chip('1866 · ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಪ್ರಕಾರ ಜೋಡಿಸಿದನು ಮತ್ತು ಪ್ರತಿ ಎಂಟನೇ ಮೂಲವಸ್ತುವಿನ ಗುಣಧರ್ಮಗಳು ಮೊದಲನೆಯದರಂತೆ ಕಂಡವು (ಅಷ್ಟಕ ನಿಯಮ).')}${chip('1869 · ಮೆಂಡೆಲೀವ್','63 ಮೂಲವಸ್ತುಗಳನ್ನು ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಪ್ರಕಾರ ಜೋಡಿಸಿ ಖಾಲಿ ಜಾಗಗಳನ್ನು ಬಿಟ್ಟು ಹೊಸ ಮೂಲವಸ್ತುಗಳನ್ನು ಭವಿಷ್ಯ ನುಡಿದನು.')}${chip('1913 · ಮೋಸ್ಲೆ','ಪರಮಾಣು ಸಂಖ್ಯೆ (ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ) ನಿಜವಾದ ಆಧಾರ ಎಂದು ತೋರಿಸಿದನು. ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕ ರೂಪುಗೊಂಡಿತು.')}
+<h3>ಸ್ವಲ್ಪ ನೆನಪಿಸಿಕೊಳ್ಳಿ</h3>
+${chip('ದ್ರವ್ಯದ ಪ್ರಕಾರಗಳು','ಮೂಲವಸ್ತು, ಸಂಯುಕ್ತ ಮತ್ತು ಮಿಶ್ರಣ.')}${chip('ದ್ರವ್ಯದ ಅತಿ ಚಿಕ್ಕ ಕಣಗಳು','ಪರಮಾಣು ಮತ್ತು ಅಣು.')}${chip('ಮೂಲವಸ್ತು ಮತ್ತು ಸಂಯುಕ್ತದ ಅಣುಗಳು','ಮೂಲವಸ್ತುವಿನ ಅಣುವಿನಲ್ಲಿ ಒಂದೇ ಪ್ರಕಾರದ ಪರಮಾಣುಗಳು, ಸಂಯುಕ್ತದ ಅಣುವಿನಲ್ಲಿ ವಿವಿಧ ಪ್ರಕಾರದ ಪರಮಾಣುಗಳು ಇರುತ್ತವೆ.')}
+${mini('ಒಂದು ಮೂಲವಸ್ತುವಿನ ಎಲ್ಲಾ ಪರಮಾಣುಗಳು ಹೇಗಿರುತ್ತವೆ?',['ಒಂದೇ ಪ್ರಕಾರದವು','ವಿವಿಧ ಪ್ರಕಾರದವು','ಲೋಹ ಮತ್ತು ಅಲೋಹ ಎರಡೂ','ಅನಿಲ ಮಾತ್ರ'],0,'ಒಂದು ಮೂಲವಸ್ತುವಿನ ಎಲ್ಲಾ ಪರಮಾಣುಗಳು ಒಂದೇ ಪ್ರಕಾರದವು.')}`});
+/* 1 triads */
+const TR=[['Li, Na, K',['ಲಿಥಿಯಂ',6.9],['ಸೋಡಿಯಂ',23.0],['ಪೊಟ್ಯಾಸಿಯಂ',39.1]],['Ca, Sr, Ba',['ಕ್ಯಾಲ್ಸಿಯಂ',40.1],['ಸ್ಟ್ರಾನ್ಷಿಯಂ',87.6],['ಬೇರಿಯಂ',137.3]],['Cl, Br, I',['ಕ್ಲೋರಿನ್',35.5],['ಬ್ರೋಮಿನ್',79.9],['ಅಯೋಡಿನ್',126.9]]];
+const TT=[['Mg (24.3), Ca (40.1), Sr (87.6)',24.3,40.1,87.6],['S (32.1), Se (79.0), Te (127.6)',32.1,79.0,127.6],['Be (9.0), Mg (24.3), Ca (40.1)',9.0,24.3,40.1]];
+STEPS.push({t:'ಡೋಬೆರಾಯ್ನರ್‌ನ ತ್ರಿಕಗಳು (1817)',s:'ಡೋಬೆರಾಯ್ನರ್ ಒಂದೇ ಗುಣಧರ್ಮದ ಮೂರು ಮೂಲವಸ್ತುಗಳ ಗುಂಪು ಮಾಡಿದನು. ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದಾಗ ಮಧ್ಯದ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಉಳಿದ ಎರಡರ ಸರಾಸರಿಗೆ ಸಮ. ಆದರೆ ಎಲ್ಲಾ ಮೂಲವಸ್ತುಗಳು ತ್ರಿಕಗಳಲ್ಲಿ ಹೊಂದಲಿಲ್ಲ.',
+h:()=>`<p>ಜರ್ಮನ್ ವಿಜ್ಞಾನಿ ಡೋಬೆರಾಯ್ನರ್ ಒಂದೇ ಗುಣಧರ್ಮದ ಮೂರು ಮೂಲವಸ್ತುಗಳನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ ಅವುಗಳನ್ನು <b>ತ್ರಿಕ</b> ಎಂದು ಕರೆದನು. ಮಧ್ಯದ್ದರ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ = (ಮೊದಲನೆಯದು + ಮೂರನೆಯದು) ÷ 2.</p>
+<div class="row">${TR.map((t,i)=>`<button class="btn sm cy" onclick="trk(${i})">${t[0]}</button>`).join('')}</div><div class="good" id="trb">ಒಂದು ತ್ರಿಕ ಆರಿಸಿ.</div>
+<h3>🎯 ಹೇಳಿ ನೋಡೋಣ : ಇದು ತ್ರಿಕವೇ?</h3>
+${TT.map((t,i)=>`<div class="q"><b>${t[0]}</b><div class="row"><button class="btn sm gr" onclick="trq(${i},1)">ಹೌದು, ತ್ರಿಕ</button><button class="btn sm or" onclick="trq(${i},0)">ಇಲ್ಲ</button></div><div class="ex" id="tq${i}"></div></div>`).join('')}
+<div class="warn">ಮಿತಿ : ತಿಳಿದ ಎಲ್ಲಾ ಮೂಲವಸ್ತುಗಳು ತ್ರಿಕಗಳಲ್ಲಿ ಹೊಂದಲಿಲ್ಲ.</div>`});
+function trk(i){const t=TR[i],a=t[1][1],c=t[3][1],m=(a+c)/2;$('#trb').innerHTML=`${t[1][0]} (${a}), ${t[2][0]} (${t[2][1]}), ${t[3][0]} (${c})<br>ಸರಾಸರಿ = (${a} + ${c}) / 2 = <b>${m.toFixed(1)}</b> ≈ ಮಧ್ಯದ್ದು ${t[2][1]} ✔`;addStar(1)}
+function trq(i,ans){const t=TT[i],m=(t[1]+t[3])/2,ok=Math.abs(m-t[2])/t[2]<.03;const e=$('#tq'+i);e.innerHTML=`ಸರಾಸರಿ = (${t[1]} + ${t[3]})/2 = ${m.toFixed(2)}; ಮಧ್ಯದ್ದು = ${t[2]}. ವ್ಯತ್ಯಾಸ ${Math.abs(m-t[2]).toFixed(2)}. ಉತ್ತರ : <b>${ok?'ಹೌದು, ಇದು ತ್ರಿಕ':'ಇಲ್ಲ, ಇದು ತ್ರಿಕ ಅಲ್ಲ'}</b>. `+((ans==1)==ok?'<b style="color:#16a34a">ನಿಮ್ಮ ಉತ್ತರ ಸರಿ ✔</b>':'<b style="color:#dc2626">ನಿಮ್ಮ ಉತ್ತರ ತಪ್ಪು</b>');if((ans==1)==ok)addStar(1)}
+/* 2 newlands */
+const NW='H Li Be B C N O F Na Mg Al Si P S Cl K Ca'.split(' ');
+STEPS.push({t:'ನ್ಯೂಲ್ಯಾಂಡ್ಸ್‌ನ ಅಷ್ಟಕ ನಿಯಮ (1866)',s:'ನ್ಯೂಲ್ಯಾಂಡ್ಸ್ ಮೂಲವಸ್ತುಗಳನ್ನು ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದನು. ಪ್ರತಿ ಎಂಟನೇ ಮೂಲವಸ್ತುವಿನ ಗುಣಧರ್ಮ ಮೊದಲನೆಯದರಂತೆ ಇರುವುದನ್ನು ಅವನು ಕಂಡನು. ಇದನ್ನು ಸಂಗೀತದ ಸಪ್ತಕಕ್ಕೆ ಹೋಲಿಸಿದನು. ಈ ನಿಯಮ ಕ್ಯಾಲ್ಸಿಯಂ ವರೆಗೆ ಮಾತ್ರ ಅನ್ವಯವಾಯಿತು.',
+h:()=>`<p>ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಪ್ರಕಾರ ಸಾಲಾಗಿ ನಿಲ್ಲಿಸಿದ ಮೂಲವಸ್ತುಗಳನ್ನು ನೋಡಿ. ಯಾವುದೇ ಮೂಲವಸ್ತುವಿನ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅದರಿಂದ <b>ಎಂಟನೇ</b> ಮೂಲವಸ್ತು ಯಾವುದು ಎಂದು ಕಾಣುತ್ತದೆ.</p>
+<div id="nwr" style="display:flex;flex-wrap:wrap;gap:6px">${NW.map((s,i)=>`<div class="chip" style="min-width:42px;text-align:center" data-i="${i}" onclick="nw(${i})">${s}</div>`).join('')}</div><div class="good" id="nwo" style="margin-top:8px">ಮೂಲವಸ್ತು ಆರಿಸಿ.</div>
+<h3>🎵 ಸಂಗೀತದ ಸಪ್ತಕ ಆಲಿಸಿ</h3><div class="row"><button class="btn pk" onclick="octave()">▶ ಸಾ ರೇ ಗ ಮ ಪ ಧ ನೀ ಸಾ</button></div>
+<div class="g2"><div class="key"><b>ಭಾರತೀಯ :</b> ಸಾ ರೇ ಗ ಮ ಪ ಧ ನೀ — ಮತ್ತೆ ದುಪ್ಪಟ್ಟು ಆವರ್ತನದ ಸಾ. ಇದನ್ನು ಸಪ್ತಕ ಎನ್ನುತ್ತಾರೆ.</div><div class="key"><b>ಪಾಶ್ಚಾತ್ಯ :</b> do re mi fa sol la ti — ಎಂಟನೇ ಸ್ಥಾನದಲ್ಲಿ ಮತ್ತೆ do (ಅಷ್ಟಕ).</div></div>
+<h3>⚠ ನಿಯಮದ ಲೋಪಗಳು</h3>${chip('ಕೇವಲ Ca ವರೆಗೆ','ಈ ನಿಯಮ ಕ್ಯಾಲ್ಸಿಯಂ ವರೆಗೆ ಮಾತ್ರ ಅನ್ವಯವಾಯಿತು.')}${chip('ಎರಡೆರಡು ಮೂಲವಸ್ತುಗಳು ಒಂದೇ ಜಾಗದಲ್ಲಿ','56 ಖಾನೆಗಳಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ಹೊಂದಿಸಲು Co ಮತ್ತು Ni, Ce ಮತ್ತು La ಇಂತಹ ಜೋಡಿಯನ್ನು ಒಂದೇ ಜಾಗದಲ್ಲಿ ಇಡಬೇಕಾಯಿತು.')}${chip('ಭಿನ್ನ ಗುಣಧರ್ಮಗಳು ಒಟ್ಟಿಗೆ','Co ಮತ್ತು Ni ಈ ಲೋಹಗಳನ್ನು Cl, Br ಈ ಹ್ಯಾಲೋಜನ್‌ಗಳ ಜೊತೆ ಇಟ್ಟರೆ, Fe ಅನ್ನು O, S ಈ ಅಲೋಹಗಳ ಜೊತೆ.')}${chip('ಹೊಸ ಮೂಲವಸ್ತುಗಳಿಗೆ ಜಾಗವಿಲ್ಲ','ನಂತರ ಶೋಧಿಸಿದ ಮೂಲವಸ್ತುಗಳು ಈ ಜೋಡಣೆಯಲ್ಲಿ ಹೊಂದಲಿಲ್ಲ.')}
+${mini('ನ್ಯೂಲ್ಯಾಂಡ್ಸ್ ನಿಯಮದಂತೆ ಲಿಥಿಯಂನಿಂದ ಎಂಟನೇ ಮೂಲವಸ್ತು ಯಾವುದು?',['ಸೋಡಿಯಂ','ಬೆರಿಲಿಯಂ','ಪೊಟ್ಯಾಸಿಯಂ','ಫ್ಲೂರಿನ್'],0,'Li, Be, B, C, N, O, F, Na : ಎಂಟನೇ ಮೂಲವಸ್ತು ಸೋಡಿಯಂ. ಅದರ ಗುಣಧರ್ಮಗಳು Li ಸಮಾನ.')}`});
+function nw(i){$$('#nwr .chip').forEach(c=>c.classList.remove('on'));const j=i+7,k=i-7;let t=`<b>${NW[i]}</b> `;$$('#nwr .chip')[i].classList.add('on');
+if(j<NW.length){$$('#nwr .chip')[j].classList.add('on');t+=`→ ಎಂಟನೇ ಮೂಲವಸ್ತು <b>${NW[j]}</b>. ${NW[i]} ಮತ್ತು ${NW[j]} ನ ಗುಣಧರ್ಮ ಸಮಾನ.`}else if(k>=0){$$('#nwr .chip')[k].classList.add('on');t+=`← ಹಿಂದಿನ ಸಮಾನ ಮೂಲವಸ್ತು <b>${NW[k]}</b>.`}else t+='';$('#nwo').innerHTML=t;addStar(1)}
+function octave(){if(!audioOn)return;try{const C=new (window.AudioContext||window.webkitAudioContext)();const f=[261.6,293.7,329.6,349.2,392,440,493.9,523.3];f.forEach((q,i)=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=q;o.connect(g);g.connect(C.destination);const t=C.currentTime+i*.4;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.38)})}catch(e){}}
+/* 3 mendeleev */
+const MG=[['Li',6.9],['C',12.0],['N',14.0],['O',16.0],['F',19.0],['Na',23.0],['Mg',24.3],['Al',27.0]];
+const MP=[['ಏಕ-ಬೋರಾನ್',44,'ಸ್ಕ್ಯಾಂಡಿಯಂ (Sc)'],['ಏಕ-ಅಲ್ಯುಮಿನಿಯಂ',68,'ಗ್ಯಾಲಿಯಂ (Ga)'],['ಏಕ-ಸಿಲಿಕಾನ್',72,'ಜರ್ಮೇನಿಯಂ (Ge)']];
+const OXH=[['Na',1],['Si',4],['Ca',2],['C',4],['Rb',1],['P',5],['Ba',2],['Cl',7],['Sn',4],['S',6],['Br',7],['As',5],['F',7],['O',6],['N',5]];
+const OXF={1:'R₂O',2:'RO',3:'R₂O₃',4:'RO₂',5:'R₂O₅',6:'RO₃',7:'R₂O₇'},HYF={4:'RH₄',5:'RH₃',6:'RH₂',7:'RH'};
+const SUBD={'₂':'2','₃':'3','₅':'5','₇':'7','₄':'4'};
+const sub=n=>n==1?'':String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+function oxf(s,g){if(s=='F'||s=='O')return'—';const n=g==1?'₂O':g==2?'O':g==3?'₂O₃':g==4?'O₂':g==5?'₂O₅':g==6?'O₃':'₂O₇';return s+n}
+function hyf(s,g){if(g<4)return'—';const h=8-g;if(g==7)return'H'+s;if(g==6)return'H₂'+s;return s+'H'+sub(h)}
+STEPS.push({t:'ಮೆಂಡೆಲೀವ್‌ನ ಆವರ್ತ ಕೋಷ್ಟಕ (1869)',s:'ಮೆಂಡೆಲೀವ್ ಆ ಕಾಲದಲ್ಲಿ ತಿಳಿದಿದ್ದ 63 ಮೂಲವಸ್ತುಗಳನ್ನು ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿ ಗುಣಧರ್ಮಗಳ ಪುನರಾವರ್ತನೆ ನೋಡಿ ಆವರ್ತ ಕೋಷ್ಟಕ ಮಾಡಿದನು. ಅವನು ಕೆಲವು ಜಾಗ ಖಾಲಿ ಬಿಟ್ಟು ಅಜ್ಞಾತ ಮೂಲವಸ್ತುಗಳನ್ನು ಭವಿಷ್ಯ ನುಡಿದನು.',
+h:()=>`<p>ಮೆಂಡೆಲೀವ್ ಪ್ರತಿ ಮೂಲವಸ್ತುವಿಗೆ ಒಂದೊಂದು <b>ಕಾರ್ಡ್</b> ಮಾಡಿ ಕಾರ್ಡ್‌ಗಳನ್ನು ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ಗುಣಧರ್ಮಗಳಿಗೆ ಅನುಸಾರ ಹೊಂದಿಸಿದನು. ನೀವೂ ಮಾಡಿ ನೋಡಿ!</p>
+<h3>🃏 ಆಟ 1 : ಕಾರ್ಡ್‌ಗಳನ್ನು ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ಇಡಿ</h3>
+<div id="mgc" class="row"></div><div class="good" id="mgo">ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯಿಂದ ಆರಂಭಿಸಿ.</div><button class="btn sm ln" onclick="mgInit()">↺ ಮತ್ತೆ</button>
+<div class="key" id="mgn" style="display:none"><b>ಶೋಧನೆ :</b> ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ Li, C, N, O, F, Na, Mg, Al... ನೋಡಿ, F ನಂತರ Na ಬರುತ್ತದೆ. Na ನ ಗುಣಧರ್ಮ Li ಸಮಾನ. ಅಂದರೆ ನಿರ್ದಿಷ್ಟ ಅಂತರದ ನಂತರ ಗುಣಧರ್ಮಗಳ <b>ಪುನರಾವರ್ತನೆ (ಆವರ್ತ)</b> ಆಗುತ್ತದೆ.</div>
+<div class="formula" style="font-size:16px">ಆವರ್ತ ನಿಯಮ : ಮೂಲವಸ್ತುಗಳ ಗುಣಧರ್ಮಗಳು ಅವುಗಳ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಗಳ ಆವರ್ತೀ ಫಲಗಳಾಗಿರುತ್ತವೆ.</div>
+<h3>🔮 ಖಾಲಿ ಜಾಗಗಳು ಮತ್ತು ಭವಿಷ್ಯವಾಣಿ (ಟ್ಯಾಪ್ ಮಾಡಿ)</h3>
+${MP.map((m,i)=>`<div class="q"><b>${m[0]}</b>, ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಸುಮಾರು ${m[1]} <button class="btn sm gr" onclick="tg('mp${i}');addStar(1)">ಮುಂದೆ ನಿಜವಾಗಿ ಏನು ಸಿಕ್ಕಿತು?</button><div class="rev good" id="mp${i}">ಶೋಧನೆಯ ನಂತರ ಹೆಸರು : <b>${m[2]}</b></div></div>`).join('')}
+<table class="t"><tr><th>ಗುಣಧರ್ಮ</th><th>ಏಕ-ಅಲ್ಯುಮಿನಿಯಂ (ಭವಿಷ್ಯ)</th><th>ಗ್ಯಾಲಿಯಂ (ವಾಸ್ತವ)</th></tr><tr><td>ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ</td><td>68</td><td>69.7</td></tr><tr><td>ಸಾಂದ್ರತೆ g/cm³</td><td>5.9</td><td>5.94</td></tr><tr><td>ದ್ರವನ ಬಿಂದು</td><td>ಕಡಿಮೆ</td><td>30.2 °C</td></tr><tr><td>ಕ್ಲೋರೈಡ್</td><td>ECl₃</td><td>GaCl₃</td></tr><tr><td>ಆಕ್ಸೈಡ್</td><td>E₂O₃ (ಉಭಯಧರ್ಮೀ)</td><td>Ga₂O₃ (ಉಭಯಧರ್ಮೀ)</td></tr></table>
+<h3>🧪 ಆಕ್ಸೈಡ್ ಮತ್ತು ಹೈಡ್ರೈಡ್‌ಗಳ ಸೂತ್ರಗಳನ್ನು ಹುಡುಕಿ</h3>
+<div class="row"><select id="oxs">${OXH.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join('')}</select></div><div class="good" id="oxo"></div>
+<div class="key">ಮೆಂಡೆಲೀವ್ : ಗುಂಪು I ರಿಂದ VII ನ ಆಕ್ಸೈಡ್ R₂O, RO, R₂O₃, RO₂, R₂O₅, RO₃, R₂O₇ ಮತ್ತು ಗುಂಪು IV ರಿಂದ VII ನ ಹೈಡ್ರೈಡ್ RH₄, RH₃, RH₂, RH.</div>
+<h3>👍 ಗುಣಗಳು ಮತ್ತು 👎 ನ್ಯೂನತೆಗಳು</h3>
+${chip('ಗುಣ 1','ಕೆಲವು ಮೂಲವಸ್ತುಗಳ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ತಿದ್ದಿದನು. ಉದಾ. Be ನ 14.09 ರಿಂದ 9.4.')}${chip('ಗುಣ 2','ಖಾಲಿ ಜಾಗಗಳನ್ನು ಬಿಟ್ಟು ಅವುಗಳ ಗುಣಧರ್ಮಗಳನ್ನು ಭವಿಷ್ಯ ನುಡಿದನು (Sc, Ga, Ge).')}${chip('ಗುಣ 3','ರಾಜವಾಯುಗಳು ಸಿಕ್ಕಾಗ ಮೂಲ ಕೋಷ್ಟಕಕ್ಕೆ ಧಕ್ಕೆ ಬಾರದಂತೆ "ಶೂನ್ಯ ಗುಂಪು" ಸೇರಿಸಲಾಯಿತು.')}
+${chip('ನ್ಯೂನತೆ 1','Co (59) ಮತ್ತು Ni (59) ನ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಸಮ, ಆದ್ದರಿಂದ ಕ್ರಮ ಹೇಗೆ ನಿರ್ಧರಿಸುವುದು?')}${chip('ನ್ಯೂನತೆ 2','ಸಮಸ್ಥಾನಿಗಳಿಗೆ ಜಾಗ ಕೊಡುವುದು ಕಷ್ಟ. ಅವುಗಳ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮ ಸಮಾನ, ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಬೇರೆ.')}${chip('ನ್ಯೂನತೆ 3','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಹೆಚ್ಚಳ ನಿಯಮಿತವಲ್ಲ, ಆದ್ದರಿಂದ ಎರಡು ಭಾರ ಮೂಲವಸ್ತುಗಳ ನಡುವೆ ಎಷ್ಟು ಮೂಲವಸ್ತುಗಳಿರಬಹುದು ಎಂದು ಹೇಳಲಾಗುವುದಿಲ್ಲ.')}${chip('ನ್ಯೂನತೆ 4','ಹೈಡ್ರೋಜನ್‌ನ ಸ್ಥಾನ ನಿರ್ಧರಿಸಲಾಗುವುದಿಲ್ಲ : ಅದು ಗುಂಪು I (ಕ್ಷಾರ ಲೋಹ) ದಂತೆಯೂ ಗುಂಪು VII (ಹ್ಯಾಲೋಜನ್) ದಂತೆಯೂ ವರ್ತಿಸುತ್ತದೆ.')}
+${mini('ಮೆಂಡೆಲೀವ್‌ನ ಕೋಷ್ಟಕದ ಲಂಬ ಸ್ತಂಭಗಳನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?',['ಗುಂಪು','ಆವರ್ತ','ಶ್ರೇಣಿ','ಖಂಡ'],0,'ಲಂಬ ಸ್ತಂಭಗಳಿಗೆ ಗುಂಪು ಮತ್ತು ಅಡ್ಡ ಸಾಲುಗಳಿಗೆ ಆವರ್ತ ಎನ್ನುತ್ತಾರೆ.')}`,
+i:()=>{let order=[],sel=[];const sh=a=>a.slice().sort(()=>Math.random()-.5);
+window.mgInit=()=>{sel=[];$('#mgn').style.display='none';$('#mgo').textContent='ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯಿಂದ ಆರಂಭಿಸಿ.';$('#mgc').innerHTML=sh(MG).map(m=>`<button class="btn" style="background:#6366f1" data-s="${m[0]}" data-m="${m[1]}">${m[0]}<br><small>${m[1]}</small></button>`).join('');$$('#mgc .btn').forEach(b=>b.onclick=()=>{if(b.disabled)return;const want=MG[sel.length];if(b.dataset.s==want[0]){b.disabled=true;b.style.background='#16a34a';sel.push(want);$('#mgo').innerHTML='ಕ್ರಮ : '+sel.map(x=>x[0]).join(' → ');if(sel.length==MG.length){addStar(2);$('#mgn').style.display='block'}}else{b.style.background='#dc2626';setTimeout(()=>b.style.background='#6366f1',500)}})};mgInit();
+const o=()=>{const q=OXH[+$('#oxs').value];$('#oxo').innerHTML=`${q[0]} : ಗುಂಪು <b>${['','I','II','III','IV','V','VI','VII'][q[1]]}</b> → ಆಕ್ಸೈಡ್ <b>${oxf(q[0],q[1])}</b>${q[1]>=4?` · ಹೈಡ್ರೈಡ್ <b>${hyf(q[0],q[1])}</b>`:' · (ಹೈಡ್ರೈಡ್ ಸೂತ್ರ ಗುಂಪು IV ರಿಂದ VII ಗಾಗಿ)'}`};$('#oxs').onchange=o;o()}});
+/* 4 Moseley */
+const AZ=[['Ar',18,39.9],['K',19,39.1],['Co',27,58.9],['Ni',28,58.7],['Te',52,127.6],['I',53,126.9]];
+STEPS.push({t:'ಮೋಸ್ಲೆ ಮತ್ತು ಆಧುನಿಕ ಆವರ್ತ ನಿಯಮ (1913)',s:'ಹೆನ್ರಿ ಮೋಸ್ಲೆ ಎಕ್ಸ್-ರೇ ಪ್ರಯೋಗಗಳಿಂದ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣು ಸಂಖ್ಯೆ ಎಂದರೆ ಅದರ ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ ಎಂದು ತೋರಿಸಿದನು. ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಗಿಂತ ಪರಮಾಣು ಸಂಖ್ಯೆ ಹೆಚ್ಚು ಮೂಲಭೂತ ಗುಣ. ಆದ್ದರಿಂದ ಆಧುನಿಕ ಆವರ್ತ ನಿಯಮ ಹೀಗಿದೆ : ಮೂಲವಸ್ತುಗಳ ಗುಣಧರ್ಮಗಳು ಅವುಗಳ ಪರಮಾಣು ಸಂಖ್ಯೆಗಳ ಆವರ್ತೀ ಫಲಗಳಾಗಿರುತ್ತವೆ.',
+h:()=>`<p>ಮೆಂಡೆಲೀವ್‌ನ ಕಾಲದಲ್ಲಿ ಪರಮಾಣುವಿನ ಒಳರಚನೆ ತಿಳಿದಿರಲಿಲ್ಲ. ಮೋಸ್ಲೆ ಸಾಧಿಸಿದನು, ಪರಮಾಣು ಸಂಖ್ಯೆ Z = ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ = ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ.</p>
+<div class="formula" style="font-size:16px">ಆಧುನಿಕ ಆವರ್ತ ನಿಯಮ : ಗುಣಧರ್ಮಗಳು ಪರಮಾಣು ಸಂಖ್ಯೆಗಳ ಆವರ್ತೀ ಫಲಗಳು.</div>
+<h3>🔁 ದ್ರವ್ಯರಾಶಿಯಿಂದಲೋ ಪರಮಾಣು ಸಂಖ್ಯೆಯಿಂದಲೋ? (ಬಟನ್ ಒತ್ತಿ)</h3>
+<div class="row"><button class="btn sm or" id="zm">ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯಿಂದ ಜೋಡಿಸಿ</button><button class="btn sm gr" id="zz">ಪರಮಾಣು ಸಂಖ್ಯೆಯಿಂದ ಜೋಡಿಸಿ</button></div>
+<div id="zv" class="row"></div><div class="good" id="zo"></div>
+${mini('ಪರಮಾಣು ಸಂಖ್ಯೆ ಎಂದರೇನು?',['ಪರಮಾಣು ಕೇಂದ್ರದಲ್ಲಿನ ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ','ನ್ಯೂಟ್ರಾನ್ ಸಂಖ್ಯೆ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ','ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ'],0,'ಪರಮಾಣು ಸಂಖ್ಯೆ = ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ = ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ (= ತಟಸ್ಥ ಪರಮಾಣುವಿನ ಇಲೆಕ್ಟ್ರಾನ್ ಸಂಖ್ಯೆ).')}
+${mini('ಕೋಬಾಲ್ಟ್ (⁵⁹Co) ಮತ್ತು ನಿಕ್ಕೆಲ್ (⁵⁹Ni) ನ ಪ್ರಶ್ನೆ ಆಧುನಿಕ ಕೋಷ್ಟಕದಲ್ಲಿ ಹೇಗೆ ಬಗೆಹರಿಯಿತು?',['ಪರಮಾಣು ಸಂಖ್ಯೆ 27 ಮತ್ತು 28 ಆದ್ದರಿಂದ ಕ್ರಮ ನಿಶ್ಚಿತವಾಯಿತು','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಬದಲಿಸಿದರು','ಇಬ್ಬರನ್ನೂ ಒಂದೇ ಜಾಗದಲ್ಲಿ ಇಟ್ಟರು','ಅವರನ್ನು ಕೈಬಿಟ್ಟರು'],0,'ಪರಮಾಣು ಸಂಖ್ಯೆ ಬೇರೆ (27, 28), ಆದ್ದರಿಂದ ಕ್ರಮ ಸ್ಪಷ್ಟವಾಯಿತು.')}
+${mini('³⁵Cl ಮತ್ತು ³⁷Cl ಈ ಸಮಸ್ಥಾನಿಗಳಿಗೆ ಆಧುನಿಕ ಕೋಷ್ಟಕದಲ್ಲಿ ಯಾವ ಜಾಗ?',['ಒಂದೇ ಜಾಗ, ಏಕೆಂದರೆ ಪರಮಾಣು ಸಂಖ್ಯೆ 17 ಸಮ','ಬೇರೆ ಬೇರೆ ಜಾಗಗಳು','ಗುಂಪು 1','ಜಾಗ ಇಲ್ಲ'],0,'ಸಮಸ್ಥಾನಿಗಳ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ, ಆದ್ದರಿಂದ ಇಬ್ಬರೂ ಒಂದೇ ಖಾನೆಗೆ ಬರುತ್ತಾರೆ.')}
+${mini('ಕ್ರೋಮಿಯಂ (⁵²Cr, Z = 24) ಮತ್ತು ಮ್ಯಾಂಗನೀಸ್ (⁵⁵Mn, Z = 25) ಇವರ ನಡುವೆ 53 ಅಥವಾ 54 ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಹೊಸ ಮೂಲವಸ್ತು ಇರಬಹುದೇ?',['ಇಲ್ಲ, ಏಕೆಂದರೆ Z 24 ಮತ್ತು 25 ಕ್ರಮವಾಗಿವೆ, ನಡುವೆ ಇನ್ನೊಂದು ಪೂರ್ಣ ಪರಮಾಣು ಸಂಖ್ಯೆ ಇಲ್ಲ','ಹೌದು, ಒಂದು ಇರಬಹುದು','ಹೌದು, ಎರಡು ಇರಬಹುದು','ಹೇಳಲಾಗದು'],0,'ಪರಮಾಣು ಸಂಖ್ಯೆ ಪೂರ್ಣ ಸಂಖ್ಯೆ. 24 ಮತ್ತು 25 ರ ನಡುವೆ ಇನ್ನೊಂದು ಪೂರ್ಣ ಸಂಖ್ಯೆ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಹೊಸ ಮೂಲವಸ್ತು ಹೊಂದುವುದಿಲ್ಲ.')}`,
+i:()=>{const draw=(by)=>{const a=AZ.slice().sort((x,y)=>by=='m'?x[2]-y[2]:x[1]-y[1]);$('#zv').innerHTML=a.map(e=>`<div class="chip" style="text-align:center"><b>${e[0]}</b><br><small>Z ${e[1]} · ${e[2]}</small></div>`).join('');const bad=by=='m';$('#zo').innerHTML=bad?'ದ್ರವ್ಯರಾಶಿಯಿಂದ : <b>K, Ar</b> ಮತ್ತು <b>Ni, Co</b> ಮತ್ತು <b>I, Te</b> ಇಂತಹ ಉಲ್ಟಾ ಕ್ರಮ ಬರುತ್ತದೆ ✖. ಗುಣಧರ್ಮದ ಪ್ರಕಾರ ಅದು ತಪ್ಪು.':'ಪರಮಾಣು ಸಂಖ್ಯೆಯಿಂದ : <b>Ar, K</b>, <b>Co, Ni</b>, <b>Te, I</b> ಇಂತಹ ಸರಿಯಾದ ಕ್ರಮ ಬರುತ್ತದೆ ✔';if(!bad)addStar(1)};$('#zm').onclick=()=>draw('m');$('#zz').onclick=()=>draw('z');draw('m')}});
+/* 5 explorer */
+STEPS.push({t:'ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕ — ಬನ್ನಿ ಸುತ್ತಾಡಿ ನೋಡೋಣ',s:'ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ 7 ಆವರ್ತ, 18 ಗುಂಪು ಮತ್ತು 118 ಖಾನೆಗಳಿವೆ. ಕೋಷ್ಟಕ s, p, d, f ಈ ನಾಲ್ಕು ಖಂಡಗಳಾಗಿ ವಿಭಜಿತವಾಗಿದೆ. ಅಂಕುಡೊಂಕಾದ ರೇಖೆಯ ಎಡಭಾಗದಲ್ಲಿ ಲೋಹಗಳು, ಬಲಭಾಗದಲ್ಲಿ ಅಲೋಹಗಳು ಮತ್ತು ಅಂಚಿನಲ್ಲಿ ಧಾತುಸದೃಶ ಮೂಲವಸ್ತುಗಳಿವೆ.',
+h:()=>`<p>ಯಾವುದೇ ಖಾನೆಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಕೆಳಗಿನ ಬಟನ್‌ಗಳಿಂದ ಬಣ್ಣ ಬದಲಿಸಿ.</p>
+<div class="row"><button class="btn sm" id="pm1">ಲೋಹ / ಅಲೋಹ</button><button class="btn sm cy" id="pm2">s, p, d, f ಖಂಡ</button></div>
+<div id="ptw" style="overflow-x:auto"><div id="pt" style="display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px"></div></div>
+<div class="row" id="ptl" style="font-size:13px"></div>
+<div class="good" id="pto">ಒಂದು ಖಾನೆ ಆರಿಸಿ.</div>
+<div class="g2"><div class="key">ಆವರ್ತ = ಅಡ್ಡ 7 ಸಾಲುಗಳು<br>ಗುಂಪು = ಲಂಬ 18 ಸ್ತಂಭಗಳು<br>ಒಟ್ಟು ಖಾನೆಗಳು = 118</div><div class="key">s-ಖಂಡ : ಗುಂಪು 1, 2<br>p-ಖಂಡ : ಗುಂಪು 13 ರಿಂದ 18<br>d-ಖಂಡ : ಗುಂಪು 3 ರಿಂದ 12 (ಸಂಕ್ರಮಕ)<br>f-ಖಂಡ : ಲ್ಯಾಂಥನೈಡ್ ಮತ್ತು ಆಕ್ಟಿನೈಡ್</div></div>
+<div class="warn">ಪರಮಾಣು ಸಂಖ್ಯೆ 93 ರಿಂದ 118 ರ ಮೂಲವಸ್ತುಗಳು ಮಾನವ ನಿರ್ಮಿತ, ವಿಕಿರಣಶೀಲ ಮತ್ತು ಅಸ್ಥಿರ.</div>
+<h3>🎯 ಸವಾಲು</h3><div class="card" style="margin:0"><div id="chq"></div><div class="row"><button class="btn sm gr" id="chn">ಹೊಸ ಪ್ರಶ್ನೆ</button></div></div>`,
+i:()=>{let mode='t',selz=0;const g=$('#pt');let H='';for(let z=1;z<=118;z++){const p=zpos(z);const r=p[0]=='f'?(p[2]=='L'?9:10):p[0],c=p[0]=='f'?p[1]+3:p[1];H+=`<div class="pc" data-z="${z}" style="grid-row:${r};grid-column:${c}">${SY[z-1]}</div>`}
+H+='<div style="grid-row:6;grid-column:3;font-size:11px;text-align:center">*</div><div style="grid-row:7;grid-column:3;font-size:11px;text-align:center">#</div>';g.innerHTML=H;
+const css=document.createElement('style');css.textContent='.pc{border-radius:5px;text-align:center;font-weight:700;font-size:10px;padding:5px 0;cursor:pointer;overflow:hidden;border:2px solid transparent}.pc.sel{border-color:#dc2626;transform:scale(1.3);z-index:2}';document.head.appendChild(css);
+const paint=()=>{$$('#pt .pc').forEach(e=>{const z=+e.dataset.z;e.style.background=mode=='t'?ZCOL[ztype(z)]:BCOL[zblock(z)]});$('#ptl').innerHTML=mode=='t'?[['met','ಲೋಹ'],['non','ಅಲೋಹ'],['mtl','ಧಾತುಸದೃಶ'],['noble','ರಾಜವಾಯು']].map(a=>`<span><i style="display:inline-block;width:12px;height:12px;background:${ZCOL[a[0]]}"></i> ${a[1]}</span>`).join(' '):['s','p','d','f'].map(a=>`<span><i style="display:inline-block;width:12px;height:12px;background:${BCOL[a]}"></i> ${a}-ಖಂಡ</span>`).join(' ')};
+$('#pm1').onclick=()=>{mode='t';paint()};$('#pm2').onclick=()=>{mode='b';paint()};paint();
+$$('#pt .pc').forEach(e=>e.onclick=()=>{const z=+e.dataset.z;$$('#pt .pc').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');const p=zpos(z),c=cfg(z),T={met:'ಲೋಹ',non:'ಅಲೋಹ',mtl:'ಧಾತುಸದೃಶ',noble:'ರಾಜವಾಯು'}[ztype(z)];
+$('#pto').innerHTML=`<b>${SY[z-1]}</b> · ${nm(z)} · ಪರಮಾಣು ಸಂಖ್ಯೆ <b>${z}</b>${z<=36?` · ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ${AM[z-1]}`:''}<br>${p[0]=='f'?(p[2]=='L'?'ಲ್ಯಾಂಥನೈಡ್ ಶ್ರೇಣಿ (f-ಖಂಡ)':'ಆಕ್ಟಿನೈಡ್ ಶ್ರೇಣಿ (f-ಖಂಡ)'):`ಆವರ್ತ <b>${p[0]}</b>, ಗುಂಪು <b>${p[1]}</b>`} · ${zblock(z)}-ಖಂಡ · ${T}${c?`<br>ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ : <b>${c.join(', ')}</b> · ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ : <b>${valOf(z)}</b>`:''}`});
+let cur;const nq=()=>{const z=1+Math.floor(Math.random()*20),t=Math.floor(Math.random()*2);const p=zpos(z);cur={z,t};$('#chq').innerHTML=`<b>ಪರಮಾಣು ಸಂಖ್ಯೆ ${z} (${SY[z-1]}) ಯಾವ ${t?'ಗುಂಪಿನಲ್ಲಿ':'ಆವರ್ತದಲ್ಲಿ'} ಇದೆ?</b><div class="row">${[1,2,3,4,13,14,15,16,17,18].filter(v=>t?true:v<=4).map(v=>`<button class="btn sm ln" data-v="${v}">${v}</button>`).join('')}</div><div id="chf"></div>`;$$('#chq [data-v]').forEach(b=>b.onclick=()=>{const ans=t?p[1]:p[0];$('#chf').innerHTML=+b.dataset.v==ans?'<b style="color:#16a34a">✔ ಸರಿ!</b>':`<b style="color:#dc2626">✖ ಸರಿ ಉತ್ತರ ${ans}</b>`;if(+b.dataset.v==ans)addStar(1)})};$('#chn').onclick=nq;nq()}});
+/* 6 bohr */
+STEPS.push({t:'ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ — ಪರಮಾಣು ರಚನೆಯನ್ನು ನೀವೇ ಮಾಡಿ',s:'ಮೂಲವಸ್ತುವಿನ ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ ಅದರ ಗುಂಪು ಮತ್ತು ಆವರ್ತದ ಸ್ಥಾನ ನಿರ್ಧರಿಸುತ್ತದೆ. ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳೇ ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳು. ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆಯೇ ಆವರ್ತ ಸಂಖ್ಯೆ.',
+h:()=>`<p>ಪರಮಾಣು ಸಂಖ್ಯೆ ಆರಿಸಿ ಅಥವಾ <b>"ಇಲೆಕ್ಟ್ರಾನ್ ಹಾಕಿ"</b> ಒತ್ತಿ ಒಂದೊಂದು ಇಲೆಕ್ಟ್ರಾನ್ ತುಂಬಿ. ಕಕ್ಷೆಯ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ 2n² ಇದೆ (K = 2, L = 8, M = 18), ಆದರೆ ಮೊದಲ 20 ಮೂಲವಸ್ತುಗಳಲ್ಲಿ ಬಾಹ್ಯತಮ ಕಕ್ಷೆ 8 ರವರೆಗೆ ಮಾತ್ರ ತುಂಬುತ್ತದೆ.</p>
+<canvas id="cv6" data-h="270"></canvas>
+${ctl('ಪರಮಾಣು ಸಂಖ್ಯೆ Z','b6z',1,20,1,11,'')}
+<div class="row"><button class="btn gr" id="b6a">➕ ಇಲೆಕ್ಟ್ರಾನ್ ಹಾಕಿ</button><button class="btn ln" id="b6r">↺ ಆರಂಭದಲ್ಲಿ (Z = 1)</button></div>
+<div class="good" id="b6o"></div>
+<div class="g2"><div class="key"><b>ಆವರ್ತ ಸಂಖ್ಯೆ</b> = ಇಲೆಕ್ಟ್ರಾನ್ ಇರುವ ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ</div><div class="key"><b>ಗುಂಪು (1, 2, 13–18)</b> : ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ 1, 2 ಆದರೆ ಅಷ್ಟೇ ಗುಂಪು; 3 ರಿಂದ 8 ಆದರೆ 10 + ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್</div></div>
+${mini('ವಿನ್ಯಾಸ 2, 8, 2 ಇರುವ ಮೂಲವಸ್ತು ಯಾವ ಗುಂಪು ಮತ್ತು ಆವರ್ತದಲ್ಲಿದೆ?',['ಗುಂಪು 2, ಆವರ್ತ 3','ಗುಂಪು 3, ಆವರ್ತ 2','ಗುಂಪು 12, ಆವರ್ತ 3','ಗುಂಪು 2, ಆವರ್ತ 2'],0,'3 ಕಕ್ಷೆ = ಆವರ್ತ 3. ಬಾಹ್ಯತಮ 2 ಇಲೆಕ್ಟ್ರಾನ್ = ಗುಂಪು 2. (ಇದು Mg, ಪರಮಾಣು ಸಂಖ್ಯೆ 12.)')}
+${mini('ಗುಂಪು 1 ರ ಎಲ್ಲಾ ಮೂಲವಸ್ತುಗಳಲ್ಲಿ ಸಾಮ್ಯ ಏನು?',['ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯಲ್ಲಿ 1 ಇಲೆಕ್ಟ್ರಾನ್','ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ ಸಮ','ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಸಮ'],0,'Li (2,1), Na (2,8,1), K (2,8,8,1) : ಎಲ್ಲರ ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ 1.')}`,
+i:()=>{const{x,w,h}=mk('cv6');const f=()=>{const z=+$('#b6z').value,c=cfg(z),cx=w/2,cy=h/2;x.clearRect(0,0,w,h);x.fillStyle='#ef4444';x.beginPath();x.arc(cx,cy,14,0,7);x.fill();x.fillStyle='#fff';x.font='bold 11px sans-serif';x.fillText(z+'+',cx-9,cy+4);
+c.forEach((n,k)=>{const r=34+k*30;x.strokeStyle='#64748b';x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();for(let i=0;i<n;i++){const a=i/n*6.283-1.57;x.fillStyle=k==c.length-1?'#fbbf24':'#38bdf8';x.beginPath();x.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),6,0,7);x.fill()}x.fillStyle='#94a3b8';x.font='11px sans-serif';x.fillText(['K','L','M','N'][k],cx+r-4,cy-r+0+2)});
+const p=zpos(z);$('#b6o').innerHTML=`<b>${SY[z-1]} · ${MN[z-1]}</b> : ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ <b>${c.join(', ')}</b><br>ಕಕ್ಷೆಗಳು = ${c.length} → ಆವರ್ತ <b>${p[0]}</b> · ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ = ${c[c.length-1]} → ಗುಂಪು <b>${p[1]}</b> · ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ = <b>${valOf(z)}</b>`};
+$('#b6z').oninput=()=>{$('#b6zv').textContent=$('#b6z').value;f()};$('#b6a').onclick=()=>{const e=$('#b6z');if(+e.value<20){e.value=+e.value+1;$('#b6zv').textContent=e.value;f();addStar(0)}};$('#b6r').onclick=()=>{$('#b6z').value=1;$('#b6zv').textContent=1;f()};f()}});
+/* 7 valency */
+STEPS.push({t:'ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ — ಆವರ್ತ ಮತ್ತು ಗುಂಪಿನಲ್ಲಿ ಒಲವು',s:'ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳಿಂದ ನಿರ್ಧಾರವಾಗುತ್ತದೆ. ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಮೊದಲು ಒಂದರಿಂದ ನಾಲ್ಕಕ್ಕೆ ಹೆಚ್ಚಿ ನಂತರ ನಾಲ್ಕರಿಂದ ಶೂನ್ಯಕ್ಕೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಅದೇ ಉಳಿಯುತ್ತದೆ.',
+h:()=>`<p>ಮೊದಲ 20 ಮೂಲವಸ್ತುಗಳ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯವನ್ನು ಕೋಷ್ಟಕದಲ್ಲಿ ನೋಡಿ. ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ = ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ (1 ರಿಂದ 4 ಆದರೆ) ಅಥವಾ 8 − ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ (5 ರಿಂದ 7 ಆದರೆ).</p>
+<table class="t"><tr><th>Z</th><th>ಸಂಕೇತ</th><th>ವಿನ್ಯಾಸ</th><th>ಗುಂಪು</th><th>ಆವರ್ತ</th><th>ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ</th></tr>${Array.from({length:20},(_,i)=>{const z=i+1,p=zpos(z);return`<tr><td>${z}</td><td><b>${SY[i]}</b></td><td>${cfg(z).join(',')}</td><td>${p[1]}</td><td>${p[0]}</td><td><b>${valOf(z)}</b></td></tr>`}).join('')}</table>
+<div class="g2"><div class="key"><b>ಆವರ್ತದಲ್ಲಿ</b> (Li → Ne) : 1, 2, 3, 4, 3, 2, 1, 0</div><div class="key"><b>ಗುಂಪಿನಲ್ಲಿ</b> (Li, Na, K) : ಎಲ್ಲರ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 1. (He, Ne, Ar) : 0</div></div>
+${mini('Be (Z=4) ಮತ್ತು O (Z=8) ನ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಎಷ್ಟು?',['2 ಮತ್ತು 2','4 ಮತ್ತು 6','2 ಮತ್ತು 6','1 ಮತ್ತು 7'],0,'Be : 2,2 → ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 2. O : 2,6 → 8 − 6 = 2.')}
+${mini('ಗುಂಪು 18 (ರಾಜವಾಯು) ರ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಎಷ್ಟು?',['ಶೂನ್ಯ','1','2','8'],0,'ಅವುಗಳ ಬಾಹ್ಯತಮ ಕಕ್ಷೆ ಪೂರ್ಣವಾಗಿರುವುದರಿಂದ ಅವು ಇಲೆಕ್ಟ್ರಾನ್ ಕೊಡುವುದಿಲ್ಲ, ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಶೂನ್ಯ.')}
+${mini('ಮೂರನೇ ಕಕ್ಷೆಯ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ 18 ಆದರೂ ಮೂರನೇ ಆವರ್ತದಲ್ಲಿ ಕೇವಲ 8 ಮೂಲವಸ್ತುಗಳೇಕೆ?',['ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯಲ್ಲಿ 8 ಇಲೆಕ್ಟ್ರಾನ್ ಆದಾಗ ಅಷ್ಟಕ ಪೂರ್ಣವಾಗುತ್ತದೆ','ಆವರ್ತದಲ್ಲಿ 18 ಮೂಲವಸ್ತುಗಳಿರುತ್ತವೆ','ಮೂರನೇ ಕಕ್ಷೆ ತುಂಬುವುದೇ ಇಲ್ಲ','Na ರಿಂದ Ar ಜಾಗ ಕಡಿಮೆ ಇದೆ'],0,'ಇಲೆಕ್ಟ್ರಾನ್ ಅಷ್ಟಕ ನಿಯಮದಂತೆ ಮೊದಲ ಮೂರು ಆವರ್ತಗಳಲ್ಲಿ ಬಾಹ್ಯತಮ ಕಕ್ಷೆ 8 ರಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ (K : 2, L : 8, M : 8).')}`});
+/* 8 radius */
+const R2=[['Li',152],['Be',111],['B',88],['C',77],['N',74],['O',66]],R1=[['Li',151],['Na',186],['K',231],['Rb',244],['Cs',262]];
+STEPS.push({t:'ಪರಮಾಣು ತ್ರಿಜ್ಯ — ಯಾರು ದೊಡ್ಡವರು, ಯಾರು ಚಿಕ್ಕವರು?',s:'ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ ಕಡಿಮೆಯಾಗುತ್ತದೆ, ಏಕೆಂದರೆ ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ ಆದರೆ ಕಕ್ಷೆ ಅದೇ ಇರುತ್ತದೆ. ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ ಹೆಚ್ಚುತ್ತದೆ, ಏಕೆಂದರೆ ಹೊಸ ಕಕ್ಷೆ ಸೇರುತ್ತದೆ.',
+h:()=>`<div class="row"><button class="btn sm" id="r1">ಆವರ್ತ 2 (ಎಡದಿಂದ ಬಲಕ್ಕೆ)</button><button class="btn sm cy" id="r2">ಗುಂಪು 1 (ಮೇಲಿನಿಂದ ಕೆಳಗೆ)</button></div>
+<canvas id="cv8" class="lt" data-h="240"></canvas><div class="key" id="r8t"></div>
+<h3>🎮 ಕ್ರಮವಾಗಿ ಇಡಿ : ಆವರ್ತ 2 ರ ಪರಮಾಣುಗಳು ದೊಡ್ಡದರಿಂದ ಚಿಕ್ಕದಕ್ಕೆ</h3><div id="r8g" class="row"></div><div class="good" id="r8o">ದೊಡ್ಡದರ ಮೇಲೆ ಮೊದಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</div>
+<div class="warn">ಅತಿ ಚಿಕ್ಕ ಪರಮಾಣು ಹೀಲಿಯಂ (He) ಮತ್ತು ಅತಿ ದೊಡ್ಡ ಪರಮಾಣುಗಳು ಗುಂಪು 1 ರಲ್ಲಿ ಕೆಳಗೆ (Cs) ಇರುತ್ತವೆ. ಒಂದು ಆವರ್ತದಲ್ಲಿ ಅತಿ ದೊಡ್ಡ ಪರಮಾಣು ಗುಂಪು 1 ರದ್ದು ಮತ್ತು ಅತಿ ಚಿಕ್ಕದು ರಾಜವಾಯುವಿನದು.</div>
+${mini('Li, Be, B, C, N, O ಇವುಗಳಲ್ಲಿ ಅತಿ ದೊಡ್ಡ ಪರಮಾಣು ಯಾವುದು?',['Li','O','N','C'],0,'ಎಡಭಾಗದಲ್ಲಿರುವ Li ನ ತ್ರಿಜ್ಯ ಅತಿ ಹೆಚ್ಚು (152 pm).')}`,
+i:()=>{const{x,w,h}=mk('cv8');let D=R2,T='';const draw=()=>{x.clearRect(0,0,w,h);const mx=300,bw=(w-40)/D.length;D.forEach((d,i)=>{const bh=d[1]/mx*(h-60);x.fillStyle=['#6366f1','#0891b2','#16a34a','#f59e0b','#ea580c','#db2777'][i%6];x.fillRect(20+i*bw+6,h-30-bh,bw-12,bh);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.fillText(d[0],20+i*bw+bw/2-8,h-12);x.fillText(d[1],20+i*bw+bw/2-12,h-34-bh)})};
+const set=k=>{D=k==1?R2:R1;$('#r8t').innerHTML=k==1?'<b>ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ :</b> ಪರಮಾಣು ಸಂಖ್ಯೆ ಹೆಚ್ಚುತ್ತದೆ → ಕೇಂದ್ರದ ಧನ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ, ಆದರೆ ಹೊಸ ಇಲೆಕ್ಟ್ರಾನ್ ಅದೇ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಗೆ ಹೋಗುತ್ತದೆ. ಹೆಚ್ಚಿದ ಧನ ಆವೇಶ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯುತ್ತದೆ → <b>ಪರಮಾಣು ತ್ರಿಜ್ಯ ಕಡಿಮೆ</b> (pm : Li 152 → O 66).':'<b>ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ :</b> ಪ್ರತಿ ಹಂತದಲ್ಲಿ ಹೊಸ ಕಕ್ಷೆ ಸೇರುತ್ತದೆ, ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ ಕೇಂದ್ರದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ → ಧನ ಆವೇಶ ಹೆಚ್ಚಿದರೂ <b>ಪರಮಾಣು ತ್ರಿಜ್ಯ ಹೆಚ್ಚುತ್ತದೆ</b> (pm : Li 151 → Cs 262).';draw()};$('#r1').onclick=()=>set(1);$('#r2').onclick=()=>set(2);set(1);
+const ord=R2.slice().sort((a,b)=>b[1]-a[1]);let k=0;const gi=()=>{k=0;$('#r8o').textContent='ದೊಡ್ಡದರ ಮೇಲೆ ಮೊದಲು ಟ್ಯಾಪ್ ಮಾಡಿ.';$('#r8g').innerHTML=R2.slice().sort(()=>Math.random()-.5).map(d=>`<button class="btn" style="background:#6366f1" data-s="${d[0]}">${d[0]}</button>`).join('')+'<button class="btn sm ln" id="r8r">↺</button>';$('#r8r').onclick=gi;$$('#r8g [data-s]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.s==ord[k][0]){b.disabled=true;b.style.background='#16a34a';k++;$('#r8o').innerHTML='ಕ್ರಮ : '+ord.slice(0,k).map(a=>a[0]+' ('+a[1]+')').join(' > ');if(k==ord.length)addStar(2)}else{b.style.background='#dc2626';setTimeout(()=>b.style.background='#6366f1',400)}})};gi()}});
+/* 9 metallic */
+const EN=[['Li',1.0],['Be',1.5],['B',2.0],['C',2.5],['N',3.0],['O',3.5],['F',4.0]];
+STEPS.push({t:'ಲೋಹ-ಅಲೋಹ ಗುಣಧರ್ಮ, ವಿದ್ಯುತ್ ಧನತೆ ಮತ್ತು ಋಣತೆ',s:'ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಂಡು ಧನ ಅಯಾನ್ ಆಗುವ ಪ್ರವೃತ್ತಿ ವಿದ್ಯುತ್ ಧನತೆ ಅಥವಾ ಲೋಹ ಗುಣ. ಇಲೆಕ್ಟ್ರಾನ್ ಸ್ವೀಕರಿಸಿ ಋಣ ಅಯಾನ್ ಆಗುವ ಪ್ರವೃತ್ತಿ ವಿದ್ಯುತ್ ಋಣತೆ ಅಥವಾ ಅಲೋಹ ಗುಣ. ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಲೋಹ ಗುಣ ಕಡಿಮೆಯಾಗುತ್ತದೆ ಮತ್ತು ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಹೆಚ್ಚುತ್ತದೆ.',
+h:()=>`<p>ಕೋಷ್ಟಕದಲ್ಲಿ ಬಾಣ ನೋಡಿ : ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಯಾವ ಗುಣ ಹೆಚ್ಚುತ್ತದೆ? ನಕ್ಷೆಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಪರಿಶೀಲಿಸಿ.</p>
+<div class="row"><button class="btn sm" id="t1">ಆವರ್ತದಲ್ಲಿ → (ಎಡದಿಂದ ಬಲಕ್ಕೆ)</button><button class="btn sm cy" id="t2">ಗುಂಪಿನಲ್ಲಿ ↓ (ಮೇಲಿನಿಂದ ಕೆಳಗೆ)</button></div>
+<canvas id="cv9" data-h="200" class="lt"></canvas><div class="key" id="t9"></div>
+<div class="g2"><div class="key"><b>ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ</b><br>ಪರಮಾಣು ತ್ರಿಜ್ಯ ↓ · ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶ ↑ · ವಿದ್ಯುತ್ ಋಣತೆ ↑ · ಅಲೋಹ ಗುಣ ↑ · ಲೋಹ ಗುಣ ↓</div><div class="key"><b>ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ</b><br>ಕಕ್ಷೆಗಳು ↑ · ಪರಮಾಣು ತ್ರಿಜ್ಯ ↑ · ಆಕರ್ಷಣೆ ↓ · ವಿದ್ಯುತ್ ಧನತೆ ↑ · ಲೋಹ ಗುಣ ↑ · ಅಲೋಹ ಗುಣ ↓</div></div>
+<div class="warn">ಲೋಹಗಳ ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ ಕಡಿಮೆ (1 ರಿಂದ 3) ಮತ್ತು ಅವುಗಳ ಮೇಲಿನ ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶವೂ ಕಡಿಮೆ, ಆದ್ದರಿಂದ ಅವು ಇಲೆಕ್ಟ್ರಾನ್ ಸುಲಭವಾಗಿ ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ.</div>
+<h3>🥊 ಸ್ಪರ್ಧೆ : ಯಾರು ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ?</h3><div id="enq"></div><div class="row"><button class="btn sm gr" id="enn">ಮುಂದಿನ ಸ್ಪರ್ಧೆ</button></div>
+<h3>🧪 ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹಗಳು ನೀರಿನೊಂದಿಗೆ (ಗುಂಪು 2 ರಲ್ಲಿ ಕೆಳಗೆ ಹೋದಂತೆ)</h3>
+<div class="row">${['Be','Mg','Ca','Sr','Ba'].map(s=>`<button class="btn sm ln" onclick="awr('${s}')">${s}</button>`).join('')}</div><div class="good" id="awo">ಲೋಹ ಆರಿಸಿ.</div>
+<h3>🌡 ಹ್ಯಾಲೋಜನ್ ಕುಲ (ಗುಂಪು 17) : ಅವಸ್ಥೆ ಬದಲಾವಣೆ (ಟ್ಯಾಪ್ ಮಾಡಿ)</h3>
+<div class="g3"><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'F₂ ಮತ್ತು Cl₂ : ಅನಿಲ':'<b>F, Cl</b>'"><b>F, Cl</b></div><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'Br₂ : ದ್ರವ':'<b>Br</b>'"><b>Br</b></div><div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'I₂ : ಘನ':'<b>I</b>'"><b>I</b></div></div>
+<div class="key">ವಿದ್ಯುತ್ ಧನತೆ ಅಥವಾ ವಿದ್ಯುತ್ ಋಣತೆ ಎಷ್ಟು ಹೆಚ್ಚೋ ಅಷ್ಟು ಮೂಲವಸ್ತುವಿನ ಅಭಿಕ್ರಿಯಾಶೀಲತೆ ಹೆಚ್ಚು.</div>
+${mini('ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಹೋದಂತೆ ಲೋಹ ಗುಣ...',['ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅಷ್ಟೇ ಉಳಿಯುತ್ತದೆ','ಮೊದಲು ಕಡಿಮೆ ನಂತರ ಹೆಚ್ಚು'],0,'ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ, ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಳ್ಳುವ ಪ್ರವೃತ್ತಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ.')}`,
+i:()=>{const{x,w,h}=mk('cv9');let m=1;const draw=()=>{x.clearRect(0,0,w,h);const cw=(w-60)/8,ch=34;const P=[['Li','Be','B','C','N','O','F','Ne'],['Na','Mg','Al','Si','P','S','Cl','Ar'],['K','Ca','','','','','','']];P.forEach((r,ri)=>r.forEach((s,ci)=>{if(!s)return;const z=SY.indexOf(s)+1,t=ztype(z);x.fillStyle=ZCOL[t];x.fillRect(30+ci*cw+2,20+ri*(ch+6),cw-4,ch);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.fillText(s,30+ci*cw+cw/2-7,20+ri*(ch+6)+22)}));
+x.strokeStyle='#dc2626';x.fillStyle='#dc2626';x.lineWidth=3;if(m==1){x.beginPath();x.moveTo(30,h-30);x.lineTo(w-30,h-30);x.stroke();x.beginPath();x.moveTo(w-30,h-30);x.lineTo(w-42,h-38);x.lineTo(w-42,h-22);x.fill();x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('ವಿದ್ಯುತ್ ಋಣತೆ ಮತ್ತು ಅಲೋಹ ಗುಣ ಹೆಚ್ಚುತ್ತದೆ →',w/2-110,h-10)}else{x.beginPath();x.moveTo(15,20);x.lineTo(15,h-35);x.stroke();x.beginPath();x.moveTo(15,h-35);x.lineTo(9,h-47);x.lineTo(21,h-47);x.fill();x.fillStyle='#1e293b';x.font='12px sans-serif';x.fillText('ಗುಂಪಿನಲ್ಲಿ ಕೆಳಗೆ : ಲೋಹ ಗುಣ ಹೆಚ್ಚುತ್ತದೆ',40,h-12)}};
+const set=k=>{m=k;$('#t9').innerHTML=k==1?'ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ : <b>ಲೋಹ → ಧಾತುಸದೃಶ → ಅಲೋಹ</b>. ವಿದ್ಯುತ್ ಧನತೆ ↓, ವಿದ್ಯುತ್ ಋಣತೆ ↑.':'ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ : ಹೊಸ ಕಕ್ಷೆ, ತ್ರಿಜ್ಯ ಹೆಚ್ಚು, ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆಯುವುದು ಸುಲಭ → <b>ಲೋಹ ಗುಣ ↑</b>.';draw()};$('#t1').onclick=()=>set(1);$('#t2').onclick=()=>set(2);set(1);
+const PAIRS=[['O','N'],['F','O'],['Cl','S'],['C','B'],['Na','Mg'],['Li','Na'],['Si','Al'],['Be','Li'],['F','Cl']];let cur;const nq=()=>{const p=PAIRS[Math.floor(Math.random()*PAIRS.length)];cur=p;const win=ENorder(p[0],p[1]);$('#enq').innerHTML=`<div class="row"><button class="btn" data-s="${p[0]}">${p[0]}</button> <b>VS</b> <button class="btn or" data-s="${p[1]}">${p[1]}</button></div><div id="enf"></div>`;$$('#enq [data-s]').forEach(b=>b.onclick=()=>{const ok=b.dataset.s==win;$('#enf').innerHTML=(ok?'<b style="color:#16a34a">✔ ಸರಿ!</b> ':'<b style="color:#dc2626">✖</b> ')+`ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ : <b>${win}</b> (ವಿದ್ಯುತ್ ಋಣತೆ ಆವರ್ತದಲ್ಲಿ ↑, ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ↓).`;if(ok)addStar(1)})};
+function ENorder(a,b){const pa=zpos(SY.indexOf(a)+1),pb=zpos(SY.indexOf(b)+1);if(pa[0]==pb[0])return pa[1]>pb[1]?a:b;return pa[0]<pb[0]?a:b}
+$('#enn').onclick=nq;nq()}});
+function awr(s){const T={Be:['0%','ನೀರಿನೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಆಗುವುದಿಲ್ಲ.'],Mg:['35%','ನೀರಿನ ಹಬೆಯೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಆಗುತ್ತದೆ.'],Ca:['65%','ಕೋಣೆಯ ತಾಪದಲ್ಲಿ ನೀರಿನೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಆಗುತ್ತದೆ.'],Sr:['82%','ಕೋಣೆಯ ತಾಪದಲ್ಲಿ ಹೆಚ್ಚು ವೇಗದ ಅಭಿಕ್ರಿಯೆ.'],Ba:['100%','ಕೋಣೆಯ ತಾಪದಲ್ಲಿ ಅತಿ ವೇಗದ ಅಭಿಕ್ರಿಯೆ.']}[s];$('#awo').innerHTML=`<b>${s}</b> : ${T[1]}<div style="background:#e2e8f0;border-radius:99px;height:14px;margin-top:6px;overflow:hidden"><div style="width:${T[0]};height:100%;background:linear-gradient(90deg,#22c55e,#ef4444)"></div></div>M + 2H₂O → M(OH)₂ + H₂ · ಗುಂಪಿನಲ್ಲಿ ಕೆಳಗೆ ಅಭಿಕ್ರಿಯಾಶೀಲತೆ ಹೆಚ್ಚುತ್ತದೆ.`;addStar(1)}
+/* 10 summary */
+STEPS.push({t:'ಸಾರಾಂಶ ಮತ್ತು ಜೋಡಿ ಹೊಂದಿಸಿ',s:'ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',
+h:()=>`<div class="mt-note"><p>ಕಲ್ಪನೆ ಮತ್ತು ಅದರ ವರ್ಣನೆ ಜೋಡಿಸಿ. ಮೊದಲು ಎಡಭಾಗದ್ದು, ನಂತರ ಬಲಭಾಗದ್ದು ಟ್ಯಾಪ್ ಮಾಡಿ.</p></div><div class="g2"><div class="mt" id="mL"></div><div class="mt" id="mR"></div></div><div class="good" id="mo">0 / 8 ಜೋಡಿಗಳು</div>
+<table class="t"><tr><th>ಅಂಶ</th><th>ಆವರ್ತದಲ್ಲಿ (→)</th><th>ಗುಂಪಿನಲ್ಲಿ (↓)</th></tr><tr><td>ಪರಮಾಣು ತ್ರಿಜ್ಯ</td><td>ಕಡಿಮೆ</td><td>ಹೆಚ್ಚು</td></tr><tr><td>ಲೋಹ ಗುಣ</td><td>ಕಡಿಮೆ</td><td>ಹೆಚ್ಚು</td></tr><tr><td>ಅಲೋಹ ಗುಣ</td><td>ಹೆಚ್ಚು</td><td>ಕಡಿಮೆ</td></tr><tr><td>ವಿದ್ಯುತ್ ಋಣತೆ</td><td>ಹೆಚ್ಚು</td><td>ಕಡಿಮೆ</td></tr><tr><td>ವಿದ್ಯುತ್ ಧನತೆ</td><td>ಕಡಿಮೆ</td><td>ಹೆಚ್ಚು</td></tr><tr><td>ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ</td><td>1→4→0</td><td>ಅದೇ</td></tr></table>`,
+i:()=>{const P=[['ಡೋಬೆರಾಯ್ನರ್','ತ್ರಿಕಗಳು (ಮಧ್ಯದ್ದರ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ = ಸರಾಸರಿ)'],['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','ಅಷ್ಟಕ ನಿಯಮ'],['ಮೆಂಡೆಲೀವ್','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಆಧಾರಿತ ಆವರ್ತ ಕೋಷ್ಟಕ'],['ಮೋಸ್ಲೆ','ಪರಮಾಣು ಸಂಖ್ಯೆ ಆಧಾರ'],['ಗುಂಪು','ಲಂಬ 18 ಸ್ತಂಭಗಳು'],['ಆವರ್ತ','ಅಡ್ಡ 7 ಸಾಲುಗಳು'],['f-ಖಂಡ','ಲ್ಯಾಂಥನೈಡ್ ಮತ್ತು ಆಕ್ಟಿನೈಡ್'],['ರಾಜವಾಯು','ಗುಂಪು 18, ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಶೂನ್ಯ']];
+const sh=a=>a.slice().sort(()=>Math.random()-.5);let sel=null,n=0;$('#mL').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#mR').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#mL .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#mL .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#mR .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#mo').textContent=n+' / 8 ಜೋಡಿಗಳು';if(n==8){addStar(3);$('#mo').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}});
+/* 11 checklist */
+STEPS.push({t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',
+h:()=>{const C=['ಡೋಬೆರಾಯ್ನರ್, ನ್ಯೂಲ್ಯಾಂಡ್ಸ್, ಮೆಂಡೆಲೀವ್ ಇವರ ಜೋಡಣೆಯ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಮೆಂಡೆಲೀವ್‌ನ ಗುಣ ಮತ್ತು ನ್ಯೂನತೆಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಆಧುನಿಕ ಆವರ್ತ ನಿಯಮ ಮತ್ತು ಪರಮಾಣು ಸಂಖ್ಯೆಯ ಮಹತ್ವ ಹೇಳಬಲ್ಲೆ','ಆವರ್ತ ಕೋಷ್ಟಕದ ರಚನೆಯನ್ನು (ಆವರ್ತ, ಗುಂಪು, ಖಂಡ) ಹೇಳಬಲ್ಲೆ','ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸದಿಂದ ಗುಂಪು, ಆವರ್ತ ಮತ್ತು ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಕಂಡುಹಿಡಿಯಬಲ್ಲೆ','ಪರಮಾಣು ತ್ರಿಜ್ಯದ ಒಲವನ್ನು (ಆವರ್ತ ಮತ್ತು ಗುಂಪಿನಲ್ಲಿ) ಕಾರಣಸಹಿತ ಹೇಳಬಲ್ಲೆ','ಲೋಹ-ಅಲೋಹ ಗುಣ, ವಿದ್ಯುತ್ ಧನತೆ/ಋಣತೆಯ ಒಲವನ್ನು ಹೇಳಬಲ್ಲೆ'];
+return `<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}});
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 2 : ಮೂಲವಸ್ತುಗಳ ಆವರ್ತೀ ವರ್ಗೀಕರಣ';
+const MR=[
+['ಮೂಲವಸ್ತುಗಳ ತ್ರಿಕಗಳ ಕಲ್ಪನೆಯನ್ನು ಯಾವ ವಿಜ್ಞಾನಿ ಮಂಡಿಸಿದನು?','ಡೋಬೆರಾಯ್ನರ್','ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','ಮೆಂಡೆಲೀವ್','ಮೋಸ್ಲೆ','1817 ರಲ್ಲಿ ಡೋಬೆರಾಯ್ನರ್ ತ್ರಿಕಗಳನ್ನು ಮಂಡಿಸಿದನು.'],
+['ಡೋಬೆರಾಯ್ನರ್‌ನ ತ್ರಿಕದಲ್ಲಿ ಮಧ್ಯದ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಹೇಗಿರುತ್ತದೆ?','ಉಳಿದ ಇಬ್ಬರ ಸರಾಸರಿಯಷ್ಟು','ಉಳಿದ ಇಬ್ಬರ ಮೊತ್ತದಷ್ಟು','ಮೊದಲನೆಯದರ ದುಪ್ಪಟ್ಟು','ಮೂರನೆಯದರ ಅರ್ಧ','ಮಧ್ಯದ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ≈ (ಮೊದಲನೆಯದು + ಮೂರನೆಯದು) / 2.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ಡೋಬೆರಾಯ್ನರ್‌ನ ತ್ರಿಕ?','Li, Na, K','Mg, Ca, Sr','Na, Mg, Al','C, N, O','Li (6.9), Na (23.0), K (39.1) : ಸರಾಸರಿ 23.0 = Na.'],
+['ಅಷ್ಟಕ ನಿಯಮವನ್ನು ಯಾರು ಮಂಡಿಸಿದರು?','ಜಾನ್ ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','ಡೋಬೆರಾಯ್ನರ್','ಮೆಂಡೆಲೀವ್','ಮೋಸ್ಲೆ','1866 ರಲ್ಲಿ ನ್ಯೂಲ್ಯಾಂಡ್ಸ್ ಅಷ್ಟಕ ನಿಯಮವನ್ನು ಮಂಡಿಸಿದನು.'],
+['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್‌ನ ನಿಯಮದಂತೆ ಪ್ರತಿ ............ ಮೂಲವಸ್ತುವಿನ ಗುಣಧರ್ಮಗಳು ಮೊದಲನೆಯದರಂತೆ ಇರುತ್ತವೆ.','ಎಂಟನೇ','ಏಳನೇ','ಹತ್ತನೇ','ನಾಲ್ಕನೇ','ಎಂಟನೇ ಸ್ಥಾನದಲ್ಲಿ ಪುನರಾವರ್ತನೆ, ಆದ್ದರಿಂದ ಅಷ್ಟಕ.'],
+['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್‌ನ ನಿಯಮದಂತೆ Li ಇದರಂತೆ ಗುಣಧರ್ಮಗಳು ಯಾವ ಮೂಲವಸ್ತುವಿಗೆ ಇರುತ್ತವೆ?','Na','Be','B','F','Li ದಿಂದ ಎಂಟನೇ ಮೂಲವಸ್ತು Na ಆಗಿದೆ.'],
+['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್‌ನ ಅಷ್ಟಕ ನಿಯಮ ಯಾವ ಮೂಲವಸ್ತುವಿನವರೆಗೆ ಮಾತ್ರ ಅನ್ವಯವಾಯಿತು?','ಕ್ಯಾಲ್ಸಿಯಂ','ಸೋಡಿಯಂ','ಆರ್ಗಾನ್','ಕಬ್ಬಿಣ','ಅದು ಕೇವಲ Ca ವರೆಗೆ ಅನ್ವಯವಾಗುತ್ತಿತ್ತು.'],
+['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್ ಮೂಲವಸ್ತುಗಳನ್ನು ಯಾವುದಕ್ಕೆ ಹೋಲಿಸಿದನು?','ಸಂಗೀತದ ಸ್ವರಗಳಿಗೆ','ಬಣ್ಣಗಳಿಗೆ','ಋತುಗಳಿಗೆ','ಆಕಾರಗಳಿಗೆ','ಸ್ವರಗಳ ಅಷ್ಟಕಕ್ಕೆ (ಸಾ ರೇ ಗ ಮ ಪ ಧ ನೀ).'],
+['ಮೆಂಡೆಲೀವ್ ಆವರ್ತ ಕೋಷ್ಟಕವನ್ನು ಯಾವುದರ ಆಧಾರದ ಮೇಲೆ ಮಂಡಿಸಿದನು?','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ','ಪರಮಾಣು ಸಂಖ್ಯೆಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ','ಸಾಂದ್ರತೆಯ','ದ್ರವನ ಬಿಂದುವಿನ','ಮೆಂಡೆಲೀವ್‌ನ ಆಧಾರ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಆಗಿತ್ತು.'],
+['ಮೆಂಡೆಲೀವ್‌ನ ಕೋಷ್ಟಕದ ಲಂಬ ಸ್ತಂಭಗಳನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?','ಗುಂಪು','ಆವರ್ತ','ಶ್ರೇಣಿ','ಖಂಡ','ಲಂಬ ಸ್ತಂಭ = ಗುಂಪು, ಅಡ್ಡ ಸಾಲು = ಆವರ್ತ.'],
+['ಮೆಂಡೆಲೀವ್ ಏಕ-ಅಲ್ಯುಮಿನಿಯಂನ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಎಷ್ಟೆಂದು ಭವಿಷ್ಯ ನುಡಿದನು?','68','44','72','100','ಮುಂದೆ ಅದರ ಶೋಧ ಆಗಿ ಅದಕ್ಕೆ ಗ್ಯಾಲಿಯಂ (Ga) ಎಂಬ ಹೆಸರು ಸಿಕ್ಕಿತು.'],
+['ಏಕ-ಸಿಲಿಕಾನ್ ಮತ್ತು ಏಕ-ಬೋರಾನ್‌ಗಳಿಗೆ ಶೋಧನೆಯ ನಂತರ ಯಾವ ಹೆಸರುಗಳು ಸಿಕ್ಕವು?','ಜರ್ಮೇನಿಯಂ ಮತ್ತು ಸ್ಕ್ಯಾಂಡಿಯಂ','ಗ್ಯಾಲಿಯಂ ಮತ್ತು ಜರ್ಮೇನಿಯಂ','ಸ್ಕ್ಯಾಂಡಿಯಂ ಮತ್ತು ಗ್ಯಾಲಿಯಂ','ಆರ್ಗಾನ್ ಮತ್ತು ನಿಯಾನ್','ಏಕ-ಬೋರಾನ್ → Sc, ಏಕ-ಅಲ್ಯುಮಿನಿಯಂ → Ga, ಏಕ-ಸಿಲಿಕಾನ್ → Ge.'],
+['ರಾಜವಾಯುಗಳು ಶೋಧವಾದಾಗ ಮೆಂಡೆಲೀವ್ ಯಾವ ಗುಂಪು ಸೇರಿಸಿದನು?','ಶೂನ್ಯ ಗುಂಪು','ಗುಂಪು VIII','ಗುಂಪು IX','ಗುಂಪು 0 ಮತ್ತು I','ಮೂಲ ಕೋಷ್ಟಕಕ್ಕೆ ಧಕ್ಕೆ ಬಾರದಂತೆ "ಶೂನ್ಯ ಗುಂಪು" ಸೇರಿಸಲಾಯಿತು.'],
+['ಮೆಂಡೆಲೀವ್‌ನ ಕೋಷ್ಟಕದ ಒಂದು ನ್ಯೂನತೆ ಯಾವುದು?','ಹೈಡ್ರೋಜನ್‌ನ ಸ್ಥಾನ ನಿಶ್ಚಿತವಲ್ಲ','ಪರಮಾಣು ಸಂಖ್ಯೆ ಬಳಸಿದನು','ರಾಜವಾಯುಗಳು ಇಲ್ಲ ಎಂಬುದೇ ಎಲ್ಲ','ಲೋಹಗಳಿಲ್ಲ','H ಈ ಗುಂಪು I ಮತ್ತು ಗುಂಪು VII ಎರಡರಂತೆಯೂ ವರ್ತಿಸುತ್ತದೆ.'],
+['ಮೆಂಡೆಲೀವ್‌ನ ಕೋಷ್ಟಕದಲ್ಲಿ ಸಮಸ್ಥಾನಿಗಳ ಅಡಚಣೆ ಏನಿತ್ತು?','ಸಮ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮ ಆದರೆ ಭಿನ್ನ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ','ಸಮ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ','ಭಿನ್ನ ಪರಮಾಣು ಸಂಖ್ಯೆ','ಸಮ ಗಾತ್ರ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಬೇರೆ, ಆದ್ದರಿಂದ ಜಾಗ ಎಲ್ಲಿ ಕೊಡುವುದು ಎಂಬ ಪ್ರಶ್ನೆ.'],
+['ಆಧುನಿಕ ಆವರ್ತ ನಿಯಮದಂತೆ ಗುಣಧರ್ಮಗಳು ಯಾವುದರ ಆವರ್ತೀ ಫಲ?','ಪರಮಾಣು ಸಂಖ್ಯೆಗಳ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಗಳ','ಸಾಂದ್ರತೆಯ','ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯದ','ಆಧುನಿಕ ನಿಯಮ : ಗುಣಧರ್ಮಗಳು ಪರಮಾಣು ಸಂಖ್ಯೆಗಳ ಆವರ್ತೀ ಫಲಗಳು.'],
+['ಪರಮಾಣು ಸಂಖ್ಯೆಯನ್ನು ಯಾರು ನಿರ್ಧರಿಸಿದರು (ಎಕ್ಸ್-ರೇ ಪ್ರಯೋಗದಿಂದ)?','ಹೆನ್ರಿ ಮೋಸ್ಲೆ','ರದರ್‌ಫೋರ್ಡ್','ಥಾಮ್ಸನ್','ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','1913 ರಲ್ಲಿ ಮೋಸ್ಲೆ ಪರಮಾಣು ಸಂಖ್ಯೆಯ ಮಹತ್ವ ತೋರಿಸಿದನು.'],
+['ಪರಮಾಣು ಸಂಖ್ಯೆ ಎಂದರೆ —','ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ','ನ್ಯೂಟ್ರಾನ್ ಸಂಖ್ಯೆ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ','ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ','ಪರಮಾಣು ಸಂಖ್ಯೆ Z = ಪರಮಾಣು ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ = ಪ್ರೋಟಾನ್ ಸಂಖ್ಯೆ.'],
+['ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಒಟ್ಟು ಎಷ್ಟು ಗುಂಪುಗಳಿವೆ?','18','8','7','32','18 ಲಂಬ ಸ್ತಂಭಗಳು ಮತ್ತು 7 ಆವರ್ತ.'],
+['ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಒಟ್ಟು ಎಷ್ಟು ಆವರ್ತಗಳಿವೆ?','7','18','8','9','ಅಡ್ಡ 7 ಸಾಲುಗಳು.'],
+['ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಒಟ್ಟು ಎಷ್ಟು ಖಾನೆಗಳಿವೆ (ಮೂಲವಸ್ತುಗಳಿಗೆ ಜಾಗ)?','118','108','92','63','118 ಮೂಲವಸ್ತುಗಳು ಶೋಧಿಸಲ್ಪಟ್ಟಿವೆ.'],
+['ಕ್ಷಾರ ಲೋಹಗಳ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯಲ್ಲಿ ಎಷ್ಟು ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳಿರುತ್ತವೆ?','1','2','3','7','ಗುಂಪು 1 : ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ 1.'],
+['ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹಗಳು ಆವರ್ತ ಕೋಷ್ಟಕದ ಯಾವ ಗುಂಪಿನಲ್ಲಿವೆ?','ಗುಂಪು 2','ಗುಂಪು 1','ಗುಂಪು 16','ಗುಂಪು 17','ಗುಂಪು 2 (Be, Mg, Ca...), ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 2.'],
+['ಹ್ಯಾಲೋಜನ್ ಕುಲ ಯಾವ ಗುಂಪಿನಲ್ಲಿದೆ?','ಗುಂಪು 17','ಗುಂಪು 1','ಗುಂಪು 2','ಗುಂಪು 18','F, Cl, Br, I ಗುಂಪು 17.'],
+['ರಾಜವಾಯುಗಳು ಯಾವ ಗುಂಪಿನಲ್ಲಿವೆ?','ಗುಂಪು 18','ಗುಂಪು 17','ಗುಂಪು 0 ಹೊರತುಪಡಿಸಿ ಗುಂಪು 8','ಗುಂಪು 1','ರಾಜವಾಯುಗಳ ಗುಂಪು 18, ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಶೂನ್ಯ.'],
+['ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಅಲೋಹಗಳು ಯಾವ ಖಂಡದಲ್ಲಿವೆ?','p-ಖಂಡ','s-ಖಂಡ','d-ಖಂಡ','f-ಖಂಡ','ಹೆಚ್ಚಿನ ಅಲೋಹಗಳು p-ಖಂಡದಲ್ಲಿ (ಗುಂಪು 13 ರಿಂದ 18) ಇವೆ.'],
+['d-ಖಂಡದ ಮೂಲವಸ್ತುಗಳನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?','ಸಂಕ್ರಮಕ ಮೂಲವಸ್ತುಗಳು','ರಾಜವಾಯು','ಹ್ಯಾಲೋಜನ್','ಕ್ಷಾರ ಲೋಹ','ಗುಂಪು 3 ರಿಂದ 12 : ಸಂಕ್ರಮಕ ಮೂಲವಸ್ತುಗಳು.'],
+['ಮೂಲವಸ್ತುವಿನ ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ 2, 8, 2 ಆದರೆ ಅದರ ಪರಮಾಣು ಸಂಖ್ಯೆ ಎಷ್ಟು?','12','10','14','8','2 + 8 + 2 = 12 (Mg).'],
+['2, 8, 2 ವಿನ್ಯಾಸ ಇರುವ ಮೂಲವಸ್ತು ಯಾವ ಆವರ್ತದಲ್ಲಿರುತ್ತದೆ?','3','2','4','1','3 ಕಕ್ಷೆಗಳು = ಆವರ್ತ 3.'],
+['ಆವರ್ತ ಸಂಖ್ಯೆ ಯಾವುದರಿಂದ ತಿಳಿಯುತ್ತದೆ?','ಇಲೆಕ್ಟ್ರಾನ್ ಇರುವ ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆಯಿಂದ','ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್‌ನಿಂದ','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯಿಂದ','ನ್ಯೂಟ್ರಾನ್ ಸಂಖ್ಯೆಯಿಂದ','ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ = ಆವರ್ತ ಸಂಖ್ಯೆ.'],
+['ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ —','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅಷ್ಟೇ ಉಳಿಯುತ್ತದೆ','ಮೊದಲು ಹೆಚ್ಚಿ ನಂತರ ಕಡಿಮೆ','ಹೆಚ್ಚುತ್ತಿರುವ ಕೇಂದ್ರದ ಫಲಿತ ಆವೇಶದಿಂದ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳು ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯಲ್ಪಡುತ್ತವೆ.'],
+['ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅಷ್ಟೇ ಉಳಿಯುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಹೊಸ ಕಕ್ಷೆ ಸೇರುತ್ತದೆ.'],
+['Li, Be, B, C, N, O ಇವುಗಳಲ್ಲಿ ಅತಿ ಚಿಕ್ಕ ಪರಮಾಣು ಯಾವುದು?','O','Li','B','Be','ಆವರ್ತದಲ್ಲಿ ಬಲಕ್ಕೆ ತ್ರಿಜ್ಯ ಕಡಿಮೆ : O (66 pm).'],
+['ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ವಿದ್ಯುತ್ ಋಣತೆ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅಷ್ಟೇ ಉಳಿಯುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಲೋಹ ಗುಣ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅಷ್ಟೇ ಉಳಿಯುತ್ತದೆ','ಅಲೋಹ ಆಗುತ್ತದೆ','ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಳ್ಳುವ ಪ್ರವೃತ್ತಿ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ ಮೂಲವಸ್ತು ಯಾವುದು?','ಫ್ಲೂರಿನ್','ಆಕ್ಸಿಜನ್','ಕ್ಲೋರಿನ್','ಸೋಡಿಯಂ','ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಬಲಭಾಗದ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ F ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ.'],
+['ಮೂಲವಸ್ತುವಿನ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯವನ್ನು ಯಾವುದು ನಿರ್ಧರಿಸುತ್ತದೆ?','ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳು','ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ','ನ್ಯೂಟ್ರಾನ್','ಕಕ್ಷೆಗಳ ಸಂಖ್ಯೆ','ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳಿಂದ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ನಿರ್ಧಾರವಾಗುತ್ತದೆ.'],
+['ಹ್ಯಾಲೋಜನ್ ಕುಲದಲ್ಲಿ ಗುಂಪಿನಲ್ಲಿ ಕೆಳಗೆ ಹೋದಂತೆ F₂, Cl₂, Br₂, I₂ ಇವುಗಳ ಭೌತ ಅವಸ್ಥೆ ಹೇಗಿರುತ್ತದೆ?','ಅನಿಲ, ಅನಿಲ, ದ್ರವ, ಘನ','ಎಲ್ಲ ಅನಿಲ','ಎಲ್ಲ ಘನ','ಘನ, ದ್ರವ, ಅನಿಲ, ಅನಿಲ','F₂ ಮತ್ತು Cl₂ ಅನಿಲ, Br₂ ದ್ರವ, I₂ ಘನ.'],
+['ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹಗಳಲ್ಲಿ ನೀರಿನೊಂದಿಗೆ ಅತಿ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಶೀಲ ಯಾವುದು?','ಬೇರಿಯಂ (Ba)','ಬೆರಿಲಿಯಂ (Be)','ಮ್ಯಾಗ್ನೀಷಿಯಂ (Mg)','ಕ್ಯಾಲ್ಸಿಯಂ (Ca)','ಗುಂಪಿನಲ್ಲಿ ಕೆಳಗೆ ಅಭಿಕ್ರಿಯಾಶೀಲತೆ ಹೆಚ್ಚುತ್ತದೆ.']
+];
+const MT1=[['i. ತ್ರಿಕ','ಇ','5'],['ii. ಅಷ್ಟಕ','ಈ','3'],['iii. ಪರಮಾಣು ಸಂಖ್ಯೆ','ಉ','6'],['iv. ಆವರ್ತ','ಊ','1'],['v. ಪರಮಾಣು ಕೇಂದ್ರ','ಆ','4'],['vi. ಇಲೆಕ್ಟ್ರಾನ್','ಅ','2']];
+const C2=['ಅ. ಎಲ್ಲಾ ಪರಮಾಣುಗಳಲ್ಲಿನ ಹಗುರ ಮತ್ತು ಋಣ ಆವೇಶದ ಕಣ','ಆ. ಕೇಂದ್ರೀಕೃತ ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ಧನ ಆವೇಶ','ಇ. ಮೊದಲ ಮತ್ತು ಮೂರನೇ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಗಳ ಸರಾಸರಿ','ಈ. ಎಂಟನೇ ಮೂಲವಸ್ತುವಿನ ಗುಣಧರ್ಮಗಳು ಮೊದಲನೆಯದರಂತೆ','ಉ. ಪರಮಾಣು ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ','ಊ. ಅಣುಸೂತ್ರಗಳಲ್ಲಿ ಕ್ರಮೇಣ ಬದಲಾವಣೆ'];
+const C3=['1. ಮೆಂಡೆಲೀವ್','2. ಥಾಮ್ಸನ್','3. ನ್ಯೂಲ್ಯಾಂಡ್ಸ್','4. ರದರ್‌ಫೋರ್ಡ್','5. ಡೋಬೆರಾಯ್ನರ್','6. ಮೋಸ್ಲೆ'];
+const RV=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+const S4=[
+['ಇ','7N, 6C, 8O, 5B, 13Al ಇವುಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ ಮೂಲವಸ್ತು ಯಾವುದು?',['O','N','C','B'],0,'7N : 2,5 · 6C : 2,4 · 8O : 2,6 · 5B : 2,3 · 13Al : 2,8,3. ಆವರ್ತ 2 ರಲ್ಲಿ ಬಲಭಾಗದಲ್ಲಿರುವ O ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ.'],
+['ಉ','11Na, 15P, 17Cl, 14Si, 12Mg ಇವುಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಗಾತ್ರದ ಪರಮಾಣು ಯಾವುದು?',['Na','Cl','P','Mg'],0,'ಎಲ್ಲವೂ ಆವರ್ತ 3 ರಲ್ಲಿ. ಎಡಭಾಗದಲ್ಲಿರುವ Na (ಗುಂಪು 1) ಅತಿ ದೊಡ್ಡದು.'],
+['ಊ','19K, 3Li, 11Na, 4Be ಇವುಗಳಲ್ಲಿ ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ತ್ರಿಜ್ಯದ ಪರಮಾಣು ಯಾವುದು?',['Be','Li','Na','K'],0,'Li ಮತ್ತು Be ಆವರ್ತ 2 ರಲ್ಲಿ (ಚಿಕ್ಕದು). Be ಬಲಭಾಗದಲ್ಲಿರುವುದರಿಂದ ತ್ರಿಜ್ಯ ಅತಿ ಕಡಿಮೆ.'],
+['ಎ','13Al, 14Si, 11Na, 12Mg, 16S ಇವುಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಲೋಹ ಗುಣದ ಮೂಲವಸ್ತು ಯಾವುದು?',['Na','S','Si','Al'],0,'ಆವರ್ತ 3 ರಲ್ಲಿ ಅತಿ ಎಡಭಾಗದಲ್ಲಿರುವ Na (ಗುಂಪು 1).'],
+['ಐ','6C, 3Li, 9F, 7N, 8O ಇವುಗಳಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಅಲೋಹ ಗುಣದ ಮೂಲವಸ್ತು ಯಾವುದು?',['F','O','N','C'],0,'ಆವರ್ತ 2 ರಲ್ಲಿ ಅತಿ ಬಲಭಾಗದಲ್ಲಿರುವ F (ಗುಂಪು 17).']];
+const S2=[['ಅ','ಕ್ಷಾರ ಲೋಹಗಳ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳ ಸಂಖ್ಯೆ ............ ಆಗಿದೆ.',['1','2','3','7'],0,'ಕ್ಷಾರ ಲೋಹಗಳು (ಗುಂಪು 1) : ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ 1.'],['ಆ','ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹಗಳ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 2 ಆಗಿದೆ, ಅಂದರೆ ಅವುಗಳ ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದ ಸ್ಥಾನ ............ ದಲ್ಲಿದೆ.',['ಗುಂಪು 2','ಗುಂಪು 16','ಆವರ್ತ 2','d-ಖಂಡ'],0,'ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 2 ಇರುವ ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹಗಳು ಗುಂಪು 2 ರಲ್ಲಿವೆ.'],['ಇ','ಮೂಲವಸ್ತು X ನ ಕ್ಲೋರೈಡ್‌ನ ಸೂತ್ರ XCl ಆಗಿದೆ ಮತ್ತು ಅದು ಹೆಚ್ಚಿನ ದ್ರವನ ಬಿಂದುವಿನ ಘನ ವಸ್ತು. X ಯಾವ ಗುಂಪಿನಲ್ಲಿ, ಆ ಗುಂಪಿನ ಮೂಲವಸ್ತು ಯಾವುದು?',['Na','Mg','Al','Si'],0,'XCl ಅಂದರೆ X ನ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 1 ಮತ್ತು ಅಯಾನಿಕ ಸಂಯುಕ್ತ (ಹೆಚ್ಚಿನ ದ್ರವನ ಬಿಂದು). ಗುಂಪು 1 ರ Na : NaCl.'],['ಈ','ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದಲ್ಲಿ ಅಲೋಹಗಳು ಯಾವ ಖಂಡದಲ್ಲಿವೆ?',['p-ಖಂಡ','s-ಖಂಡ','d-ಖಂಡ','f-ಖಂಡ'],0,'ಅಲೋಹ p-ಖಂಡದಲ್ಲಿ (ಗುಂಪು 13 ರಿಂದ 18).']];
+const S3=[['ಆ','ಈ ಮೂಲವಸ್ತುವಿನ ಗುಂಪು ಯಾವುದು?',['ಗುಂಪು 2','ಗುಂಪು 3','ಗುಂಪು 12','ಗುಂಪು 8'],0,'ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ 2 → ಗುಂಪು 2.'],['ಇ','ಈ ಮೂಲವಸ್ತು ಯಾವ ಆವರ್ತದಲ್ಲಿದೆ?',['ಆವರ್ತ 3','ಆವರ್ತ 2','ಆವರ್ತ 4','ಆವರ್ತ 8'],0,'ಮೂರು ಕಕ್ಷೆಗಳು → ಆವರ್ತ 3.'],['ಈ','ಈ ಮೂಲವಸ್ತುವಿನ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮಗಳು ಯಾವ ಮೂಲವಸ್ತುವಿನಂತೆ ಇರುತ್ತವೆ? N (7), Be (4), Ar (18), Cl (17)',['Be (4)','N (7)','Ar (18)','Cl (17)'],0,'Be ನ ವಿನ್ಯಾಸ 2,2 : ಬಾಹ್ಯತಮ 2 ಇಲೆಕ್ಟ್ರಾನ್, ಅಂದರೆ ಅದೇ ಗುಂಪು 2.']];
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+function swa(){done.C=1;const sa=shuf(C2),sb=shuf(C3);
+$('#vC').innerHTML=`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ 2</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>
+<div class="card"><h2>ಪ್ರ. 1) ಸ್ತಂಭ 1 ಕ್ಕೆ ಹೊಂದುವಂತೆ ಸ್ತಂಭ 2 ಮತ್ತು 3 ರ ಜೋಡಣೆ ಮಾಡಿ</h2><table class="t"><tr><th>ಸ್ತಂಭ 1</th><th>ಸ್ತಂಭ 2</th><th>ಸ್ತಂಭ 3</th></tr>${MT1.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td><select id="a${i}"><option value="">—</option>${sa.map(v=>`<option>${v}</option>`).join('')}</select></td><td><select id="b${i}"><option value="">—</option>${sb.map(v=>`<option>${v}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn gr" onclick="s1chk()">ಪರಿಶೀಲಿಸಿ</button> <span id="s1o"></span></div>
+<div class="card"><h2>ಪ್ರ. 2) ಸರಿಯಾದ ಆಯ್ಕೆ ಆರಿಸಿ</h2>${mc(S2)}</div>
+<div class="card"><h2>ಪ್ರ. 3) 2, 8, 2 ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸದ ಮೂಲವಸ್ತುವಿನ ಬಗ್ಗೆ</h2><div class="q"><b>ಅ) ಪರಮಾಣು ಸಂಖ್ಯೆ ಎಷ್ಟು?</b><div style="margin-top:6px">${numq('q3a',12,.01,'')}</div></div>${mc(S3)}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಇಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ ಬರೆದು ಉತ್ತರಿಸಿ</h2>${RV('<span class="qn">ಅ)</span> 3Li, 14Si, 2He, 11Na, 15P ಇವುಗಳಲ್ಲಿ ಮೂರನೇ ಆವರ್ತದ ಮೂಲವಸ್ತುಗಳು ಯಾವುವು?','Li : 2,1 · Si : 2,8,4 · He : 2 · Na : 2,8,1 · P : 2,8,5. ಮೂರು ಕಕ್ಷೆಗಳಿರುವ : <b>Si, Na, P</b>.','x4a')}${RV('<span class="qn">ಆ)</span> 1H, 7N, 20Ca, 16S, 4Be, 18Ar ಇವುಗಳಲ್ಲಿ ಎರಡನೇ ಗುಂಪಿನ (ಬಾಹ್ಯತಮ 2 ಇಲೆಕ್ಟ್ರಾನ್) ಮೂಲವಸ್ತುಗಳು ಯಾವುವು?','Ca : 2,8,8,2 · Be : 2,2 · ಬಾಹ್ಯತಮ 2 ಇಲೆಕ್ಟ್ರಾನ್ → <b>Ca ಮತ್ತು Be</b> (ಗುಂಪು 2).','x4b')}${mc(S4)}
+<div class="warn">ಸೂಚನೆ : "ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಧನ" (Be, C, O, B, Al) ಈ ಪ್ರಶ್ನೆ ಪುಸ್ತಕದಲ್ಲಿ ಈ) ದಲ್ಲಿದೆ. ಆವರ್ತದಲ್ಲಿ ಎಡಭಾಗ Be ಮತ್ತು ಗುಂಪಿನಲ್ಲಿ ಕೆಳಗೆ Al, ಎರಡೂ ಒಲವುಗಳು ವಿರುದ್ಧವಾಗಿರುವುದರಿಂದ ಅದರ ಉತ್ತರವನ್ನು ಶಿಕ್ಷಕರೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ. ಸಾಮಾನ್ಯವಾಗಿ <b>Al</b> (ಹೊಸ ಕಕ್ಷೆ, ದೊಡ್ಡ ತ್ರಿಜ್ಯ, ಇಲೆಕ್ಟ್ರಾನ್ ಬೇಗ ಬಿಡುಗಡೆಯಾಗುತ್ತದೆ) ಎಂದು ಬರೆಯಲಾಗುತ್ತದೆ.</div></div>
+<div class="card"><h2>ಪ್ರ. 5) ವರ್ಣನೆಯಿಂದ ಹೆಸರು ಮತ್ತು ಸಂಕೇತ ಬರೆಯಿರಿ</h2>${RV('<span class="qn">ಅ)</span> ಅತಿ ಚಿಕ್ಕ ಗಾತ್ರದ ಪರಮಾಣು','<b>ಹೀಲಿಯಂ (He)</b>','x5a')}${RV('<span class="qn">ಆ)</span> ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಪರಮಾಣು','<b>ಹೈಡ್ರೋಜನ್ (H)</b>','x5b')}${RV('<span class="qn">ಇ)</span> ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ ಪರಮಾಣು','<b>ಫ್ಲೂರಿನ್ (F)</b>','x5c')}${RV('<span class="qn">ಈ)</span> ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ತ್ರಿಜ್ಯದ ರಾಜವಾಯು','<b>ಹೀಲಿಯಂ (He)</b>','x5d')}${RV('<span class="qn">ಉ)</span> ಅತಿ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಶೀಲ ಅಲೋಹ','<b>ಫ್ಲೂರಿನ್ (F)</b>','x5e')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಸಂಕ್ಷಿಪ್ತ ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ</h2>${RV('<span class="qn">ಅ)</span> ಮೆಂಡೆಲೀವ್‌ನ ಆವರ್ತ ನಿಯಮ','ಮೂಲವಸ್ತುಗಳ ಗುಣಧರ್ಮಗಳು ಅವುಗಳ <b>ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಗಳ ಆವರ್ತೀ ಫಲ</b> ಆಗಿರುತ್ತವೆ. ಅಂದರೆ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದಾಗ ನಿರ್ದಿಷ್ಟ ಅಂತರದ ನಂತರ ಸಮಾನ ಗುಣಧರ್ಮಗಳ ಮೂಲವಸ್ತುಗಳು ಮತ್ತೆ ಬರುತ್ತವೆ. ಮೆಂಡೆಲೀವ್ H ಮತ್ತು O ಜೊತೆಗಿನ ಸಂಯುಕ್ತಗಳ ಸೂತ್ರಗಳು, ದ್ರವನ ಬಿಂದು, ಕುದಿಯುವ ಬಿಂದು, ಸಾಂದ್ರತೆ ಈ ಗುಣಧರ್ಮಗಳನ್ನು ಪರಿಗಣಿಸಿದನು.','x6a')}${RV('<span class="qn">ಆ)</span> ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದ ರಚನೆ','ಮೂಲವಸ್ತುಗಳು ಪರಮಾಣು ಸಂಖ್ಯೆಯ ಆರೋಹಣ ಕ್ರಮದಲ್ಲಿ. 7 ಆವರ್ತ (ಅಡ್ಡ ಸಾಲುಗಳು), 18 ಗುಂಪು (ಲಂಬ ಸ್ತಂಭಗಳು), 118 ಖಾನೆಗಳು. s, p, d, f ಖಂಡ. ಕೆಳಗೆ ಲ್ಯಾಂಥನೈಡ್ ಮತ್ತು ಆಕ್ಟಿನೈಡ್ ಶ್ರೇಣಿ. ಅಂಕುಡೊಂಕು ರೇಖೆಯ ಎಡಭಾಗದಲ್ಲಿ ಲೋಹ, ಬಲಭಾಗದಲ್ಲಿ ಅಲೋಹ, ಅಂಚಿನಲ್ಲಿ ಧಾತುಸದೃಶ.','x6b')}${RV('<span class="qn">ಈ)</span> ಸಮಸ್ಥಾನಿಗಳ ಎರಡೂ ಕೋಷ್ಟಕಗಳಲ್ಲಿನ ಸ್ಥಾನ','ಮೆಂಡೆಲೀವ್‌ನ ಕೋಷ್ಟಕದಲ್ಲಿ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ ಬೇರೆ ಆದ್ದರಿಂದ ಅವುಗಳಿಗೆ ಬೇರೆ ಜಾಗ ಕೊಡಬೇಕೇ ಅಥವಾ ಒಂದೇ ಎಂಬುದು ತೊಡಕಾಗಿತ್ತು. ಆಧುನಿಕ ಕೋಷ್ಟಕದಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ ಆದ್ದರಿಂದ ಸಮಸ್ಥಾನಿಗಳಿಗೆ ಒಂದೇ ಖಾನೆಯಲ್ಲಿ ಜಾಗ ಸಿಗುತ್ತದೆ.','x6c')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ವೈಜ್ಞಾನಿಕ ಕಾರಣ ಬರೆಯಿರಿ</h2>${RV('<span class="qn">ಅ)</span> ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ ಕಡಿಮೆಯಾಗುತ್ತದೆ.','ಪರಮಾಣು ಸಂಖ್ಯೆ ಒಂದೊಂದಾಗಿ ಹೆಚ್ಚುತ್ತದೆ, ಅಂದರೆ ಕೇಂದ್ರದ ಮೇಲಿನ ಧನ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ, ಆದರೆ ಹೊಸ ಇಲೆಕ್ಟ್ರಾನ್ ಅದೇ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಗೆ ಹೋಗುತ್ತದೆ. ಹೆಚ್ಚಿದ ಧನ ಆವೇಶ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು ಕೇಂದ್ರದ ಕಡೆ ಹೆಚ್ಚು ಎಳೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಗಾತ್ರ ಕಡಿಮೆಯಾಗುತ್ತದೆ.','x7a')}${RV('<span class="qn">ಆ)</span> ಆವರ್ತದಲ್ಲಿ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಲೋಹ ಗುಣ ಕಡಿಮೆಯಾಗುತ್ತದೆ.','ಬಾಹ್ಯತಮ ಕಕ್ಷೆ ಅದೇ ಉಳಿಯುತ್ತದೆ, ಆದರೆ ಕೇಂದ್ರದ ಆವೇಶ ಹೆಚ್ಚಿ ಮತ್ತು ತ್ರಿಜ್ಯ ಕಡಿಮೆಯಾಗಿ ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶ ಹೆಚ್ಚುತ್ತದೆ. ಆದ್ದರಿಂದ ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಳ್ಳುವ ಪ್ರವೃತ್ತಿ (ಲೋಹ ಗುಣ) ಕಡಿಮೆಯಾಗುತ್ತದೆ.','x7b')}${RV('<span class="qn">ಇ)</span> ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಪರಮಾಣು ತ್ರಿಜ್ಯ ಹೆಚ್ಚುತ್ತದೆ.','ಪ್ರತಿ ಹಂತದಲ್ಲಿ ಹೊಸ ಕಕ್ಷೆ ಸೇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ ಕೇಂದ್ರದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ. ಕೇಂದ್ರದ ಆವೇಶ ಹೆಚ್ಚಿದರೂ ಗಾತ್ರ ಹೆಚ್ಚುತ್ತದೆ.','x7c')}${RV('<span class="qn">ಈ)</span> ಒಂದೇ ಗುಂಪಿನ ಮೂಲವಸ್ತುಗಳ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಸಮ ಇರುತ್ತದೆ.','ಒಂದು ಗುಂಪಿನ ಎಲ್ಲಾ ಮೂಲವಸ್ತುಗಳ ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯ (ಸಂಯೋಗ) ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳ ಸಂಖ್ಯೆ ಸಮ ಇರುತ್ತದೆ ಮತ್ತು ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಅದರಿಂದಲೇ ನಿರ್ಧಾರವಾಗುತ್ತದೆ.','x7d')}${RV('<span class="qn">ಉ)</span> ಮೂರನೇ ಕಕ್ಷೆಯ ಧಾರಣಾ ಸಾಮರ್ಥ್ಯ 18 ಆದರೂ ಮೂರನೇ ಆವರ್ತದಲ್ಲಿ ಕೇವಲ ಎಂಟು ಮೂಲವಸ್ತುಗಳಿವೆ.','ಮೊದಲ ಮೂರು ಆವರ್ತಗಳಲ್ಲಿ ಇಲೆಕ್ಟ್ರಾನ್ ಅಷ್ಟಕ ನಿಯಮ ಪಾಲನೆಯಾಗುತ್ತದೆ. ಬಾಹ್ಯತಮ ಕಕ್ಷೆಯಲ್ಲಿ 8 ಇಲೆಕ್ಟ್ರಾನ್ ಆದಾಗ ಆ ಕಕ್ಷೆ ಸ್ಥಿರವಾಗುತ್ತದೆ ಮತ್ತು ಮುಂದಿನ ಆವರ್ತ (ಹೊಸ ಕಕ್ಷೆ) ಆರಂಭವಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಮೂರನೇ ಆವರ್ತದಲ್ಲಿ Na ರಿಂದ Ar ಇಂತಹ 8 ಮೂಲವಸ್ತುಗಳು.','x7e')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ವರ್ಣನೆಯಿಂದ ಹೆಸರು ಬರೆಯಿರಿ</h2>${[['ಅ) K, L ಮತ್ತು M ಈ ಕಕ್ಷೆಗಳಲ್ಲಿ ಇಲೆಕ್ಟ್ರಾನ್ ಇರುವ ಆವರ್ತ','ಆವರ್ತ 3'],['ಆ) ಶೂನ್ಯ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯದ ಗುಂಪು','ಗುಂಪು 18 (ರಾಜವಾಯು)'],['ಇ) ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 1 ಇರುವ ಅಲೋಹಗಳ ಕುಲ','ಹ್ಯಾಲೋಜನ್ (ಗುಂಪು 17)'],['ಈ) ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 1 ಇರುವ ಲೋಹಗಳ ಕುಲ','ಕ್ಷಾರ ಲೋಹ (ಗುಂಪು 1)'],['ಉ) ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 2 ಇರುವ ಲೋಹಗಳ ಕುಲ','ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹ (ಗುಂಪು 2)'],['ಊ) ಎರಡನೇ ಮತ್ತು ಮೂರನೇ ಆವರ್ತಗಳ ಧಾತುಸದೃಶ','ಬೋರಾನ್ (B), ಸಿಲಿಕಾನ್ (Si)'],['ಎ) ಮೂರನೇ ಆವರ್ತದ ಅಲೋಹಗಳು','ರಂಜಕ (P), ಗಂಧಕ (S), ಕ್ಲೋರಿನ್ (Cl) (ಮತ್ತು ರಾಜವಾಯು ಆರ್ಗಾನ್)'],['ಐ) ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 4 ಇರುವ ಎರಡು ಮೂಲವಸ್ತುಗಳು','ಕಾರ್ಬನ್ (C), ಸಿಲಿಕಾನ್ (Si)']].map((r,i)=>RV(r[0],'<b>'+r[1]+'</b>','x8'+i)).join('')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ : ರಾಜವಾಯುಗಳ ಉಪಯೋಗಗಳು</h2>${chip('ಹೀಲಿಯಂ (He)','ಬಲೂನುಗಳು, MRI ಯಂತ್ರದಲ್ಲಿ ತಂಪುಗೊಳಿಸಲು.')}${chip('ನಿಯಾನ್ (Ne)','ಜಾಹೀರಾತುಗಳ ಬಣ್ಣದ ದೀಪಗಳು.')}${chip('ಆರ್ಗಾನ್ (Ar)','ವಿದ್ಯುತ್ ಬಲ್ಬ್‌ನಲ್ಲಿ, ವೆಲ್ಡಿಂಗ್‌ನಲ್ಲಿ.')}${chip('ಕ್ರಿಪ್ಟಾನ್ (Kr) ಮತ್ತು ಕ್ಸೆನಾನ್ (Xe)','ವಿಶೇಷ ದೀಪಗಳು, ಫ್ಲ್ಯಾಶ್ ಮತ್ತು ಹೆಡ್‌ಲೈಟ್.')}${chip('ರೇಡಾನ್ (Rn)','ವಿಕಿರಣಶೀಲ, ಕ್ಯಾನ್ಸರ್ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ (ಹಿಂದೆ).')}<p class="ex">ಕೋಷ್ಟಕ ಮಾಡಿ ತರಗತಿಯಲ್ಲಿ ಅಂಟಿಸಿ.</p></div>`}
+function s1chk(){let n=0;MT1.forEach((r,i)=>{if($('#a'+i).value.startsWith(r[1]+'.'))n++;if($('#b'+i).value.startsWith(r[2]+'.'))n++});$('#s1o').innerHTML=n==12?'<b style="color:#16a34a">✔ ಎಲ್ಲಾ ಸರಿ!</b>':`<b style="color:#dc2626">${n} / 12 ಸರಿ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</b>`;if(n==12)addStar(3)}
+function SWPDF(){const q=`<div class="avoid"><div class="pq">1) ಸ್ತಂಭ 1 ಕ್ಕೆ ಹೊಂದುವಂತೆ ಸ್ತಂಭ 2 ಮತ್ತು 3 ರ ಜೋಡಣೆ ಮಾಡಿ : i ತ್ರಿಕ, ii ಅಷ್ಟಕ, iii ಪರಮಾಣು ಸಂಖ್ಯೆ, iv ಆವರ್ತ, v ಪರಮಾಣು ಕೇಂದ್ರ, vi ಇಲೆಕ್ಟ್ರಾನ್. (ಸ್ತಂಭ 2 : ${C2.join('; ')}) (ಸ್ತಂಭ 3 : ${C3.join('; ')})</div><div class="pl"></div><div class="pl"></div></div>`+[...S2,...S3].map(s=>`<div class="avoid"><div class="pq">${s[0]}) ${s[1]} (${s[2].join(' / ')})</div></div>`).join('')+S4.map(s=>`<div class="avoid"><div class="pq">4 ${s[0]}) ${s[1]} (${s[2].join(' / ')})</div></div>`).join('')+'<div class="avoid"><div class="pq">4 ಅ, ಆ) ವಿನ್ಯಾಸ ಬರೆದು ಮೂರನೇ ಆವರ್ತ ಮತ್ತು ಎರಡನೇ ಗುಂಪಿನ ಮೂಲವಸ್ತುಗಳನ್ನು ಹುಡುಕಿ.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">5) ಅತಿ ಚಿಕ್ಕ ಪರಮಾಣು, ಅತಿ ಕಡಿಮೆ ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿ, ಅತಿ ಹೆಚ್ಚು ವಿದ್ಯುತ್ ಋಣ, ಅತಿ ಕಡಿಮೆ ತ್ರಿಜ್ಯದ ರಾಜವಾಯು, ಅತಿ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಶೀಲ ಅಲೋಹ : ಹೆಸರು ಮತ್ತು ಸಂಕೇತ ಬರೆಯಿರಿ.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">6) ಟಿಪ್ಪಣಿಗಳು : ಮೆಂಡೆಲೀವ್‌ನ ಆವರ್ತ ನಿಯಮ, ಆಧುನಿಕ ಆವರ್ತ ಕೋಷ್ಟಕದ ರಚನೆ, ಸಮಸ್ಥಾನಿಗಳ ಸ್ಥಾನ.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">7) ಕಾರಣಗಳು : ಆವರ್ತದಲ್ಲಿ ತ್ರಿಜ್ಯ ಕಡಿಮೆ; ಆವರ್ತದಲ್ಲಿ ಲೋಹ ಗುಣ ಕಡಿಮೆ; ಗುಂಪಿನಲ್ಲಿ ತ್ರಿಜ್ಯ ಹೆಚ್ಚು; ಗುಂಪಿನಲ್ಲಿ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಸಮ; ಮೂರನೇ ಆವರ್ತದಲ್ಲಿ 8 ಮೂಲವಸ್ತುಗಳು.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">8) ವರ್ಣನೆಯಿಂದ ಹೆಸರು ಬರೆಯಿರಿ (ಅ ರಿಂದ ಐ).</div><div class="pl"></div><div class="pl"></div></div>';
+const a='<b>1)</b> '+MT1.map(r=>r[0]+' – '+r[1]+' – '+r[2]).join('; ')+'<br><b>2)</b> ಅ-1, ಆ-ಗುಂಪು 2, ಇ-Na, ಈ-p-ಖಂಡ<br><b>3)</b> ಅ-12, ಆ-ಗುಂಪು 2, ಇ-ಆವರ್ತ 3, ಈ-Be<br><b>4)</b> ಅ-Si, Na, P; ಆ-Ca, Be; ಇ-O; ಈ-Al (ಪರಿಶೀಲಿಸಿ); ಉ-Na; ಊ-Be; ಎ-Na; ಐ-F<br><b>5)</b> He; H; F; He; F<br><b>8)</b> ಆವರ್ತ 3; ಗುಂಪು 18; ಹ್ಯಾಲೋಜನ್; ಕ್ಷಾರ ಲೋಹ; ಕ್ಷಾರೀಯ ಮೃತ್ತಿಕಾ ಲೋಹ; B, Si; P, S, Cl; C, Si';return[q,a]}
+const HO=[
+['ಮೆಂಡೆಲೀವ್ ಖಾಲಿ ಜಾಗ ಬಿಡುವ ಧೈರ್ಯ ಏಕೆ ಮಾಡಿದನು ಮತ್ತು ಅದರಿಂದ ಏನು ಲಾಭವಾಯಿತು?','ಗುಣಧರ್ಮಗಳ ಪುನರಾವರ್ತನೆ ನಿಜ ಎಂಬ ಖಾತ್ರಿ ಅವನಿಗಿತ್ತು. ಎಲ್ಲಿ ಗುಣಧರ್ಮಗಳು ಹೊಂದುತ್ತಿರಲಿಲ್ಲವೋ ಅಲ್ಲಿ ಅವನು ಬಲವಂತವಾಗಿ ಮೂಲವಸ್ತು ಕೂರಿಸಲಿಲ್ಲ, ಜಾಗ ಖಾಲಿ ಬಿಟ್ಟನು. ಮುಂದೆ Sc, Ga, Ge ಸಿಕ್ಕಾಗ ಭವಿಷ್ಯ ನಿಜವಾಯಿತು ಮತ್ತು ಕೋಷ್ಟಕದ ಮೇಲೆ ಎಲ್ಲರಿಗೂ ನಂಬಿಕೆ ಬಂದಿತು.'],
+['ಪರಮಾಣು ದ್ರವ್ಯರಾಶಿಯಿಂದ ಜೋಡಿಸಿದರೆ Ar (39.9) ಮೊದಲು ಮತ್ತು K (39.1) ನಂತರ ಬರುತ್ತದೆ. ಇದು ಏಕೆ ತಪ್ಪು?','K ನ ಗುಣಧರ್ಮಗಳು ಗುಂಪು 1 ರ ಕ್ಷಾರ ಲೋಹಗಳಂತೆ, ಆದ್ದರಿಂದ ಅದು Na ಕೆಳಗೆ ಬೇಕು. Ar ರಾಜವಾಯು ಆದ್ದರಿಂದ ಗುಂಪು 18 ರಲ್ಲಿ ಬೇಕು. ಪರಮಾಣು ಸಂಖ್ಯೆಯಿಂದ (Ar 18, K 19) ಜೋಡಿಸಿದರೆ ಕ್ರಮ ಸರಿಯಾಗಿ ಬರುತ್ತದೆ. ಅಂದರೆ ಪರಮಾಣು ಸಂಖ್ಯೆಯೇ ನಿಜವಾದ ಆಧಾರ.'],
+['ಹೈಡ್ರೋಜನ್‌ನನ್ನು ಆಧುನಿಕ ಕೋಷ್ಟಕದಲ್ಲಿ ಎಲ್ಲಿ ಇಡಬೇಕು ಎಂದು ನಿಮಗೆ ಅನಿಸುತ್ತದೆ? ಕಾರಣ ಕೊಡಿ.','ಎರಡೂ ಕಡೆಯ ವಾದಗಳಿವೆ. H ಗೆ 1 ಇಲೆಕ್ಟ್ರಾನ್ ಇರುವುದರಿಂದ ಅದು ಗುಂಪು 1 ರ ಕ್ಷಾರ ಲೋಹಗಳಂತೆ (H⁺ ಆಗುತ್ತದೆ). ಆದರೆ H₂ ದ್ವಿಪರಮಾಣು ಅಣು ಆಗಿರುವುದರಿಂದ ಮತ್ತು 1 ಇಲೆಕ್ಟ್ರಾನ್ ತೆಗೆದುಕೊಂಡು ಅಷ್ಟಕ/ದ್ವಯಕ ಪೂರ್ಣಗೊಳಿಸಬಲ್ಲುದರಿಂದ ಅದು ಗುಂಪು 17 (ಹ್ಯಾಲೋಜನ್) ರಂತೆಯೂ ಇದೆ. ಆದ್ದರಿಂದ ಅದು ಬೇರೆ ಮತ್ತು ಅನಿಶ್ಚಿತ.'],
+['ಗುಂಪಿನಲ್ಲಿ ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಲೋಹ ಗುಣ ಏಕೆ ಹೆಚ್ಚುತ್ತದೆ?','ಹೊಸ ಕಕ್ಷೆ ಸೇರುವುದರಿಂದ ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ ಕೇಂದ್ರದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ ಮತ್ತು ಒಳಗಿನ ಕಕ್ಷೆಗಳ ಮರೆಯಿಂದ ಅದರ ಮೇಲಿನ ಆಕರ್ಷಣೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಆ ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಳ್ಳುವುದು ಸುಲಭವಾಗುತ್ತದೆ ಮತ್ತು ಧನ ಅಯಾನ್ (ಅಂತ್ಯಕ್ಕೆ ಹಿಂದಿನ ಕಕ್ಷೆ ಪೂರ್ಣ ಅಷ್ಟಕ) ಸ್ಥಿರವಾಗಿರುತ್ತದೆ.'],
+['ಫ್ಲೂರಿನ್ ಅತಿ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಶೀಲ ಅಲೋಹ ಏಕೆ?','ಅದು ಆವರ್ತದಲ್ಲಿ ಬಲಭಾಗದಲ್ಲಿ (ಗುಂಪು 17) ಮತ್ತು ಗುಂಪಿನಲ್ಲಿ ಅತಿ ಮೇಲೆ ಇರುತ್ತದೆ. ತ್ರಿಜ್ಯ ಚಿಕ್ಕ, ಫಲಿತ ಕೇಂದ್ರ ಆವೇಶ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ ಇಲೆಕ್ಟ್ರಾನ್ ಸ್ವೀಕರಿಸುವ (ವಿದ್ಯುತ್ ಋಣತೆ) ಪ್ರವೃತ್ತಿ ಅತಿ ಹೆಚ್ಚು.'],
+['Na ಮತ್ತು Mg ಇವುಗಳಲ್ಲಿ ಯಾವುದು ನೀರಿನೊಂದಿಗೆ ಹೆಚ್ಚು ವೇಗವಾಗಿ ಅಭಿಕ್ರಿಯೆ ಮಾಡುತ್ತದೆ ಮತ್ತು ಏಕೆ?','Na. ಅದು ಗುಂಪು 1 ರಲ್ಲಿದೆ ಮತ್ತು Mg ಗಿಂತ ಎಡಭಾಗದಲ್ಲಿದೆ, ಅದರ ಲೋಹ ಗುಣ ಹೆಚ್ಚು. ಅದು ಸಂಯೋಗ ಇಲೆಕ್ಟ್ರಾನ್ (1) ಅನ್ನು ಸುಲಭವಾಗಿ ಕಳೆದುಕೊಳ್ಳುತ್ತದೆ.'],
+['ಮೂರನೇ ಆವರ್ತದ Si ಅನ್ನು ಧಾತುಸದೃಶ ಎಂದು ಏಕೆ ಕರೆಯುತ್ತಾರೆ?','ಅದು ಲೋಹ ಮತ್ತು ಅಲೋಹಗಳ ನಡುವೆ, ಅಂಕುಡೊಂಕು ರೇಖೆಯ ಅಂಚಿನಲ್ಲಿದೆ. ಅದರ ಕೆಲವು ಗುಣಧರ್ಮಗಳು ಲೋಹಗಳಂತೆ ಮತ್ತು ಕೆಲವು ಅಲೋಹಗಳಂತೆ ಇರುತ್ತವೆ.'],
+['119ನೇ ಮೂಲವಸ್ತು ಸಿಕ್ಕರೆ ಅದು ಯಾವ ಆವರ್ತ ಮತ್ತು ಗುಂಪಿನಲ್ಲಿರಬಹುದು ಎಂದು ನಿಮಗೆ ಅನಿಸುತ್ತದೆ?','ಆವರ್ತ 8 ಆರಂಭವಾಗುತ್ತದೆ. 118 ರವರೆಗೆ ಆವರ್ತ 7 ಪೂರ್ಣ ತುಂಬಿದೆ (ಗುಂಪು 18). ಮುಂದಿನ ಮೂಲವಸ್ತುವಿನ ವಿನ್ಯಾಸ ಹೊಸ ಕಕ್ಷೆಯಲ್ಲಿ 1 ಇಲೆಕ್ಟ್ರಾನ್ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಗುಂಪು 1 (ಕ್ಷಾರ ಲೋಹ ಕುಲದ) ಆಗಿರುತ್ತದೆ.'],
+['ಆವರ್ತದಲ್ಲಿ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ 1, 2, 3, 4, 3, 2, 1, 0 ಹೀಗೆ ಏಕೆ ಬದಲಾಗುತ್ತದೆ?','ಬಾಹ್ಯತಮ ಇಲೆಕ್ಟ್ರಾನ್ 1 ರಿಂದ 8 ಹೆಚ್ಚುತ್ತವೆ. 4 ರವರೆಗೆ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ = ಇಲೆಕ್ಟ್ರಾನ್ ಸಂಖ್ಯೆ. ನಂತರ ಅಷ್ಟಕಕ್ಕೆ ಕಡಿಮೆ ಬೇಕಾಗುವ ಇಲೆಕ್ಟ್ರಾನ್‌ಗಳ (8 − ಸಂಖ್ಯೆ) ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಆಗುತ್ತದೆ. 8 ಆದಾಗ ಶೂನ್ಯ.'],
+['ನ್ಯೂಲ್ಯಾಂಡ್ಸ್‌ನ ನಿಯಮಕ್ಕೆ "ಅಷ್ಟಕ" ಎಂದು ಏಕೆ ಕರೆದರು?','ಸಂಗೀತದಲ್ಲಿ ಏಳು ಸ್ವರಗಳ ನಂತರ ಎಂಟನೇ ಸ್ವರ ಮೊದಲನೆಯದರ ಪುನರಾವರ್ತನೆ. ಹಾಗೆಯೇ ಎಂಟನೇ ಮೂಲವಸ್ತು ಮೊದಲನೆಯದರಂತೆ ಗುಣಧರ್ಮ ತೋರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೆಸರು "ಅಷ್ಟಕ ನಿಯಮ".'],
+['ಎಲ್ಲಾ 118 ಮೂಲವಸ್ತುಗಳು ಪ್ರಕೃತಿಯಲ್ಲಿ ಸಿಗುತ್ತವೆಯೇ?','ಇಲ್ಲ. ಪರಮಾಣು ಸಂಖ್ಯೆ 93 ರಿಂದ 118 ಮಾನವ ನಿರ್ಮಿತ, ವಿಕಿರಣಶೀಲ ಮತ್ತು ಅಸ್ಥಿರ. ಅವುಗಳ ಜೀವಿತಾವಧಿ ಬಹಳ ಕಡಿಮೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

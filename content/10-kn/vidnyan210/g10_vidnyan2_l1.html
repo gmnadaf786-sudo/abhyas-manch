@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. ಅನುವಂಶೀಯತೆ ಮತ್ತು ಉತ್ಕ್ರಾಂತಿ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>1. ಅನುವಂಶೀಯತೆ ಮತ್ತು ಉತ್ಕ್ರಾಂತಿ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">DNA ನಿಂದ ಪ್ರೋಟೀನ್, ಉತ್ಕ್ರಾಂತಿಯ ಪುರಾವೆಗಳು ಮತ್ತು ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಯ ಆಕರ್ಷಕ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">43 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const CODON={AUG:'ಮೆಟ್',UUU:'ಫೆನಿಲ್',UUC:'ಫೆನಿಲ್',GAA:'ಗ್ಲುಟಾಮಿಕ್',GAG:'ಗ್ಲುಟಾಮಿಕ್',GUG:'ವ್ಯಾಲಿನ್',GUA:'ವ್ಯಾಲಿನ್',CAU:'ಹಿಸ್ಟಿಡಿನ್',CUG:'ಲ್ಯೂಸಿನ್',CUU:'ಲ್ಯೂಸಿನ್',CCU:'ಪ್ರೊಲಿನ್',ACU:'ಥ್ರಿಯೊನಿನ್',GGC:'ಗ್ಲೈಸಿನ್',AAA:'ಲೈಸಿನ್',UGG:'ಟ್ರಿಪ್',GCU:'ಅಲನಿನ್',UAC:'ಟೈರೊ',UAA:'ನಿಲ್ಲಿಸಿ',UAG:'ನಿಲ್ಲಿಸಿ',UGA:'ನಿಲ್ಲಿಸಿ',AGC:'ಸೆರಿನ್',GAU:'ಆಸ್ಪಾರ್ಟಿಕ್',UAU:'ಟೈರೊ',AUU:'ಐಸೊಲ್ಯೂ'};
+const COMP={A:'U',T:'A',G:'C',C:'G'},TRN={A:'T',T:'A',G:'C',C:'G'};
+STEPS.push({t:'ಜೀನ್‌ನಿಂದ ಪ್ರೋಟೀನ್ : ಪ್ರತಿಲೇಖನ, ಭಾಷಾಂತರ ಮತ್ತು ಉತ್ಪರಿವರ್ತನೆ',s:'DNA ಮೇಲಿನ ಜೀನ್‌ನಿಂದ RNA ಉಂಟಾಗುವುದಕ್ಕೆ ಪ್ರತಿಲೇಖನ ಎನ್ನುತ್ತಾರೆ. ಅದರಲ್ಲಿ DNA ನ ಥೈಮಿನ್ RNA ನಲ್ಲಿ ಯುರಾಸಿಲ್ ಆಗುತ್ತದೆ. m-RNA ಮೇಲಿನ ಮೂರು ನ್ಯೂಕ್ಲಿಯೋಟೈಡ್‌ಗಳ ಗುಂಪಿಗೆ ಕೋಡಾನ್ ಎನ್ನುತ್ತಾರೆ ಮತ್ತು ಪ್ರತಿ ಕೋಡಾನ್ ಒಂದು ಅಮೈನೋ ಆಮ್ಲದ ಸಂಕೇತವಾಗಿರುತ್ತದೆ. t-RNA ಆಂಟಿಕೋಡಾನ್ ಬಳಸಿ ಅಮೈನೋ ಆಮ್ಲ ತರುತ್ತದೆ, ಇದಕ್ಕೆ ಭಾಷಾಂತರ ಎನ್ನುತ್ತಾರೆ. ರೈಬೋಸೋಮ್ ಸರಿಯುವುದು ಸ್ಥಾನಾಂತರ. ಜೀನ್‌ನಲ್ಲಿನ ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆ ಉತ್ಪರಿವರ್ತನೆ.',
+h:()=>`<p>DNA ನ ಸಂದೇಶ ಓದಿ ಪ್ರೋಟೀನ್ ಉಂಟಾಗುವುದನ್ನು ನೋಡಿ. ಒಂದು ಅಕ್ಷರದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಉತ್ಪರಿವರ್ತನೆ ಮಾಡಿ.</p><div id="d1" style="overflow-x:auto"></div><div class="key" id="o1"></div><div class="row"><button class="btn sm gr" id="b1">ಹೊಸ DNA</button><button class="btn sm or" id="r1">ಬದಲಾವಣೆ ಹಿಂದಕ್ಕೆ</button></div>${chip('ಸೆಂಟ್ರಲ್ ಡಾಗ್ಮಾ','DNA → (ಪ್ರತಿಲೇಖನ) → m-RNA → (ಭಾಷಾಂತರ) → ಪ್ರೋಟೀನ್.')}${chip('ಡಾ. ಹರಗೋವಿಂದ ಖುರಾನಾ','20 ಅಮೈನೋ ಆಮ್ಲಗಳ ಕೋಡಾನ್ ಕಂಡುಹಿಡಿಯುವಲ್ಲಿ ಮಹತ್ವದ ಪಾತ್ರ; 1968ರಲ್ಲಿ ನೊಬೆಲ್.')}${chip('ಸಿಕಲ್ ಸೆಲ್ ಅನೀಮಿಯಾ','ಒಂದು ನ್ಯೂಕ್ಲಿಯೋಟೈಡ್ ಬದಲಾದರೆ (GAG → GUG) ಗ್ಲುಟಾಮಿಕ್ ಬದಲು ವ್ಯಾಲಿನ್ ಆಮ್ಲ ಬರುತ್ತದೆ ಮತ್ತು ರಕ್ತಕಣಗಳು ವಿಕೃತವಾಗುತ್ತವೆ.')}${mini('DNA ನಲ್ಲಿನ ಥೈಮಿನ್ ಬದಲು m-RNA ನಲ್ಲಿ ಇರುತ್ತದೆ —',['ಯುರಾಸಿಲ್','ಗ್ವಾನಿನ್','ಸೈಟೋಸಿನ್','ಅಡೆನಿನ್'],0,'RNA ನಲ್ಲಿ T ಬದಲು U.')}${mini('ಕೋಡಾನ್ ಎಂದರೆ —',['m-RNA ಮೇಲಿನ ಮೂರು ನ್ಯೂಕ್ಲಿಯೋಟೈಡ್‌ಗಳ ಗುಂಪು','t-RNA ನ ಒಂದು ಭಾಗ','ಒಂದು ಅಮೈನೋ ಆಮ್ಲ','DNA ನ ಎಳೆ'],0,'ಟ್ರಿಪ್ಲೆಟ್ ಕೋಡಾನ್.')}${mini('ಅಮೈನೋ ಆಮ್ಲ ತರುವ RNA —',['t-RNA','m-RNA','r-RNA','DNA'],0,'transfer RNA.')}${mini('ರೈಬೋಸೋಮ್‌ನ m-RNA ಮೇಲೆ ಸರಿಯುವುದು —',['ಸ್ಥಾನಾಂತರ','ಪ್ರತಿಲೇಖನ','ಭಾಷಾಂತರ','ಉತ್ಪರಿವರ್ತನೆ'],0,'Translocation.')}`,
+i:()=>{const P=['TACCACGTAAAAATC','TACGGCCTTAAAATT','TACCACGAATTTATC'];let k=0,seq=P[0].split(''),orig=P[0];const rn=()=>{const t=seq.join(''),m=t.split('').map(c=>COMP[c]).join(''),cod=m.match(/.{3}/g);const aa=cod.map(c=>CODON[c]||'?');const o=orig.split('').map(c=>COMP[c]).join('').match(/.{3}/g).map(c=>CODON[c]||'?');
+ $('#d1').innerHTML=`<div style="min-width:0"><div class="ex">DNA (ಮಾದರಿ ಎಳೆ)</div><div style="display:flex;gap:2px;flex-wrap:wrap">${seq.map((c,i)=>`<span data-i="${i}" style="width:20px;text-align:center;padding:5px 0;font-size:13px;border-radius:6px;cursor:pointer;font-weight:800;color:#fff;background:${c!=orig[i]?'#dc2626':'#2563eb'};${i%3==2?'margin-right:8px':''}">${c}</span>`).join('')}</div><div class="ex">m-RNA (ಪ್ರತಿಲೇಖನ)</div><div style="display:flex;gap:2px;flex-wrap:wrap">${m.split('').map((c,i)=>`<span style="width:20px;text-align:center;padding:5px 0;font-size:13px;border-radius:6px;font-weight:800;color:#fff;background:${c!=COMP[orig[i]]?'#dc2626':'#f59e0b'};${i%3==2?'margin-right:8px':''}">${c}</span>`).join('')}</div><div class="ex">ಕೋಡಾನ್ → ಅಮೈನೋ ಆಮ್ಲ (ಭಾಷಾಂತರ)</div><div style="display:flex;gap:10px;flex-wrap:wrap">${cod.map((c,i)=>`<span style="padding:6px 8px;border-radius:8px;font-weight:700;background:${aa[i]!=o[i]?'#fecaca':'#dcfce7'}">${c}<br><small>${aa[i]}</small></span>`).join('')}</div></div>`;
+ $$('#d1 [data-i]').forEach(s=>s.onclick=()=>{const i=+s.dataset.i;const L=['A','T','G','C'];seq[i]=L[(L.indexOf(seq[i])+1)%4];rn();addStar(1)});const ch=aa.filter((a,i)=>a!=o[i]).length;$('#o1').innerHTML=ch?`⚠ ಉತ್ಪರಿವರ್ತನೆ : ${ch} ಅಮೈನೋ ಆಮ್ಲ ಬದಲಾಯಿತು. ಪ್ರೋಟೀನ್ ಬದಲಾಗಬಹುದು!`:'ಮೂಲ ಕ್ರಮ : ಪ್ರೋಟೀನ್ ಸಾಮಾನ್ಯ.'};$('#b1').onclick=()=>{k=(k+1)%3;orig=P[k];seq=orig.split('');rn()};$('#r1').onclick=()=>{seq=orig.split('');rn()};rn()}});
+STEPS.push({t:'ಉತ್ಕ್ರಾಂತಿ : ಭೂಮಿಯ ಮೇಲಿನ ಜೀವನದ ಪ್ರಯಾಣ',s:'ಉತ್ಕ್ರಾಂತಿ ಎಂದರೆ ಜೀವಿಗಳಲ್ಲಿ ಅತಿ ನಿಧಾನವಾಗಿ ನಡೆಯುವ ಕ್ರಮಿಕ ಬದಲಾವಣೆ, ಇದರಿಂದ ಹೊಸ ಪ್ರಭೇದಗಳು ಉಂಟಾಗುತ್ತವೆ. ಸುಮಾರು ಮೂರೂವರೆ ಶತಕೋಟಿ ವರ್ಷಗಳ ಹಿಂದೆ ಭೂಮಿಯಲ್ಲಿ ಜೀವ ಇರಲಿಲ್ಲ. ಸರಳ ಸಂಯುಕ್ತಗಳಿಂದ ಪ್ರಾಚೀನ ಕೋಶಗಳು ಉಂಟಾಗಿ ನಿಧಾನವಾಗಿ ಸಂಕೀರ್ಣ ಜೀವಿಗಳು ಬೆಳೆದವು.',
+h:()=>`<p>ಸ್ಲೈಡರ್ ಚಲಿಸಿ ಕಾಲದಲ್ಲಿ ಹಿಂದೆ-ಮುಂದೆ ಹೋಗಿ.</p>${ctl('ಎಷ್ಟು ವರ್ಷಗಳ ಹಿಂದೆ (ಶತಕೋಟಿ)','y2',0,4,.1,3.5,'')}<div class="key" id="o2"></div><canvas id="c2" class="lt" data-h="130"></canvas>${mini('ಪಳೆಯುಳಿಕೆ ಮತ್ತು ಇತರ ಪುರಾವೆಗಳಿಂದ ಸಿದ್ಧವಾಗುವ ಕಲ್ಪನೆ —',['ಉತ್ಕ್ರಾಂತಿ','ವಿಘಟನೆ','ವಲಸೆ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ'],0,'ಕ್ರಮವಿಕಾಸ.')}${mini('ಪ್ರಾಚೀನ ಭೂಮಿಯಲ್ಲಿ ಸಾವಯವ ಸಂಯುಕ್ತಗಳು ಯಾವುದರಿಂದ ಉಂಟಾದವು?',['ಸರಳ ಮೂಲವಸ್ತುಗಳು ಮತ್ತು ಸಂಯುಕ್ತಗಳಿಂದ','ಜೀವಿಗಳಿಂದ','ಚಂದ್ರನಿಂದ','ದಹನದಿಂದ'],0,'ರಾಸಾಯನಿಕ ಉತ್ಕ್ರಾಂತಿ.')}`,
+i:()=>{const E=[[3.8,'ಭೂಮಿಯಲ್ಲಿ ಜೀವವಿಲ್ಲ; ಸರಳ ಸಂಯುಕ್ತಗಳು ಉಂಟಾಗುತ್ತವೆ.'],[3.5,'ಪ್ರಾಚೀನ ಏಕಕೋಶೀಯ ಜೀವಿಗಳು.'],[2.5,'ದ್ಯುತಿಸಂಶ್ಲೇಷಕ ಜೀವಿಗಳು; ಆಕ್ಸಿಜನ್ ಹೆಚ್ಚುತ್ತದೆ.'],[1.0,'ಬಹುಕೋಶೀಯ ಜೀವಿಗಳು.'],[.54,'ಜಲಚರ ಪ್ರಾಣಿಗಳ ಸ್ಫೋಟ; ಮೀನುಗಳು.'],[.4,'ಉಭಯವಾಸಿ, ಭೂಮಿಯ ಸಸ್ಯಗಳು.'],[.25,'ಸರೀಸೃಪ, ಡೈನೋಸಾರ್.'],[.065,'ಡೈನೋಸಾರ್ ಅಳಿವು; ಸಸ್ತನಿಗಳ ವಿಕಾಸ.'],[.007,'ಮಾನವ ಪೂರ್ವಜರು (ಅಂದಾಜು).'],[0,'ಇಂದಿನ ಜೀವಿಗಳು ಮತ್ತು ಮಾನವ (Homo sapiens).']];const {x,w,h}=mk('c2');bindCtl(['y2'],()=>{const v=+$('#y2').value;let e=E[E.length-1];for(const z of E)if(v>=z[0]-1e-9){e=z;break}$('#o2').innerHTML=`${v.toFixed(1)} ಶತಕೋಟಿ ವರ್ಷಗಳ ಹಿಂದೆ : ${e[1]}`;x.clearRect(0,0,w,h);const icons=['🌋','🦠','🌿','🪸','🐟','🐸','🦖','🐘','🐒','🧑'];const idx=E.indexOf(e);x.font='34px sans-serif';x.textAlign='center';x.fillStyle='#e2e8f0';x.fillRect(10,h-26,w-20,10);x.fillStyle='#16a34a';x.fillRect(10,h-26,(w-20)*(1-v/4),10);x.fillText(icons[idx],w/2,70);x.font='13px sans-serif';x.fillStyle='#1e293b';x.fillText('ಕಾಲರೇಖೆ : 4 ಶತಕೋಟಿ → ಇಂದು',w/2,h-4)})}});
+STEPS.push({t:'ಉತ್ಕ್ರಾಂತಿಯ ಪುರಾವೆಗಳು : ಯಾವ ವಿಧ?',s:'ಉತ್ಕ್ರಾಂತಿಯ ಆರು ಪುರಾವೆಗಳಿವೆ : ಬಾಹ್ಯರೂಪೀಯ, ಶರೀರರಚನಾತ್ಮಕ, ಅವಶೇಷಾಂಗಗಳು, ಪಳೆಯುಳಿಕೆ, ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು ಮತ್ತು ಭ್ರೂಣವಿಜ್ಞಾನದ್ದು. ಮಾನವನ ಕೈ, ಬಾವಲಿಯ ರೆಕ್ಕೆ, ಎತ್ತಿನ ಕಾಲು ಮತ್ತು ತಿಮಿಂಗಿಲದ ರೆಕ್ಕೆ ಇವುಗಳ ಎಲುಬಿನ ರಚನೆ ಒಂದೇ ರೀತಿ ಇರುತ್ತದೆ, ಇದರಿಂದ ಅವುಗಳ ಪೂರ್ವಜರು ಒಂದೇ ಆಗಿರಬಹುದು ಎಂದು ತೋರುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಯಾವ ಪುರಾವೆ?</h3>${cg([['ಮಾನವನ ಕೈ, ಬಾವಲಿಯ ರೆಕ್ಕೆಯಲ್ಲಿ ಎಲುಬಿನ ರಚನೆ ಒಂದೇ ರೀತಿ',1],['ಬಾಲಮೂಳೆ ಮತ್ತು ಬುದ್ಧಿದವಡೆ ಹಲ್ಲು',2],['ಪದರ ಶಿಲೆಯಲ್ಲಿ ಡೈನೋಸಾರ್‌ನ ಹೆಜ್ಜೆಗುರುತು',3],['ಡಕ್‌ಬಿಲ್ ಪ್ಲ್ಯಾಟಿಪಸ್ : ಸರೀಸೃಪದಂತೆ ಮೊಟ್ಟೆ, ಸಸ್ತನಿಯಂತೆ ಹಾಲು',4],['ಎಲ್ಲಾ ಕಶೇರುಕ ಭ್ರೂಣಗಳ ಆರಂಭಿಕ ಅವಸ್ಥೆ ಒಂದೇ ರೀತಿ',5],['ಪ್ರಾಣಿಗಳ ಕಣ್ಣು, ಮೂಗಿನ ಹೊಳ್ಳೆ, ಕಿವಿಗಳ ಹೋಲಿಕೆ',0],['ಎಲೆಯ ಆಕಾರ ಮತ್ತು ನರವಿನ್ಯಾಸ ಸಸ್ಯಗಳಲ್ಲಿ ಹೋಲಿಕೆ',0],['ಲಂಗ್‌ಫಿಶ್ : ಮೀನಾಗಿದ್ದರೂ ಶ್ವಾಸಕೋಶವೂ ಇದೆ',4]],['ಬಾಹ್ಯರೂಪೀಯ','ಶರೀರರಚನಾತ್ಮಕ','ಅವಶೇಷಾಂಗ','ಪಳೆಯುಳಿಕೆ','ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು','ಭ್ರೂಣವಿಜ್ಞಾನ'])}${chip('ಅವಶೇಷಾಂಗಗಳು','ಪೂರ್ವಜರಲ್ಲಿ ಉಪಯುಕ್ತ ಆದರೆ ಈಗ ನಿರುಪಯುಕ್ತ ಅಂಗಗಳು : ಕರುಳುವಾಲ, ಬುದ್ಧಿದವಡೆ ಹಲ್ಲು, ಬಾಲಮೂಳೆ, ಕಿವಿಯ ಸ್ನಾಯುಗಳು.')}${chip('ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು','ಎರಡು ಗುಂಪುಗಳ ಲಕ್ಷಣಗಳಿರುವ ಪ್ರಾಣಿಗಳು : ಪೆರಿಪಾಟಸ್ (ಅನೆಲಿಡ್ ಮತ್ತು ಸಂಧಿಪದಿ), ಡಕ್‌ಬಿಲ್ ಪ್ಲ್ಯಾಟಿಪಸ್ (ಸರೀಸೃಪ ಮತ್ತು ಸಸ್ತನಿ), ಲಂಗ್‌ಫಿಶ್ (ಮೀನು ಮತ್ತು ಉಭಯವಾಸಿ).')}${mini('ಕರುಳುವಾಲ ಇದು ಉದಾಹರಣೆ —',['ಅವಶೇಷಾಂಗದ','ಪಳೆಯುಳಿಕೆಯ','ಸಂಪರ್ಕ ಕೊಂಡಿಯ','ಪ್ರತ್ಯೇಕೀಕರಣದ'],0,'ಮಾನವನಲ್ಲಿ ನಿರುಪಯುಕ್ತ, ಸಸ್ಯಾಹಾರಿಗಳಲ್ಲಿ ಉಪಯುಕ್ತ.')}${mini('ಪಳೆಯುಳಿಕೆ ಎಂದರೆ —',['ಶಿಲೆಗಳಲ್ಲಿ ಸಂರಕ್ಷಿತ ಪ್ರಾಚೀನ ಜೀವಿಗಳ ಅವಶೇಷ/ಗುರುತು','ಜೀವಂತ ಪ್ರಾಣಿ','ಸಸ್ಯಗಳ ಬೇರು','ನೀರಿನ ಪದರಗಳು'],0,'ಪ್ರಾಚೀನ ಜೀವಶಾಸ್ತ್ರೀಯ ಪುರಾವೆ.')}`});
+STEPS.push({t:'ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ : ಪಳೆಯುಳಿಕೆಯ ವಯಸ್ಸು',s:'ಜೀವಿ ಸತ್ತ ನಂತರ C-14 ನ ವಿಕಿರಣಶೀಲ ಕ್ಷಯ ಆಗುತ್ತಲೇ ಇರುತ್ತದೆ, ಆದರೆ C-12 ಸ್ಥಿರವಾಗಿರುತ್ತದೆ. C-14 ಮತ್ತು C-12 ಗಳ ಅನುಪಾತ ನೋಡಿ ವಯಸ್ಸು ನಿರ್ಧರಿಸುತ್ತಾರೆ, ಇದಕ್ಕೆ ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ ಎನ್ನುತ್ತಾರೆ. ವಿಲ್ಲರ್ಡ್ ಲಿಬ್ಬಿ ಈ ವಿಧಾನವನ್ನು ಸುಮಾರು 1949ರಲ್ಲಿ ಅಭಿವೃದ್ಧಿಪಡಿಸಿದರು ಮತ್ತು ಅದಕ್ಕಾಗಿ 1960ರಲ್ಲಿ ಅವರಿಗೆ ನೊಬೆಲ್ ಸಿಕ್ಕಿತು. C-14 ನ ಅರ್ಧಾಯುಷ್ಯ ಸುಮಾರು 5730 ವರ್ಷ.',
+h:()=>`${ctl('ಪಳೆಯುಳಿಕೆಯ ವಯಸ್ಸು','a4',0,30000,100,5730,'ವರ್ಷ')}<canvas id="c4" class="lt" data-h="150"></canvas><div class="key" id="o4"></div><div class="q"><b>ಪಳೆಯುಳಿಕೆಯಲ್ಲಿ C-14 ಮೂಲ ಪ್ರಮಾಣದ 25% ಉಳಿದಿದೆ. ವಯಸ್ಸು ಎಷ್ಟು ಅರ್ಧಾಯುಷ್ಯಗಳು?</b><div style="margin-top:6px">${numq('n4a',2,.01,'ಅರ್ಧಾಯುಷ್ಯಗಳು')}</div></div>${mini('ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯದ ಉಪಯೋಗ —',['ಪ್ರಾಚೀನ ಅವಶೇಷಗಳ ಕಾಲ ನಿರ್ಧರಿಸಲು','ತಾಪಮಾನ ಅಳೆಯಲು','ನೀರು ಶುದ್ಧೀಕರಣಕ್ಕೆ','ರಕ್ತ ಗುಂಪಿಗೆ'],0,'ಪುರಾತತ್ವೀಯ ವಯಸ್ಸು.')}`,
+i:()=>{const {x,w,h}=mk('c4');bindCtl(['a4'],()=>{const a=+$('#a4').value,f=Math.pow(.5,a/5730);$('#o4').innerHTML=`ಉಳಿದ C-14 : ${(f*100).toFixed(1)} % (${(a/5730).toFixed(2)} ಅರ್ಧಾಯುಷ್ಯಗಳು)`;x.clearRect(0,0,w,h);for(let i=0;i<40;i++){const on=i<Math.round(40*f);x.fillStyle=on?'#ef4444':'#e2e8f0';x.beginPath();x.arc(30+(i%20)*((w-60)/19),50+Math.floor(i/20)*40,8,0,7);x.fill()}x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText('ಕೆಂಪು = ಉಳಿದದ್ದು C-14 ಪರಮಾಣು',w/2,h-8)})}});
+STEPS.push({t:'ಡಾರ್ವಿನ್‌ನ ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ : ಪ್ರಯೋಗ ಮಾಡಿ',s:'ಡಾರ್ವಿನ್ ಪ್ರಕಾರ ಜೀವಿಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸಗಳಿರುತ್ತವೆ ಮತ್ತು ಉಪಯುಕ್ತ ಬದಲಾವಣೆಗಳು ಉಳಿಯುತ್ತವೆ. ಪರಿಸ್ಥಿತಿಗೆ ಹೊಂದಿಕೊಳ್ಳುವವು ಬದುಕುತ್ತವೆ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡುತ್ತವೆ, ಆದ್ದರಿಂದ ಮುಂದಿನ ಪೀಳಿಗೆಯಲ್ಲಿ ಅವುಗಳ ಪ್ರಮಾಣ ಹೆಚ್ಚುತ್ತದೆ. ಪ್ರಕೃತಿ ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ.',
+h:()=>`<p>ದುಂಬಿಗಳು ಎಲೆಗಳ ಮೇಲಿವೆ. ಹಕ್ಕಿಯಂತೆ ತಿನ್ನಿ : ಸುಲಭವಾಗಿ ಕಾಣುವವುಗಳ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ನಂತರ ಮುಂದಿನ ಪೀಳಿಗೆ ನೋಡಿ.</p><div class="row"><button class="btn sm" data-bg="#4d7c0f">ಹಸಿರು ಎಲೆ</button><button class="btn sm or" data-bg="#92400e">ಕಂದು ಮಣ್ಣು</button><button class="btn sm gr" id="n5">ಮುಂದಿನ ಪೀಳಿಗೆ</button></div><canvas id="c5" class="lt" data-h="200"></canvas><div class="key" id="o5"></div>${mini('ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ ಎಂದರೆ —',['ಪರಿಸ್ಥಿತಿಗೆ ಹೊಂದುವವು ಬದುಕಿ ಬೆಳೆಯುತ್ತವೆ','ಎಲ್ಲಾ ಜೀವಿಗಳು ಸಾಯುತ್ತವೆ','ಎಲ್ಲಾ ಒಂದೇ ರೀತಿ ಉಳಿಯುತ್ತವೆ','ಮಾನವ ಆಯ್ಕೆ ಮಾಡುತ್ತಾನೆ'],0,'Survival of the fittest.')}${mini('ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಗೆ ಅಗತ್ಯ —',['ಜೀವಿಗಳಲ್ಲಿನ ವ್ಯತ್ಯಾಸ ಮತ್ತು ಸ್ಪರ್ಧೆ','ಕೇವಲ ಆಹಾರ','ಕೇವಲ ಅನುವಂಶ','ಹವಾಮಾನ ಸ್ಥಿರ'],0,'ವ್ಯತ್ಯಾಸ ಇದ್ದರೆ ಮಾತ್ರ ಆಯ್ಕೆ ಸಾಧ್ಯ.')}${mini('ಒಮ್ಮೆಲೇ ಆಗುವ ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆಗಳಿಗೆ —',['ಉತ್ಪರಿವರ್ತನೆ','ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ','ಭಾಷಾಂತರ','ಕ್ರಮವಿಕಾಸ'],0,'ಹ್ಯೂಗೋ ಡಿ ವ್ರೀಸ್.')}`,
+i:()=>{const {x,w,h}=mk('c5');let bg='#4d7c0f',pop=[],gen=1;const init=()=>{pop=Array.from({length:30},(_,i)=>({g:i<15?0:1,x:20+Math.random()*(w-40),y:20+Math.random()*(h-40)}))};const sc=()=>{const g=pop.filter(p=>p.g==0).length;$('#o5').innerHTML=`ಪೀಳಿಗೆ ${gen} · ಹಸಿರು ${g} · ಕಂದು ${pop.length-g}`};init();$$('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;init();gen=1;sc()});
+ const col=g=>g?'#92400e':'#65a30d';
+ const draw=()=>{x.fillStyle=bg;x.fillRect(0,0,w,h);pop.forEach(p=>{x.fillStyle=col(p.g);x.beginPath();x.ellipse(p.x,p.y,10,6,0.5,0,7);x.fill()});};
+ loop(()=>{draw()});const cv=$('#c5');cv.onclick=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,py=(e.clientY-r.top)*h/r.height;let bi=-1,bd=18;pop.forEach((p,i)=>{const d=Math.hypot(p.x-px,p.y-py);if(d<bd){bd=d;bi=i}});if(bi>=0){pop.splice(bi,1);sc();addStar(1)}};
+ $('#n5').onclick=()=>{if(pop.length<2)return;const n=[];while(n.length<30){const par=pop[Math.floor(Math.random()*pop.length)];let g=par.g;if(Math.random()<.03)g=1-g;n.push({g,x:20+Math.random()*(w-40),y:20+Math.random()*(h-40)})}pop=n;gen++;sc()};sc()}});
+STEPS.push({t:'ಲಾಮಾರ್ಕ್ ವಾದ ಮತ್ತು ಡಾರ್ವಿನ್ ವಾದ : ಹೋಲಿಕೆ',s:'ಲಾಮಾರ್ಕ್ ಪ್ರಕಾರ ಅಂಗಗಳ ಬಳಕೆ ಅಥವಾ ಅಬಳಕೆ ಮತ್ತು ಪಡೆದ ಲಕ್ಷಣಗಳು ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಹರಡುತ್ತವೆ, ಉದಾ. ಜಿರಾಫೆಯ ಕುತ್ತಿಗೆ ಚಾಚುವುದರಿಂದ ಉದ್ದವಾಯಿತು. ಡಾರ್ವಿನ್ ಪ್ರಕಾರ ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಯಿಂದ ಉಪಯುಕ್ತ ಬದಲಾವಣೆ ಇರುವವು ಉಳಿಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಉದ್ದ ಕುತ್ತಿಗೆಯ ಜಿರಾಫೆಗಳು ಉಳಿದವು.',
+h:()=>`<h3>🎮 ಯಾರ ವಿಚಾರ?</h3>${cg([['ಜಿರಾಫೆ ಎತ್ತರದ ಎಲೆ ತಿನ್ನಲು ಕುತ್ತಿಗೆ ಚಾಚಿತು, ಅದೇ ಉದ್ದ ಕುತ್ತಿಗೆ ಮರಿಗಳಿಗೆ ಬಂತು',0],['ಉದ್ದ ಕುತ್ತಿಗೆಯ ಜಿರಾಫೆಗಳು ಹೆಚ್ಚು ಆಹಾರ ತಿಂದು ಬದುಕಿದವು ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡಬಲ್ಲವು',1],['ಬಳಸಿದ ಅಂಗಗಳು ದೊಡ್ಡದಾಗುತ್ತವೆ, ಬಳಸದವು ಚಿಕ್ಕದಾಗುತ್ತವೆ',0],['ಪ್ರಕೃತಿ ಸೂಕ್ತ ಬದಲಾವಣೆ ಇರುವವನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ',1],['ಪಡೆದ ಲಕ್ಷಣಗಳು ಅನುವಂಶೀಯ',0],['ಜೀವಿಗಳಲ್ಲಿ ಸಹಜವಾಗಿ ವ್ಯತ್ಯಾಸಗಳಿರುತ್ತವೆ ಮತ್ತು ಸ್ಪರ್ಧೆ ನಡೆಯುತ್ತದೆ',1]],['ಲಾಮಾರ್ಕ್ ವಾದ','ಡಾರ್ವಿನ್ ವಾದ'])}${chip('ಲಾಮಾರ್ಕ್ ವಾದದ ಟೀಕೆ','ಪಡೆದ ಗುಣಗಳು ಜೀನ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಮಾಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವು ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಹೋಗುವುದಿಲ್ಲ.')}${mini('ಜೀನ್ ಬ್ಯಾಪ್ಟಿಸ್ಟ್ ಲಾಮಾರ್ಕ್ ಅವರ ಸಿದ್ಧಾಂತದ ಹೆಸರು —',['ಅಂಗಗಳ ಬಳಕೆ-ಅಬಳಕೆ ಮತ್ತು ಪಡೆದ ಲಕ್ಷಣಗಳು','ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ','ಉತ್ಪರಿವರ್ತನೆ','ಪ್ರಭೇದೀಕರಣ'],0,'ಲಾಮಾರ್ಕ್ ವಾದ.')}`});
+STEPS.push({t:'ಪ್ರಭೇದೀಕರಣ : ಹೊಸ ಪ್ರಭೇದ ಹೇಗೆ ಆಗುತ್ತದೆ?',s:'ಭೌಗೋಳಿಕ ಪ್ರತ್ಯೇಕತೆ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಪ್ರತ್ಯೇಕತೆ ಉಂಟಾದರೆ ಕಾಲಾಂತರದಲ್ಲಿ ಹೊಸ ಪ್ರಭೇದಗಳು ಉಂಟಾಗುತ್ತವೆ, ಇದಕ್ಕೆ ಪ್ರಭೇದೀಕರಣ ಎನ್ನುತ್ತಾರೆ. ಎರಡು ಗುಂಪುಗಳಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಬದಲಾವಣೆಗಳು ಸಂಗ್ರಹವಾಗುತ್ತ ಹೋದರೆ ಅವು ಪರಸ್ಪರ ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡಲಾರವು.',
+h:()=>`<p>ನದಿ ಪ್ರದೇಶವನ್ನು ಇಬ್ಭಾಗ ಮಾಡಿದೆ. ಪೀಳಿಗೆಗಳನ್ನು ಮುಂದಕ್ಕೆ ಸರಿಸಿ.</p>${ctl('ಪೀಳಿಗೆಗಳು (ಸಾವಿರ)','g7',0,100,1,0,'')}<canvas id="c7" class="lt" data-h="150"></canvas><div class="key" id="o7"></div>${mini('ಭೌಗೋಳಿಕ ಪ್ರತ್ಯೇಕತೆ ಎಂದರೆ —',['ಒಂದು ಗುಂಪು ಇನ್ನೊಂದರಿಂದ ಭೌಗೋಳಿಕ ಅಡ್ಡಿಯಿಂದ ಬೇರ್ಪಡುವುದು','ಎಲ್ಲರೂ ಒಟ್ಟಿಗೆ ವಾಸಿಸುವುದು','ಮರಣ','ವಲಸೆ ನಿಲ್ಲುವುದು'],0,'ನದಿ, ಪರ್ವತ ಇತ್ಯಾದಿ.')}${mini('ಪ್ರಭೇದೀಕರಣದಿಂದ ಏನು ಉಂಟಾಗುತ್ತದೆ?',['ಹೊಸ ಪ್ರಭೇದಗಳು','ಹೊಸ ಗ್ರಹಗಳು','ಹೊಸ ಶಿಲೆಗಳು','ಹೊಸ ಅನಿಲ'],0,'Speciation.')}`,
+i:()=>{const {x,w,h}=mk('c7');bindCtl(['g7'],()=>{const g=+$('#g7').value,d=g/100;x.clearRect(0,0,w,h);x.fillStyle='#bae6fd';x.fillRect(w/2-14,0,28,h);const mix=(a,b,t)=>Math.round(a+(b-a)*t);const c1=`rgb(${mix(37,220,d)},${mix(99,38,d)},${mix(235,38,d)})`,c2=`rgb(${mix(37,16,d)},${mix(99,185,d)},${mix(235,129,d)})`;for(let i=0;i<8;i++){x.fillStyle=c1;x.beginPath();x.arc(30+(i%4)*((w/2-60)/3),40+Math.floor(i/4)*60,12,0,7);x.fill();x.fillStyle=c2;x.beginPath();x.arc(w/2+30+(i%4)*((w/2-60)/3),40+Math.floor(i/4)*60,12,0,7);x.fill()}$('#o7').innerHTML=g<40?'ಎರಡು ಗುಂಪುಗಳು ಇನ್ನೂ ಪರಸ್ಪರ ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡಬಲ್ಲವು (ಒಂದೇ ಪ್ರಭೇದ).':g<75?'ವ್ಯತ್ಯಾಸ ಹೆಚ್ಚುತ್ತಿದೆ; ಸಂತಾನೋತ್ಪತ್ತಿ ಕಷ್ಟವಾಗುತ್ತಿದೆ.':'ಎರಡು ಗುಂಪುಗಳು ಈಗ ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡಲಾರವು : ಎರಡು ಹೊಸ ಪ್ರಭೇದಗಳು!'})}});
+STEPS.push({t:'ಮಾನವ ಉತ್ಕ್ರಾಂತಿ : ಮೆದುಳಿನ ಬೆಳವಣಿಗೆ',s:'ಮಾನವ ವಂಶದ ಪ್ರಯಾಣ ಸುಮಾರು 70 ಲಕ್ಷ ವರ್ಷಗಳ ಹಿಂದೆ ಆರಂಭವಾಯಿತು. ಆಸ್ಟ್ರಲೋಪಿಥೆಕಸ್‌ನಿಂದ ಹೋಮೋ ಹ್ಯಾಬಿಲಿಸ್, ಹೋಮೋ ಇರೆಕ್ಟಸ್, ನಿಯಾಂಡರ್ತಲ್ ಮತ್ತು ಹೋಮೋ ಸೇಪಿಯನ್ಸ್ ಹೀಗೆ ಹಂತಗಳು ಬರುತ್ತವೆ. ಈ ಅವಧಿಯಲ್ಲಿ ಮೆದುಳಿನ ಗಾತ್ರ ಹೆಚ್ಚುತ್ತ ಹೋಯಿತು.',
+h:()=>`<canvas id="c8" class="lt" data-h="230"></canvas><div class="key" id="o8">ಒಂದು ಸ್ತಂಭದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</div>${mini('ಆಧುನಿಕ ಮಾನವನ ವೈಜ್ಞಾನಿಕ ಹೆಸರು —',['ಹೋಮೋ ಸೇಪಿಯನ್ಸ್','ಹೋಮೋ ಇರೆಕ್ಟಸ್','ನಿಯಾಂಡರ್ತಲ್','ಆಸ್ಟ್ರಲೋಪಿಥೆಕಸ್'],0,'Homo sapiens.')}${mini('ಮಾನವ ಉತ್ಕ್ರಾಂತಿಯಲ್ಲಿ ಯಾವ ಬದಲಾವಣೆಗಳಾದವು?',['ಮೆದುಳು ದೊಡ್ಡದು, ನೆಟ್ಟಗೆ ನಡಿಗೆ, ಕೈಗಳು ಮುಕ್ತ','ಬಾಲ ಬೆಳೆಯಿತು','ರೆಕ್ಕೆ ಬಂದವು','ಕೂದಲು ಬೆಳೆಯಿತು'],0,'ದ್ವಿಪಾದ ನಡಿಗೆ ಮತ್ತು ಬುದ್ಧಿವಂತಿಕೆ.')}`,
+i:()=>{const {x,w,h}=mk('c8');const D=[['ಆಸ್ಟ್ರಲೋಪಿ.',450,'ನೆಟ್ಟಗೆ ನಡೆಯುವ; ಚಿಕ್ಕ ಮೆದುಳು.'],['ಹೌದು. ಹ್ಯಾಬಿಲಿಸ್',650,'ಸರಳ ಆಯುಧ ಬಳಸಿದವರು.'],['ಹೌದು. ಇರೆಕ್ಟಸ್',950,'ಬೆಂಕಿ ಬಳಸಿದರು, ನೆಟ್ಟಗೆ ನಿಂತರು.'],['ನಿಯಾಂಡರ್ತಲ್',1450,'ದೊಡ್ಡ ಮೆದುಳು; ಹಿಮಯುಗದ ಮಾನವ.'],['ಹೌದು. ಸೇಪಿಯನ್ಸ್',1350,'ಆಧುನಿಕ ಮಾನವ; ಭಾಷೆ, ಕಲೆ.']];const bw=(w-40)/5;const dr=s=>{x.clearRect(0,0,w,h);D.forEach((d,i)=>{const bh=d[1]/1500*150;x.fillStyle=i==s?'#f59e0b':'#6366f1';x.fillRect(20+i*bw+6,190-bh,bw-12,bh);x.fillStyle='#1e293b';x.font='11px sans-serif';x.textAlign='center';x.fillText(d[1],20+i*bw+bw/2,184-bh);x.fillText(d[0],20+i*bw+bw/2,208)});x.fillText('ಮೆದುಳಿನ ಗಾತ್ರ (cc)',w/2,16)};dr(-1);const cv=$('#c8');cv.onclick=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,i=Math.floor((px-20)/bw);if(i>=0&&i<5){dr(i);$('#o8').innerHTML=`<b>${D[i][0]}</b> · ಮೆದುಳು ≈ ${D[i][1]} cc<br>${D[i][2]}`;addStar(1)}}}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಮುಖ್ಯ ಕಲ್ಪನೆಗಳ ಜೋಡಿ ಹೊಂದಿಸಿ ಗಟ್ಟಿಗೊಳಿಸಿ.',[['ಪ್ರತಿಲೇಖನ','DNA → m-RNA'],['ಭಾಷಾಂತರ','m-RNA → ಪ್ರೋಟೀನ್'],['ಉತ್ಪರಿವರ್ತನೆ','ಜೀನ್‌ನಲ್ಲಿನ ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆ'],['ಕರುಳುವಾಲ','ಅವಶೇಷಾಂಗ'],['ಡಕ್‌ಬಿಲ್ ಪ್ಲ್ಯಾಟಿಪಸ್','ಸಂಪರ್ಕ ಕೊಂಡಿ'],['ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ','C-14 ನ ಕ್ಷಯ'],['ಲಾಮಾರ್ಕ್ ವಾದ','ಬಳಕೆ-ಅಬಳಕೆ ಮತ್ತು ಪಡೆದ ಲಕ್ಷಣಗಳು'],['ಪ್ರಭೇದೀಕರಣ','ಪ್ರತ್ಯೇಕತೆಯಿಂದ ಹೊಸ ಪ್ರಭೇದಗಳು']]));
+STEPS.push(checkStep(['ಪ್ರತಿಲೇಖನ, ಭಾಷಾಂತರ, ಸ್ಥಾನಾಂತರ ವಿವರಿಸಬಲ್ಲೆ','ಉತ್ಪರಿವರ್ತನೆ ಎಂದರೇನು ಹೇಳಬಲ್ಲೆ','ಉತ್ಕ್ರಾಂತಿಯ ಆರು ಪುರಾವೆಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ ಹೇಳಬಲ್ಲೆ','ಡಾರ್ವಿನ್ ಮತ್ತು ಲಾಮಾರ್ಕ್ ನಡುವಿನ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಪ್ರಭೇದೀಕರಣ ವಿವರಿಸಬಲ್ಲೆ','ಮಾನವ ಉತ್ಕ್ರಾಂತಿಯ ಹಂತಗಳನ್ನು ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 1 : ಅನುವಂಶೀಯತೆ ಮತ್ತು ಉತ್ಕ್ರಾಂತಿ';
+const MR=[
+['ಆಧುನಿಕ ಅನುವಂಶಿಕತೆಯ ಆರಂಭ ಮಾಡಿದವರು —','ಗ್ರೆಗರ್ ಮೆಂಡಲ್','ಚಾರ್ಲ್ಸ್ ಡಾರ್ವಿನ್','ಲಾಮಾರ್ಕ್','ವ್ಯಾಟ್ಸನ್','ಮೆಂಡಲ್.'],
+['ಅಕಸ್ಮಾತ್ ಆಗುವ ಬದಲಾವಣೆಗಳ ಹಿಂದಿನ ಕಾರಣವನ್ನು (ಉತ್ಪರಿವರ್ತನೆ) ಮಂಡಿಸಿದವರು —','ಹ್ಯೂಗೋ ಡಿ ವ್ರೀಸ್','ಮೆಂಡಲ್','ಡಾರ್ವಿನ್','ಲಿಬ್ಬಿ','1901.'],
+['ವರ್ಣತಂತುಗಳನ್ನು ಜೋಡಿಗಳ ರೂಪದಲ್ಲಿ ನೋಡಿದವರು —','ವಾಲ್ಟರ್ ಸಟನ್','ಮೆಂಡಲ್','ಲಾಮಾರ್ಕ್','ಖುರಾನಾ','1902.'],
+['ಅನುವಂಶೀಯ ವಸ್ತು DNA ಇದೆ ಎಂದು ಸಿದ್ಧಪಡಿಸಿದ ತ್ರಿಕೂಟ —','ಏವರಿ, ಮ್ಯಾಕಾರ್ಥಿ, ಮ್ಯಾಕ್‌ಲಿಯಾಡ್','ವ್ಯಾಟ್ಸನ್, ಕ್ರಿಕ್','ಮೆಂಡಲ್','ಡಾರ್ವಿನ್','DNA.'],
+['ಜೀನ್‌ಗಳಲ್ಲಿನ ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆಗೆ —','ಉತ್ಪರಿವರ್ತನೆ','ಪ್ರತಿಲೇಖನ','ಭಾಷಾಂತರ','ಉತ್ಕ್ರಾಂತಿ','Mutation.'],
+['DNA ಇಂದ RNA ಉಂಟಾಗುವ ಕ್ರಿಯೆ —','ಪ್ರತಿಲೇಖನ','ಭಾಷಾಂತರ','ಸ್ಥಾನಾಂತರ','ಉತ್ಪರಿವರ್ತನೆ','Transcription.'],
+['m-RNA ಮೇಲಿನ ಸಂಕೇತಗಳಿಗನುಸಾರ ಪ್ರೋಟೀನ್ ಉಂಟಾಗುವ ಕ್ರಿಯೆ —','ಭಾಷಾಂತರ','ಪ್ರತಿಲೇಖನ','ಪ್ರತಿಸ್ಥಾಪನೆ','ವಿಭಜನೆ','Translation.'],
+['ರೈಬೋಸೋಮ್‌ನ m-RNA ಮೇಲೆ ಸರಿಯುವುದು —','ಸ್ಥಾನಾಂತರ','ಪ್ರತಿಲೇಖನ','ಭಾಷಾಂತರ','ಪ್ರತಿಕೃತಿ','Translocation.'],
+['DNA ನಲ್ಲಿನ ಥೈಮಿನ್ ಬದಲು RNA ನಲ್ಲಿ —','ಯುರಾಸಿಲ್','ಅಡೆನಿನ್','ಗ್ವಾನಿನ್','ಸೈಟೋಸಿನ್','U.'],
+['ಮೂರು ನ್ಯೂಕ್ಲಿಯೋಟೈಡ್‌ಗಳ ಗುಂಪಿಗೆ —','ಟ್ರಿಪ್ಲೆಟ್ ಕೋಡಾನ್','ಆಂಟಿಕೋಡಾನ್','ಜೀನ್','ವರ್ಣತಂತು','ಒಂದು ಅಮೈನೋ ಆಮ್ಲ.'],
+['ಅಮೈನೋ ಆಮ್ಲ ತರುವ RNA —','t-RNA','m-RNA','r-RNA','DNA','t-RNA.'],
+['ಅಮೈನೋ ಆಮ್ಲಗಳ ಪೆಪ್ಟೈಡ್ ಸರಪಳಿ ಮಾಡುವ —','r-RNA (ರೈಬೋಸೋಮ್)','m-RNA','t-RNA','DNA','ರೈಬೋಸೋಮ್.'],
+['DNA → RNA → ಪ್ರೋಟೀನ್ ಈ ಕ್ರಮಕ್ಕೆ —','ಸೆಂಟ್ರಲ್ ಡಾಗ್ಮಾ','ಪ್ರಭೇದೀಕರಣ','ಉತ್ಕ್ರಾಂತಿ','ಪ್ರತ್ಯೇಕೀಕರಣ','Central dogma.'],
+['20 ಅಮೈನೋ ಆಮ್ಲಗಳ ಕೋಡಾನ್ ಕಂಡುಹಿಡಿಯುವಲ್ಲಿ ಕೊಡುಗೆ —','ಡಾ. ಹರಗೋವಿಂದ ಖುರಾನಾ','ಲಿಬ್ಬಿ','ಡಾರ್ವಿನ್','ಸಟನ್','ನೊಬೆಲ್ 1968.'],
+['ಸಿಕಲ್ ಸೆಲ್ ಅನೀಮಿಯಾ ಇದು —','ಉತ್ಪರಿವರ್ತನೆಯಿಂದ ಆಗುವ ರೋಗ','ಸೋಂಕು','ಪೋಷಣೆಯ ಕೊರತೆ','ಅಪಘಾತ','ಒಂದು ಬೇಸ್ ಬದಲಾವಣೆ.'],
+['ಉತ್ಕ್ರಾಂತಿ ಎಂದರೆ —','ಜೀವಿಗಳಲ್ಲಿ ನಿಧಾನವಾಗಿ ನಡೆಯುವ ಕ್ರಮಿಕ ಬದಲಾವಣೆ','ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆ','ಒಮ್ಮೆಲೇ ಬದಲಾವಣೆ','ಮರಣ','ಕ್ರಮವಿಕಾಸ.'],
+['ಭೂಮಿಯಲ್ಲಿ ಸುಮಾರು ಎಷ್ಟು ವರ್ಷಗಳ ಹಿಂದೆ ಜೀವ ಇರಲಿಲ್ಲ?','3.5 ಶತಕೋಟಿ','35 ವರ್ಷ','350','3.5 ಕೋಟಿ','ಸುಮಾರು ಮೂರೂವರೆ ಶತಕೋಟಿ.'],
+['ಕರುಳುವಾಲ ಇದು —','ಅವಶೇಷಾಂಗ','ಪಳೆಯುಳಿಕೆ','ಸಂಪರ್ಕ ಕೊಂಡಿ','ರೆಕ್ಕೆ','ಉತ್ಕ್ರಾಂತಿಯ ಪುರಾವೆ.'],
+['ಮಾನವನ ಬಾಲಮೂಳೆ —','ಅವಶೇಷಾಂಗ','ರೆಕ್ಕೆ','ಪಳೆಯುಳಿಕೆ','ಜೀನ್','ಬಾಲದ ಅವಶೇಷ.'],
+['ಮಾನವನ ಕೈ ಮತ್ತು ಬಾವಲಿಯ ರೆಕ್ಕೆಯ ಎಲುಬುಗಳು ಒಂದೇ ರೀತಿ — ಪುರಾವೆ —','ಶರೀರರಚನಾತ್ಮಕ','ಪಳೆಯುಳಿಕೆ','ಭ್ರೂಣವಿಜ್ಞಾನ','ಅವಶೇಷಾಂಗ','Homologous structures.'],
+['ಪದರ ಶಿಲೆಯಲ್ಲಿನ ಪ್ರಾಚೀನ ಜೀವಿಗಳ ಅವಶೇಷ —','ಪಳೆಯುಳಿಕೆ','ಜೀನ್','ಕೋಡಾನ್','ಅಂಗ','Fossil.'],
+['ಪಳೆಯುಳಿಕೆಗಳ ಅಧ್ಯಯನಕ್ಕೆ —','ಪಳೆಯುಳಿಕೆ ವಿಜ್ಞಾನ (ಪ್ರಾಚೀನ ಜೀವಶಾಸ್ತ್ರ)','ಭ್ರೂಣವಿಜ್ಞಾನ','ಅನುವಂಶಿಕ ವಿಜ್ಞಾನ','ಸೂಕ್ಷ್ಮಜೀವಶಾಸ್ತ್ರ','Palaeontology.'],
+['ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ ಯಾವ ಸಮಸ್ಥಾನಿಯ ಮೇಲೆ?','C-14','C-12','C-13','C-16','ವಿಕಿರಣಶೀಲ ಕ್ಷಯ.'],
+['ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯ ಅಭಿವೃದ್ಧಿಪಡಿಸಿದವರು —','ವಿಲ್ಲರ್ಡ್ ಲಿಬ್ಬಿ','ಮೆಂಡಲ್','ಸಟನ್','ಡಾರ್ವಿನ್','1954.'],
+['ಪೆರಿಪಾಟಸ್ ಯಾವ ಎರಡು ಗುಂಪುಗಳ ನಡುವಿನ ಕೊಂಡಿ?','ಅನೆಲಿಡ್ ಮತ್ತು ಸಂಧಿಪದಿ','ಮೀನು ಮತ್ತು ಉಭಯವಾಸಿ','ಸರೀಸೃಪ ಮತ್ತು ಪಕ್ಷಿ','ಪಕ್ಷಿ ಮತ್ತು ಸಸ್ತನಿ','ಸಂಪರ್ಕ ಕೊಂಡಿ.'],
+['ಡಕ್‌ಬಿಲ್ ಪ್ಲ್ಯಾಟಿಪಸ್ —','ಸರೀಸೃಪ ಮತ್ತು ಸಸ್ತನಿ ಕೊಂಡಿ','ಮೀನು ಮತ್ತು ಪಕ್ಷಿ','ಕೀಟ ಮತ್ತು ಜಲಚರ','ಸಸ್ಯ ಮತ್ತು ಪ್ರಾಣಿ','ಮೊಟ್ಟೆ ಇಡುತ್ತದೆ, ಹಾಲು ಕೊಡುತ್ತದೆ.'],
+['ಲಂಗ್‌ಫಿಶ್ —','ಮೀನು ಮತ್ತು ಉಭಯವಾಸಿಯ ಕೊಂಡಿ','ಪಕ್ಷಿ ಮತ್ತು ಸಸ್ತನಿ','ಸಸ್ಯ ಮತ್ತು ಶಿಲೀಂಧ್ರ','ಕೀಟ','ಶ್ವಾಸಕೋಶ ಇರುವ ಮೀನು.'],
+['ಎಲ್ಲಾ ಕಶೇರುಕಗಳ ಆರಂಭಿಕ ಭ್ರೂಣ ಒಂದೇ ರೀತಿ — ಪುರಾವೆ —','ಭ್ರೂಣವಿಜ್ಞಾನ','ಪಳೆಯುಳಿಕೆ','ಅವಶೇಷಾಂಗ','ಬಾಹ್ಯರೂಪೀಯ','Embryological.'],
+['ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಯ ಸಿದ್ಧಾಂತ ಮಂಡಿಸಿದವರು —','ಚಾರ್ಲ್ಸ್ ಡಾರ್ವಿನ್','ಲಾಮಾರ್ಕ್','ಮೆಂಡಲ್','ಲಿಬ್ಬಿ','Origin of Species.'],
+['ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಯ ಪ್ರಕಾರ ಬದುಕುವವರು —','ಪರಿಸ್ಥಿತಿಗೆ ಹೊಂದಿಕೊಳ್ಳುವವರು','ಎಲ್ಲಾ ಜೀವಿಗಳು','ದುರ್ಬಲ ಜೀವಿಗಳು','ದೊಡ್ಡ ಜೀವಿಗಳು','Fittest.'],
+['ಲಾಮಾರ್ಕ್ ವಾದ —','ಬಳಕೆ-ಅಬಳಕೆ ಮತ್ತು ಪಡೆದ ಲಕ್ಷಣಗಳ ಹರಡುವಿಕೆ','ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ','ಉತ್ಪರಿವರ್ತನೆ','ಪ್ರಭೇದೀಕರಣ','ಜಿರಾಫೆಯ ಕುತ್ತಿಗೆ.'],
+['ಜಿರಾಫೆಯ ಕುತ್ತಿಗೆ ಉದ್ದ — ಡಾರ್ವಿನ್ ಪ್ರಕಾರ —','ಉದ್ದ ಕುತ್ತಿಗೆಯ ಜಿರಾಫೆಗಳು ಉಳಿದವು','ಚಾಚಿದ್ದರಿಂದ ಕುತ್ತಿಗೆ ಬೆಳೆಯಿತು','ದೇವರು ಕೊಟ್ಟ','ಆಹಾರದಿಂದ ಬೆಳೆಯಿತು','ಆಯ್ಕೆ.'],
+['ಪ್ರಭೇದೀಕರಣ ಎಂದರೆ —','ಹೊಸ ಪ್ರಭೇದದ ಉತ್ಪತ್ತಿ','ಜೀವಿಗಳ ನಾಶ','ವಲಸೆ','ಅನುವಂಶೀಯತೆ','Speciation.'],
+['ಭೌಗೋಳಿಕ ಪ್ರತ್ಯೇಕತೆಯ ಉದಾಹರಣೆ —','ನದಿಯಿಂದ ಗುಂಪುಗಳು ಬೇರ್ಪಡುವುದು','ಎಲ್ಲರ ಒಟ್ಟಿಗೆ ವಾಸ','ಹವಾಮಾನ ಸ್ಥಿರ','ಆಹಾರ ಸಂಗ್ರಹ','ಅಡ್ಡಿ.'],
+['ಈಗಿನ ಮಾನವನ ವೈಜ್ಞಾನಿಕ ಹೆಸರು —','ಹೋಮೋ ಸೇಪಿಯನ್ಸ್','ಹೋಮೋ ಹ್ಯಾಬಿಲಿಸ್','ನಿಯಾಂಡರ್ತಲ್','ಹೋಮೋ ಇರೆಕ್ಟಸ್','Homo sapiens.'],
+['ಬೆಂಕಿ ಬಳಸಿದ ಮಾನವ ಪೂರ್ವಜ —','ಹೋಮೋ ಇರೆಕ್ಟಸ್','ಆಸ್ಟ್ರಲೋಪಿಥೆಕಸ್','ರಾಮಪಿಥೆಕಸ್','ಹೋಮೋ ಹ್ಯಾಬಿಲಿಸ್','Homo erectus.'],
+['ಮಾನವ ಉತ್ಕ್ರಾಂತಿಯಲ್ಲಿ ಬೆಳೆದ ಅಂಗ —','ಮೆದುಳು','ಬಾಲ','ಹಲ್ಲು','ಪಂಜ','ಗಾತ್ರ ಹೆಚ್ಚಿತು.'],
+['ಬುದ್ಧಿದವಡೆ ಹಲ್ಲು —','ಅವಶೇಷಾಂಗ','ಪಳೆಯುಳಿಕೆ','ಹೊಸ ಅಂಗ','ಜೀನ್','ನಿರುಪಯುಕ್ತ.'],
+['C-14 ನ ಅರ್ಧಾಯುಷ್ಯ ಸುಮಾರು —','5730 ವರ್ಷ','57 ವರ್ಷ','5.7 ಲಕ್ಷ ವರ್ಷ','57 ದಿನ','ಅರ್ಧಾಯುಷ್ಯ.'],
+['ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಗೆ ಅಗತ್ಯ —','ಜೀವಿಗಳಲ್ಲಿನ ವ್ಯತ್ಯಾಸ','ಒಂದೇ ರೀತಿಯ ಜೀವಿಗಳು','ಆಹಾರದ ಕೊರತೆ ಇಲ್ಲದಿರುವುದು','ಸ್ಥಿರ ವಾತಾವರಣ','ವ್ಯತ್ಯಾಸ ಅಗತ್ಯ.'],
+['ದೇಹದಲ್ಲಿ ಬಳಸದ್ದರಿಂದ ಚಿಕ್ಕದಾಗುವ ಅಂಗಗಳು — ಕಲ್ಪನೆ —','ಲಾಮಾರ್ಕ್ (ಅಬಳಕೆ)','ಡಾರ್ವಿನ್','ಮೆಂಡಲ್','ಸಟನ್','Use and disuse.'],
+['ಪ್ರಾಚೀನ ಜೀವಶಾಸ್ತ್ರೀಯ ಪುರಾವೆಗಳು ಎಲ್ಲಿಂದ ಸಿಗುತ್ತವೆ?','ಶಿಲೆಗಳಲ್ಲಿನ ಪಳೆಯುಳಿಕೆಗಳು','ಜೀನ್ ಪರೀಕ್ಷೆ','ಗ್ರಂಥಾಲಯ','ಪ್ರಯೋಗಶಾಲೆ','ಪಳೆಯುಳಿಕೆ ವಿಜ್ಞಾನ.'],
+['ಜೀನ್ ಎಂದರೆ —','DNA ನ ಆ ಭಾಗ ಯಾವುದು ಗುಣಧರ್ಮ ನಿರ್ಧರಿಸುತ್ತದೋ','ಕೋಶಭಿತ್ತಿ','ರಕ್ತ','ಜೀರ್ಣರಸ','ಅನುವಂಶೀಯತೆಯ ಘಟಕ.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(1)+`
+<div class="card"><h2>ಪ್ರ. 1) ಚಿತ್ರ ಪೂರ್ಣಗೊಳಿಸಿ</h2>${rv('ಉತ್ಕ್ರಾಂತಿಯ ಪುರಾವೆಗಳು','ಬಾಹ್ಯರೂಪೀಯ, ಶರೀರರಚನಾತ್ಮಕ (ಎಲುಬಿನ ರಚನೆಯ ಹೋಲಿಕೆ), ಅವಶೇಷಾಂಗ, ಪಳೆಯುಳಿಕೆ (ಪ್ರಾಚೀನ ಜೀವಶಾಸ್ತ್ರೀಯ), ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು, ಭ್ರೂಣವಿಜ್ಞಾನದ್ದು.','a1')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಹೇಳಿಕೆಗಳನ್ನು ಸ್ಪಷ್ಟಪಡಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ಮಾನವನ ಉತ್ಕ್ರಾಂತಿ ಸುಮಾರು 70 ಲಕ್ಷ ವರ್ಷಗಳ ಹಿಂದೆ ಆರಂಭವಾಯಿತು.','ಮಾನವ ವಂಶದ ಪ್ರಯಾಣ ಪ್ರೈಮೇಟ್ ಪೂರ್ವಜರಿಂದ ಆರಂಭವಾಯಿತು. ಸುಮಾರು 70 ಲಕ್ಷ ವರ್ಷಗಳ ಹಿಂದೆ; ಮೆದುಳು ಬೆಳೆಯಿತು, ನಡಿಗೆ ನೆಟ್ಟಗಾಯಿತು, ಕೈಗಳು ಮುಕ್ತವಾದವು.','a2a')}${rv('<span class="qn">ಆ)</span> ಭೌಗೋಳಿಕ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಪ್ರತ್ಯೇಕತೆಯಿಂದ ಪ್ರಭೇದೀಕರಣ ಆಗುತ್ತದೆ.','ಪ್ರತ್ಯೇಕವಾದ ಗುಂಪುಗಳಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಬದಲಾವಣೆಗಳು ಸಂಗ್ರಹವಾಗುತ್ತ ಹೋಗುತ್ತವೆ. ಕೊನೆಗೆ ಅವು ಪರಸ್ಪರ ಸಂತಾನೋತ್ಪತ್ತಿ ಮಾಡಲಾರವು ಮತ್ತು ಹೊಸ ಪ್ರಭೇದ ಉಂಟಾಗುತ್ತದೆ.','a2b')}${rv('<span class="qn">ಇ)</span> ಪಳೆಯುಳಿಕೆಗಳ ಅಧ್ಯಯನ ಉತ್ಕ್ರಾಂತಿಗೆ ಮುಖ್ಯ.','ಪಳೆಯುಳಿಕೆಗಳಿಂದ ಪ್ರಾಚೀನ ಜೀವಿಗಳ ಸ್ವರೂಪ ಮತ್ತು ಕಾಲ ತಿಳಿಯುತ್ತದೆ; ಸರಳದಿಂದ ಸಂಕೀರ್ಣ ಜೀವಿಗಳ ಕ್ರಮ ಕಾಣುತ್ತದೆ.','a2c')}${rv('<span class="qn">ಈ)</span> ಕಶೇರುಕಗಳಲ್ಲಿ ಭ್ರೂಣವಿಜ್ಞಾನದ ಪುರಾವೆಗಳು ಕಾಣುತ್ತವೆ.','ಕಶೇರುಕಗಳ ಭ್ರೂಣದ ಆರಂಭಿಕ ಅವಸ್ಥೆಗಳು ಒಂದೇ ರೀತಿ ಇರುತ್ತವೆ, ಅಂದರೆ ಪೂರ್ವಜರು ಒಂದೇ.','a2d')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಸರಿಯಾದ ಆಯ್ಕೆ ಆರಿಸಿ (ಜೀನ್, ಉತ್ಪರಿವರ್ತನೆ, ಸ್ಥಾನಾಂತರ, ಪ್ರತಿಲೇಖನ, ಕ್ರಮವಿಕಾಸ, ಕರುಳುವಾಲ)</h2>${rv('<span class="qn">ಅ)</span> ಅಕಸ್ಮಾತ್ ಘಟಿಸುವ ಬದಲಾವಣೆಗಳ ಹಿಂದಿನ ಕಾರ್ಯಕಾರಣ ಭಾವ ಹ್ಯೂಗೋ ಡಿ ವ್ರೀಸ್ ಅವರ ____ ಸಿದ್ಧಾಂತದಿಂದ ತಿಳಿಯಿತು.','ಉತ್ಪರಿವರ್ತನೆ.','a3a')}${rv('<span class="qn">ಆ)</span> ಪ್ರೋಟೀನ್‌ಗಳ ನಿರ್ಮಾಣ ____ ಮೂಲಕ ನಡೆಯುತ್ತದೆ (ಬೀಡಲ್ ಮತ್ತು ಟೇಟಂ).','ಜೀನ್.','a3b')}${rv('<span class="qn">ಇ)</span> DNA ಮೇಲಿನ ಮಾಹಿತಿ RNA ಮೇಲೆ ಕಳುಹಿಸುವ ಪ್ರಕ್ರಿಯೆ ____.','ಪ್ರತಿಲೇಖನ.','a3c')}${rv('<span class="qn">ಈ)</span> ಉತ್ಕ್ರಾಂತಿ ಎಂದರೆ ಅದೇ ____.','ಕ್ರಮವಿಕಾಸ.','a3d')}${rv('<span class="qn">ಉ)</span> ಮಾನವ ಶರೀರದಲ್ಲಿನ ____ ಇದು ಅವಶೇಷಾಂಗದ ಪುರಾವೆ.','ಕರುಳುವಾಲ.','a3e')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಪ್ಯಾರಾಗ್ರಾಫ್ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಲಾಮಾರ್ಕ್ ವಾದ','ಅಂಗಗಳ ಪದೇ ಪದೇ ಬಳಕೆ ಆ ಅಂಗವನ್ನು ಬೆಳೆಸುತ್ತದೆ, ಅಬಳಕೆ ಅದರ ಕ್ಷೀಣತೆ. ಹೀಗೆ ಪಡೆದ ಗುಣಗಳು ಮುಂದಿನ ಪೀಳಿಗೆಗೆ ಹೋಗುತ್ತವೆ. ಉದಾ. ಜಿರಾಫೆಯ ಕುತ್ತಿಗೆ.','a4a')}${rv('<span class="qn">ಆ)</span> ಡಾರ್ವಿನ್‌ನ ನೈಸರ್ಗಿಕ ಆಯ್ಕೆಯ ಸಿದ್ಧಾಂತ','ಜೀವಿಗಳಲ್ಲಿ ವ್ಯತ್ಯಾಸಗಳಿರುತ್ತವೆ. ಆಹಾರಕ್ಕಾಗಿ ಸ್ಪರ್ಧೆ ನಡೆಯುತ್ತದೆ. ಪರಿಸ್ಥಿತಿಗೆ ಹೊಂದುವವು ಬದುಕುತ್ತವೆ ಮತ್ತು ಜೀನ್‌ಗಳನ್ನು ಮುಂದೆ ಕೊಡುತ್ತವೆ. ಅನೇಕ ಪೀಳಿಗೆಗಳಲ್ಲಿ ಹೊಸ ಪ್ರಭೇದ ಉಂಟಾಗುತ್ತದೆ.','a4b')}${rv('<span class="qn">ಇ)</span> ಭ್ರೂಣವಿಜ್ಞಾನ','ವಿವಿಧ ಪ್ರಾಣಿಗಳ ಭ್ರೂಣಗಳ ಆರಂಭಿಕ ಅವಸ್ಥೆಗಳ ಹೋಲಿಕೆ ಪೂರ್ವಜರು ಒಂದೇ ಎಂದು ತೋರಿಸುತ್ತದೆ.','a4c')}${rv('<span class="qn">ಈ)</span> ಉತ್ಕ್ರಾಂತಿ','ಜೀವಿಗಳಲ್ಲಿ ನಿಧಾನವಾಗಿ ನಡೆಯುವ ಬದಲಾವಣೆಗಳು, ಇದರಿಂದ ಹೊಸ ಪ್ರಭೇದಗಳು ಉಂಟಾಗುತ್ತವೆ.','a4d')}${rv('<span class="qn">ಊ)</span> ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು','ಎರಡು ಗುಂಪುಗಳ ಲಕ್ಷಣಗಳಿರುವ ಪ್ರಾಣಿಗಳು : ಪೆರಿಪಾಟಸ್, ಡಕ್‌ಬಿಲ್ ಪ್ಲ್ಯಾಟಿಪಸ್, ಲಂಗ್‌ಫಿಶ್.','a4e')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ಅನುವಂಶೀಯತೆ ಎಂದರೇನು? ಅನುವಂಶೀಯ ಬದಲಾವಣೆಗಳು ಹೇಗೆ ಆಗುತ್ತವೆ?</h2>${rv('','ಪೋಷಕರ ಲಕ್ಷಣಗಳು ಜೀನ್‌ಗಳ ಮೂಲಕ ಸಂತತಿಗೆ ಬರುವುದೇ ಅನುವಂಶೀಯತೆ. DNA ನ ಕ್ರಮದಲ್ಲಿ ಅಕಸ್ಮಾತ್ ಬದಲಾವಣೆ (ಉತ್ಪರಿವರ್ತನೆ) ಆದರೆ ಅನುವಂಶೀಯ ಬದಲಾವಣೆ ಆಗುತ್ತದೆ.','a5')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಅವಶೇಷಾಂಗಗಳು</h2>${rv('ಅವಶೇಷಾಂಗಗಳು ಎಂದರೇನು? ಉದಾಹರಣೆಗಳು ಮತ್ತು ಇತರ ಪ್ರಾಣಿಗಳಲ್ಲಿನ ಉಪಯೋಗ','ಕ್ಷೀಣಿಸಿದ ಅಂಗಗಳು. ಕರುಳುವಾಲ : ಸಸ್ಯಾಹಾರಿಗಳಲ್ಲಿ ಸೆಲ್ಯುಲೋಸ್ ಜೀರ್ಣಿಸುತ್ತದೆ. ಕಿವಿಯ ಸ್ನಾಯುಗಳು : ಕೋತಿಗಳಲ್ಲಿ ಕಿವಿ ಅಲುಗಿಸುತ್ತವೆ. ಬಾಲಮೂಳೆ, ಬುದ್ಧಿದವಡೆ ಹಲ್ಲು, ಮೈಮೇಲಿನ ಕೂದಲು.','a6')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಉತ್ತರ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಉತ್ಕ್ರಾಂತಿಗೆ ಅನುವಂಶೀಯ ಬದಲಾವಣೆ ಹೇಗೆ ಕಾರಣ?','ಉತ್ಪರಿವರ್ತನೆಯಿಂದ ಹೊಸ ಗುಣಗಳು ಬರುತ್ತವೆ; ಉಪಯುಕ್ತವಾದರೆ ಆಯ್ಕೆಯಾಗಿ ಮುಂದಿನ ಪೀಳಿಗೆಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.','a7a')}${rv('<span class="qn">ಆ)</span> ಸಂಕೀರ್ಣ ಪ್ರೋಟೀನ್‌ಗಳು ಉಂಟಾಗುವ ಪ್ರಕ್ರಿಯೆ','ಪ್ರತಿಲೇಖನ : DNA → m-RNA. ಭಾಷಾಂತರ : t-RNA ಅಮೈನೋ ಆಮ್ಲಗಳನ್ನು ತರುತ್ತದೆ. ರೈಬೋಸೋಮ್ ಸ್ಥಾನಾಂತರ ಮಾಡುತ್ತ ಪೆಪ್ಟೈಡ್ ಸರಪಳಿ ರಚಿಸುತ್ತದೆ.','a7b')}${rv('<span class="qn">ಇ)</span> ಉತ್ಕ್ರಾಂತಿಯ ಸಿದ್ಧಾಂತ ಮತ್ತು ಪುರಾವೆಗಳು','ಜೀವಿಗಳು ನಿಧಾನವಾಗಿ ಬದಲಾಗುತ್ತ ಹೊಸ ಪ್ರಭೇದಗಳಾಗುತ್ತವೆ. ಪುರಾವೆಗಳು : ಬಾಹ್ಯರೂಪೀಯ, ಶರೀರರಚನಾತ್ಮಕ, ಅವಶೇಷಾಂಗ, ಪಳೆಯುಳಿಕೆ, ಕೊಂಡಿಗಳು, ಭ್ರೂಣವಿಜ್ಞಾನ.','a7c')}${rv('<span class="qn">ಈ)</span> ಶರೀರರಚನಾತ್ಮಕ ಪುರಾವೆಗಳು ಉದಾಹರಣೆಯೊಂದಿಗೆ','ಮಾನವನ ಕೈ, ಬಾವಲಿಯ ರೆಕ್ಕೆ, ಎತ್ತಿನ ಕಾಲು ಮತ್ತು ತಿಮಿಂಗಿಲದ ರೆಕ್ಕೆ ಇವುಗಳ ಉಪಯೋಗ ಬೇರೆ ಆದರೆ ಎಲುಬಿನ ರಚನೆ ಒಂದೇ ರೀತಿ.','a7d')}${rv('<span class="qn">ಉ)</span> ಪಳೆಯುಳಿಕೆ ಎಂದರೇನು? ಪುರಾವೆ ಹೇಗೆ?','ಪಳೆಯುಳಿಕೆ : ಶಿಲೆಯಲ್ಲಿ ಸಂರಕ್ಷಿತ ಪ್ರಾಚೀನ ಜೀವಿಗಳ ಅವಶೇಷ. ಕಾರ್ಬನ್ ಕಾಲನಿರ್ಣಯದಿಂದ ಕಾಲ ತಿಳಿಯುತ್ತದೆ ಮತ್ತು ಕ್ರಮಿಕ ಬದಲಾವಣೆ ಕಾಣುತ್ತದೆ.','a7e')}${rv('<span class="qn">ಊ)</span> ಈಗಿನ ಮಾನವ ಹೇಗೆ ಉತ್ಕ್ರಾಂತನಾದ','ಆಸ್ಟ್ರಲೋಪಿಥೆಕಸ್ → ಹೋಮೋ ಹ್ಯಾಬಿಲಿಸ್ → ಹೋಮೋ ಇರೆಕ್ಟಸ್ → ನಿಯಾಂಡರ್ತಲ್/ಹೋಮೋ ಸೇಪಿಯನ್ಸ್; ಮೆದುಳು ಬೆಳೆಯಿತು, ನಡಿಗೆ ನೆಟ್ಟಗೆ, ಆಯುಧ, ಬೆಂಕಿ, ಭಾಷೆ.','a7f')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಮಾನವ ಉತ್ಕ್ರಾಂತಿಯ ಕಂಪ್ಯೂಟರ್ ಪ್ರಸ್ತುತಿ ತಯಾರಿಸಿ ಗುಂಪು ಚರ್ಚೆ ಮಾಡಿ. ಡಾ. ಸುರೇಶಚಂದ್ರ ನಾಡಕರ್ಣಿ ಅವರ ‘ಭೂಮಿಯ ಮೇಲೆ ಮಾನವ ಪರಕೀಯ’ ಈ ಪುಸ್ತಕ ಓದಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಉತ್ಕ್ರಾಂತಿಯ ಪುರಾವೆಗಳ ಚಿತ್ರ ಪೂರ್ಣಗೊಳಿಸಿ.','2) ಹೇಳಿಕೆ ಸ್ಪಷ್ಟಪಡಿಸಿ : ಅ) ಮಾನವನ ಉತ್ಕ್ರಾಂತಿ ಆ) ಪ್ರತ್ಯೇಕತೆಯಿಂದ ಪ್ರಭೇದೀಕರಣ ಇ) ಪಳೆಯುಳಿಕೆ ಅಧ್ಯಯನ ಈ) ಭ್ರೂಣವಿಜ್ಞಾನ ಪುರಾವೆ.','3) ಖಾಲಿ ಜಾಗ : ಉತ್ಪರಿವರ್ತನೆ, ಜೀನ್, ಪ್ರತಿಲೇಖನ, ಕ್ರಮವಿಕಾಸ, ಕರುಳುವಾಲ.','4) ಪ್ಯಾರಾಗ್ರಾಫ್ : ಅ) ಲಾಮಾರ್ಕ್ ವಾದ ಆ) ಡಾರ್ವಿನ್ ಇ) ಭ್ರೂಣವಿಜ್ಞಾನ ಈ) ಉತ್ಕ್ರಾಂತಿ ಉ) ಸಂಪರ್ಕ ಕೊಂಡಿಗಳು.','5) ಅನುವಂಶೀಯತೆ ಮತ್ತು ಅನುವಂಶೀಯ ಬದಲಾವಣೆ.','6) ಅವಶೇಷಾಂಗಗಳು : ಅರ್ಥ, ಉದಾಹರಣೆ, ಉಪಯೋಗ.','7) ಅ ರಿಂದ ಊ ಉತ್ತರ ಬರೆಯಿರಿ.'],['1) ಬಾಹ್ಯರೂಪೀಯ, ಶರೀರರಚನಾತ್ಮಕ, ಅವಶೇಷಾಂಗ, ಪಳೆಯುಳಿಕೆ, ಕೊಂಡಿಗಳು, ಭ್ರೂಣವಿಜ್ಞಾನ.','2) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','3) ಉತ್ಪರಿವರ್ತನೆ; ಜೀನ್; ಪ್ರತಿಲೇಖನ; ಕ್ರಮವಿಕಾಸ; ಕರುಳುವಾಲ.','4) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','5) ಜೀನ್‌ಗಳ ಮೂಲಕ ಲಕ್ಷಣಗಳು ಸಂತತಿಗೆ; ಉತ್ಪರಿವರ್ತನೆ.','6) ಕರುಳುವಾಲ, ಕಿವಿಯ ಸ್ನಾಯುಗಳು, ಬಾಲಮೂಳೆ.','7) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.'])}
+const HO=[
+['ಅವಳಿ ಮಕ್ಕಳ ಗುಣಗಳು ಇಷ್ಟು ಒಂದೇ ರೀತಿ ಏಕೆ ಇರುತ್ತವೆ?','ಒಂದೇ ಅಂಡದಿಂದ ಆದದ್ದರಿಂದ ಜೀನ್‌ಗಳು ಬಹುತೇಕ ಒಂದೇ ಇರುತ್ತವೆ.'],
+['ಹೊಸ ರೋಗಾಣುಗಳ ಪ್ರತಿಜೈವಿಕ-ನಿರೋಧಕ ಪ್ರಭೇದ ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ?','ಉತ್ಪರಿವರ್ತನೆಯಿಂದ ನಿರೋಧಕ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಔಷಧದಿಂದ ಸಾಯುವುದಿಲ್ಲ; ಅವೇ ಉಳಿದು ಬೆಳೆಯುತ್ತವೆ (ನೈಸರ್ಗಿಕ ಆಯ್ಕೆ).'],
+['ಮೆಂಡಲ್‌ರ ಮತ್ತು ಉತ್ಪರಿವರ್ತನೆಯ ಕೆಲಸ ಪರಸ್ಪರ ಪೂರಕ ಹೇಗೆ?','ಮೆಂಡಲ್ ಜೀನ್‌ಗಳ ಹರಡುವಿಕೆ ವಿವರಿಸಿದರು; ಉತ್ಪರಿವರ್ತನೆಯಿಂದ ಹೊಸ ಜೀನ್/ಬದಲಾವಣೆ ಹೇಗೆ ಬರುತ್ತದೆ ಎಂಬುದು ತಿಳಿಯಿತು.'],
+['ಡಾರ್ವಿನ್ ವಾದ ಲಾಮಾರ್ಕ್ ವಾದಕ್ಕಿಂತ ಹೆಚ್ಚು ಸ್ವೀಕೃತ, ಏಕೆ?','ಪಡೆದ ಲಕ್ಷಣಗಳು ಜೀನ್‌ಗಳಲ್ಲಿ ಬದಲಾವಣೆ ಮಾಡುವುದಿಲ್ಲ; ಆಯ್ಕೆ ಮತ್ತು ಉತ್ಪರಿವರ್ತನೆ ಪುರಾವೆಗಳಿಂದ ಸಿದ್ಧವಾಗಿವೆ.'],
+['DNA ನಲ್ಲಿ A-T ಮತ್ತು G-C ಜೋಡಿಗಳು ಏಕೆ ಇರುತ್ತವೆ?','ಬೇಸ್‌ಗಳು ಪೂರಕವಾದ್ದರಿಂದ ಹೈಡ್ರೋಜನ್ ಬಂಧದಿಂದ ಜೋಡಿಯಾಗುತ್ತವೆ; ಆದ್ದರಿಂದ RNA ತಯಾರಿಕೆ ನಿಖರವಾಗುತ್ತದೆ.'],
+['ಪಳೆಯುಳಿಕೆಗಳು ಪದರ ಶಿಲೆಗಳಲ್ಲೇ ಏಕೆ ಸಿಗುತ್ತವೆ?','ಪದರ ಶಿಲೆಯ ಪದರಗಳು ಜೀವಿಗಳನ್ನು ನಿಧಾನವಾಗಿ ಮುಚ್ಚಿ ಸಂರಕ್ಷಿಸುತ್ತವೆ; ಅಗ್ನಿಶಿಲೆಗಳ ಶಾಖದಲ್ಲಿ ಅವಶೇಷಗಳು ನಾಶವಾಗುತ್ತವೆ.'],
+['ಪ್ಲ್ಯಾಟಿಪಸ್ ಅನ್ನು ಸಂಪರ್ಕ ಕೊಂಡಿ ಎಂದು ಏಕೆ ಪರಿಗಣಿಸುತ್ತಾರೆ?','ಸಸ್ತನಿ ಆಗಿದ್ದರೂ ಮೊಟ್ಟೆ ಇಡುತ್ತದೆ ಮತ್ತು ಕೊಕ್ಕು, ರೆಕ್ಕೆಯಂತಹ ಸರೀಸೃಪ ಲಕ್ಷಣಗಳಿವೆ.'],
+['ಮಾನವ ಬಾಲ ಕಳೆದುಕೊಂಡ, ಆದರೆ ಬಾಲಮೂಳೆ ಇದೆ. ಇದು ಏನನ್ನು ಸೂಚಿಸುತ್ತದೆ?','ಬಾಲವಿದ್ದ ಪೂರ್ವಜರಿದ್ದರು; ಬಾಲ ಕ್ಷೀಣಿಸಿ ಅವಶೇಷಾಂಗ ಉಳಿಯಿತು.'],
+['ಸಿಕಲ್ ಸೆಲ್ ಜೀನ್ ಇರುವ ಜನರು ಮಲೇರಿಯಾಪೀಡಿತ ಪ್ರದೇಶಗಳಲ್ಲಿ ಉಳಿಯುತ್ತಾರೆ, ಹೇಗೆ?','ವಾಹಕದ ಕೋಶಗಳು ಮಲೇರಿಯಾ ಪರಜೀವಿಗಳಿಗೆ ಕಡಿಮೆ ಅನುಕೂಲ; ಆ ಪ್ರದೇಶದಲ್ಲಿ ಆಯ್ಕೆ ಈ ಜೀನ್ ಅನ್ನು ಉಳಿಸುತ್ತದೆ.'],
+['ಒಂದು ಪ್ರೋಟೀನ್‌ನಲ್ಲಿನ ಒಂದು ಅಮೈನೋ ಆಮ್ಲ ಬದಲಾದರೆ ಏನಾಗಬಹುದು?','ಪ್ರೋಟೀನ್‌ನ ಆಕಾರ ಮತ್ತು ಕಾರ್ಯ ಬದಲಾಗಬಹುದು, ಉದಾ. ಸಿಕಲ್ ಸೆಲ್ ಅನೀಮಿಯಾ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

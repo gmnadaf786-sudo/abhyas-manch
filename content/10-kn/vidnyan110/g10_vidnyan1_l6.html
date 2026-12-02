@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. ಬೆಳಕಿನ ವಕ್ರೀಭವನ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>6. ಬೆಳಕಿನ ವಕ್ರೀಭವನ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಬೆಳಕು ಹೇಗೆ ಬಾಗುತ್ತದೆ? ಪ್ರಿಸಂ ಮೂಲಕ ಬಣ್ಣಗಳು ಹೇಗೆ ಬೇರ್ಪಡುತ್ತವೆ? ಕಾಮನಬಿಲ್ಲು ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ? ಕಿರಣಗಳ ಪ್ರಯೋಗಗಳನ್ನು ನೀವೇ ಮಾಡಿ ನೋಡಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">38 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const MED=[['ನೀರು',1.33],['ಗಾಜು (ಕ್ರೌನ್)',1.52],['ವಜ್ರ',2.42],['ಮಂಜುಗಡ್ಡೆ',1.31],['ಸೀಮೆಎಣ್ಣೆ',1.39]];
+const dg=r=>r*180/Math.PI,rd=d=>d*Math.PI/180;
+function arrowL(x,a,b,c,d,col,lw){x.strokeStyle=col;x.fillStyle=col;x.lineWidth=lw||2;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();const t=Math.atan2(d-b,c-a),m=.5,px=a+(c-a)*m,py=b+(d-b)*m;x.beginPath();x.moveTo(px+8*Math.cos(t),py+8*Math.sin(t));x.lineTo(px-6*Math.cos(t)+5*Math.sin(t),py-6*Math.sin(t)-5*Math.cos(t));x.lineTo(px-6*Math.cos(t)-5*Math.sin(t),py-6*Math.sin(t)+5*Math.cos(t));x.fill()}
+STEPS.push({t:'ನೀರಿನಲ್ಲಿನ ನಾಣ್ಯ ಮತ್ತು ಮುರಿದಂತೆ ಕಾಣುವ ಪೆನ್ಸಿಲ್',s:'ಗ್ಲಾಸ್‌ನಲ್ಲಿನ ಪೆನ್ಸಿಲ್ ನೀರಿನ ಮೇಲ್ಮೈ ಬಳಿ ಮುರಿದಂತೆ ಕಾಣುತ್ತದೆ ಮತ್ತು ಖಾಲಿ ಪಾತ್ರೆಯಲ್ಲಿನ ನಾಣ್ಯ ಕಾಣುವುದಿಲ್ಲ, ಆದರೆ ನೀರು ಸುರಿದಾಗ ಕಾಣತೊಡಗುತ್ತದೆ. ಇದಕ್ಕೆ ಕಾರಣ ಬೆಳಕು ಒಂದು ಮಾಧ್ಯಮದಿಂದ ಇನ್ನೊಂದು ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವಾಗ ದಿಕ್ಕು ಬದಲಿಸುತ್ತದೆ. ಇದಕ್ಕೆ ಬೆಳಕಿನ ವಕ್ರೀಭವನ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>ಪಾತ್ರೆಯಲ್ಲಿ ನಾಣ್ಯ ಇದೆ ಮತ್ತು ಕಣ್ಣು ಪಕ್ಕದಲ್ಲಿದೆ. ನೀರು ತುಂಬಿ ನಾಣ್ಯ ಕಾಣುತ್ತದೆಯೇ ನೋಡಿ.</p><canvas id="c0" class="lt" data-h="230"></canvas>${ctl('ನೀರಿನ ಮಟ್ಟ','w0',0,100,10,0,'%')}<div class="key" id="o0"></div><div class="key"><b>ವಕ್ರೀಭವನ :</b> ಬೆಳಕು ಒಂದು ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮದಿಂದ ಇನ್ನೊಂದು ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವಾಗ ಅದರ ದಿಕ್ಕು ಬದಲಾಗುತ್ತದೆ.</div>${mini('ನೀರಿನಲ್ಲಿನ ನಾಣ್ಯ ನೀರು ತುಂಬಿದಾಗ ಕಾಣುತ್ತದೆ ಏಕೆಂದರೆ —',['ಬೆಳಕಿನ ಕಿರಣಗಳು ಮೇಲ್ಮೈಯಲ್ಲಿ ಬಾಗುತ್ತವೆ','ನಾಣ್ಯ ದೊಡ್ಡದಾಗುತ್ತದೆ','ನೀರು ಹೊಳೆಯುತ್ತದೆ','ಪಾತ್ರೆ ಪಾರದರ್ಶಕವಾಗುತ್ತದೆ'],0,'ಕಿರಣಗಳು ನೀರಿನಿಂದ ಗಾಳಿಗೆ ಹೋಗುವಾಗ ಅಭಿಲಂಬದಿಂದ ದೂರ ತಿರುಗಿ ಕಣ್ಣನ್ನು ತಲುಪುತ್ತವೆ.')}${mini('ನೀರಿನಲ್ಲಿ ಅರ್ಧ ಮುಳುಗಿಸಿದ ಪೆನ್ಸಿಲ್ ಹೇಗೆ ಕಾಣುತ್ತದೆ?',['ಮೇಲ್ಮೈ ಬಳಿ ಮುರಿದಂತೆ','ಹೆಚ್ಚು ಉದ್ದ','ಅದೃಶ್ಯ','ಕೆಂಪು'],0,'ವಕ್ರೀಭವನದಿಂದ ಆಭಾಸಿ ಸ್ಥಾನ ಬದಲಾಗುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c0');const bx=70,bw=150,top=70,bot=h-20,coin=[bx+30,bot-6],eye=[w-40,30];const f=()=>{const p=+$('#w0').value,wy=bot-(bot-top)*p/100;x.clearRect(0,0,w,h);x.fillStyle='#e0f2fe';x.fillRect(bx,wy,bw,bot-wy);x.strokeStyle='#334155';x.lineWidth=4;x.strokeRect(bx,top,bw,bot-top);x.fillStyle='#fbbf24';x.beginPath();x.arc(coin[0],coin[1],8,0,7);x.fill();x.fillStyle='#334155';x.font='20px sans-serif';x.fillText('👁',eye[0]-10,eye[1]+8);let vis=false,txt='';
+  if(p==0){arrowL(x,coin[0],coin[1],bx+bw,top,'#94a3b8',2);x.setLineDash([4,4]);x.beginPath();x.moveTo(bx+bw,top);x.lineTo(eye[0],eye[1]);x.stroke();x.setLineDash([]);txt='ನೀರಿಲ್ಲ : ನೇರ ಕಿರಣ ಪಾತ್ರೆಯ ಅಂಚಿನಿಂದ ತಡೆಯಲ್ಪಡುತ್ತದೆ, ನಾಣ್ಯ ಕಾಣುವುದಿಲ್ಲ.'}
+  else{let lo=coin[0],hi=eye[0],n=1.33;const G=xs=>{const s1=(xs-coin[0])/Math.hypot(xs-coin[0],wy-coin[1]),s2=(eye[0]-xs)/Math.hypot(eye[0]-xs,eye[1]-wy);return n*s1-s2};for(let k=0;k<40;k++){const m=(lo+hi)/2;if(G(m)>0)hi=m;else lo=m}const xs=(lo+hi)/2;const ok=xs<bx+bw-2;if(ok){arrowL(x,coin[0],coin[1],xs,wy,'#2563eb',3);arrowL(x,xs,wy,eye[0],eye[1],'#2563eb',3);txt='ನೀರು ತುಂಬಿದೆ : ಕಿರಣ ಮೇಲ್ಮೈಯಲ್ಲಿ ಬಾಗಿ ಕಣ್ಣನ್ನು ತಲುಪುತ್ತದೆ. ನಾಣ್ಯ ಕಾಣುತ್ತದೆ!';if(p>=40)addStar(0)}else{arrowL(x,coin[0],coin[1],bx+bw,top,'#94a3b8',2);txt='ಮಟ್ಟ ಇನ್ನೂ ಕಡಿಮೆ : ಕಿರಣ ಅಂಚಿನವರೆಗೂ ತಲುಪುವುದಿಲ್ಲ. ನೀರು ಹೆಚ್ಚಿಸಿ.'}}
+  $('#o0').innerHTML=txt};bindCtl(['w0'],f)}});
+STEPS.push({t:'ವಕ್ರೀಭವನದ ನಿಯಮಗಳು ಮತ್ತು ಸ್ನೆಲ್‌ನ ನಿಯಮ',s:'ಆಪತನ ಕಿರಣ, ವಕ್ರೀಭವಿತ ಕಿರಣ ಮತ್ತು ಅಭಿಲಂಬ ಒಂದೇ ಸಮತಲದಲ್ಲಿರುತ್ತವೆ. ಕೊಟ್ಟ ಮಾಧ್ಯಮಗಳ ಜೋಡಿಗೆ sin i ಭಾಗಿಸು sin r ಈ ಅನುಪಾತ ಸ್ಥಿರ. ಅದಕ್ಕೆ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಎನ್ನುತ್ತಾರೆ. ಬೆಳಕು ವಿರಳ ಮಾಧ್ಯಮದಿಂದ ದಟ್ಟ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋದರೆ ಅಭಿಲಂಬದ ಕಡೆ ವಾಲುತ್ತದೆ.',
+h:()=>`<p>ಮಾಧ್ಯಮ ಆರಿಸಿ ಮತ್ತು ಆಪತನ ಕೋನ ಬದಲಿಸಿ. ಕಿರಣ ಹೇಗೆ ತಿರುಗುತ್ತದೆ ನೋಡಿ.</p><div class="row" id="m1"></div><canvas id="c1" class="lt" data-h="250"></canvas>${ctl('ಆಪತನ ಕೋನ i','i1',0,85,5,45,'°')}<div class="key" id="o1"></div><div class="key"><b>ಸ್ನೆಲ್‌ನ ನಿಯಮ :</b> sin i / sin r = n (ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ) · i = 0 ಆದರೆ ಕಿರಣ ತಿರುಗುವುದಿಲ್ಲ.</div>${mini('ಗಾಳಿಯಿಂದ ಗಾಜಿಗೆ ಹೋಗುವಾಗ ಕಿರಣ —',['ಅಭಿಲಂಬದ ಕಡೆ ವಾಲುತ್ತದೆ','ಅಭಿಲಂಬದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ','ನೇರ ಹೋಗುತ್ತದೆ','ಹಿಂತಿರುಗುತ್ತದೆ'],0,'ವಿರಳ → ದಟ್ಟ : ಅಭಿಲಂಬದ ಕಡೆ.')}${mini('ಲಂಬವಾಗಿ ಆಪತನವಾದರೆ ವಕ್ರೀಭವನ ಕೋನ —',['0°','90°','45°','i ಗಿಂತ ಹೆಚ್ಚು'],0,'ದಿಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ.')}`,
+i:()=>{const {x,w,h}=mk('c1');let n=1.52,nm='ಗಾಜು';$('#m1').innerHTML=MED.map((m,i)=>`<button class="btn sm ${i?'cy':''}" data-n="${i}">${m[0]}</button>`).join('');$$('#m1 button').forEach(b=>b.onclick=()=>{const m=MED[b.dataset.n];n=m[1];nm=m[0];addStar(1)});bindCtl(['i1'],()=>{});
+ loop(dt=>{const i=+$('#i1').value,r=dg(Math.asin(Math.sin(rd(i))/n));x.clearRect(0,0,w,h);x.fillStyle='#fffbeb';x.fillRect(0,0,w,h/2);x.fillStyle='#bae6fd';x.fillRect(0,h/2,w,h/2);x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('ಗಾಳಿ (n = 1.0003)',8,18);x.fillText(nm+' (n = '+n+')',8,h-8);x.strokeStyle='#64748b';x.lineWidth=1;x.setLineDash([5,4]);x.beginPath();x.moveTo(w/2,10);x.lineTo(w/2,h-10);x.stroke();x.setLineDash([]);x.strokeStyle='#334155';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();const L=105;arrowL(x,w/2-L*Math.sin(rd(i)),h/2-L*Math.cos(rd(i)),w/2,h/2,'#dc2626',3);arrowL(x,w/2,h/2,w/2+L*Math.sin(rd(r)),h/2+L*Math.cos(rd(r)),'#2563eb',3);x.fillStyle='#dc2626';x.fillText('i = '+i+'°',w/2-80,h/2-20);x.fillStyle='#2563eb';x.fillText('r = '+r.toFixed(1)+'°',w/2+16,h/2+60);
+  $('#o1').innerHTML=`sin ${i}° / sin ${r.toFixed(1)}° = ${(Math.sin(rd(i))/Math.sin(rd(r)||1e-9)).toFixed(2)} ${i==0?'(i = 0 : ವಕ್ರೀಭವನ ಇಲ್ಲ)':'= n'}`})}});
+STEPS.push({t:'ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಮತ್ತು ಬೆಳಕಿನ ವೇಗ',s:'ಮೊದಲ ಮಾಧ್ಯಮದಲ್ಲಿನ ಬೆಳಕಿನ ವೇಗದ ಮತ್ತು ಎರಡನೇ ಮಾಧ್ಯಮದ ವೇಗದ ಅನುಪಾತವೇ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ. ನಿರ್ವಾತದ ಸೂಚ್ಯಂಕಕ್ಕೆ ನಿರಪೇಕ್ಷ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಎನ್ನುತ್ತಾರೆ. ಸೂಚ್ಯಂಕ ಎಷ್ಟು ಹೆಚ್ಚೋ ಅಷ್ಟು ವೇಗ ಕಡಿಮೆ. ವಜ್ರದ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಅತಿ ಹೆಚ್ಚು.',
+h:()=>`<div class="key"><b>n = c / v</b> (ನಿರಪೇಕ್ಷ) · <sub>1</sub>n<sub>2</sub> = v₁ / v₂ = n₂ / n₁ · <sub>1</sub>n<sub>3</sub> = <sub>1</sub>n<sub>2</sub> × <sub>2</sub>n<sub>3</sub></div><canvas id="c2" class="lt" data-h="210"></canvas><div class="key" id="o2">ಪಟ್ಟಿಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</div>
+<div class="q"><b>ಮಾಧ್ಯಮದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ 1.5 × 10⁸ m/s. ನಿರಪೇಕ್ಷ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ? (c = 3 × 10⁸)</b><div style="margin-top:6px">${numq('n2',2,.02,'')}</div></div><div class="q"><b>ಗಾಜಿನ ನಿರಪೇಕ್ಷ n = 3/2, ನೀರಿನದು 4/3. ಗಾಜಿನ ನೀರಿನ ಸಂಬಂಧಿತ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ?</b><div style="margin-top:6px">${numq('n2b',1.125,.02,'')}</div><div class="ex">ಉತ್ತರ 9/8 = 1.125</div></div>${mini('ಗಾಜಿನ ಗಾಳಿಯ ಸಂಬಂಧಿತ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ 3/2, ಆದರೆ ಗಾಳಿಯ ಗಾಜಿನ ಸಂಬಂಧಿತ —',['2/3','3/2','1','9/4'],0,'ವಿರುದ್ಧ ಅನುಪಾತ 1/n.')}${mini('ಯಾವ ಮಾಧ್ಯಮದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ ಅತಿ ಕಡಿಮೆ?',['ವಜ್ರ','ನೀರು','ಗಾಜು','ಗಾಳಿ'],0,'n ಹೆಚ್ಚು ಅಂದರೆ ವೇಗ ಕಡಿಮೆ.')}`,
+i:()=>{const {x,w,h}=mk('c2');const D=[['ಗಾಳಿ',1.0003],['ನೀರು',1.33],['ಗಾಜು',1.52],['ನೀಲಮಣಿ',1.76],['ವಜ್ರ',2.42]];const bh=(h-40)/D.length-6;D.forEach((d,i)=>{const v=3e5/d[1],y=10+i*(bh+6),ww=(w-120)*v/3e5;x.fillStyle=['#fbbf24','#38bdf8','#34d399','#6366f1','#ec4899'][i];x.fillRect(100,y,ww,bh);x.fillStyle='#1e293b';x.font='bold 13px sans-serif';x.textAlign='left';x.fillText(d[0]+' (n='+d[1]+')',4,y+bh/2+4)});x.fillStyle='#64748b';x.font='11px sans-serif';x.fillText('ಬೆಳಕಿನ ವೇಗ (km/s)',100,h-8);
+ document.getElementById('c2').onclick=e=>{const r=e.target.getBoundingClientRect(),y=(e.clientY-r.top)*(h/r.height),k=Math.floor((y-10)/(bh+6));if(k>=0&&k<D.length){$('#o2').innerHTML=`${D[k][0]} : v = 3×10⁸ / ${D[k][1]} = <b>${(3e8/D[k][1]/1e8).toFixed(2)} × 10⁸ m/s</b>`;addStar(1)}}}});
+STEPS.push({t:'ವಾತಾವರಣದ ವಕ್ರೀಭವನ : ಮರೀಚಿಕೆ, ನಕ್ಷತ್ರಗಳ ಮಿನುಗುವಿಕೆ, ಸೂರ್ಯೋದಯ',s:'ಗಾಳಿಯ ಸಾಂದ್ರತೆ ಎತ್ತರಕ್ಕನುಸಾರ ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕವೂ ಬದಲಾಗುತ್ತದೆ. ಅದರಿಂದ ಬೆಳಕಿನ ಕಿರಣಗಳು ನಿರಂತರ ಬಾಗುತ್ತವೆ. ಬಿಸಿ ಭೂಭಾಗದಲ್ಲಿ ಮರೀಚಿಕೆ ಕಾಣುತ್ತದೆ. ನಕ್ಷತ್ರಗಳ ಬೆಳಕು ವಾತಾವರಣದಿಂದ ಬರುವಾಗ ಬಾಗಿ ಬದಲಾಗುತ್ತಲೇ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ನಕ್ಷತ್ರಗಳು ಮಿನುಗುತ್ತವೆ. ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗಿದ್ದಾಗಲೂ ವಕ್ರೀಭವನದಿಂದ ಕಾಣುತ್ತಾನೆ.',
+h:()=>`<div class="row"><button class="btn sm cy" data-k="0">ಮರೀಚಿಕೆ</button><button class="btn sm or" data-k="1">ಮಿನುಗುವ ನಕ್ಷತ್ರ</button><button class="btn sm gr" data-k="2">ಸೂರ್ಯೋದಯ</button></div><canvas id="c3" class="lt" data-h="230"></canvas><div class="key" id="o3"></div>${chip('ಗ್ರಹಗಳು ಏಕೆ ಮಿನುಗುವುದಿಲ್ಲ?','ಗ್ರಹಗಳು ಹತ್ತಿರ ಇರುವುದರಿಂದ ಅವು ಬಿಂದು ಮೂಲಗಳ ಸಮೂಹವಾಗಿರುತ್ತವೆ. ಕೆಲವು ಬಿಂದುಗಳ ಪ್ರಖರತೆ ಕಡಿಮೆ ಮತ್ತು ಕೆಲವು ಹೆಚ್ಚು ಆಗುತ್ತದೆ, ಆದರೆ ಒಟ್ಟು ಸರಾಸರಿ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ.')}${mini('ಮರೀಚಿಕೆಯ ಕಾರಣ —',['ಬಿಸಿ ಗಾಳಿಯ ಕಡಿಮೆ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಮತ್ತು ಕಿರಣಗಳ ಬಾಗುವಿಕೆ','ನೀರು ಇರುವುದು','ನೆರಳು','ಪ್ರತಿಫಲನ'],0,'ಬಿಸಿ (ವಿರಳ) ಗಾಳಿ, ಎತ್ತರಕ್ಕನುಸಾರ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬದಲಾಗುತ್ತದೆ.')}${mini('ನಕ್ಷತ್ರಗಳು ಮಿನುಗಲು ಕಾರಣ —',['ವಾಯುಮಂಡಲದ ಬದಲಾಗುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ','ನಕ್ಷತ್ರಗಳ ಸ್ಫೋಟ','ಹೀರಿಕೆ','ನಕ್ಷತ್ರಗಳ ಚಲನೆ'],0,'ಆಭಾಸಿ ಸ್ಥಾನ ಮತ್ತು ಪ್ರಖರತೆ ಬದಲಾಗುತ್ತದೆ.')}${mini('ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗಿದ್ದಾಗಲೂ ಕಾಣುತ್ತಾನೆ ಏಕೆಂದರೆ —',['ಬೆಳಕಿನ ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ಹೀರಿಕೆ'],0,'ಬಾಗಿದ ಕಿರಣಗಳಿಂದ.')}`,
+i:()=>{const {x,w,h}=mk('c3');let k=0,t=0;const T=['ಮರೀಚಿಕೆ : ಬಿಸಿ ನೆಲದ ಬಳಿಯ ಗಾಳಿ ವಿರಳ (n ಕಡಿಮೆ). ಎತ್ತರದಿಂದ ಬರುವ ಕಿರಣಗಳು ವಕ್ರವಾಗಿ ಮೇಲೆ ತಿರುಗಿ ವಸ್ತುವಿನ ತಲೆಕೆಳಗಾದ ಪ್ರತಿಬಿಂಬ ನೆಲದಲ್ಲಿ ಕಾಣುತ್ತದೆ, ನೀರಿನಂತೆ.','ನಕ್ಷತ್ರದ ಆಭಾಸಿ ಸ್ಥಾನ : ಹೆಚ್ಚುತ್ತಿರುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕದ ಪದರಗಳಿಂದ ಕಿರಣಗಳು ಅಭಿಲಂಬದ ಕಡೆ ವಾಲುತ್ತವೆ. ನಕ್ಷತ್ರ ಸ್ವಲ್ಪ ಎತ್ತರದಲ್ಲಿದ್ದಂತೆ ಭಾಸವಾಗುತ್ತದೆ ಮತ್ತು ಗಾಳಿಯ ಚಲನೆಯಿಂದ ನಿರಂತರ ಅಲುಗಾಡಿ ಮಿನುಗುತ್ತದೆ.','ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗಿರುವಾಗಲೇ ಬಾಗಿದ ಕಿರಣಗಳಿಂದ ಕಾಣುತ್ತಾನೆ. ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗೆ ಹೋದ ಮೇಲೂ ಸ್ವಲ್ಪ ಹೊತ್ತು ಕಾಣುತ್ತಾನೆ.'];$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;$('#o3').innerHTML=T[k];addStar(1)});$('#o3').innerHTML=T[0];
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(k==0){x.fillStyle='#bae6fd';x.fillRect(0,0,w,h-50);x.fillStyle='#fdba74';x.fillRect(0,h-50,w,50);for(let j=0;j<4;j++){x.fillStyle=`rgba(251,146,60,${.15+j*.07})`;x.fillRect(0,h-50-(4-j)*12,w,12)}x.fillStyle='#166534';x.font='28px sans-serif';x.fillText('🌴',w-70,h-60);x.fillText('🌴',w-70+0,h-30);x.strokeStyle='#dc2626';x.lineWidth=2.5;x.beginPath();x.moveTo(w-60,h-70);x.bezierCurveTo(w*.6,h-60,w*.4,h-40,40,h-120);x.stroke();x.beginPath();x.moveTo(w-60,h-70);x.lineTo(w*.45,h-84);x.setLineDash([4,4]);x.stroke();x.setLineDash([]);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('👁',24,h-124);x.fillText('ಬಿಸಿ ಗಾಳಿ (ವಿರಳ)',10,h-8);x.fillText('ತಂಪು ಗಾಳಿ (ದಟ್ಟ)',10,22)}
+  else if(k==1){x.fillStyle='#0f172a';x.fillRect(0,0,w,h);for(let j=0;j<5;j++){x.fillStyle=`rgba(99,102,241,${.1+j*.08})`;x.fillRect(0,h-30-(5-j)*30,w,30)}x.fillStyle='#fff';x.font='14px sans-serif';x.fillText('ವಾಯುಮಂಡಲ : ಕೆಳಗೆ ದಟ್ಟ, n ಹೆಚ್ಚುತ್ತಿರುವ',10,h-8);const dx=Math.sin(t*9)*3,dy=Math.cos(t*7)*3;x.font='28px sans-serif';x.fillText('✨',w*.45+dx,40+dy);x.setLineDash([3,4]);x.strokeStyle='#94a3b8';x.beginPath();x.moveTo(w*.5,50);x.lineTo(w*.55,h-30);x.stroke();x.setLineDash([]);x.strokeStyle='#facc15';x.beginPath();x.moveTo(w*.45,50);x.quadraticCurveTo(w*.7,h*.5,w*.55,h-30);x.stroke();x.fillStyle='#fff';x.fillText('👁',w*.55-10,h-34)}
+  else{x.fillStyle='#fde68a';x.fillRect(0,0,w,h*.65);x.fillStyle='#4ade80';x.fillRect(0,h*.65,w,h*.35);const sy=h*.65+20-((Math.sin(t)+1)/2)*30;x.fillStyle='#f97316';x.beginPath();x.arc(w*.7,sy,22,0,7);x.fill();x.fillStyle='#22c55e';x.fillRect(0,h*.65,w,h*.35);x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('ಕ್ಷಿತಿಜ',10,h*.65-6);x.fillText('👁',30,h*.65+16);x.fillText('ಸೂರ್ಯನ ಆಭಾಸಿ ಸ್ಥಾನ ಕ್ಷಿತಿಜದ ಮೇಲೆ',w*.3,28)}})}});
+STEPS.push({t:'ಬೆಳಕಿನ ವರ್ಣ ವಿಭಜನೆ',s:'ಬಿಳಿ ಬೆಳಕು ಗಾಜಿನ ಪ್ರಿಸಂ ಮೂಲಕ ಹಾದುಹೋಗುವಾಗ ಏಳು ಬಣ್ಣಗಳಾಗಿ ವಿಭಜನೆಯಾಗುತ್ತದೆ. ಇದಕ್ಕೆ ವರ್ಣ ವಿಭಜನೆ ಎನ್ನುತ್ತಾರೆ. ಪ್ರತಿ ಬಣ್ಣಕ್ಕೂ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬೇರೆ. ಕೆಂಪು ಬಣ್ಣ ಅತಿ ಕಡಿಮೆ ಬಾಗುತ್ತದೆ ಮತ್ತು ನೇರಳೆ ಅತಿ ಹೆಚ್ಚು. ಕೆಂಪು ಬಣ್ಣದ ತರಂಗಾಂತರ ಅತಿ ಹೆಚ್ಚು.',
+h:()=>`<p>ಪ್ರಿಸಂ ಮೇಲೆ ಆಪತನ ಕೋನ ಬದಲಿಸಿ. ಎರಡನೇ ಪ್ರಿಸಂ ಜೋಡಿಸಿ ಮತ್ತು ಬಣ್ಣಗಳನ್ನು ಮತ್ತೆ ಒಂದುಗೂಡಿಸಿ.</p><canvas id="c4" class="lt" data-h="230"></canvas>${ctl('ಆಪತನ ಕೋನ','i4',20,60,5,40,'°')}<div class="row"><button class="btn sm cy" id="b4">ಎರಡನೇ ತಲೆಕೆಳಗಾದ ಪ್ರಿಸಂ : ಇಲ್ಲ</button></div><div class="key" id="o4"></div><table class="t"><tr><th>ಬಣ್ಣ</th><th>ತರಂಗಾಂತರ (nm)</th></tr><tr><td style="color:#dc2626">ಕೆಂಪು</td><td>≈ 700 (ಅತಿ ಹೆಚ್ಚು)</td></tr><tr><td style="color:#16a34a">ಹಸಿರು</td><td>≈ 550</td></tr><tr><td style="color:#7c3aed">ನೇರಳೆ</td><td>≈ 400 (ಅತಿ ಕಡಿಮೆ)</td></tr></table>${mini('ಪ್ರಿಸಂ ಮೂಲಕ ಯಾವ ಬಣ್ಣ ಅತಿ ಹೆಚ್ಚು ಬಾಗುತ್ತದೆ?',['ನೇರಳೆ','ಕೆಂಪು','ಹಳದಿ','ಹಸಿರು'],0,'ನೇರಳೆಯ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಅತಿ ಹೆಚ್ಚು.')}${mini('ಎರಡು ಪ್ರಿಸಂಗಳಿಂದ ಬಿಳಿ ಬೆಳಕನ್ನು ಬಿಳಿ ನಿರ್ಗಮನ ಬೆಳಕಾಗಿ ಹೇಗೆ ಪಡೆಯುವಿರಿ?',['ಎರಡನೇ ಪ್ರಿಸಂ ತಲೆಕೆಳಗಾಗಿ ಇಟ್ಟು','ಎರಡನ್ನೂ ಒಂದೇ ಹಾಗೆ ಇಟ್ಟು','ಪರದೆ ಹಾಕಿ','ಕೆಂಪು ಬಣ್ಣ ತೆಗೆದು'],0,'ಎರಡನೇ ಪ್ರಿಸಂ ಬಣ್ಣಗಳನ್ನು ಮತ್ತೆ ಒಂದುಗೂಡಿಸುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c4');let two=false;$('#b4').onclick=()=>{two=!two;$('#b4').textContent='ಎರಡನೇ ತಲೆಕೆಳಗಾದ ಪ್ರಿಸಂ : '+(two?'ಇದೆ':'ಇಲ್ಲ');addStar(1)};bindCtl(['i4'],()=>{});const C=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#6366f1','#8b5cf6'];
+ loop(dt=>{const i=+$('#i4').value;x.clearRect(0,0,w,h);const cx=w*.4,cy=h/2;x.fillStyle='rgba(186,230,253,.6)';x.strokeStyle='#0284c7';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy-70);x.lineTo(cx-60,cy+55);x.lineTo(cx+60,cy+55);x.closePath();x.fill();x.stroke();const ent=[cx-30,cy-10];arrowL(x,10,cy+(i-40)*1.6+20,ent[0],ent[1],'#334155',4);const ex=cx+30,ey=cy-10;const spread=i/40*.6;C.forEach((c,k)=>{const ang=.12+(k-3)*.045*spread*2+.12;x.strokeStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(ent[0],ent[1]);x.lineTo(ex,ey+8);x.lineTo(w-10,ey+8+Math.tan(ang+(k-3)*.045*spread)*(w-10-ex));x.stroke()});
+  if(two){x.fillStyle='rgba(186,230,253,.5)';x.beginPath();x.moveTo(w*.62,cy+70);x.lineTo(w*.62+60,cy+70);x.lineTo(w*.62+30,cy-50);x.closePath();x.fill();x.strokeStyle='#0284c7';x.stroke();x.strokeStyle='#e2e8f0';x.lineWidth=5;x.beginPath();x.moveTo(w*.62+50,cy+20);x.lineTo(w-5,cy+20);x.stroke();x.strokeStyle='#94a3b8';x.stroke()}
+  x.fillStyle='#1e293b';x.font='13px sans-serif';x.fillText('ಬಿಳಿ ಬೆಳಕು',8,cy+(i-40)*1.6+10);$('#o4').innerHTML=two?'ಎರಡನೇ ತಲೆಕೆಳಗಾದ ಪ್ರಿಸಂ ಬಣ್ಣಗಳನ್ನು ಮತ್ತೆ ಒಂದುಗೂಡಿಸುತ್ತದೆ : ಬಿಳಿ ಬೆಳಕು.':'ಬಿಳಿ ಬೆಳಕು → ಕೆಂಪು, ಕಿತ್ತಳೆ, ಹಳದಿ, ಹಸಿರು, ನೀಲಿ, ಇಂಡಿಗೋ, ನೇರಳೆ'})}});
+STEPS.push({t:'ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಮತ್ತು ಸಂಧಿಗ್ಧ ಕೋನ',s:'ದಟ್ಟ ಮಾಧ್ಯಮದಿಂದ ವಿರಳ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವ ಬೆಳಕಿನ ಆಪತನ ಕೋನ ಹೆಚ್ಚಿಸುತ್ತ ಹೋದರೆ ವಕ್ರೀಭವನ ಕೋನ ತೊಂಬತ್ತು ಡಿಗ್ರಿ ಆಗುತ್ತದೆ. ಆ ಆಪತನ ಕೋನಕ್ಕೆ ಸಂಧಿಗ್ಧ ಕೋನ ಎನ್ನುತ್ತಾರೆ. ಅದಕ್ಕಿಂತ ಆಪತನ ಕೋನ ಹೆಚ್ಚಿದ್ದರೆ ಎಲ್ಲಾ ಬೆಳಕು ಮತ್ತೆ ಮಾಧ್ಯಮಕ್ಕೆ ಹಿಂತಿರುಗುತ್ತದೆ. ಇದಕ್ಕೆ ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>ಬೆಳಕು ಮಾಧ್ಯಮದಿಂದ ಗಾಳಿಗೆ ಹೋಗುತ್ತಿದೆ. ಆಪತನ ಕೋನ ಹೆಚ್ಚಿಸಿ ಮತ್ತು ಸಂಧಿಗ್ಧ ಕೋನ ದಾಟಿ.</p><div class="row" id="m5"></div><canvas id="c5" class="lt" data-h="240"></canvas>${ctl('ಆಪತನ ಕೋನ i','i5',0,85,1,20,'°')}<div class="key" id="o5"></div><div class="key"><b>ಸಂಧಿಗ್ಧ ಕೋನ :</b> sin i<sub>c</sub> = 1 / n</div>${chip('ವಜ್ರ ಏಕೆ ಹೊಳೆಯುತ್ತದೆ?','ಅದರ ಸಂಧಿಗ್ಧ ಕೋನ ಕೇವಲ 24° ಆಗಿದೆ. ಒಳಗೆ ಬರುವ ಬೆಳಕು ಪದೇ ಪದೇ ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಹೊಂದಿ ಹೊಳೆಯುತ್ತದೆ.')}${chip('ಆಪ್ಟಿಕಲ್ ಫೈಬರ್','ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನದಿಂದ ಬೆಳಕು ತಂತುವಿನ ಒಳಗೆ ತಿರುಗುತ್ತ ಬಹುದೂರ ಹೋಗುತ್ತದೆ.')}${mini('ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಯಾವಾಗ ಆಗುತ್ತದೆ?',['ದಟ್ಟ → ವಿರಳ, ಆಪತನ ಕೋನ > ಸಂಧಿಗ್ಧ','ವಿರಳ → ದಟ್ಟ, ಯಾವುದೇ ಕೋನ','ಆಪತನ ಕೋನ 0','ವಕ್ರೀಭವನ ಕೋನ 0'],0,'ಎರಡೂ ಷರತ್ತುಗಳು ಅಗತ್ಯ.')}`,
+i:()=>{const {x,w,h}=mk('c5');let n=1.33,nm='ನೀರು';$('#m5').innerHTML=MED.map((m,i)=>`<button class="btn sm ${i?'cy':''}" data-n="${i}">${m[0]}</button>`).join('');$$('#m5 button').forEach(b=>b.onclick=()=>{const m=MED[b.dataset.n];n=m[1];nm=m[0];addStar(1)});bindCtl(['i5'],()=>{});
+ loop(dt=>{const i=+$('#i5').value,ic=dg(Math.asin(1/n)),tir=i>ic,sr=Math.sin(rd(i))*n;x.clearRect(0,0,w,h);x.fillStyle='#fffbeb';x.fillRect(0,0,w,h/2);x.fillStyle='#bae6fd';x.fillRect(0,h/2,w,h/2);x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('ಗಾಳಿ',8,18);x.fillText(nm+' (n='+n+')',8,h-8);x.strokeStyle='#64748b';x.setLineDash([5,4]);x.beginPath();x.moveTo(w/2,10);x.lineTo(w/2,h-10);x.stroke();x.setLineDash([]);x.strokeStyle='#334155';x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();const L=105;arrowL(x,w/2-L*Math.sin(rd(i)),h/2+L*Math.cos(rd(i)),w/2,h/2,'#dc2626',3);
+  if(!tir){const r=Math.asin(sr);arrowL(x,w/2,h/2,w/2+L*Math.sin(r),h/2-L*Math.cos(r),'#2563eb',3);arrowL(x,w/2,h/2,w/2+L*.5*Math.sin(rd(i)),h/2+L*.5*Math.cos(rd(i)),'rgba(220,38,38,.35)',2)}else arrowL(x,w/2,h/2,w/2+L*Math.sin(rd(i)),h/2+L*Math.cos(rd(i)),'#7c3aed',4);
+  $('#o5').innerHTML=`ಸಂಧಿಗ್ಧ ಕೋನ i<sub>c</sub> = sin⁻¹(1/${n}) = <b>${ic.toFixed(1)}°</b> · ಆಪತನ ಕೋನ ${i}° → `+(tir?'<b style="color:#7c3aed">ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ : ಎಲ್ಲಾ ಬೆಳಕು ಹಿಂತಿರುಗುತ್ತದೆ</b>':i==Math.round(ic)?'<b>r = 90°</b>':'ಭಾಗಶಃ ಪ್ರತಿಫಲನ + ವಕ್ರೀಭವನ')})}});
+STEPS.push({t:'ಕಾಮನಬಿಲ್ಲು ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ?',s:'ಕಾಮನಬಿಲ್ಲು ವಕ್ರೀಭವನ, ವರ್ಣ ವಿಭಜನೆ ಮತ್ತು ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಈ ಮೂರು ವಿದ್ಯಮಾನಗಳ ಒಟ್ಟು ಪರಿಣಾಮ. ಸೂರ್ಯನ ಬೆಳಕು ನೀರಿನ ಹನಿಯೊಳಗೆ ನುಗ್ಗುವಾಗ ವಕ್ರೀಭವನ ಮತ್ತು ವರ್ಣ ವಿಭಜನೆ ಆಗುತ್ತದೆ, ಹನಿಯ ಒಳಗೆ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಆಗುತ್ತದೆ ಮತ್ತು ಹೊರಬರುವಾಗ ಮತ್ತೆ ವಕ್ರೀಭವನ ಆಗುತ್ತದೆ.',
+h:()=>`<canvas id="c7" class="lt" data-h="260"></canvas>${ctl('ಕಿರಣದ ಎತ್ತರ','b7',30,95,5,85,'%')}<div class="key" id="o7"></div>${chip('1. ವಕ್ರೀಭವನ (ಪ್ರವೇಶ)','ಸೂರ್ಯಕಿರಣ ಹನಿಯೊಳಗೆ ನುಗ್ಗುವಾಗ ಬಾಗುತ್ತದೆ.')}${chip('2. ವರ್ಣ ವಿಭಜನೆ','ಪ್ರತಿ ಬಣ್ಣದ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬೇರೆ, ಆದ್ದರಿಂದ ಬಣ್ಣಗಳು ಬೇರ್ಪಡುತ್ತವೆ.')}${chip('3. ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ಹನಿಯ ಹಿಂಭಾಗದ ಮೇಲ್ಮೈಯಲ್ಲಿ ಕಿರಣ ಪ್ರತಿಫಲಿಸುತ್ತದೆ.')}${chip('4. ವಕ್ರೀಭವನ (ನಿರ್ಗಮನ)','ಹನಿಯಿಂದ ಹೊರಬರುವಾಗ ಮತ್ತೆ ಬಾಗುತ್ತದೆ ಮತ್ತು ಬಣ್ಣಗಳು ಇನ್ನಷ್ಟು ಬೇರ್ಪಡುತ್ತವೆ.')}${mini('ಕಾಮನಬಿಲ್ಲಿನಲ್ಲಿ ಮೂರು ವಿದ್ಯಮಾನಗಳು ಯಾವುವು?',['ವಕ್ರೀಭವನ, ವರ್ಣ ವಿಭಜನೆ, ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ವಿವರ್ತನೆ, ಧ್ರುವೀಕರಣ, ಪ್ರತಿಫಲನ','ಚದುರುವಿಕೆ, ವಿದ್ಯುತ್, ಉಷ್ಣತೆ','ಕೇವಲ ಪ್ರತಿಫಲನ'],0,'ಮೂರೂ ಒಟ್ಟಿಗೆ.')}${mini('ಕಾಮನಬಿಲ್ಲು ಯಾವಾಗ ಕಾಣುತ್ತದೆ?',['ಮಳೆ ಬಂದು ಹೋದ ಮೇಲೆ, ಸೂರ್ಯ ಹಿಂದೆ ಇರುವಾಗ','ಮಧ್ಯರಾತ್ರಿ','ಮೋಡ ಕವಿದ ದಿನ','ಕೇವಲ ಚಳಿಗಾಲದಲ್ಲಿ'],0,'ಹನಿಗಳು ಗಾಳಿಯಲ್ಲಿ ಮತ್ತು ಸೂರ್ಯನ ಬೆಳಕು ಇರಬೇಕು.')}`,
+i:()=>{const {x,w,h}=mk('c7');const hit=(o,d,R)=>{const b=o[0]*d[0]+o[1]*d[1],c=o[0]*o[0]+o[1]*o[1]-R*R,D=b*b-c,t=-b+Math.sqrt(D);return[o[0]+t*d[0],o[1]+t*d[1]]};const refr=(d,nr,N)=>{const c=-(N[0]*d[0]+N[1]*d[1]);const k=1-nr*nr*(1-c*c);const m=nr*c-Math.sqrt(k);return[nr*d[0]+m*N[0],nr*d[1]+m*N[1]]};
+ const f=()=>{const b=+$('#b7').value/100,R=85,cx=w*.45,cy=h/2;x.clearRect(0,0,w,h);x.fillStyle='rgba(186,230,253,.55)';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle='#0284c7';x.lineWidth=2;x.stroke();
+  [['#ef4444',1.331],['#8b5cf6',1.344]].forEach(([c,n],kk)=>{const nn=n+(kk?.04:-.0);let o=[-R-120,-b*R],d=[1,0];x.strokeStyle='#f59e0b';if(kk==0){x.lineWidth=3;x.beginPath();x.moveTo(cx+o[0],cy+o[1]);}let p1=hit([o[0],o[1]],d,R);p1=[ -Math.sqrt(R*R-(b*R)**2),-b*R];if(kk==0){x.lineTo(cx+p1[0],cy+p1[1]);x.stroke()}
+   const N1=[p1[0]/R,p1[1]/R];const d2=refr(d,1/nn,N1);const p2=hit(p1,d2,R);const N2=[p2[0]/R,p2[1]/R];const dot=d2[0]*N2[0]+d2[1]*N2[1];const d3=[d2[0]-2*dot*N2[0],d2[1]-2*dot*N2[1]];const p3=hit(p2,d3,R);const N3=[-p3[0]/R,-p3[1]/R];const d4=refr(d3,nn,N3);
+   x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();x.moveTo(cx+p1[0],cy+p1[1]);x.lineTo(cx+p2[0],cy+p2[1]);x.lineTo(cx+p3[0],cy+p3[1]);x.lineTo(cx+p3[0]+d4[0]*170,cy+p3[1]+d4[1]*170);x.stroke()});
+  x.fillStyle='#334155';x.font='13px sans-serif';x.fillText('ಸೂರ್ಯನ ಬೆಳಕು →',6,cy-b*R-10);x.fillText('ನೀರಿನ ಹನಿ',cx-34,cy+R+18);$('#o7').innerHTML='ಕೆಂಪು ಮತ್ತು ನೇರಳೆ ಕಿರಣಗಳು ಹನಿಯಿಂದ ಬೇರೆ ಬೇರೆ ಕೋನಗಳಲ್ಲಿ ಹೊರಬರುತ್ತವೆ. ಸಾವಿರಾರು ಹನಿಗಳು ಸೇರಿ ಬಣ್ಣಗಳ ಪಟ್ಟಿ ಕಾಣುತ್ತದೆ.'};bindCtl(['b7'],f)}});
+STEPS.push({t:'ಲೆಕ್ಕಗಳು ಮತ್ತು ಚಿಂತನೆ',s:'ಈಗ ಬೆಳಕಿನ ವಕ್ರೀಭವನದ ಲೆಕ್ಕಗಳು ಮತ್ತು ಸಾಧನೆ ನೋಡೋಣ. ಗಾಜಿನ ಚಪ್ಪಡಿಯ ಮೂಲಕ ಆಪತನ ಕೋನ ಮತ್ತು ನಿರ್ಗಮನ ಕೋನ ಸಮ.',
+h:()=>`<div class="q"><b>1) ಮಾಧ್ಯಮದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ 1.5×10⁸ m/s. ನಿರಪೇಕ್ಷ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ?</b><div style="margin-top:6px">${numq('p1',2,.02,'')}</div></div><div class="q"><b>2) ಗಾಜಿನ n = 3/2, ನೀರಿನ n = 4/3. ಗಾಜಿನ ನೀರಿನ ಸಂಬಂಧಿತ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ?</b><div style="margin-top:6px">${numq('p2',1.125,.02,'')}</div></div><div class="q"><b>3) ವಜ್ರದ ಸಂಧಿಗ್ಧ ಕೋನ ಎಷ್ಟು? (n = 2.42)</b><div class="ex">ಸಹಾಯ : sin i<sub>c</sub> = 1/2.42 = 0.413</div><div style="margin-top:6px">${numq('p3',24.4,.02,'°')}</div></div>${chip('ಸಾಧನೆ : ಗಾಜಿನ ಚಪ್ಪಡಿಯಲ್ಲಿ i = e','ಕಿರಣ ಗಾಳಿಯಿಂದ ಗಾಜಿಗೆ : sin i = n sin r. ಗಾಜಿನಿಂದ ಗಾಳಿಗೆ : n sin r′ = sin e. ಚಪ್ಪಡಿಯ ಎರಡೂ ಬದಿಗಳು ಸಮಾಂತರ ಆಗಿರುವುದರಿಂದ r′ = r. ಆದ್ದರಿಂದ sin e = sin i, ಅಂದರೆ i = e.')}${mini('ಗಾಜಿನ ಚಪ್ಪಡಿ (slab) ಮೂಲಕ ಹೋದ ಮೇಲೆ ಕಿರಣ —',['ಮೂಲ ದಿಕ್ಕಿಗೆ ಸಮಾಂತರ ಆದರೆ ಸ್ವಲ್ಪ ಸರಿದಿರುತ್ತದೆ','ಮೂಲ ದಿಕ್ಕಿನಲ್ಲೇ','ಹಿಂತಿರುಗುತ್ತದೆ','ದುಪ್ಪಟ್ಟು ಬಾಗುತ್ತದೆ'],0,'ನಿರ್ಗಮನ ಕಿರಣ ಆಪತನ ಕಿರಣಕ್ಕೆ ಸಮಾಂತರ.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['ವಕ್ರೀಭವನ','ಮಾಧ್ಯಮ ಬದಲಾಗುವಾಗ ದಿಕ್ಕು ಬದಲಾಗುವುದು'],['ಸ್ನೆಲ್‌ನ ನಿಯಮ','sin i / sin r = n'],['ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ n','c / v'],['ವರ್ಣ ವಿಭಜನೆ','ಬಿಳಿ ಬೆಳಕಿನ ಏಳು ಬಣ್ಣಗಳಾಗಿ ವಿಭಜನೆ'],['ಸಂಧಿಗ್ಧ ಕೋನ','r = 90° ಆಗಲು ಬೇಕಾದ ಆಪತನ ಕೋನ'],['ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ಎಲ್ಲಾ ಬೆಳಕು ಮತ್ತೆ ಮಾಧ್ಯಮಕ್ಕೆ'],['ಮರೀಚಿಕೆ','ಬಿಸಿ ಗಾಳಿಯಲ್ಲಿನ ವಕ್ರೀಭವನ'],['ಕಾಮನಬಿಲ್ಲು','ವಕ್ರೀಭವನ + ವರ್ಣ ವಿಭಜನೆ + ಆಂತರಿಕ ಪ್ರತಿಫಲನ']]));
+STEPS.push(checkStep(['ವಕ್ರೀಭವನ ಮತ್ತು ಅದರ ನಿಯಮಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಸ್ನೆಲ್‌ನ ನಿಯಮ ಮತ್ತು ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬಳಸಬಲ್ಲೆ','ವಾತಾವರಣದ ವಕ್ರೀಭವನದ ಪರಿಣಾಮಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ವರ್ಣ ವಿಭಜನೆ ಮತ್ತು ಪ್ರಿಸಂನ ಕಾರ್ಯ ಹೇಳಬಲ್ಲೆ','ಸಂಧಿಗ್ಧ ಕೋನ ಮತ್ತು ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಹೇಳಬಲ್ಲೆ','ಕಾಮನಬಿಲ್ಲು ಹೇಗೆ ಉಂಟಾಗುತ್ತದೆ ಎಂದು ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 6 : ಬೆಳಕಿನ ವಕ್ರೀಭವನ';
+const MR=[
+['ಬೆಳಕು ಒಂದು ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಹೋಗುವಾಗ ದಿಕ್ಕು ಬದಲಿಸುವ ವಿದ್ಯಮಾನಕ್ಕೆ —','ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ವಿವರ್ತನೆ','ದಿಕ್ಕು ಬದಲಾಗುವುದು = ವಕ್ರೀಭವನ.'],
+['ನೀರಿನಲ್ಲಿ ಅರ್ಧ ಮುಳುಗಿಸಿದ ಪೆನ್ಸಿಲ್ ಮೇಲ್ಮೈ ಬಳಿ ಮುರಿದಂತೆ ಕಾಣುತ್ತದೆ ಇದಕ್ಕೆ ಕಾರಣ —','ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ಹೀರಿಕೆ','ಕಿರಣಗಳು ನೀರಿನಿಂದ ಗಾಳಿಗೆ ಹೋಗುವಾಗ ಬಾಗುತ್ತವೆ.'],
+['ಬೆಳಕು ವಿರಳ ಮಾಧ್ಯಮದಿಂದ ದಟ್ಟ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವಾಗ —','ಅಭಿಲಂಬದ ಕಡೆ ವಾಲುತ್ತದೆ','ಅಭಿಲಂಬದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ','ನೇರ ಹೋಗುತ್ತದೆ','ಹಿಂತಿರುಗುತ್ತದೆ','ದಟ್ಟ ಮಾಧ್ಯಮದಲ್ಲಿ ವೇಗ ಕಡಿಮೆ.'],
+['ಬೆಳಕು ದಟ್ಟ ಮಾಧ್ಯಮದಿಂದ ವಿರಳ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವಾಗ —','ಅಭಿಲಂಬದಿಂದ ದೂರ ಹೋಗುತ್ತದೆ','ಅಭಿಲಂಬದ ಕಡೆ ವಾಲುತ್ತದೆ','ನೇರ ಹೋಗುತ್ತದೆ','ನಿಲ್ಲುತ್ತದೆ','ವೇಗ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಲಂಬವಾಗಿ ಆಪತನವಾದರೆ ವಕ್ರೀಭವನ ಕೋನ —','0°','45°','90°','30°','ದಿಕ್ಕು ಬದಲಾಗುವುದಿಲ್ಲ.'],
+['ಸ್ನೆಲ್‌ನ ನಿಯಮ —','sin i / sin r = ಸ್ಥಿರಾಂಕ','i / r = ಸ್ಥಿರಾಂಕ','sin i × sin r = 1','i + r = 90°','ಕೊಟ್ಟ ಮಾಧ್ಯಮ ಜೋಡಿಗೆ.'],
+['ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ n = ?','c / v','v / c','c × v','c − v','ನಿರ್ವಾತದಲ್ಲಿನ ವೇಗ ÷ ಮಾಧ್ಯಮದಲ್ಲಿನ ವೇಗ.'],
+['ನಿರ್ವಾತದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ —','3 × 10⁸ m/s','3 × 10⁶ m/s','3 × 10⁵ m/s','3 × 10¹⁰ m/s','c.'],
+['ಯಾವ ಮಾಧ್ಯಮದ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಅತಿ ಹೆಚ್ಚು?','ವಜ್ರ','ನೀರು','ಗಾಜು','ಗಾಳಿ','2.42.'],
+['ನೀರಿನ ನಿರಪೇಕ್ಷ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಸುಮಾರು —','1.33','1.00','2.42','1.76','ಕೋಷ್ಟಕದ ಪ್ರಕಾರ.'],
+['ಮಾಧ್ಯಮದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ 1.5×10⁸ m/s ಆದರೆ n —','2','1.5','0.5','3','3×10⁸ / 1.5×10⁸.'],
+['ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಹೆಚ್ಚು ಅಂದರೆ ಬೆಳಕಿನ ವೇಗ —','ಕಡಿಮೆ','ಹೆಚ್ಚು','ಅದೇ','ಶೂನ್ಯ','n = c/v.'],
+['ಗಾಜಿನ ಗಾಳಿಯ ಸಂಬಂಧಿತ n = 3/2. ಗಾಳಿಯ ಗಾಜಿನ ಸಂಬಂಧಿತ n —','2/3','3/2','1','9/4','ವಿರುದ್ಧ ಅನುಪಾತ.'],
+['ಗಾಜಿನ n = 3/2, ನೀರಿನದು 4/3. ಗಾಜಿನ ನೀರಿನ ಸಂಬಂಧಿತ n —','9/8','8/9','1/2','2','(3/2) ÷ (4/3).'],
+['ಗಾಜಿನ ಚಪ್ಪಡಿಯಲ್ಲಿ ಆಪತನ ಕೋನ i ಮತ್ತು ನಿರ್ಗಮನ ಕೋನ e ಇವುಗಳ ಸಂಬಂಧ —','i = e','i > e','i < e','i + e = 90°','ಸಮಾಂತರ ಬದಿಗಳು.'],
+['ಮರೀಚಿಕೆ ಯಾವುದರಿಂದ ಕಾಣುತ್ತದೆ?','ವಾತಾವರಣದ ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ಹೀರಿಕೆ','ವರ್ಣ ವಿಭಜನೆ','ಗಾಳಿಯ ಬದಲಾಗುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ.'],
+['ನಕ್ಷತ್ರಗಳ ಮಿನುಗುವಿಕೆ ಯಾವುದರಿಂದ?','ವಾಯುಮಂಡಲದ ಬದಲಾಗುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ','ನಕ್ಷತ್ರಗಳ ಸ್ಫೋಟಗಳು','ನಕ್ಷತ್ರಗಳ ವೇಗ','ಬೆಳಕು ಹೀರಲ್ಪಡುವುದು','ಆಭಾಸಿ ಸ್ಥಾನ ಬದಲಾಗುತ್ತದೆ.'],
+['ಗ್ರಹಗಳು ಮಿನುಗುವುದಿಲ್ಲ ಏಕೆಂದರೆ —','ಅವು ಬಿಂದು ಮೂಲಗಳ ಸಮೂಹವಾಗಿರುತ್ತವೆ','ಅವು ಭಾರ','ಅವು ಬಿಸಿ','ವಾತಾವರಣ ಇರುವುದಿಲ್ಲ','ಸರಾಸರಿ ಪ್ರಖರತೆ ಸ್ಥಿರ.'],
+['ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗಿದ್ದಾಗಲೂ ಕಾಣುತ್ತಾನೆ ಏಕೆಂದರೆ —','ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ಹೀರಿಕೆ','ಬಾಗಿದ ಕಿರಣಗಳು.'],
+['ಬಿಳಿ ಬೆಳಕಿನ ಏಳು ಬಣ್ಣಗಳಾಗಿ ವಿಭಜನೆ —','ವರ್ಣ ವಿಭಜನೆ','ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವಿವರ್ತನೆ','dispersion.'],
+['ವರ್ಣ ವಿಭಜನೆ ತೋರಿಸಲು ಯಾವುದರ ಉಪಯೋಗ ಮಾಡುತ್ತಾರೆ?','ಗಾಜಿನ ಪ್ರಿಸಂ','ಕನ್ನಡಿ','ಪೀನ ಮಸೂರ','ಗಾಜಿನ ಚಪ್ಪಡಿ','ತ್ರಿಕೋನ ಪ್ರಿಸಂ.'],
+['ಬೆಳಕಿನ ವರ್ಣ ವಿಭಜನೆಯನ್ನು ಮೊದಲು ಯಾರು ಮಾಡಿದರು?','ನ್ಯೂಟನ್','ಗೆಲಿಲಿಯೋ','ಐನ್‌ಸ್ಟೈನ್','ರಾಮನ್','ನ್ಯೂಟನ್ ಪ್ರಿಸಂ ಬಳಸಿದನು.'],
+['ಪ್ರಿಸಂ ಮೂಲಕ ಅತಿ ಕಡಿಮೆ ಬಾಗುವ ಬಣ್ಣ —','ಕೆಂಪು','ನೇರಳೆ','ನೀಲಿ','ಹಸಿರು','ಅತಿ ಚಿಕ್ಕ n.'],
+['ಅತಿ ಹೆಚ್ಚು ತರಂಗಾಂತರದ ಗೋಚರ ಬಣ್ಣ —','ಕೆಂಪು','ನೇರಳೆ','ನೀಲಿ','ಹಸಿರು','≈ 700 nm.'],
+['ಗೋಚರ ಬೆಳಕಿನ ತರಂಗಾಂತರ —','400 nm ರಿಂದ 700 nm','100 nm ರಿಂದ 200 nm','1 mm ರಿಂದ 1 cm','10 m','ನ್ಯಾನೋಮೀಟರ್‌ನಲ್ಲಿ.'],
+['1 nm = ?','10⁻⁹ m','10⁻³ m','10⁻⁶ m','10⁻¹² m','nano.'],
+['ನೇರಳೆ ಬಣ್ಣದ ತರಂಗಾಂತರ ಕೆಂಪು ಬಣ್ಣಕ್ಕಿಂತ —','ಕಡಿಮೆ','ಹೆಚ್ಚು','ಸಮ','ಶೂನ್ಯ','400 nm.'],
+['ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಯಾವಾಗ ಆಗುತ್ತದೆ?','ದಟ್ಟ → ವಿರಳ, ಆಪತನ ಕೋನ > ಸಂಧಿಗ್ಧ ಕೋನ','ವಿರಳ → ದಟ್ಟ','i = 0','r = 0','ಎರಡು ಷರತ್ತುಗಳು.'],
+['ಸಂಧಿಗ್ಧ ಕೋನಕ್ಕೆ ವಕ್ರೀಭವನ ಕೋನ —','90°','0°','45°','180°','ವ್ಯಾಖ್ಯೆ.'],
+['ಸಂಧಿಗ್ಧ ಕೋನದ ಸೂತ್ರ —','sin i_c = 1 / n','sin i_c = n','tan i_c = n','cos i_c = 1/n','r = 90°.'],
+['ವಜ್ರದ ಸಂಧಿಗ್ಧ ಕೋನ ಸುಮಾರು —','24°','42°','90°','60°','sin⁻¹(1/2.42).'],
+['ವಜ್ರ ಹೊಳೆಯುತ್ತದೆ ಏಕೆಂದರೆ —','ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ ಕೇವಲ','ಹೀರಿಕೆ','ವಿವರ್ತನೆ','ಸಂಧಿಗ್ಧ ಕೋನ ಕಡಿಮೆ.'],
+['ಆಪ್ಟಿಕಲ್ ಫೈಬರ್‌ನ ತತ್ವ —','ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ವಿದ್ಯುತ್','ಬೆಳಕು ತಂತುವಿನಲ್ಲಿ ಬಂಧಿತ.'],
+['ಕಾಮನಬಿಲ್ಲು ಯಾವ ವಿದ್ಯಮಾನಗಳ ಪರಿಣಾಮ?','ವಕ್ರೀಭವನ, ವರ್ಣ ವಿಭಜನೆ, ಆಂತರಿಕ ಪ್ರತಿಫಲನ','ವಿವರ್ತನೆ, ಧ್ರುವೀಕರಣ','ಪ್ರತಿಫಲನ ಮಾತ್ರ','ಹೀರಿಕೆ','ನೀರಿನ ಹನಿಗಳು ಪ್ರಿಸಂನಂತೆ.'],
+['ಕಾಮನಬಿಲ್ಲಿನಲ್ಲಿ ನೀರಿನ ಹನಿ ಯಾವುದರಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?','ಚಿಕ್ಕ ಪ್ರಿಸಂ','ಕನ್ನಡಿ','ಮಸೂರ','ಪರದೆ','ವರ್ಣ ವಿಭಜನೆ ಮಾಡುತ್ತದೆ.'],
+['ಕಾಮನಬಿಲ್ಲು ನೋಡುವಾಗ ಸೂರ್ಯ ಎಲ್ಲಿರುತ್ತಾನೆ?','ಹಿಂದೆ','ಮುಂದೆ','ನೆತ್ತಿಯ ಮೇಲೆ','ಯಾವಾಗಲೂ ಕ್ಷಿತಿಜದ ಕೆಳಗೆ','ವೀಕ್ಷಕನ ಹಿಂದೆ.'],
+['ಗಾಜಿನ ಚಪ್ಪಡಿಯ ಮೂಲಕ ಹಾದ ಕಿರಣ —','ಆಪತನ ಕಿರಣಕ್ಕೆ ಸಮಾಂತರ','ಲಂಬ','ಹಿಂತಿರುಗುತ್ತದೆ','ಬಾಗುವುದಿಲ್ಲ','ನಿರ್ಗಮನ ∥ ಆಪತನ.'],
+['LED ಬಲ್ಬ್‌ನ ಬೆಳಕು ಪ್ರಿಸಂ ಮೂಲಕ ಹಾದರೆ —','ಟಂಗ್‌ಸ್ಟನ್‌ನಂತೆ ಎಲ್ಲಾ ಬಣ್ಣಗಳ ಪಟ್ಟಿ ಕಾಣುವುದಿಲ್ಲ ಸಾಮಾನ್ಯವಾಗಿ ಸೀಮಿತ','ಯಾವಾಗಲೂ ಎಲ್ಲಾ ಬಣ್ಣ','ಏನೂ ಇಲ್ಲ','ಪ್ರತಿಫಲನ','LED ನಲ್ಲಿ ಕೇವಲ ನಿರ್ದಿಷ್ಟ ತರಂಗಾಂತರಗಳು ಇರಬಹುದು.']
+];
+const S1=[['ಅ','ಬೆಳಕು ಮುಂದೆ ಹೋಗುವ ............ ಮೇಲೆ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಅವಲಂಬಿತ.',['ವೇಗದ ಮೇಲೆ','ಬಣ್ಣದ ಮೇಲೆ ಅಲ್ಲ','ದಿಕ್ಕಿನ ಮೇಲೆ','ದಪ್ಪದ ಮೇಲೆ'],0,'n = c / v.'],['ಆ','ಬೆಳಕು ಒಂದು ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮದಿಂದ ಇನ್ನೊಂದು ಪಾರದರ್ಶಕ ಮಾಧ್ಯಮಕ್ಕೆ ಹೋಗುವಾಗ ............ ಬದಲಾಗುವ ವಿದ್ಯಮಾನಕ್ಕೆ ವಕ್ರೀಭವನ ಎನ್ನುತ್ತಾರೆ.',['ದಿಕ್ಕು','ಕೇವಲ ವೇಗ','ಬಣ್ಣ','ತಾಪ'],0,'ದಿಕ್ಕು ಬದಲಾಗುತ್ತದೆ (ವೇಗವೂ ಬದಲಾಗುತ್ತದೆ).']];
+const S3=[['ಅ','ನಕ್ಷತ್ರಗಳ ಮಿನುಗುವಿಕೆಗೆ ಕಾರಣ ಏನು?',['ವಾಯುಮಂಡಲದ ಅನಿಲದ ಬದಲಾಗುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ','ನಕ್ಷತ್ರಗಳಲ್ಲಿ ನಡೆಯುವ ಸ್ಫೋಟಗಳು','ನಕ್ಷತ್ರಗಳ ಬೆಳಕಿನ ಹೀರಿಕೆ','ನಕ್ಷತ್ರಗಳ ಚಲನೆ'],0,'ಆಭಾಸಿ ಸ್ಥಾನ ಮತ್ತು ಪ್ರಖರತೆ ನಿರಂತರ ಬದಲಾಗುತ್ತದೆ.'],['ಆ','ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಸ್ವಲ್ಪ ಕೆಳಗಿದ್ದಾಗಲೂ ಕಾಣುತ್ತಾನೆ ಇದಕ್ಕೆ ಕಾರಣ —',['ಬೆಳಕಿನ ವಕ್ರೀಭವನ','ಪ್ರತಿಫಲನ','ವರ್ಣ ವಿಭಜನೆ','ಹೀರಿಕೆ'],0,'ವಾತಾವರಣದ ವಕ್ರೀಭವನ.'],['ಇ','ಗಾಜಿನ ಗಾಳಿಯ ಸಂಬಂಧಿತ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ 3/2 ಆದರೆ ಗಾಳಿಯ ಗಾಜಿನ ಸಂಬಂಧಿತ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ —',['2/3','3/2','1','1/3'],0,'ವಿರುದ್ಧ ಅನುಪಾತ 2/3.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(6)+`
+<div class="card"><h2>ಪ್ರ. 1) ಖಾಲಿ ಜಾಗ ತುಂಬಿ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಸಾಧನೆ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಗಾಜಿನ ಚಪ್ಪಡಿಯ ಮೇಲೆ ಬೀಳುವ ಕಿರಣದ ಆಪತನ ಕೋನ i ಮತ್ತು ನಿರ್ಗಮನ ಕೋನ e ಆದರೆ i = e.','ಗಾಳಿ → ಗಾಜು : sin i = n sin r. ಚಪ್ಪಡಿಯ ಇನ್ನೊಂದು ಬದಿಯಲ್ಲಿ ಗಾಜು → ಗಾಳಿ : n sin r′ = sin e. ಬದಿಗಳು ಸಮಾಂತರ ಆಗಿರುವುದರಿಂದ r′ = r (ಪರ್ಯಾಯ ಕೋನ). ಆದ್ದರಿಂದ sin e = n sin r = sin i, ∴ <b>i = e</b>. ನಿರ್ಗಮನ ಕಿರಣ ಆಪತನ ಕಿರಣಕ್ಕೆ ಸಮಾಂತರವಾಗಿರುತ್ತದೆ.','x2a')}${rv('<span class="qn">ಆ)</span> ಕಾಮನಬಿಲ್ಲು ವರ್ಣ ವಿಭಜನೆ, ವಕ್ರೀಭವನ ಮತ್ತು ಆಂತರಿಕ ಪ್ರತಿಫಲನಗಳ ಒಟ್ಟುಗೂಡುವಿಕೆ.','ಸೂರ್ಯಕಿರಣ ನೀರಿನ ಹನಿಯೊಳಗೆ ನುಗ್ಗುವಾಗ ವಕ್ರೀಭವನ ಆಗುತ್ತದೆ. ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬಣ್ಣಕ್ಕನುಸಾರ ಬೇರೆ ಆದ್ದರಿಂದ ವರ್ಣ ವಿಭಜನೆಯಾಗಿ ಬಣ್ಣಗಳು ಬೇರ್ಪಡುತ್ತವೆ. ಹನಿಯ ಹಿಂಭಾಗದ ಮೇಲ್ಮೈಯಲ್ಲಿ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಆಗುತ್ತದೆ ಮತ್ತು ಹೊರಬರುವಾಗ ಮತ್ತೆ ವಕ್ರೀಭವನ ಆಗುತ್ತದೆ. ಸಾವಿರಾರು ಹನಿಗಳಿಂದ ಈ ಬಣ್ಣಗಳು ಸೇರಿ ಸಪ್ತವರ್ಣದ ಕಾಮನಬಿಲ್ಲು ಕಾಣುತ್ತದೆ.','x2b')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ</h2>${mc(S3)}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಉದಾಹರಣೆಗಳನ್ನು ಬಿಡಿಸಿ</h2><div class="q"><b>ಅ)</b> ಮಾಧ್ಯಮದಲ್ಲಿ ಬೆಳಕಿನ ವೇಗ 1.5 × 10⁸ m/s. ನಿರಪೇಕ್ಷ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ?<div style="margin-top:6px">${numq('n4a',2,.02,'')}</div></div><div class="q"><b>ಆ)</b> ಗಾಜಿನ ನಿರಪೇಕ್ಷ n = 3/2, ನೀರಿನದು 4/3. ಗಾಜಿನ ನೀರಿನ ಸಂಬಂಧಿತ n?<div style="margin-top:6px">${numq('n4b',1.125,.02,'')}</div></div><div class="key">ಉತ್ತರಗಳು : ಅ) n = 3×10⁸ / 1.5×10⁸ = 2 · ಆ) (3/2)/(4/3) = 9/8</div></div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಶಿಕ್ಷಕರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಲೇಸರ್ ಉಪಕರಣ ಮತ್ತು ಸಾಬೂನು ನೀರು ಬಳಸಿ ಬೆಳಕಿನ ವಕ್ರೀಭವನ ಅಧ್ಯಯನ ಮಾಡಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಅ) ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಬೆಳಕಿನ ...... ಮೇಲೆ ಅವಲಂಬಿತ. ಆ) ಮಾಧ್ಯಮ ಬದಲಾಗುವಾಗ ಬೆಳಕಿನ ...... ಬದಲಾಗುತ್ತದೆ ಇದಕ್ಕೆ ವಕ್ರೀಭವನ ಎನ್ನುತ್ತಾರೆ.','2) ಸಾಧಿಸಿ : ಅ) ಗಾಜಿನ ಚಪ್ಪಡಿಯಲ್ಲಿ i = e ಆ) ಕಾಮನಬಿಲ್ಲು ವರ್ಣ ವಿಭಜನೆ, ವಕ್ರೀಭವನ ಮತ್ತು ಆಂತರಿಕ ಪ್ರತಿಫಲನದ ಒಟ್ಟುಗೂಡುವಿಕೆ.','3) ಅ) ನಕ್ಷತ್ರಗಳು ಏಕೆ ಮಿನುಗುತ್ತವೆ? ಆ) ಸೂರ್ಯ ಕ್ಷಿತಿಜದ ಕೆಳಗಿದ್ದಾಗಲೂ ಕಾಣುತ್ತಾನೆಯೇ? ಇ) ಗಾಜಿನ n = 3/2, ಆದರೆ ಗಾಳಿಯ ಗಾಜಿನ ಸಂಬಂಧಿತ n ಎಷ್ಟು?','4) ಅ) ವೇಗ 1.5×10⁸ m/s, n ಎಷ್ಟು? ಆ) ಗಾಜು 3/2, ನೀರು 4/3, ಗಾಜಿನ ನೀರಿನ ಸಂಬಂಧಿತ n?'],['<b>1)</b> ವೇಗದ ಮೇಲೆ; ದಿಕ್ಕು','<b>3)</b> ಅ-ಬದಲಾಗುವ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ; ಆ-ವಕ್ರೀಭವನ; ಇ-2/3','<b>4)</b> ಅ-2; ಆ-9/8'])}
+const HO=[
+['ನೀರು ತುಂಬಿದಾಗ ಕೆರೆಯ ಆಳ ಕಡಿಮೆ ಏಕೆ ಅನಿಸುತ್ತದೆ?','ತಳದಿಂದ ಬರುವ ಕಿರಣಗಳು ನೀರಿನಿಂದ ಗಾಳಿಗೆ ಹೋಗುವಾಗ ಅಭಿಲಂಬದಿಂದ ದೂರ ತಿರುಗುತ್ತವೆ. ನಮಗೆ ಕಿರಣ ನೇರ ಬಂದಂತೆ ಅನಿಸಿ ವಸ್ತು ಮೇಲೆ ಬಂದಂತೆ ಕಾಣುತ್ತದೆ.'],
+['ಮರುಭೂಮಿಯಲ್ಲಿ ಮರೀಚಿಕೆ ನಾವು ಹತ್ತಿರ ಹೋದಾಗ ಏಕೆ ಮಾಯವಾಗುತ್ತದೆ?','ಅದು ನಿಜವಾದ ನೀರಲ್ಲ. ಹತ್ತಿರ ಹೋದಾಗ ಕಿರಣಗಳ ಮಾರ್ಗ ಬದಲಾಗುತ್ತದೆ ಮತ್ತು ಬಿಸಿ ಗಾಳಿಯ ವಕ್ರ ಕಿರಣಗಳು ಬೇರೆ ಕೋನದಲ್ಲಿ ಕಾಣುತ್ತವೆ.'],
+['ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ 1.5 ರ ಗಾಜಿನ ಸಂಧಿಗ್ಧ ಕೋನ ಎಷ್ಟು?','sin i_c = 1/1.5 = 0.667 → i_c ≈ 41.8°.'],
+['ವಜ್ರಕ್ಕೆ ಚಿಕ್ಕ ಸಂಧಿಗ್ಧ ಕೋನ ಇರುವುದರ ಲಾಭ ಏನು?','ಹೆಚ್ಚು ಕಿರಣಗಳು ಅನೇಕ ಬಾರಿ ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಹೊಂದುತ್ತವೆ, ಆದ್ದರಿಂದ ಅದು ಹೆಚ್ಚು ಹೊಳೆಯುತ್ತದೆ.'],
+['ಬಿಳಿ ಬೆಳಕಿನ ಪ್ರಿಸಂ ಮೂಲಕ ನೇರಳೆ ಬಣ್ಣ ಹೆಚ್ಚು ಬಾಗುತ್ತದೆ. ಅದರ ತರಂಗಾಂತರ ಕೆಂಪು ಬಣ್ಣಕ್ಕಿಂತ ಹೆಚ್ಚೋ ಕಡಿಮೆಯೋ?','ಕಡಿಮೆ (≈ 400 nm). ಕಡಿಮೆ ತರಂಗಾಂತರಕ್ಕೆ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕ ಹೆಚ್ಚು.'],
+['ಒಂದು ಗ್ಲಾಸ್‌ನಲ್ಲಿ ಎಣ್ಣೆ ಮತ್ತು ನೀರು ತುಂಬಿದರೆ ಗಾಜು ಯಾವ ಮಾಧ್ಯಮದಲ್ಲಿ ಅದೃಶ್ಯವಾಗಿ ಕಾಣುತ್ತದೆ? ಏಕೆ?','ಗಾಜಿನ n ಸುಮಾರು ಎಣ್ಣೆಯ n ಅಷ್ಟಿದ್ದರೆ ಗಡಿಯಲ್ಲಿ ಕಿರಣಗಳು ಬಾಗುವುದಿಲ್ಲ ಮತ್ತು ಗಾಜು ಅದೃಶ್ಯವಾಗಿ ಕಾಣುತ್ತದೆ.'],
+['ಸೂರ್ಯಾಸ್ತಕ್ಕೆ ಆಕಾಶ ಕೆಂಪಾಗಿ ಕಾಣುವುದಕ್ಕಿಂತ ಸೂರ್ಯನ ಆಕಾರ ಎರಡೂ ಬದಿಯಿಂದ ಚಪ್ಪಟೆಯಾಗಿ ಏಕೆ ಕಾಣುತ್ತದೆ?','ವಾತಾವರಣದ ಕೆಳಗಿನ ಪದರಗಳಲ್ಲಿ ವಕ್ರೀಭವನ ಹೆಚ್ಚು ಆದ್ದರಿಂದ ಕೆಳಭಾಗ ಹೆಚ್ಚು ಮೇಲೆತ್ತಲ್ಪಟ್ಟು ಸೂರ್ಯ ಚಪ್ಪಟೆಯಾಗಿ ಕಾಣುತ್ತಾನೆ.'],
+['ಬೆಳಕಿನ ವೇಗ ನಿರ್ವಾತದಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಎಂದು ಏಕೆ ಪರಿಗಣಿಸುತ್ತಾರೆ?','ನಿರ್ವಾತದಲ್ಲಿ ಮಾಧ್ಯಮದ ಅಡ್ಡಿ ಇರುವುದಿಲ್ಲ, n = 1. ಯಾವುದೇ ಮಾಧ್ಯಮದಲ್ಲಿ n > 1 ಇರುವುದರಿಂದ ವೇಗ c/n ಕಡಿಮೆ ಇರುತ್ತದೆ.'],
+['ಆಪ್ಟಿಕಲ್ ಫೈಬರ್‌ನಲ್ಲಿ ಹೊದಿಕೆ (cladding) ಕಡಿಮೆ ವಕ್ರೀಭವನ ಸೂಚ್ಯಂಕದ್ದನ್ನು ಏಕೆ ಇಡುತ್ತಾರೆ?','ಕೋರ್‌ನಿಂದ ಹೊದಿಕೆಯ ಕಡೆ (ದಟ್ಟ → ವಿರಳ) ಹೋಗುವ ಕಿರಣ ಸಂಧಿಗ್ಧ ಕೋನಕ್ಕಿಂತ ಹೆಚ್ಚು ಕೋನದಲ್ಲಿ ಆಪತನವಾದರೆ ಪೂರ್ಣ ಆಂತರಿಕ ಪ್ರತಿಫಲನ ಆಗುತ್ತದೆ.'],
+['ಎರಡು ಪ್ರಿಸಂ ಜೋಡಿಸಿ ಬಿಳಿ ಬೆಳಕು ಮತ್ತೆ ಏಕೆ ಸಿಗುತ್ತದೆ?','ಎರಡನೇ ತಲೆಕೆಳಗಾದ ಪ್ರಿಸಂ ಮೊದಲನೆಯದು ಬೇರ್ಪಡಿಸಿದ ಬಣ್ಣಗಳನ್ನು ಅದೇ ಪ್ರಮಾಣದಲ್ಲಿ ವಿರುದ್ಧ ದಿಕ್ಕಿನಲ್ಲಿ ತಿರುಗಿಸಿ ಒಂದುಗೂಡಿಸುತ್ತದೆ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

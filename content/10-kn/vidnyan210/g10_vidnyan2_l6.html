@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. ಪ್ರಾಣಿಗಳ ವರ್ಗೀಕರಣ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>6. ಪ್ರಾಣಿಗಳ ವರ್ಗೀಕರಣ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಸಮಮಿತಿ, ಭ್ರೂಣಸ್ತರ, ಕೀಲಿ ಮತ್ತು ವಂಶ-ವರ್ಗಗಳ ಆಟಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">45 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ವರ್ಗೀಕರಣ ಏಕೆ? ಪ್ರಾಣಿಗಳ ಗುಂಪು ಮಾಡಿ',s:'ಸಾಮ್ಯ ಮತ್ತು ವ್ಯತ್ಯಾಸಗಳ ಆಧಾರದ ಮೇಲೆ ಪ್ರಾಣಿಗಳ ಗುಂಪು ಮತ್ತು ಉಪಗುಂಪುಗಳನ್ನು ಮಾಡುವುದೇ ವರ್ಗೀಕರಣ. ಇದರಿಂದ ಅಧ್ಯಯನ ಸುಲಭವಾಗುತ್ತದೆ, ಪ್ರಾಣಿಗಳ ಗುರುತಿಸುವಿಕೆ ಆಗುತ್ತದೆ, ಉತ್ಕ್ರಾಂತಿಯ ಸಂಬಂಧಗಳು ತಿಳಿಯುತ್ತವೆ. ಅರಿಸ್ಟಾಟಲ್ ಮೊದಲು ವರ್ಗೀಕರಣ ಮಾಡಿದ, ನಂತರ ಲಿನ್ನಿಯಸ್, ವಿಟ್ಟೇಕರ್ ಮತ್ತು ಕಾರ್ಲ್ ವೂಸ್ ವಿಧಾನಗಳನ್ನು ಬದಲಿಸಿದರು.',
+h:()=>`<p>ಪ್ರಾಣಿಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ : ಯಾವ ಗುಂಪಿಗೆ ಸೇರುತ್ತದೆ?</p><h3>🎮 ಆಧಾರ : ಬೆನ್ನುಮೂಳೆ ಇದೆಯೇ?</h3>${cg([['ರೋಹು ಮೀನು',0],['ಮಿಡತೆ',1],['ಆನೆ',0],['ಜೆಲ್ಲಿಫಿಶ್',1],['ಮೊಸಳೆ',0],['ಶತಪದಿ',1],['ಪೆಂಗ್ವಿನ್',0],['ಕೊಕ್ಕೆ ಹುಳು',1]],['ಕಶೇರುಕ','ಅಕಶೇರುಕ'])}${chip('ವರ್ಗೀಕರಣ ವಿಧಾನಗಳ ಕ್ರಮ','ಅರಿಸ್ಟಾಟಲ್ (ವಾಸಸ್ಥಾನದ ಪ್ರಕಾರ) → ಲಿನ್ನಿಯಸ್ (ದ್ವಿನಾಮ ಪದ್ಧತಿ) → ವಿಟ್ಟೇಕರ್ (ಐದು ಸಾಮ್ರಾಜ್ಯ) → ಕಾರ್ಲ್ ವೂಸ್ (ಮೂರು ಡೊಮೇನ್).')}${mini('ಪ್ರಾಣಿ ವರ್ಗೀಕರಣದ ಮೊದಲ ಪ್ರಯತ್ನ —',['ಅರಿಸ್ಟಾಟಲ್','ಡಾರ್ವಿನ್','ಮೆಂಡಲ್','ವೂಸ್'],0,'ಗ್ರೀಕ್ ತತ್ತ್ವಜ್ಞಾನಿ.')}${mini('ವರ್ಗೀಕರಣದ ಲಾಭ —',['ಅಧ್ಯಯನ ಸುಲಭ','ಪ್ರಾಣಿಗಳು ಬೆಳೆಯುತ್ತವೆ','ಹೆಸರುಗಳು ಬದಲಾಗುತ್ತವೆ','ಏನೂ ಇಲ್ಲ'],0,'ಸುವ್ಯವಸ್ಥೆ.')}`});
+STEPS.push({t:'ಸಮಮಿತಿ : ಅರೀಯ, ದ್ವಿಪಾರ್ಶ್ವ, ಅಸಮಮಿತ',s:'ದೇಹ ಎರಡು ಸಮಾನ ಭಾಗಗಳಾಗುವುದೇ ಸಮಮಿತಿ. ಅರೀಯ ಸಮಮಿತಿ : ಮಧ್ಯಬಿಂದುವಿನ ಮೂಲಕ ಯಾವುದೇ ರೇಖೆಯಿಂದ ಸಮಾನ ಭಾಗಗಳು (ಜೆಲ್ಲಿಫಿಶ್, ನಕ್ಷತ್ರಮೀನು). ದ್ವಿಪಾರ್ಶ್ವ : ಕೇವಲ ಒಂದು ರೇಖೆಯಿಂದ ಎರಡು ಒಂದೇ ರೀತಿಯ ಭಾಗಗಳು (ಮೀನು, ಮನುಷ್ಯ). ಅಸಮಮಿತ : ಯಾವ ರೇಖೆಯಿಂದಲೂ ಇಲ್ಲ (ಸ್ಪಂಜು, ಶಂಖ).',
+h:()=>`${ctl('ಛೇದ ಕೋನ','k1',0,180,15,0,'°')}<div class="row" id="b1"></div><canvas id="c1" class="lt" data-h="200"></canvas><div class="key" id="o1"></div>${cg([['ಜೆಲ್ಲಿಫಿಶ್',0],['ನಕ್ಷತ್ರಮೀನು',0],['ಮೀನು',1],['ಚಿಟ್ಟೆ',1],['ಸ್ಪಂಜು',2],['ಮನುಷ್ಯ',1]],['ಅರೀಯ','ದ್ವಿಪಾರ್ಶ್ವ','ಅಸಮಮಿತ'])}${mini('ಅರೀಯ ಸಮಮಿತಿ ಯಾವುದರಲ್ಲಿ?',['ಜೆಲ್ಲಿಫಿಶ್','ಮೀನು','ಕಾಗೆ','ಸ್ಪಂಜು'],0,'ವೃತ್ತಾಕಾರ.')}`,
+i:()=>{const {x,w,h}=mk('c1');let S=0;const N=['⭐ ಅರೀಯ (ನಕ್ಷತ್ರಮೀನು)','🐟 ದ್ವಿಪಾರ್ಶ್ವ (ಮೀನು)','🐚 ಅಸಮಮಿತ'];$('#b1').innerHTML=N.map((n,i)=>`<button class="btn sm ${['or','gr','cy'][i]}" data-s="${i}">${n}</button>`).join('');$$('#b1 [data-s]').forEach(b=>b.onclick=()=>{S=+b.dataset.s;up()});function up(){const A=+$('#k1').value*Math.PI/180,cx=w/2,cy=100;x.clearRect(0,0,w,h);x.fillStyle='#f59e0b';x.strokeStyle='#92400e';x.lineWidth=2;if(S==0){x.beginPath();for(let k=0;k<10;k++){const r=k%2?25:75,t=k*Math.PI/5-Math.PI/2;x.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t))}x.closePath();x.fill();x.stroke()}else if(S==1){x.beginPath();x.ellipse(cx,cy,80,40,0,0,6.3);x.fill();x.stroke();x.beginPath();x.moveTo(cx+80,cy);x.lineTo(cx+115,cy-30);x.lineTo(cx+115,cy+30);x.closePath();x.fill();x.stroke();x.fillStyle='#000';x.beginPath();x.arc(cx-55,cy-8,4,0,6.3);x.fill()}else{x.beginPath();x.moveTo(cx-40,cy+50);x.bezierCurveTo(cx-90,cy,cx-10,cy-80,cx+30,cy-40);x.bezierCurveTo(cx+80,cy,cx+50,cy+40,cx+20,cy+50);x.closePath();x.fill();x.stroke()}x.strokeStyle='#dc2626';x.setLineDash([5,4]);x.beginPath();x.moveTo(cx-130*Math.cos(A),cy-130*Math.sin(A));x.lineTo(cx+130*Math.cos(A),cy+130*Math.sin(A));x.stroke();x.setLineDash([]);const ok=S==0?(+$('#k1').value%36==0||true):S==1?(+$('#k1').value==90):false;$('#o1').innerHTML=S==0?'ಅರೀಯ : ಯಾವ ಕೋನದಿಂದಲೂ ಮಧ್ಯಬಿಂದುವಿನ ಮೂಲಕ ಹೋದ ರೇಖೆ ನಡೆಯುತ್ತದೆ (ಅನೇಕ ಕೋನಗಳಲ್ಲಿ ಸಮಾನ ಭಾಗಗಳು).':S==1?(+$('#k1').value==90?'✔ ಈ ರೇಖೆ (ತಲೆ–ಬಾಲ) ಎರಡು ಒಂದೇ ರೀತಿಯ ಭಾಗ ಮಾಡುತ್ತದೆ. ಕೇವಲ ಇದೇ ರೇಖೆ ನಡೆಯುತ್ತದೆ.':'ಛೇದ ಕೋನ 90° ಮಾಡಿ ನೋಡಿ; ಇತರ ಕೋನಗಳಲ್ಲಿ ಒಂದೇ ರೀತಿಯ ಭಾಗಗಳಾಗುವುದಿಲ್ಲ.'):'ಅಸಮಮಿತ : ಯಾವ ರೇಖೆಯಿಂದಲೂ ಒಂದೇ ರೀತಿಯ ಎರಡು ಭಾಗಗಳಿಲ್ಲ.'}bindCtl(['k1'],up)}});
+STEPS.push({t:'ದೇಹ ಸಂಘಟನೆ : ಭ್ರೂಣಸ್ತರ ಮತ್ತು ದೇಹಗುಹೆ',s:'ರಚನಾತ್ಮಕ ಸಂಘಟನೆ ಎಂದರೆ ದೇಹದ ರಚನೆ. ಸ್ತರಗಳು : ದ್ವಿಸ್ತರೀಯ (ಹೊರಸ್ತರ + ಒಳಸ್ತರ : ಸೀಲೆಂಟರೇಟಾ) ಮತ್ತು ತ್ರಿಸ್ತರೀಯ (ಮಧ್ಯಸ್ತರವೂ : ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್‌ನಿಂದ ಮುಂದೆ). ದೇಹಗುಹೆ : ಇಲ್ಲ (ಅದೇಹಗುಹೀಯ), ಆಭಾಸೀ (ನೆಮಟೋಡಾ) ಮತ್ತು ನಿಜವಾದ ದೇಹಗುಹೆ (ಅನೆಲಿಡಾದಿಂದ).',
+h:()=>`<h3>🎮 ಯಾವ ಪ್ರಕಾರ?</h3>${cg([['ಸೀಲೆಂಟರೇಟಾ (ಜೆಲ್ಲಿಫಿಶ್)',0],['ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್ (ಪಟ್ಟಿ ಹುಳು)',1],['ನೆಮಟೋಡಾ (ದುಂಡು ಹುಳು)',2],['ಅನೆಲಿಡಾ (ಎರೆಹುಳು)',3],['ಆರ್ತ್ರೋಪೋಡಾ (ಜಿರಳೆ)',3],['ಪೋರಿಫೆರಾ (ಸ್ಪಂಜು)',4]],['ದ್ವಿಸ್ತರೀಯ, ದೇಹಗುಹೆ ಇಲ್ಲ','ತ್ರಿಸ್ತರೀಯ, ದೇಹಗುಹೆ ಇಲ್ಲ','ತ್ರಿಸ್ತರೀಯ, ಆಭಾಸೀ ದೇಹಗುಹೆ','ತ್ರಿಸ್ತರೀಯ, ನಿಜವಾದ ದೇಹಗುಹೆ','ಕೋಶಸ್ತರ (ಅಂಗಾಂಶಗಳಿಲ್ಲ)'])}${mini('ಅಂಗಾಂಶಗಳಿಲ್ಲದ ಬಹುಕೋಶೀಯ —',['ಸ್ಪಂಜು','ಜೆಲ್ಲಿಫಿಶ್','ಎರೆಹುಳು','ಮೀನು'],0,'ಪೋರಿಫೆರಾ : ಕೋಶಸ್ತರ ಸಂಘಟನೆ.')}${mini('ನಿಜವಾದ ದೇಹಗುಹೆ ಯಾವುದರಲ್ಲಿ?',['ಅನೆಲಿಡಾ','ನೆಮಟೋಡಾ','ಸೀಲೆಂಟರೇಟಾ','ಪೋರಿಫೆರಾ'],0,'ಮಧ್ಯಸ್ತರದಲ್ಲಿ.')}`});
+STEPS.push({t:'ಪ್ರಾಣಿಯನ್ನು ಗುರುತಿಸಿ : ದ್ವಿಭಾಗಿ ಕೀಲಿ',s:'ಪ್ರಶ್ನೆ ಕೇಳುತ್ತ ಕೇಳುತ್ತ ಗುಂಪು ಹುಡುಕುವ ವಿಧಾನಕ್ಕೆ ಕೀಲಿ ಎನ್ನುತ್ತಾರೆ. ಇಲ್ಲಿ ಪ್ರಾಣಿಯ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಆರಿಸಿ ಮತ್ತು ವಂಶ ಗುರುತಿಸಿ.',
+h:()=>`<div id="k2"></div><div class="key" id="o2"></div>${mini('ಅರೀಯ ಸಮಮಿತಿ ಮತ್ತು ಜಲನಾಳ ವ್ಯವಸ್ಥೆ —',['ಎಕೈನೋಡರ್ಮೇಟಾ','ಮೊಲಸ್ಕಾ','ಆರ್ತ್ರೋಪೋಡಾ','ನೆಮಟೋಡಾ'],0,'ನಕ್ಷತ್ರಮೀನು.')}${mini('ಕೀಲುಳ್ಳ ಕಾಲುಗಳು —',['ಆರ್ತ್ರೋಪೋಡಾ','ಪೋರಿಫೆರಾ','ಸೀಲೆಂಟರೇಟಾ','ನೆಮಟೋಡಾ'],0,'ಜಿರಳೆ, ಶತಪದಿ.')}`,
+i:()=>{const T={st:{q:'ದೇಹದಲ್ಲಿ ಬೆನ್ನುಮೂಳೆ/ಪೃಷ್ಠರಜ್ಜು?',y:'ch',n:'in'},ch:{r:'ಕಶೇರುಕ — ಮೀನು, ಉಭಯವಾಸಿ, ಸರೀಸೃಪ, ಪಕ್ಷಿ, ಸಸ್ತನಿ (ವಂಶ : ಕಾರ್ಡೇಟಾ)'},in:{q:'ದೇಹದ ಮೇಲೆ ಕೀಲುಳ್ಳ ಕಾಲುಗಳು?',y:'ar',n:'sy'},ar:{r:'ವಂಶ : ಆರ್ತ್ರೋಪೋಡಾ (ಜಿರಳೆ, ಮಿಡತೆ, ಶತಪದಿ, ಚಿಟ್ಟೆ)'},sy:{q:'ದೇಹ ಅರೀಯ ಸಮಮಿತ ಮತ್ತು ಮುಳ್ಳಿನ ಚರ್ಮ?',y:'ec',n:'sp'},ec:{r:'ವಂಶ : ಎಕೈನೋಡರ್ಮೇಟಾ (ನಕ್ಷತ್ರಮೀನು, ಸಾಗರ ಅರ್ಚಿನ್)'},sp:{q:'ದೇಹ ಮೃದು, ಚಿಪ್ಪು/ಕವಚ, ಸ್ನಾಯುಮಯ ಪಾದ?',y:'mo',n:'sq'},mo:{r:'ವಂಶ : ಮೊಲಸ್ಕಾ (ಬಸವನ ಹುಳು, ಚಿಪ್ಪು, ಆಕ್ಟೋಪಸ್)'},sq:{q:'ದೇಹ ಸಿಲಿಂಡರ್‌ನಾಕಾರ, ದಾರದಂತೆ?',y:'ne',n:'sr'},ne:{r:'ವಂಶ : ನೆಮಟೋಡಾ (ದುಂಡು ಹುಳು, ಕೊಕ್ಕೆ ಹುಳು)'},sr:{q:'ದೇಹ ಉಂಗುರಯುಕ್ತ (ಉಂಗುರಗಳ)?',y:'an',n:'ot'},an:{r:'ವಂಶ : ಅನೆಲಿಡಾ (ಎರೆಹುಳು, ಇಂಬಳ)'},ot:{r:'ಸೀಲೆಂಟರೇಟಾ / ಪೋರಿಫೆರಾ / ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್ ಪೈಕಿ — ಮುಂದಿನ ಪರೀಕ್ಷೆ ಅಗತ್ಯ.'}};let c='st';const up=()=>{const n=T[c];$('#k2').innerHTML=n.r?`<div class="key">✔ ${n.r}</div><button class="btn sm or" id="kr">ಮತ್ತೆ</button>`:`<div class="q"><b>${n.q}</b><div class="row"><button class="btn sm gr" data-a="y">ಹೌದು</button><button class="btn sm or" data-a="n">ಇಲ್ಲ</button></div></div>`;if(n.r){$('#kr').onclick=()=>{c='st';up()};addStar(1)}else $$('#k2 [data-a]').forEach(b=>b.onclick=()=>{c=n[b.dataset.a];up()})};up()}});
+STEPS.push({t:'ಕಶೇರುಕ ವರ್ಗಗಳು : 5 ವರ್ಗಗಳ ಹೋಲಿಕೆ',s:'ಕಾರ್ಡೇಟಾ ವಂಶದಲ್ಲಿ ಐದು ಮುಖ್ಯ ವರ್ಗಗಳು : ಮತ್ಸ್ಯ (ಕಿವಿರುಗಳು), ಉಭಯವಾಸಿ (ನೀರು-ನೆಲ), ಸರೀಸೃಪ (ಹುರುಪೆ), ಪಕ್ಷಿ (ಪುಕ್ಕ), ಸಸ್ತನಿ (ಹಾಲು, ಕೂದಲು). ಬಾವಲಿ ಸಸ್ತನಿ, ಪಕ್ಷಿ ಅಲ್ಲ. ಶಾರ್ಕ್‌ನ ವರ್ಗದವರೆಗಿನ ವರ್ಗೀಕರಣ : ವಂಶ ಕಾರ್ಡೇಟಾ, ಉಪವಂಶ ಕಶೇರುಕ, ವರ್ಗ ಮತ್ಸ್ಯ (ಕಾರ್ಟಿಲೇಜ್ ಮೀನು).',
+h:()=>`<h3>🎮 ಯಾವ ವರ್ಗ?</h3>${cg([['ರೋಹು',0],['ಕಪ್ಪೆ',1],['ಮೊಸಳೆ',2],['ಗುಬ್ಬಚ್ಚಿ',3],['ಬಾವಲಿ',4],['ಆಮೆ',2],['ನೆಲಗಪ್ಪೆ',1],['ಡಾಲ್ಫಿನ್',4],['ಶಾರ್ಕ್',0]],['ಮತ್ಸ್ಯ','ಉಭಯವಾಸಿ','ಸರೀಸೃಪ','ಪಕ್ಷಿ','ಸಸ್ತನಿ'])}${chip('ಆಮೆ ಉಭಯವಾಸಿ ಏಕೆ ಅಲ್ಲ?','ಆಮೆಗೆ ಹುರುಪೆ/ಕವಚ ಮತ್ತು ಶ್ವಾಸಕೋಶದಿಂದ ಉಸಿರಾಟ; ಮೊಟ್ಟೆಗಳನ್ನು ನೆಲದ ಮೇಲೆ ಇಡುತ್ತದೆ. ಆದ್ದರಿಂದ ಅದು ಸರೀಸೃಪ.')}${chip('ಬಾವಲಿ vs ಚಿಟ್ಟೆ','ಬಾವಲಿ : ಕಶೇರುಕ, ಸಸ್ತನಿ, ಮರಿಗಳಿಗೆ ಜನ್ಮ, ಹಾಲು, ಶ್ವಾಸಕೋಶ. ಚಿಟ್ಟೆ : ಅಕಶೇರುಕ, ಕೀಟ, ಮೊಟ್ಟೆ, ಶ್ವಾಸನಾಳ, ಕೀಲುಳ್ಳ ಕಾಲುಗಳು.')}${mini('ಸಸ್ತನಿ ಪ್ರಾಣಿಯ ಗುರುತು —',['ಸ್ತನ ಗ್ರಂಥಿ','ಪುಕ್ಕ','ಹುರುಪೆ','ಕಿವಿರುಗಳು'],0,'ಹಾಲು.')}${mini('ಶಾರ್ಕ್ ಯಾವ ವರ್ಗದಲ್ಲಿ?',['ಮತ್ಸ್ಯ','ಸರೀಸೃಪ','ಸಸ್ತನಿ','ಉಭಯವಾಸಿ'],0,'ಕಾರ್ಟಿಲೇಜ್ ಮೀನು.')}${mini('ಕಾರ್ಡೇಟಾದ ಅರ್ಥ —',['ಪೃಷ್ಠರಜ್ಜು ಇರುವ','ಅಕಶೇರುಕ','ರೆಕ್ಕೆ ಇರುವ','ಕಾಲು ಇಲ್ಲದ','' ].slice(0,4),0,'Notochord.')}`});
+STEPS.push({t:'ಅಕಶೇರುಕ ವಂಶಗಳು : ಗುಣಧರ್ಮ ಪರಿಶೀಲಿಸಿ',s:'ಪೋರಿಫೆರಾ : ರಂಧ್ರಗಳು (ಸ್ಪಂಜು). ಸೀಲೆಂಟರೇಟಾ : ಕುಟುಕು ಕೋಶಗಳು (ಜೆಲ್ಲಿಫಿಶ್). ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್ : ಚಪ್ಪಟೆ ಹುಳುಗಳು. ನೆಮಟೋಡಾ : ದುಂಡು, ಆಭಾಸೀ ದೇಹಗುಹೆ. ಅನೆಲಿಡಾ : ಉಂಗುರಯುಕ್ತ. ಆರ್ತ್ರೋಪೋಡಾ : ಕೀಲುಳ್ಳ ಕಾಲುಗಳು (ಅತಿ ದೊಡ್ಡ ವಂಶ). ಮೊಲಸ್ಕಾ : ಮೃದು ದೇಹ. ಎಕೈನೋಡರ್ಮೇಟಾ : ಮುಳ್ಳಿನ ಚರ್ಮ.',
+h:()=>`<h3>🎮 ಯಾವ ವಂಶ?</h3>${cg([['ಸ್ಪಂಜು',0],['ಜೆಲ್ಲಿಫಿಶ್',1],['ಪಟ್ಟಿ ಹುಳು',2],['ಕೊಕ್ಕೆ ಹುಳು',3],['ಎರೆಹುಳು',4],['ಜಿರಳೆ',5],['ಬಸವನ ಹುಳು',6],['ನಕ್ಷತ್ರಮೀನು',7]],['ಪೋರಿಫೆರಾ','ಸೀಲೆಂಟರೇಟಾ','ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್','ನೆಮಟೋಡಾ','ಅನೆಲಿಡಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ಎಕೈನೋಡರ್ಮೇಟಾ'])}${chip('ಕಂಟಕಚರ್ಮಿ (ಎಕೈನೋಡರ್ಮೇಟಾ) ಗುಣಧರ್ಮ','ಮುಳ್ಳಿನ ಚರ್ಮ, ಅರೀಯ ಸಮಮಿತಿ, ಜಲನಾಳ ವ್ಯವಸ್ಥೆ, ಎಲ್ಲವೂ ಸಾಗರವಾಸಿ, ಕ್ಯಾಲ್ಸಿಯಂನ ಅಸ್ಥಿಪಂಜರ.')}${mini('ಅತಿ ದೊಡ್ಡ ವಂಶ —',['ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ಕಾರ್ಡೇಟಾ','ಪೋರಿಫೆರಾ'],0,'ಕೀಟಗಳೊಂದಿಗೆ.')}${mini('ಕುಟುಕು ಕೋಶ —',['ಸೀಲೆಂಟರೇಟಾ','ಪೋರಿಫೆರಾ','ನೆಮಟೋಡಾ','ಅನೆಲಿಡಾ'],0,'ಜೆಲ್ಲಿಫಿಶ್‌ನ ಉರಿ.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಪ್ರಾಣಿ ಮತ್ತು ವಂಶ ಹೊಂದಿಸಿ.',[['ಸ್ಪಂಜು','ಪೋರಿಫೆರಾ'],['ಜೆಲ್ಲಿಫಿಶ್','ಸೀಲೆಂಟರೇಟಾ'],['ಕೊಕ್ಕೆ ಹುಳು','ನೆಮಟೋಡಾ'],['ಎರೆಹುಳು','ಅನೆಲಿಡಾ'],['ಜಿರಳೆ','ಆರ್ತ್ರೋಪೋಡಾ'],['ಆಕ್ಟೋಪಸ್','ಮೊಲಸ್ಕಾ'],['ನಕ್ಷತ್ರಮೀನು','ಎಕೈನೋಡರ್ಮೇಟಾ'],['ಬಾವಲಿ','ಸಸ್ತನಿ (ಕಾರ್ಡೇಟಾ)']]));
+STEPS.push(checkStep(['ವರ್ಗೀಕರಣದ ಲಾಭಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಸಮಮಿತಿಯ ವಿಧಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','ಭ್ರೂಣಸ್ತರ ಮತ್ತು ದೇಹಗುಹೆ ಅರ್ಥವಾಯಿತು','ಅಕಶೇರುಕ ವಂಶಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','ಕಶೇರುಕದ 5 ವರ್ಗಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','ಕೀಲಿಯಿಂದ ಪ್ರಾಣಿಯನ್ನು ಗುರುತಿಸಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 6 : ಪ್ರಾಣಿಗಳ ವರ್ಗೀಕರಣ';
+const MR=[
+['ಪ್ರಾಣಿ ವರ್ಗೀಕರಣ ಎಂದರೆ —','ಸಾಮ್ಯ-ವ್ಯತ್ಯಾಸಗಳ ಆಧಾರದ ಮೇಲೆ ಗುಂಪು ಮಾಡುವುದು','ಪ್ರಾಣಿಗಳನ್ನು ಸಾಕುವುದು','ಪ್ರಾಣಿಗಳನ್ನು ಎಣಿಸುವುದು','ಪ್ರಾಣಿಗಳನ್ನು ಮಾರುವುದು','Classification.'],
+['ಪ್ರಾಣಿಗಳ ವರ್ಗೀಕರಣವನ್ನು ಮೊದಲು ಮಾಡಿದವರು —','ಅರಿಸ್ಟಾಟಲ್','ವೂಸ್','ಮೆಂಡಲ್','ಡಾರ್ವಿನ್','ಗ್ರೀಕ್.'],
+['ದ್ವಿನಾಮ ಪದ್ಧತಿ —','ಲಿನ್ನಿಯಸ್','ವಿಟ್ಟೇಕರ್','ವೂಸ್','ಅರಿಸ್ಟಾಟಲ್','Binomial.'],
+['ಐದು ಸಾಮ್ರಾಜ್ಯ ಪದ್ಧತಿ —','ವಿಟ್ಟೇಕರ್','ವೂಸ್','ಲಿನ್ನಿಯಸ್','ಮೆಂಡಲ್','1969.'],
+['ಮೂರು ಡೊಮೇನ್ ಪದ್ಧತಿ —','ಕಾರ್ಲ್ ವೂಸ್','ವಿಟ್ಟೇಕರ್','ಲಿನ್ನಿಯಸ್','ಹೆಕೆಲ್','Archaea, Bacteria, Eukarya.'],
+['ಅರೀಯ ಸಮಮಿತಿ —','ಜೆಲ್ಲಿಫಿಶ್','ಮೀನು','ಮನುಷ್ಯ','ಪಕ್ಷಿ','ಮಧ್ಯಬಿಂದುವಿನ ಸುತ್ತ.'],
+['ದ್ವಿಪಾರ್ಶ್ವ ಸಮಮಿತಿ —','ಮೀನು','ಸ್ಪಂಜು','ಜೆಲ್ಲಿಫಿಶ್','ನಕ್ಷತ್ರಮೀನು (ವಯಸ್ಕ)','ಒಂದೇ ರೇಖೆಯಿಂದ.'],
+['ಅಸಮಮಿತ ಪ್ರಾಣಿಗಳು —','ಸ್ಪಂಜು','ಮೀನು','ನಾಯಿ','ಪಕ್ಷಿ','ಅನಿಯತ.'],
+['ಅಂಗಾಂಶಗಳಿಲ್ಲದ ಬಹುಕೋಶೀಯ ವಂಶ —','ಪೋರಿಫೆರಾ','ಸೀಲೆಂಟರೇಟಾ','ಅನೆಲಿಡಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಸ್ಪಂಜು.'],
+['ದ್ವಿಸ್ತರೀಯ, ದೇಹಗುಹೆ ಇಲ್ಲ —','ಸೀಲೆಂಟರೇಟಾ','ನೆಮಟೋಡಾ','ಅನೆಲಿಡಾ','ಮೊಲಸ್ಕಾ','ಜೆಲ್ಲಿಫಿಶ್.'],
+['ತ್ರಿಸ್ತರೀಯ ಅದೇಹಗುಹೀಯ —','ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್','ಅನೆಲಿಡಾ','ಮೊಲಸ್ಕಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಚಪ್ಪಟೆ ಹುಳುಗಳು.'],
+['ಆಭಾಸೀ ದೇಹಗುಹೆ —','ನೆಮಟೋಡಾ','ಅನೆಲಿಡಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಕಾರ್ಡೇಟಾ','ದುಂಡು ಹುಳುಗಳು.'],
+['ನಿಜವಾದ ದೇಹಗುಹೆ ಆರಂಭ —','ಅನೆಲಿಡಾ','ಸೀಲೆಂಟರೇಟಾ','ಪೋರಿಫೆರಾ','ನೆಮಟೋಡಾ','ಉಂಗುರಯುಕ್ತ.'],
+['ಸಣ್ಣ ಕರುಳಿನಲ್ಲಿನ ದಾರದಂತಹ ಹುಳು —','ನೆಮಟೋಡಾ','ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್','ಅನೆಲಿಡಾ','ಮೊಲಸ್ಕಾ','Ascaris.'],
+['ಕುಟುಕು ಕೋಶಗಳಿರುವ —','ಸೀಲೆಂಟರೇಟಾ','ಪೋರಿಫೆರಾ','ನೆಮಟೋಡಾ','ಮೊಲಸ್ಕಾ','ಜೆಲ್ಲಿಫಿಶ್, ಹೈಡ್ರಾ.'],
+['ಜೆಲ್ಲಿಫಿಶ್ ಮೀನಲ್ಲ, ಬದಲಿಗೆ —','ಸೀಲೆಂಟರೇಟಾ','ಮತ್ಸ್ಯ','ಸರೀಸೃಪ','ಮೊಲಸ್ಕಾ','ಮೀನು ಎಂಬ ಹೆಸರು ಮೋಸಗೊಳಿಸುತ್ತದೆ.'],
+['ನಕ್ಷತ್ರಮೀನಿನ ವಂಶ —','ಎಕೈನೋಡರ್ಮೇಟಾ','ಮೊಲಸ್ಕಾ','ಅನೆಲಿಡಾ','ಕಾರ್ಡೇಟಾ','ಮುಳ್ಳಿನ ಚರ್ಮ.'],
+['ಜಲನಾಳ ವ್ಯವಸ್ಥೆ —','ಎಕೈನೋಡರ್ಮೇಟಾ','ಆರ್ತ್ರೋಪೋಡಾ','ನೆಮಟೋಡಾ','ಕಾರ್ಡೇಟಾ','ನಳಿಕೆ ಪಾದಗಳು.'],
+['ಅತಿ ದೊಡ್ಡ ವಂಶ —','ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ಕಾರ್ಡೇಟಾ','ಪೋರಿಫೆರಾ','ಪ್ರಭೇದಗಳು ಅತಿ ಹೆಚ್ಚು.'],
+['ಕೀಲುಳ್ಳ ಕಾಲುಗಳು —','ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ನೆಮಟೋಡಾ','ಅನೆಲಿಡಾ','ಜಿರಳೆ, ಶತಪದಿ.'],
+['ಜಿರಳೆಯ ವಂಶ —','ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ಅನೆಲಿಡಾ','ಕಾರ್ಡೇಟಾ','ಕೀಲುಳ್ಳ ಕಾಲುಗಳು, ಕೈಟಿನ್.'],
+['ಬಸವನ ಹುಳು, ಚಿಪ್ಪು —','ಮೊಲಸ್ಕಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಅನೆಲಿಡಾ','ಪೋರಿಫೆರಾ','ಮೃದು ದೇಹ.'],
+['ಎರೆಹುಳು —','ಅನೆಲಿಡಾ','ನೆಮಟೋಡಾ','ಮೊಲಸ್ಕಾ','ಪೋರಿಫೆರಾ','ಉಂಗುರಯುಕ್ತ.'],
+['ಪೃಷ್ಠರಜ್ಜು ಇರುವ —','ಕಾರ್ಡೇಟಾ','ಆರ್ತ್ರೋಪೋಡಾ','ಮೊಲಸ್ಕಾ','ನೆಮಟೋಡಾ','Notochord.'],
+['ಮೀನುಗಳ ಉಸಿರಾಟ —','ಕಿವಿರುಗಳು','ಶ್ವಾಸಕೋಶ','ಕೇವಲ ಚರ್ಮ','ಶ್ವಾಸನಾಳ','ಜಲ ಉಸಿರಾಟ.'],
+['ಉಭಯವಾಸಿ —','ಕಪ್ಪೆ, ನೆಲಗಪ್ಪೆ','ಆಮೆ','ಮೊಸಳೆ','ಬಾವಲಿ','ಜಲ-ಸ್ಥಲ.'],
+['ಸರೀಸೃಪ —','ಮೊಸಳೆ, ಆಮೆ','ಕಪ್ಪೆ','ಬಾವಲಿ','ಮೀನು','ಹುರುಪೆ.'],
+['ಪಕ್ಷಿಗಳ ವೈಶಿಷ್ಟ್ಯ —','ಪುಕ್ಕ ಮತ್ತು ಕೊಕ್ಕು','ಕೂದಲು','ಕಿವಿರುಗಳು','ಹುರುಪೆ','Aves.'],
+['ಸಸ್ತನಿ —','ಹಾಲು ಕುಡಿಸುವ','ಕೇವಲ ಮೊಟ್ಟೆ','ಪುಕ್ಕ','ಕಿವಿರುಗಳು','ಸ್ತನಗ್ರಂಥಿ.'],
+['ಬಾವಲಿ —','ಸಸ್ತನಿ','ಪಕ್ಷಿ','ಸರೀಸೃಪ','ಕೀಟ','ಮರಿಗಳಿಗೆ ಜನ್ಮ.'],
+['ಆಮೆ ಉಭಯವಾಸಿ ಅಲ್ಲ ಏಕೆಂದರೆ —','ಹುರುಪೆ ಮತ್ತು ಶ್ವಾಸಕೋಶ ಉಸಿರಾಟ','ಕಿವಿರುಗಳು','ಚರ್ಮ ತೇವ','ಮೊಟ್ಟೆ ನೀರಿನಲ್ಲಿ','ಸರೀಸೃಪ.'],
+['ಡಾಲ್ಫಿನ್ —','ಸಸ್ತನಿ','ಮೀನು','ಪಕ್ಷಿ','ಸರೀಸೃಪ','ಶ್ವಾಸಕೋಶ.'],
+['ಶಾರ್ಕ್‌ನ ವರ್ಗ —','ಮತ್ಸ್ಯ','ಸಸ್ತನಿ','ಉಭಯವಾಸಿ','ಸರೀಸೃಪ','ಕಾರ್ಟಿಲೇಜ್ ಮೀನು.'],
+['ಪೆಂಗ್ವಿನ್ —','ಪಕ್ಷಿ','ಮೀನು','ಸಸ್ತನಿ','ಸರೀಸೃಪ','ಹಾರುವುದಿಲ್ಲ ಆದರೆ ಪುಕ್ಕ.'],
+['ಹಾರುವ ಹಲ್ಲಿ —','ಸರೀಸೃಪ','ಪಕ್ಷಿ','ಸಸ್ತನಿ','ಕೀಟ','Draco.'],
+['ಚಿಟ್ಟೆ —','ಆರ್ತ್ರೋಪೋಡಾ','ಕಾರ್ಡೇಟಾ','ಮೊಲಸ್ಕಾ','ಅನೆಲಿಡಾ','ಕೀಟ.'],
+['ಕೊಕ್ಕೆ ಹುಳು —','ನೆಮಟೋಡಾ','ಪ್ಲ್ಯಾಟಿಹೆಲ್ಮಿಂಥೀಸ್','ಅನೆಲಿಡಾ','ಮೊಲಸ್ಕಾ','ಪರಜೀವಿ.'],
+['ಯಾವುದು ಕಶೇರುಕ ಅಲ್ಲ?','ಶತಪದಿ','ಮೀನು','ನೆಲಗಪ್ಪೆ','ಪೆಂಗ್ವಿನ್','ಅಕಶೇರುಕ.'],
+['ಪ್ರಭೇದ — ವರ್ಗೀಕರಣದ ಅತಿ ಚಿಕ್ಕ ಘಟಕ —','ಪ್ರಭೇದ','ಜಾತಿ (ಜೀನಸ್)','ಕುಟುಂಬ','ಗಣ','Species.'],
+['ವರ್ಗೀಕರಣದ ಅವರೋಹಣ ಕ್ರಮ —','ವಂಶ → ವರ್ಗ → ಗಣ → ಕುಟುಂಬ → ಜಾತಿ → ಪ್ರಭೇದ','ವರ್ಗ → ವಂಶ','ಪ್ರಭೇದ → ವಂಶ','ಗಣ → ವಂಶ','Hierarchy.'],
+['ಕಂಟಕಚರ್ಮಿ ವಂಶ —','ಎಲ್ಲವೂ ಸಾಗರವಾಸಿ','ನೆಲದ ಮೇಲಿನ','ಸಿಹಿನೀರಿನ','ಗಾಳಿಯಲ್ಲಿನ','ಸಾಗರವಾಸಿ.'],
+['ದ್ವಿಪಾರ್ಶ್ವ ಸಮಮಿತಿ ಇರುವ —','ಎಲ್ಲಾ ಕಶೇರುಕಗಳು','ಸ್ಪಂಜು','ಜೆಲ್ಲಿಫಿಶ್','ನಕ್ಷತ್ರಮೀನು ವಯಸ್ಕ','ಮೀನು, ಮನುಷ್ಯ.'],
+['ಶತಪದಿ ಯಾವ ವಂಶದ್ದು?','ಆರ್ತ್ರೋಪೋಡಾ','ಅನೆಲಿಡಾ','ಮೊಲಸ್ಕಾ','ನೆಮಟೋಡಾ','ಕೀಲುಳ್ಳ ಕಾಲುಗಳು.'],
+['ನಾಮಕರಣದ ವೈಜ್ಞಾನಿಕ ಪದ್ಧತಿ —','ದ್ವಿನಾಮ','ತ್ರಿನಾಮ','ಏಕನಾಮ','ಚತುರ್ನಾಮ','ಜಾತಿ + ಪ್ರಭೇದ.'],
+['ಅದೇಹಗುಹೀಯ ಎಂದರೆ —','ದೇಹಗುಹೆ ಇಲ್ಲದ','ದೇಹಗುಹೆ ಇರುವ','ಆಭಾಸೀ ದೇಹಗುಹೆ','ಕಾಲು ಇಲ್ಲದ','Acoelomate.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(6)+`
+<div class="card"><h2>ಪ್ರ. 1) ನಾನು ಯಾರು?</h2>${rv('ಅ) ದ್ವಿಸ್ತರೀಯ, ದೇಹಗುಹೆ ಇಲ್ಲ','ಸೀಲೆಂಟರೇಟಾ (ಉದಾ. ಜೆಲ್ಲಿಫಿಶ್, ಹೈಡ್ರಾ).','d1a')}${rv('ಆ) ಅರೀಯ ಸಮಮಿತಿ, ಜಲನಾಳ ವ್ಯವಸ್ಥೆ, ಮೀನಲ್ಲದಿದ್ದರೂ ಮೀನು','ನಕ್ಷತ್ರಮೀನು (ವಂಶ ಎಕೈನೋಡರ್ಮೇಟಾ).','d1b')}${rv('ಇ) ಸಣ್ಣ ಕರುಳಿನಲ್ಲಿ, ದಾರದಂತೆ, ಆಭಾಸೀ ದೇಹಗುಹೆ','ದುಂಡು ಹುಳು; ವಂಶ ನೆಮಟೋಡಾ.','d1c')}${rv('ಈ) ಬಹುಕೋಶೀಯ ಆದರೆ ಅಂಗಾಂಶಗಳಿಲ್ಲ','ಸ್ಪಂಜು; ವಂಶ ಪೋರಿಫೆರಾ.','d1d')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಲಕ್ಷಣಗಳು ವರ್ಗೀಕರಣದ ಪ್ರಕಾರ</h2>${rv('ರೋಹು, ಮಿಡತೆ, ಆನೆ, ಪೆಂಗ್ವಿನ್, ಮೊಸಳೆ, ನೆಲಗಪ್ಪೆ, ಹಾರುವ ಹಲ್ಲಿ, ಕೊಕ್ಕೆ ಹುಳು, ಜೆಲ್ಲಿಫಿಶ್, ಶತಪದಿ','ರೋಹು — ಕಾರ್ಡೇಟಾ, ಮತ್ಸ್ಯ. ಮಿಡತೆ — ಆರ್ತ್ರೋಪೋಡಾ, ಕೀಟ. ಆನೆ — ಕಾರ್ಡೇಟಾ, ಸಸ್ತನಿ. ಪೆಂಗ್ವಿನ್ — ಕಾರ್ಡೇಟಾ, ಪಕ್ಷಿ. ಮೊಸಳೆ — ಸರೀಸೃಪ. ನೆಲಗಪ್ಪೆ — ಉಭಯವಾಸಿ. ಹಾರುವ ಹಲ್ಲಿ — ಸರೀಸೃಪ. ಕೊಕ್ಕೆ ಹುಳು — ನೆಮಟೋಡಾ. ಜೆಲ್ಲಿಫಿಶ್ — ಸೀಲೆಂಟರೇಟಾ. ಶತಪದಿ — ಆರ್ತ್ರೋಪೋಡಾ.','d2')}</div>
+<div class="card"><h2>ಪ್ರ. 3–4)</h2>${rv('3) ವರ್ಗೀಕರಣ ಪದ್ಧತಿಗಳು ಹೇಗೆ ಬದಲಾದವು?','ಅರಿಸ್ಟಾಟಲ್ (ವಾಸಸ್ಥಾನ) → ಲಿನ್ನಿಯಸ್ (ದ್ವಿನಾಮ, 2 ಸಾಮ್ರಾಜ್ಯ) → ಹೆಕೆಲ್/ಕೋಪ್‌ಲ್ಯಾಂಡ್ → ವಿಟ್ಟೇಕರ್ (5 ಸಾಮ್ರಾಜ್ಯ) → ವೂಸ್ (3 ಡೊಮೇನ್).','d3')}${rv('4) ರಚನಾತ್ಮಕ ಸಂಘಟನೆ ಮತ್ತು ಸಮಮಿತಿಯ ವ್ಯತ್ಯಾಸ','ಸಂಘಟನೆ : ಕೋಶಸ್ತರ/ಅಂಗಾಂಶ/ಸ್ತರ ಮತ್ತು ದೇಹಗುಹೆಯ ರಚನೆ (ಸ್ಪಂಜು : ಕೋಶಸ್ತರ; ಜೆಲ್ಲಿಫಿಶ್ : ದ್ವಿಸ್ತರೀಯ). ಸಮಮಿತಿ : ದೇಹವನ್ನು ಸಮಾನ ಭಾಗಗಳಾಗಿ ವಿಭಜಿಸುವುದು (ಅರೀಯ, ದ್ವಿಪಾರ್ಶ್ವ, ಅಸಮಮಿತ).','d4')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ಚುಟುಕು ಉತ್ತರಗಳು</h2>${rv('ಅ) ಶಾರ್ಕ್‌ನ ವರ್ಗದವರೆಗಿನ ವರ್ಗೀಕರಣ','ಸಾಮ್ರಾಜ್ಯ : ಪ್ರಾಣಿ; ವಂಶ : ಕಾರ್ಡೇಟಾ; ಉಪವಂಶ : ಕಶೇರುಕ; ವರ್ಗ : ಮತ್ಸ್ಯ (ಕಾರ್ಟಿಲೇಜ್ ಮೀನು).','d5a')}${rv('ಆ) ಕಂಟಕಚರ್ಮಿ ವಂಶದ ನಾಲ್ಕು ಗುಣಧರ್ಮಗಳು','ಮುಳ್ಳಿನ ಚರ್ಮ; ಅರೀಯ ಸಮಮಿತಿ (ವಯಸ್ಕ); ಜಲನಾಳ ವ್ಯವಸ್ಥೆ; ಎಲ್ಲವೂ ಸಾಗರವಾಸಿ.','d5b')}${rv('ಇ) ಚಿಟ್ಟೆ ಮತ್ತು ಬಾವಲಿಯ ವ್ಯತ್ಯಾಸ','ಬಾವಲಿ : ಕಶೇರುಕ, ಸಸ್ತನಿ, ಮರಿಗಳಿಗೆ ಜನ್ಮ, ಶ್ವಾಸಕೋಶದಿಂದ ಉಸಿರಾಟ. ಚಿಟ್ಟೆ : ಅಕಶೇರುಕ, ಮೊಟ್ಟೆ, ಶ್ವಾಸನಾಳಗಳಿಂದ ಉಸಿರಾಟ, ಕೀಲುಳ್ಳ ಕಾಲುಗಳು, ಕೈಟಿನ್.','d5c')}${rv('ಈ) ಜಿರಳೆ ಯಾವ ವಂಶದ್ದು?','ಆರ್ತ್ರೋಪೋಡಾ : ಕೀಲುಳ್ಳ ಕಾಲುಗಳು, ಕೈಟಿನ್‌ನ ಬಾಹ್ಯ ಅಸ್ಥಿಪಂಜರ, ಖಂಡಿತ ದೇಹ.','d5d')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು</h2>${rv('ಅ) ಆಮೆ ಉಭಯವಾಸಿ ಅಲ್ಲ','ಅದರ ದೇಹದ ಮೇಲೆ ಹುರುಪೆ/ಕವಚ ಇದ್ದು ಶ್ವಾಸಕೋಶದಿಂದ ಉಸಿರಾಟ; ಮೊಟ್ಟೆ ನೆಲದ ಮೇಲೆ; ಆದ್ದರಿಂದ ಸರೀಸೃಪ.','d6a')}${rv('ಆ) ಜೆಲ್ಲಿಫಿಶ್‌ನ ಉರಿ','ಕುಟುಕು ಕೋಶಗಳಿಂದ; ಸೀಲೆಂಟರೇಟಾ ವಂಶ.','d6b')}${rv('ಇ) ಎಲ್ಲಾ ಕಶೇರುಕಗಳು ದ್ವಿಪಾರ್ಶ್ವ','ಎಲ್ಲವುಗಳ ದೇಹ ಒಂದೇ ರೇಖೆಯಿಂದ ಒಂದೇ ರೀತಿಯ ಎರಡು ಭಾಗವಾಗುತ್ತದೆ.','d6c')}${rv('ಈ) ಬ್ಯಾಲನೋಗ್ಲಾಸಸ್','ಅರ್ಧ-ಪೃಷ್ಠರಜ್ಜು; ಸಮಪೃಷ್ಠರಜ್ಜು ಪ್ರಾಣಿಗಳೊಂದಿಗೆ ಸಂಬಂಧ — ಪಠ್ಯಪುಸ್ತಕ ಪರಿಶೀಲಿಸಿ.','d6d')}${rv('ಉ) ಸರೀಸೃಪಗಳ ಹುರುಪೆ','ನೀರು ಹೋಗಬಾರದೆಂದು (ಜಲನಿರೋಧಕ) ಒಣ, ಹುರುಪೆಯ ಚರ್ಮ.','d6e')}</div>`}
+function SWPDF(){return mkPdf(['1) ನಾನು ಯಾರು? (ಅ ರಿಂದ ಈ)','2) ಲಕ್ಷಣಗಳು ವರ್ಗೀಕರಣದ ಪ್ರಕಾರ.','3) ವರ್ಗೀಕರಣ ಪದ್ಧತಿಗಳು.','4) ಸಂಘಟನೆ ಮತ್ತು ಸಮಮಿತಿ ವ್ಯತ್ಯಾಸ.','5) ಶಾರ್ಕ್, ಕಂಟಕಚರ್ಮಿ, ಚಿಟ್ಟೆ-ಬಾವಲಿ, ಜಿರಳೆ.','6) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು.'],['1) ಸೀಲೆಂಟರೇಟಾ; ನಕ್ಷತ್ರಮೀನು; ನೆಮಟೋಡಾ; ಪೋರಿಫೆರಾ.','2) ಪಾಠದ ಪ್ರಕಾರ.','3) ಅರಿಸ್ಟಾಟಲ್ → ಲಿನ್ನಿಯಸ್ → ವಿಟ್ಟೇಕರ್ → ವೂಸ್.','4) ಪಾಠದ ಪ್ರಕಾರ.','5) ಪಾಠದ ಪ್ರಕಾರ.','6) ಪಾಠದ ಪ್ರಕಾರ.'])}
+const HO=[
+['ಸಸ್ತನಿ ಪ್ರಾಣಿಯಾಗಿದ್ದರೂ ಡಾಲ್ಫಿನ್ ಮೀನಿನಂತೆ ಏಕೆ ಕಾಣುತ್ತದೆ?','ನೀರಿನ ಜೀವನಕ್ಕೆ ಹೊಂದಿಕೊಂಡಿರುವುದರಿಂದ ದೇಹ ಹರಿವಿಗೆ ಅನುಕೂಲ; ಆದರೆ ಶ್ವಾಸಕೋಶದಿಂದ ಉಸಿರಾಟ, ಮರಿಗೆ ಹಾಲು.'],
+['ರೆಕ್ಕೆ ಇರುವ ಎಲ್ಲಾ ಪ್ರಾಣಿಗಳೂ ಪಕ್ಷಿಗಳೇ?','ಇಲ್ಲ; ಬಾವಲಿ ಸಸ್ತನಿ, ಚಿಟ್ಟೆ ಕೀಟ.'],
+['ಸ್ಪಂಜನ್ನು ಪ್ರಾಣಿ ಎಂದು ಏಕೆ ಪರಿಗಣಿಸುತ್ತಾರೆ?','ಅದು ಬಹುಕೋಶೀಯ, ಪರಪೋಷಿ, ಕೋಶಭಿತ್ತಿ ಇಲ್ಲ.'],
+['ದ್ವಿನಾಮ ಪದ್ಧತಿಯಲ್ಲಿ 2 ಹೆಸರು ಏಕೆ?','ಜಾತಿ ಮತ್ತು ಪ್ರಭೇದ; ಜಗತ್ತಿನಾದ್ಯಂತ ಒಂದೇ ನಿಖರ ಹೆಸರು.'],
+['ಪ್ರಾಣಿಗಳ ವರ್ಗೀಕರಣ ಏಕೆ ಬದಲಾಗುತ್ತಲೇ ಇರುತ್ತದೆ?','ಹೊಸ ಶೋಧ, DNA ಅಧ್ಯಯನ ಮತ್ತು ಉತ್ಕ್ರಾಂತಿ ಸಂಬಂಧಗಳಿಂದ.'],
+['ಆಮೆ, ಮೊಸಳೆ, ಹಾವು ಯಾವ ವರ್ಗದಲ್ಲಿ?','ಸರೀಸೃಪ.'],
+['ಹಾವು ಕಶೇರುಕ ಆದರೆ ಕಾಲುಗಳಿಲ್ಲ — ಕಾರಣ?','ಉತ್ಕ್ರಾಂತಿಯಲ್ಲಿ ಕಾಲುಗಳು ಮಾಯವಾದವು; ಪೃಷ್ಠರಜ್ಜು/ಬೆನ್ನುಮೂಳೆ ಇದೆ.'],
+['ಎರೆಹುಳು ರೈತನ ಮಿತ್ರ ಏಕೆ?','ಮಣ್ಣನ್ನು ಸಡಿಲಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ವಿಘಟನೆ ಮಾಡುತ್ತದೆ.'],
+['ಅಕಶೇರುಕಗಳಲ್ಲಿ ಅತ್ಯಂತ ಯಶಸ್ವಿ ಗುಂಪು ಯಾವುದು ಮತ್ತು ಏಕೆ?','ಆರ್ತ್ರೋಪೋಡಾ; ಗಟ್ಟಿಯಾದ ಬಾಹ್ಯ ಅಸ್ಥಿಪಂಜರ, ವಿವಿಧ ವಾಸಸ್ಥಾನ, ಸಂಖ್ಯೆ ಹೆಚ್ಚು.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಬೇರೆ ಆದದ್ದನ್ನು ಹುಡುಕಿ : ನಕ್ಷತ್ರಮೀನು, ಜೆಲ್ಲಿಫಿಶ್, ಸ್ಪಂಜು, ಮೀನು.','ಮೀನು — ಕಶೇರುಕ; ಉಳಿದವು ಅಕಶೇರುಕ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

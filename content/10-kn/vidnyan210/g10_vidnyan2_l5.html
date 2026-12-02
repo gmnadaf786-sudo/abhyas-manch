@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. ಹಸಿರು ಶಕ್ತಿಯ ದಿಶೆಯಲ್ಲಿ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>5. ಹಸಿರು ಶಕ್ತಿಯ ದಿಶೆಯಲ್ಲಿ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಜನರೇಟರ್, ಅಣು ವಿದಳನ, ಪವನ ಯಂತ್ರ ಮತ್ತು ಸೌರ ಫಲಕದ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">45 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ವಿದ್ಯುತ್ ಜನರೇಟರ್ : ಕಾಂತೀಯ ಪ್ರೇರಣೆ',s:'ತಂತಿಯ ಸುರುಳಿಯ ಬಳಿಯ ಕಾಂತೀಯ ಕ್ಷೇತ್ರ ಬದಲಾದರೆ ತಂತಿಯಲ್ಲಿ ವಿಭವಾಂತರ ಉಂಟಾಗುತ್ತದೆ, ಇದಕ್ಕೆ ವಿದ್ಯುತ್-ಕಾಂತೀಯ ಪ್ರೇರಣೆ ಎನ್ನುತ್ತಾರೆ. ಜನರೇಟರ್‌ನಲ್ಲಿ ಕಾಂತ ತಿರುಗಿಸಲಾಗುತ್ತದೆ, ತಿರುಗಿಸಲು ಟರ್ಬೈನ್ ಬೇಕು. ಟರ್ಬೈನ್ ಹಬೆ, ನೀರು, ಗಾಳಿ ಅಥವಾ ಅನಿಲದ ರಭಸದಿಂದ ತಿರುಗುತ್ತದೆ.',
+h:()=>`${ctl('ತಿರುಗುವ ವೇಗ','g1',0,10,1,4,'ಸುತ್ತು/ಸೆ')}${ctl('ಕಾಂತದ ಬಲ','m1',1,5,1,3,'ಏಕಮಾನ')}${ctl('ತಂತಿಯ ಸುರುಳಿಗಳು','n1',1,10,1,5,'')}<canvas id="c1" class="lt" data-h="200"></canvas><div class="key" id="o1"></div>${mini('ವಿದ್ಯುತ್ ಉತ್ಪತ್ತಿಯ ತತ್ತ್ವ —',['ವಿದ್ಯುತ್-ಕಾಂತೀಯ ಪ್ರೇರಣೆ','ವಕ್ರೀಭವನ','ವಿದ್ಯುತ್ ವಿಶ್ಲೇಷಣೆ','ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ'],0,'ಫ್ಯಾರಡೆ.')}${mini('ವೇಗ ಹೆಚ್ಚಿಸಿದರೆ ವಿಭವಾಂತರ —',['ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಶೂನ್ಯ','ಅದೇ'],0,'EMF ∝ ವೇಗ.')}${mini('ಜನರೇಟರ್ ತಿರುಗಿಸುವ ಯಂತ್ರ —',['ಟರ್ಬೈನ್','ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್','ಬ್ಯಾಟರಿ','ಫ್ಯೂಸ್'],0,'ರಭಸ ಯಂತ್ರ.')}`,
+i:()=>{const {x,w,h}=mk('c1');let a=0;const g=()=>+$('#g1').value,m=()=>+$('#m1').value,n=()=>+$('#n1').value;bindCtl(['g1','m1','n1'],()=>{$('#o1').innerHTML=`ವಿಭವಾಂತರ ∝ ವೇಗ × ಬಲ × ಸುರುಳಿಗಳು = ${g()*m()*n()} (ಸಾಪೇಕ್ಷ ಏಕಮಾನ)`});loop(dt=>{a+=g()*dt*6.28;x.clearRect(0,0,w,h);const cx=w/2,cy=100;x.fillStyle='#64748b';x.fillRect(cx-90,cy-60,20,120);x.fillRect(cx+70,cy-60,20,120);x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle='#dc2626';x.fillRect(-40,-10,40,20);x.fillStyle='#2563eb';x.fillRect(0,-10,40,20);x.restore();const v=g()*m()*n()*Math.sin(a)/50;x.fillStyle='#f59e0b';x.fillRect(cx-60,170,120,10);x.fillStyle='#16a34a';x.fillRect(cx,170,60*v,10);x.fillStyle='#1e293b';x.font='11px sans-serif';x.textAlign='center';x.fillText('AC ವಿಭವಾಂತರ',cx,195);x.strokeStyle='#92400e';x.lineWidth=3;for(let k=0;k<Math.min(n(),6);k++){x.strokeRect(cx-50-k*2,cy-52-k*2,100+k*4,104+k*4)}})}});
+STEPS.push({t:'ಶಕ್ತಿ ರೂಪಾಂತರ ಸರಪಳಿಗಳು',s:'ಪ್ರತಿ ಕೇಂದ್ರದಲ್ಲಿ ಶಕ್ತಿ ಹಂತಹಂತವಾಗಿ ರೂಪಾಂತರಗೊಳ್ಳುತ್ತದೆ. ಉಷ್ಣ : ರಾಸಾಯನಿಕ → ಉಷ್ಣ → ಚಲನ (ಟರ್ಬೈನ್) → ವಿದ್ಯುತ್. ಅಣು : ಕೇಂದ್ರಕೀಯ → ಉಷ್ಣ → ಚಲನ → ವಿದ್ಯುತ್. ಜಲ : ಸ್ಥಿತಿಜ → ಚಲನ → ವಿದ್ಯುತ್. ಪವನ : ಚಲನ → ಚಲನ → ವಿದ್ಯುತ್. ಸೌರ PV : ಬೆಳಕು → ನೇರ ವಿದ್ಯುತ್ (ಅತಿ ಕಡಿಮೆ ಹಂತಗಳು).',
+h:()=>`<h3>🎮 ಯಾವ ಕೇಂದ್ರದ ಸರಪಳಿ?</h3>${cg([['ರಾಸಾಯನಿಕ → ಉಷ್ಣ → ಚಲನ → ವಿದ್ಯುತ್',0],['ಕೇಂದ್ರಕೀಯ → ಉಷ್ಣ → ಚಲನ → ವಿದ್ಯುತ್',1],['ಸ್ಥಿತಿಜ → ಚಲನ → ವಿದ್ಯುತ್',2],['ಗಾಳಿಯ ಚಲನ → ಟರ್ಬೈನ್ ಚಲನ → ವಿದ್ಯುತ್',3],['ಬೆಳಕು → ವಿದ್ಯುತ್ (ನೇರ)',4]],['ಉಷ್ಣ (ಕಲ್ಲಿದ್ದಲು)','ಅಣು','ಜಲವಿದ್ಯುತ್','ಪವನ','ಸೌರ PV'])}${chip('ಹಂತಗಳ ಹೋಲಿಕೆ','ಅತಿ ಹೆಚ್ಚು : ಉಷ್ಣ, ಅಣು (4 ರೂಪಗಳು). ಅತಿ ಕಡಿಮೆ : ಸೌರ ದ್ಯುತಿವಿದ್ಯುತ್ (ಬೆಳಕು → ವಿದ್ಯುತ್).')}${mini('ಅತಿ ಕಡಿಮೆ ರೂಪಾಂತರ ಹಂತಗಳು —',['ಸೌರ ದ್ಯುತಿವಿದ್ಯುತ್','ಉಷ್ಣ','ಅಣು','ಸೌರ-ಉಷ್ಣ'],0,'ನೇರ ರೂಪಾಂತರ.')}${mini('ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರದ ಆರಂಭಿಕ ಶಕ್ತಿ —',['ಸ್ಥಿತಿಜ','ರಾಸಾಯನಿಕ','ಕೇಂದ್ರಕೀಯ','ಬೆಳಕು'],0,'ಅಣೆಕಟ್ಟಿನ ನೀರು.')}`});
+STEPS.push({t:'ಅಣು ವಿದಳನ : ಸರಪಳಿ ಕ್ರಿಯೆ',s:'ಯುರೇನಿಯಂ ಕೇಂದ್ರಕಕ್ಕೆ ನ್ಯೂಟ್ರಾನ್ ಬಡಿದರೆ ಅದು ಒಡೆಯುತ್ತದೆ, ಉಷ್ಣತೆ ಮತ್ತು ಇನ್ನೂ ನ್ಯೂಟ್ರಾನ್‌ಗಳು ಹೊರಬರುತ್ತವೆ. ಈ ನ್ಯೂಟ್ರಾನ್‌ಗಳು ಮುಂದಿನ ಕೇಂದ್ರಕಗಳನ್ನು ಒಡೆಯುತ್ತವೆ, ಇದನ್ನೇ ಸರಪಳಿ ಕ್ರಿಯೆ ಎನ್ನುತ್ತಾರೆ. ಅಣು ರಿಯಾಕ್ಟರ್‌ನಲ್ಲಿ ನಿಯಂತ್ರಕ ದಂಡಗಳು (ಕ್ಯಾಡ್ಮಿಯಂ/ಬೋರಾನ್) ನ್ಯೂಟ್ರಾನ್ ಹೀರಿ ಕ್ರಿಯೆಯನ್ನು ನಿಯಂತ್ರಿಸುತ್ತವೆ.',
+h:()=>`${ctl('ನಿಯಂತ್ರಕ ದಂಡ (ಹೀರಿಕೆ)','r2',0,100,5,40,'%')}<canvas id="c2" class="lt" data-h="200"></canvas><div class="key" id="o2"></div><div class="warn">ಇದು ಸರಳ ಮಾದರಿ; ನಿಜವಾದ ಅಣು ರಿಯಾಕ್ಟರ್ ಅನೇಕ ಸುರಕ್ಷತಾ ವ್ಯವಸ್ಥೆಗಳೊಂದಿಗೆ ನಡೆಯುತ್ತದೆ.</div>${mini('ಕ್ರಿಯೆಯನ್ನು ನಿಯಂತ್ರಿಸುವ —',['ಕ್ಯಾಡ್ಮಿಯಂ ದಂಡಗಳು','ನೀರು ಅಲ್ಲ','ಗಾಳಿ','ಕಬ್ಬಿಣದ ಸಲಾಕೆ'],0,'ನ್ಯೂಟ್ರಾನ್ ಹೀರುತ್ತವೆ.')}${mini('ಅಣು ಇಂಧನ —',['ಯುರೇನಿಯಂ / ಪ್ಲುಟೋನಿಯಂ','ಇದ್ದಿಲು','ಡೀಸೆಲ್','ಕಟ್ಟಿಗೆ'],0,'ವಿದಳನಶೀಲ.')}${mini('ಸರಪಳಿ ಕ್ರಿಯೆಯಲ್ಲಿ —',['ನ್ಯೂಟ್ರಾನ್‌ಗಳು ಇನ್ನಷ್ಟು ವಿದಳನ ಉಂಟುಮಾಡುತ್ತವೆ','ಕ್ರಿಯೆ ನಿಲ್ಲುತ್ತದೆ','ಕೇವಲ ಉಷ್ಣತೆ ಹೋಗುತ್ತದೆ','ಬೆಳಕು ಹೋಗುತ್ತದೆ'],0,'ಬೆಳೆಯುವ ಸರಪಳಿ.')}`,
+i:()=>{const {x,w,h}=mk('c2');let N=[{x:20,y:100,vx:2.2,vy:0}],T=[];for(let i=0;i<40;i++)T.push({x:80+Math.random()*(w-100),y:20+Math.random()*160,d:0});let tm=0,cnt=0;bindCtl(['r2'],()=>{N=[{x:20,y:100,vx:2.2,vy:0}];T.forEach(t=>t.d=0);cnt=0});loop(dt=>{tm+=dt;const r=+$('#r2').value/100;x.clearRect(0,0,w,h);T.forEach(t=>{x.fillStyle=t.d?'#fca5a5':'#6366f1';x.beginPath();x.arc(t.x,t.y,t.d?4:7,0,6.3);x.fill()});const nn=[];N.forEach(n=>{n.x+=n.vx;n.y+=n.vy;T.forEach(t=>{if(!t.d&&Math.hypot(n.x-t.x,n.y-t.y)<9){t.d=1;n.dead=1;cnt++;if(Math.random()>r)for(let k=0;k<3;k++){const a=Math.random()*6.28;nn.push({x:t.x,y:t.y,vx:2.2*Math.cos(a),vy:2.2*Math.sin(a)})}}});if(!n.dead&&n.x>0&&n.x<w&&n.y>0&&n.y<h)nn.push(n)});N=nn.slice(0,150);x.fillStyle='#f59e0b';N.forEach(n=>{x.beginPath();x.arc(n.x,n.y,3,0,6.3);x.fill()});if(!N.length&&tm>1){tm=0;N=[{x:20,y:100,vx:2.2,vy:0}];T.forEach(t=>t.d=0);cnt=0}$('#o2').innerHTML=`ಒಡೆದ ಕೇಂದ್ರಕಗಳು : ${cnt}/40 · ಮುಕ್ತ ನ್ಯೂಟ್ರಾನ್‌ಗಳು : ${N.length}`})}});
+STEPS.push({t:'ಪವನ ಯಂತ್ರ : ವೇಗ ಮೂರು ಪಟ್ಟಾದರೆ ಶಕ್ತಿ?',s:'ಗಾಳಿಯ ಚಲನ ಶಕ್ತಿ ಟರ್ಬೈನ್ ತಿರುಗಿಸುತ್ತದೆ. ಗಾಳಿಯ ಶಕ್ತಿ ವೇಗದ ಘನಕ್ಕೆ ಅನುಪಾತದಲ್ಲಿರುತ್ತದೆ (P ∝ v³). ವೇಗ ದ್ವಿಗುಣವಾದರೆ ಶಕ್ತಿ 8 ಪಟ್ಟು! ಆದ್ದರಿಂದ ಪವನ ಯಂತ್ರಗಳನ್ನು ವೇಗದ ಗಾಳಿಯಿರುವ ಸ್ಥಳದಲ್ಲಿ ನಿಲ್ಲಿಸುತ್ತಾರೆ.',
+h:()=>`${ctl('ಗಾಳಿಯ ವೇಗ','v3',0,20,1,6,'ಮೀ/ಸೆ')}<canvas id="c3" class="lt" data-h="200"></canvas><div class="key" id="o3"></div><div class="q"><b>ವೇಗ 5 ಮೀ/ಸೆ ನಿಂದ 10 ಮೀ/ಸೆ ಮಾಡಿದರೆ ಶಕ್ತಿ ಎಷ್ಟು ಪಟ್ಟು?</b><div style="margin-top:6px">${numq('n3',8,.01,'ಪಟ್ಟು')}</div></div>${mini('ಪವನ ಶಕ್ತಿ —',['ನವೀಕರಿಸಬಹುದಾದ','ನವೀಕರಿಸಲಾಗದ','ಅಣುಶಕ್ತಿ','ಪಳೆಯುಳಿಕೆ'],0,'ಗಾಳಿ ಎಂದೂ ಮುಗಿಯುವುದಿಲ್ಲ.')}${mini('ಪವನ ಶಕ್ತಿಯ ಮಿತಿ —',['ಗಾಳಿ ಎಲ್ಲೆಡೆ ಇರುವುದಿಲ್ಲ','ಮಾಲಿನ್ಯ','ಕಲ್ಲಿದ್ದಲು ಬೇಕು','ವಿಕಿರಣ'],0,'ಸ್ಥಳಾಧಾರಿತ.')}`,
+i:()=>{const {x,w,h}=mk('c3');let a=0;bindCtl(['v3'],()=>{const v=+$('#v3').value;$('#o3').innerHTML=`ಶಕ್ತಿ ∝ v³ = ${v**3} (ಸಾಪೇಕ್ಷ). ವೇಗ 2 ಪಟ್ಟು → 8 ಪಟ್ಟು ಶಕ್ತಿ.`});loop(dt=>{const v=+$('#v3').value;a+=v*dt*.5;x.clearRect(0,0,w,h);x.strokeStyle='#475569';x.lineWidth=6;x.beginPath();x.moveTo(w/2,100);x.lineTo(w/2,195);x.stroke();x.strokeStyle='#0ea5e9';x.lineWidth=5;for(let k=0;k<3;k++){const t=a+k*2.094;x.beginPath();x.moveTo(w/2,100);x.lineTo(w/2+70*Math.sin(t),100-70*Math.cos(t));x.stroke()}x.fillStyle='#334155';x.beginPath();x.arc(w/2,100,6,0,6.3);x.fill();x.strokeStyle='#94a3b8';x.lineWidth=2;for(let k=0;k<4;k++){const y=30+k*40,o=(a*20)%40;x.beginPath();x.moveTo(5+o,y);x.lineTo(35+o,y);x.stroke()}})}});
+STEPS.push({t:'ಸೌರ ಫಲಕ : ಶ್ರೇಣಿ ಮತ್ತು ಸಮಾನಾಂತರ ಜೋಡಣೆ',s:'ಒಂದು ಸೌರ ಫಲಕ (ಘಟಕ) 18 V ಮತ್ತು 3 A ಕೊಡುತ್ತದೆ ಎಂದು ಭಾವಿಸಿ. ಶ್ರೇಣಿ ಜೋಡಣೆಯಲ್ಲಿ ವಿಭವಾಂತರ ಕೂಡುತ್ತದೆ, ಪ್ರವಾಹ ಅದೇ ಇರುತ್ತದೆ. ಸಮಾನಾಂತರ ಜೋಡಣೆಯಲ್ಲಿ ಪ್ರವಾಹ ಕೂಡುತ್ತದೆ, ವಿಭವಾಂತರ ಅದೇ. 72 V ಮತ್ತು 9 A ಬೇಕಿದ್ದರೆ : 72/18 = 4 ಫಲಕ ಶ್ರೇಣಿಯಲ್ಲಿ, 9/3 = 3 ಅಂತಹ ಸಾಲುಗಳು ಸಮಾನಾಂತರ, ಒಟ್ಟು 12 ಫಲಕಗಳು.',
+h:()=>`${ctl('ಶ್ರೇಣಿಯಲ್ಲಿನ ಫಲಕಗಳು','s4',1,8,1,4,'')}${ctl('ಸಮಾನಾಂತರ ಸಾಲುಗಳು','p4',1,6,1,3,'')}<canvas id="c4" class="lt" data-h="170"></canvas><div class="key" id="o4"></div><div class="q"><b>36 V ಮತ್ತು 6 A ಬೇಕಿದ್ದರೆ ಒಟ್ಟು ಎಷ್ಟು ಫಲಕಗಳು?</b><div style="margin-top:6px">${numq('n4',6,.01,'ಫಲಕ')}</div></div>${mini('ಶ್ರೇಣಿ ಜೋಡಣೆಯಲ್ಲಿ —',['V ಕೂಡುತ್ತದೆ, I ಅದೇ','I ಕೂಡುತ್ತದೆ, V ಅದೇ','ಎರಡೂ ಕೂಡುತ್ತವೆ','ಎರಡೂ ಅದೇ'],0,'ಶ್ರೇಣಿ.')}${mini('ಸಮಾನಾಂತರ ಜೋಡಣೆಯಲ್ಲಿ —',['I ಕೂಡುತ್ತದೆ, V ಅದೇ','V ಕೂಡುತ್ತದೆ','ಎರಡೂ ಕಡಿಮೆ','ಏನೂ ಇಲ್ಲ'],0,'ಸಮಾನಾಂತರ.')}`,
+i:()=>{const {x,w,h}=mk('c4');bindCtl(['s4','p4'],()=>{const s=+$('#s4').value,p=+$('#p4').value;x.clearRect(0,0,w,h);const bw=Math.min(36,(w-40)/s-4),bh=Math.min(30,(h-10)/p-4);for(let r=0;r<p;r++)for(let c=0;c<s;c++){x.fillStyle='#1d4ed8';x.fillRect(20+c*(bw+4),5+r*(bh+4),bw,bh);x.fillStyle='#93c5fd';x.fillRect(22+c*(bw+4),7+r*(bh+4),bw-4,bh-4)}$('#o4').innerHTML=`ಒಟ್ಟು ಫಲಕಗಳು ${s*p} · ವಿಭವಾಂತರ ${18*s} V · ಪ್ರವಾಹ ${3*p} A · ಶಕ್ತಿ ${18*s*3*p} W`})}});
+STEPS.push({t:'ಹಸಿರು ಶಕ್ತಿಯೋ ಅಲ್ಲವೋ? ವರ್ಗೀಕರಣ',s:'ಪರಿಸರಕ್ಕೆ ಕಡಿಮೆ ಹಾನಿ ಮಾಡುವ, ನವೀಕರಿಸಬಹುದಾದ ಶಕ್ತಿ ಎಂದರೆ ಹಸಿರು ಶಕ್ತಿ : ಸೌರ, ಪವನ, ಜಲ. ಪಳೆಯುಳಿಕೆ ಇಂಧನಗಳು (ಕಲ್ಲಿದ್ದಲು, ಪೆಟ್ರೋಲಿಯಂ, ನೈಸರ್ಗಿಕ ಅನಿಲ) ಸೀಮಿತವಾಗಿದ್ದು ಮಾಲಿನ್ಯ ಮಾಡುತ್ತವೆ. ಸಾಂಪ್ರದಾಯಿಕ ಮೂಲಗಳು ಸೀಮಿತ, ಅಸಾಂಪ್ರದಾಯಿಕ ಮೂಲಗಳು ಅಕ್ಷಯ. ಜಲವಿದ್ಯುತ್‌ಗಾಗಿ ಅಣೆಕಟ್ಟುಗಳು ಪರಿಸರ ಮತ್ತು ಸ್ಥಳಾಂತರದ ಸಮಸ್ಯೆಗಳನ್ನು ಉಂಟುಮಾಡುತ್ತವೆ.',
+h:()=>`<h3>🎮 ಹಸಿರೋ ಸಾಂಪ್ರದಾಯಿಕವೋ?</h3>${cg([['ಸೌರ ಶಕ್ತಿ',0],['ಇದ್ದಿಲು',1],['ಪವನ ಶಕ್ತಿ',0],['ನೈಸರ್ಗಿಕ ಅನಿಲ',1],['ಪೆಟ್ರೋಲಿಯಂ',1],['ಜಲವಿದ್ಯುತ್ (ಹರಿವಿನ ಮೇಲೆ)',0]],['ಹಸಿರು / ನವೀಕರಿಸಬಹುದಾದ','ಪಳೆಯುಳಿಕೆ'])}${chip('ಶಕ್ತಿ ಉಳಿತಾಯ','ಅಗತ್ಯ ಇಲ್ಲದಾಗ ದೀಪ-ಫ್ಯಾನ್ ಆರಿಸಿ, LED ದೀಪಗಳು, 5 ಸ್ಟಾರ್ ಉಪಕರಣಗಳು, ಸೌರ ಹೀಟರ್.')}${chip('ಸೌರ ಶಕ್ತಿಯ ಪ್ರಯೋಜನಗಳು','ಮಾಲಿನ್ಯಮುಕ್ತ, ಅಕ್ಷಯ, ದುರ್ಗಮ ಪ್ರದೇಶಗಳಲ್ಲಿ ಉಪಯುಕ್ತ. ಮಿತಿಗಳು : ರಾತ್ರಿ/ಮೋಡ ಕವಿದ ವಾತಾವರಣದಲ್ಲಿ ಕಡಿಮೆ, ಆರಂಭಿಕ ವೆಚ್ಚ, ದೊಡ್ಡ ಜಾಗ.')}${mini('ಹಸಿರು ಶಕ್ತಿಯ ಉದಾಹರಣೆ —',['ಸೌರ ಶಕ್ತಿ','ಇದ್ದಿಲು','ಪೆಟ್ರೋಲ್','ಡೀಸೆಲ್'],0,'ಸ್ವಚ್ಛ.')}${mini('ಶಕ್ತಿ ಉಳಿತಾಯ ಕಾಲದ ಅಗತ್ಯ, ಏಕೆಂದರೆ —',['ಸಂಗ್ರಹ ಸೀಮಿತ ಮತ್ತು ಮಾಲಿನ್ಯ','ಶಕ್ತಿ ಅಮಿತ','ವೆಚ್ಚ ಹೆಚ್ಚಿಸಬೇಕು','ಯಾವ ಕಾರಣವೂ ಇಲ್ಲ'],0,'ಪಳೆಯುಳಿಕೆ ಸಂಗ್ರಹ ಮುಗಿಯುತ್ತದೆ.')}`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಗಟ್ಟಿಗೊಳಿಸಿ.',[['ಜನರೇಟರ್‌ನ ತತ್ತ್ವ','ವಿದ್ಯುತ್-ಕಾಂತೀಯ ಪ್ರೇರಣೆ'],['ಟರ್ಬೈನ್','ಜನರೇಟರ್ ತಿರುಗಿಸುತ್ತದೆ'],['ಇದ್ದಿಲು','ಉಷ್ಣ ಕೇಂದ್ರದ ಇಂಧನ'],['ಯುರೇನಿಯಂ','ಅಣು ವಿದಳನ ಇಂಧನ'],['ಅಣೆಕಟ್ಟಿನ ನೀರು','ಸ್ಥಿತಿಜ ಶಕ್ತಿ'],['P ∝ v³','ಪವನ ಶಕ್ತಿ'],['ಶ್ರೇಣಿ ಜೋಡಣೆ','ವೋಲ್ಟೇಜ್ ಕೂಡುವಿಕೆ'],['ಚಂದ್ರಾಪುರ','ಉಷ್ಣ ವಿದ್ಯುತ್ ಕೇಂದ್ರ']]));
+STEPS.push(checkStep(['ಜನರೇಟರ್‌ನ ತತ್ತ್ವ ಹೇಳಬಲ್ಲೆ','ವಿವಿಧ ಕೇಂದ್ರಗಳ ಶಕ್ತಿ ರೂಪಾಂತರ ಹೇಳಬಲ್ಲೆ','ಸರಪಳಿ ಕ್ರಿಯೆ ಅರ್ಥವಾಯಿತು','ಪವನ ಶಕ್ತಿ v³ ಗೆ ಅನುಪಾತ ಎಂದು ಅರ್ಥವಾಯಿತು','ಸೌರ ಫಲಕ ಜೋಡಣೆಯ ಲೆಕ್ಕ ಮಾಡಬಲ್ಲೆ','ಹಸಿರು ಶಕ್ತಿಯ ಪ್ರಯೋಜನ/ಮಿತಿಗಳನ್ನು ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 5 : ಹಸಿರು ಶಕ್ತಿಯ ದಿಶೆಯಲ್ಲಿ';
+const MR=[
+['ವಿದ್ಯುತ್ ಜನರೇಟರ್‌ನ ತತ್ತ್ವ —','ವಿದ್ಯುತ್-ಕಾಂತೀಯ ಪ್ರೇರಣೆ','ವಕ್ರೀಭವನ','ವಿದ್ಯುತ್ ವಿಶ್ಲೇಷಣೆ','ಪರಾವರ್ತನೆ','ಫ್ಯಾರಡೆ.'],
+['ಟರ್ಬೈನ್‌ನ ಕಾರ್ಯ —','ಜನರೇಟರ್‌ನ ಕಾಂತ ತಿರುಗಿಸುವುದು','ವಿದ್ಯುತ್ ಸಂಗ್ರಹಿಸುವುದು','ಹಬೆ ಮಾಡುವುದು','ನೀರು ತಂಪಾಗಿಸುವುದು','ರಭಸ ಯಂತ್ರ.'],
+['ಉಷ್ಣ ಕೇಂದ್ರದ ಇಂಧನ —','ಇದ್ದಿಲು','ಯುರೇನಿಯಂ','ಗಾಳಿ','ಸೂರ್ಯನ ಬೆಳಕು','ಚಂದ್ರಾಪುರ ಕೇಂದ್ರ.'],
+['ಉಷ್ಣ ಕೇಂದ್ರದ ಪ್ರಶ್ನೆ —','ಮಾಲಿನ್ಯ ಮತ್ತು CO₂','ವಿಕಿರಣ','ಶಬ್ದ ಇಲ್ಲ','ಏನೂ ಇಲ್ಲ','ಪಳೆಯುಳಿಕೆ ಇಂಧನ.'],
+['ಉಷ್ಣ ಕೇಂದ್ರದ ಶಕ್ತಿ ಕ್ರಮ —','ರಾಸಾಯನಿಕ → ಉಷ್ಣ → ಚಲನ → ವಿದ್ಯುತ್','ವಿದ್ಯುತ್ → ರಾಸಾಯನಿಕ','ಚಲನ → ಉಷ್ಣ','ಬೆಳಕು → ವಿದ್ಯುತ್','ಸರಿಯಾದ ಕ್ರಮ.'],
+['ಅಣು ಕೇಂದ್ರದ ಇಂಧನ —','ಯುರೇನಿಯಂ / ಪ್ಲುಟೋನಿಯಂ','ಇದ್ದಿಲು','ಡೀಸೆಲ್','ಅನಿಲ','ವಿದಳನಶೀಲ.'],
+['ಅಣು ವಿದಳನ —','ಕೇಂದ್ರಕ ಒಡೆಯುವುದು','ಕೇಂದ್ರಕ ಜೋಡಣೆ','ಎಲೆಕ್ಟ್ರಾನ್ ಹೋಗುವುದು','ಶಕ್ತಿ ನಾಶವಾಗುವುದು','ಉಷ್ಣ ಬಿಡುಗಡೆ.'],
+['ಸರಪಳಿ ಕ್ರಿಯೆಯನ್ನು ನಿಯಂತ್ರಿಸುವುದು —','ಕ್ಯಾಡ್ಮಿಯಂ/ಬೋರಾನ್ ದಂಡ','ಕಬ್ಬಿಣದ ದಂಡ','ನೀರು ಅಲ್ಲ','ಸಿಮೆಂಟ್','ನ್ಯೂಟ್ರಾನ್ ಹೀರುತ್ತವೆ.'],
+['ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರದ ಆರಂಭಿಕ ಶಕ್ತಿ —','ಸ್ಥಿತಿಜ','ರಾಸಾಯನಿಕ','ಕೇಂದ್ರಕೀಯ','ಬೆಳಕು','ಅಣೆಕಟ್ಟಿನ ನೀರು.'],
+['ಕೊಯ್ನಾ ಅಣೆಕಟ್ಟು —','ಜಲವಿದ್ಯುತ್ ಯೋಜನೆ','ಅಣು ಕೇಂದ್ರ','ಪವನ ಯಂತ್ರ','ಸೌರ ಪಾರ್ಕ್','ಮಹಾರಾಷ್ಟ್ರ.'],
+['ಜಲವಿದ್ಯುತ್ ನವೀಕರಿಸಬಹುದಾದದ್ದು ಏಕೆಂದರೆ —','ನೀರು ಮಳೆಯಿಂದ ಮತ್ತೆ ಸಿಗುತ್ತದೆ','ನೀರು ಮುಗಿಯುತ್ತದೆ','ಇಂಧನ ಬೇಕು','ಅನಿಲ ಬೇಕು','ಜಲಚಕ್ರ.'],
+['ಪವನ ಶಕ್ತಿ ರೂಪಾಂತರ —','ಚಲನ → ಚಲನ → ವಿದ್ಯುತ್','ರಾಸಾಯನಿಕ → ವಿದ್ಯುತ್','ಸ್ಥಿತಿಜ → ವಿದ್ಯುತ್','ಬೆಳಕು → ವಿದ್ಯುತ್','ಗಾಳಿಯಿಂದ.'],
+['ಗಾಳಿಯ ವೇಗ ದ್ವಿಗುಣವಾದರೆ ಶಕ್ತಿ —','8 ಪಟ್ಟು','2 ಪಟ್ಟು','4 ಪಟ್ಟು','16 ಪಟ್ಟು','P ∝ v³.'],
+['ಸೌರ ಘಟಕ ಬದಲಿಸುತ್ತದೆ —','ಬೆಳಕಿನ ಶಕ್ತಿ → ವಿದ್ಯುತ್','ವಿದ್ಯುತ್ → ಬೆಳಕು','ಉಷ್ಣ → ಚಲನ','ಚಲನ → ವಿದ್ಯುತ್','ದ್ಯುತಿವಿದ್ಯುತ್.'],
+['ಸೌರ ಫಲಕದ ಶ್ರೇಣಿ ಜೋಡಣೆ —','ವಿಭವಾಂತರ ಕೂಡುವಿಕೆ','ಪ್ರವಾಹ ಕೂಡುವಿಕೆ','ಎರಡೂ ಕಡಿಮೆ','ಏನೂ ಇಲ್ಲ','V ಕೂಡುವಿಕೆ.'],
+['ಸಮಾನಾಂತರ ಜೋಡಣೆಯಲ್ಲಿ —','ಪ್ರವಾಹ ಕೂಡುವಿಕೆ','ವಿಭವಾಂತರ ಕೂಡುವಿಕೆ','ಏನೂ ಇಲ್ಲ','ರೋಧ ಹೆಚ್ಚಳ','I ಕೂಡುವಿಕೆ.'],
+['18 V ನ 4 ಫಲಕ ಶ್ರೇಣಿಯಲ್ಲಿ —','72 V','18 V','36 V','4.5 V','4×18.'],
+['3 A ನ 3 ಫಲಕ ಸಮಾನಾಂತರ —','9 A','3 A','1 A','6 A','3×3.'],
+['72 V ಮತ್ತು 9 A ಗಾಗಿ ಒಟ್ಟು ಫಲಕಗಳು —','12','7','9','4','4×3.'],
+['ಹಸಿರು ಶಕ್ತಿ —','ಪರಿಸರಕ್ಕೆ ಕಡಿಮೆ ಹಾನಿ ಮಾಡುವ','ಇದ್ದಿಲು','ಮಾಲಿನ್ಯಕಾರಕ','ಸೀಮಿತ','ಸೌರ, ಪವನ, ಜಲ.'],
+['ಪಳೆಯುಳಿಕೆ ಶಕ್ತಿ ಹಸಿರಲ್ಲ ಏಕೆಂದರೆ —','ಮಾಲಿನ್ಯ ಮಾಡುತ್ತದೆ ಮತ್ತು ಮುಗಿಯುತ್ತದೆ','ಸ್ವಚ್ಛವಾಗಿದೆ','ಅಕ್ಷಯವಾಗಿದೆ','ಅಗತ್ಯವಿಲ್ಲ','CO₂.'],
+['ಸಾಂಪ್ರದಾಯಿಕ ಮೂಲಗಳು —','ಕಲ್ಲಿದ್ದಲು, ಪೆಟ್ರೋಲಿಯಂ','ಸೌರ','ಪವನ','ಭರತ','ಸೀಮಿತ.'],
+['ಅಸಾಂಪ್ರದಾಯಿಕ ಮೂಲಗಳು —','ಸೌರ, ಪವನ','ಇದ್ದಿಲು','ಡೀಸೆಲ್','ನೈಸರ್ಗಿಕ ಅನಿಲ','ಅಕ್ಷಯ.'],
+['ನೈಸರ್ಗಿಕ ಅನಿಲ ಕೇಂದ್ರದಲ್ಲಿ —','ಅನಿಲ ಸುಟ್ಟು ಟರ್ಬೈನ್ ತಿರುಗುತ್ತದೆ','ಯುರೇನಿಯಂ','ನೀರು','ಗಾಳಿ','ಗ್ಯಾಸ್ ಟರ್ಬೈನ್.'],
+['ಹೆಚ್ಚು ರೂಪಾಂತರ ಹಂತಗಳಿರುವ ಕೇಂದ್ರ —','ಉಷ್ಣ/ಅಣು','ಸೌರ PV','ಜಲ','ಪವನ','4 ರೂಪಗಳು.'],
+['ಅತಿ ಕಡಿಮೆ ಹಂತಗಳು —','ಸೌರ PV','ಉಷ್ಣ','ಅಣು','ಸೌರ-ಉಷ್ಣ','ನೇರ.'],
+['ಸೌರ-ಉಷ್ಣ ಕೇಂದ್ರ —','ಕನ್ನಡಿಗಳಿಂದ ಉಷ್ಣತೆ ಕೇಂದ್ರೀಕರಿಸಿ ಹಬೆ','ಸೌರ ಘಟಕ','ಗಾಳಿ','ಅಣೆಕಟ್ಟು','ಪ್ರತಿಫಲಕ.'],
+['ಸೌರ ಶಕ್ತಿಯ ಮಿತಿ —','ರಾತ್ರಿ ಮತ್ತು ಮೋಡ ಕವಿದ ವಾತಾವರಣದಲ್ಲಿ ಕಡಿಮೆ','ಮಾಲಿನ್ಯ','ಇಂಧನ ವೆಚ್ಚ','ಶಬ್ದ','ಅನಿಯಮಿತ.'],
+['ಶಕ್ತಿ ಉಳಿತಾಯ ಉಪಾಯ —','LED ದೀಪಗಳು, ಅಗತ್ಯ ಇಲ್ಲದಾಗ ಆರಿಸುವುದು','ನಿರಂತರ ಚಾಲೂ','ಹೆಚ್ಚು AC','ಹೆಚ್ಚು ಫ್ರಿಜ್','ಉಳಿತಾಯ.'],
+['LED ದ ಪ್ರಯೋಜನ —','ಕಡಿಮೆ ವಿದ್ಯುತ್, ಹೆಚ್ಚು ಬಾಳಿಕೆ','ಹೆಚ್ಚು ವಿದ್ಯುತ್','ಉಷ್ಣತೆ ಹೆಚ್ಚು','ದುಬಾರಿಯಾಗಿ ನಡೆಯುತ್ತದೆ','ಕಾರ್ಯಕ್ಷಮ.'],
+['ಭಾರತದಲ್ಲಿ ವಿದ್ಯುತ್‌ನ ದೊಡ್ಡ ಪಾಲು —','ಉಷ್ಣ (ಕಲ್ಲಿದ್ದಲು)','ಅಣು','ಸೌರ','ಪವನ','ಕೋಷ್ಟಕದ ಪ್ರಕಾರ.'],
+['ಸೌರ ಫಲಕದ ವಿದ್ಯುತ್ ಪ್ರಕಾರ —','DC','AC ಯಾವಾಗಲೂ','ಎರಡೂ ಅಲ್ಲ','ಸ್ಥಿತಿಜ','ಇನ್ವರ್ಟರ್‌ನಿಂದ AC.'],
+['DC ನ AC ಮಾಡುವ —','ಇನ್ವರ್ಟರ್','ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್','ಫ್ಯೂಸ್','ಸ್ವಿಚ್','Inverter.'],
+['AC ವೋಲ್ಟೇಜ್ ಬದಲಿಸುವ —','ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್','ಇನ್ವರ್ಟರ್','ಬ್ಯಾಟರಿ','ಫ್ಯಾನ್','Step up/down.'],
+['ಜನರೇಟರ್‌ನಲ್ಲಿ ಕಾಂತದ ಬದಲು ತಂತಿ ತಿರುಗಿಸಿದರೂ —','ವಿಭವಾಂತರ ಉಂಟಾಗುತ್ತದೆ','ಏನೂ ಇಲ್ಲ','ವಿದ್ಯುತ್ ಹೋಗುತ್ತದೆ','ಕಾಂತತ್ವ ಹೋಗುತ್ತದೆ','ಸಾಪೇಕ್ಷ ಚಲನೆ.'],
+['ವಿಭವಾಂತರ ಹೆಚ್ಚಿಸಲು —','ವೇಗ/ಸುರುಳಿ ಹೆಚ್ಚಿಸುವುದು','ವೇಗ ಕಡಿಮೆ','ಕಾಂತ ತೆಗೆಯುವುದು','ತಂತಿ ಕತ್ತರಿಸುವುದು','EMF.'],
+['ಅಣುಶಕ್ತಿಯ ಮಿತಿ —','ವಿಕಿರಣಶೀಲ ತ್ಯಾಜ್ಯ','ಹೊಗೆ','ಇದ್ದಿಲು','ಶಬ್ದ','ಸುರಕ್ಷಿತ ವಿಲೇವಾರಿ.'],
+['ಅಣು ಕೇಂದ್ರದಲ್ಲಿ ವಿದಳನ ನಿಯಂತ್ರಣ ಏಕೆ?','ಸ್ಫೋಟ ತಪ್ಪಿಸಲು','ವೇಗ ಹೆಚ್ಚಿಸಲು','ಬೆಳಕಿಗಾಗಿ','ಏನೂ ಇಲ್ಲ','ಸುರಕ್ಷತೆ.'],
+['ಪವನ ಯಂತ್ರಗಳನ್ನು ಎಲ್ಲಿ ನಿಲ್ಲಿಸುತ್ತಾರೆ?','ವೇಗದ ಗಾಳಿಯಿರುವ ಸ್ಥಳದಲ್ಲಿ','ಮರುಭೂಮಿಯಲ್ಲಿ ಅಲ್ಲ','ಸಮುದ್ರದಲ್ಲಿ ಅಲ್ಲ','ಅಣೆಕಟ್ಟಿನ ಮೇಲೆ','ಹೆಚ್ಚು v.'],
+['ಸೌರ ಕುಕ್ಕರ್ ಬಳಸುತ್ತದೆ —','ಸೂರ್ಯನ ಉಷ್ಣತೆ','ಇದ್ದಿಲು','ಅನಿಲ','ವಿದ್ಯುತ್','ಪ್ರತಿಫಲಕ.'],
+['ಸೌರ ಹೀಟರ್ —','ಸೌರ ಉಷ್ಣತೆಯಿಂದ ನೀರು ಬಿಸಿ ಮಾಡುತ್ತದೆ','ವಿದ್ಯುತ್ ಬಳಸುತ್ತದೆ','ಇದ್ದಿಲು','ಅನಿಲ','ಉಳಿತಾಯ.'],
+['ನೀರು ಹಬೆಯಾಗಿ ರೂಪಾಂತರಗೊಳ್ಳುತ್ತದೆ —','ಬಾಯ್ಲರ್‌ನಲ್ಲಿ','ಕಂಡೆನ್ಸರ್‌ನಲ್ಲಿ','ಜನರೇಟರ್‌ನಲ್ಲಿ','ಅಣೆಕಟ್ಟಿನಲ್ಲಿ','ಉಷ್ಣ.'],
+['ಹಬೆಯನ್ನು ಮತ್ತೆ ನೀರಾಗಿಸುವ —','ಕಂಡೆನ್ಸರ್','ಬಾಯ್ಲರ್','ಟರ್ಬೈನ್','ಜನರೇಟರ್','ಮರುಬಳಕೆ.'],
+['ವಿದ್ಯುತ್ ಉತ್ಪತ್ತಿಯ ಅತಿ ಸ್ವಚ್ಛ ಮೂಲಗಳು —','ಸೌರ ಮತ್ತು ಪವನ','ಇದ್ದಿಲು','ಡೀಸೆಲ್','ಅನಿಲ','ಹಸಿರು.'],
+['ನವೀಕರಿಸಬಹುದಾದ ಮೂಲಗಳ ಪಾಲು ಇಂದು —','ಹೆಚ್ಚುತ್ತಿದೆ','ಶೂನ್ಯ','ಸ್ಥಿರ','ಕುಸಿಯುತ್ತಿದೆ','ನೀತಿಗತ ಒತ್ತು.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(5)+`
+<div class="card"><h2>ಪ್ರ. 1) ಜೋಡಿ ಹೊಂದಿಸಿ</h2>${rv('ಕಲ್ಲಿದ್ದಲು / ಯುರೇನಿಯಂ / ನೀರಿನ ಸಂಗ್ರಹ / ಗಾಳಿ','ಇದ್ದಿಲು — ಉಷ್ಣ ಶಕ್ತಿ — ಉಷ್ಣ ಕೇಂದ್ರ; ಯುರೇನಿಯಂ — ಅಣು ಶಕ್ತಿ — ಅಣು ಕೇಂದ್ರ; ನೀರಿನ ಸಂಗ್ರಹ — ಸ್ಥಿತಿಜ ಶಕ್ತಿ — ಜಲವಿದ್ಯುತ್ ಕೇಂದ್ರ; ಗಾಳಿ — ಚಲನ ಶಕ್ತಿ — ಪವನ ಕೇಂದ್ರ.','d1')}</div>
+<div class="card"><h2>ಪ್ರ. 2–4)</h2>${rv('2) ಉಷ್ಣ ಕೇಂದ್ರದ ಇಂಧನ ಮತ್ತು ಸಮಸ್ಯೆ','ಕಲ್ಲಿದ್ದಲು; ಸಮಸ್ಯೆ : ಹೊಗೆ, CO₂, ಬೂದಿ, ಜಾಗತಿಕ ತಾಪಮಾನ ಏರಿಕೆ.','d2')}${rv('3) ಉಷ್ಣ ಶಕ್ತಿ ಬಳಸುವ ಇತರ ಕೇಂದ್ರಗಳು','ಅಣು ಕೇಂದ್ರ (ವಿದಳನ), ನೈಸರ್ಗಿಕ ಅನಿಲ ಕೇಂದ್ರ, ಸೌರ-ಉಷ್ಣ ಕೇಂದ್ರ.','d3')}${rv('4) ಹೆಚ್ಚು/ಕಡಿಮೆ ರೂಪಾಂತರ ಹಂತಗಳು','ಹೆಚ್ಚು : ಉಷ್ಣ, ಅಣು. ಕಡಿಮೆ : ಸೌರ ದ್ಯುತಿವಿದ್ಯುತ್.','d4')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ವ್ಯತ್ಯಾಸ</h2>${rv('ಅ) ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಅಸಾಂಪ್ರದಾಯಿಕ ಮೂಲಗಳು','ಸಾಂಪ್ರದಾಯಿಕ : ಸೀಮಿತ, ಮಾಲಿನ್ಯಕಾರಕ (ಕಲ್ಲಿದ್ದಲು, ಪೆಟ್ರೋಲಿಯಂ). ಅಸಾಂಪ್ರದಾಯಿಕ : ನವೀಕರಿಸಬಹುದಾದ, ಸ್ವಚ್ಛ (ಸೌರ, ಪವನ).','d6a')}${rv('ಆ) ಉಷ್ಣ ಮತ್ತು ಸೌರ-ಉಷ್ಣ','ಉಷ್ಣ : ಕಲ್ಲಿದ್ದಲು ಸುಟ್ಟು ಉಷ್ಣತೆ. ಸೌರ-ಉಷ್ಣ : ಪ್ರತಿಫಲಕಗಳಿಂದ ಸೂರ್ಯಕಿರಣ ಕೇಂದ್ರೀಕರಿಸಿ ಹಬೆ; ಮಾಲಿನ್ಯಮುಕ್ತ.','d6b')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಹಸಿರು ಶಕ್ತಿ</h2>${rv('ಹಸಿರು ಶಕ್ತಿ ಎಂದರೇನು? ಉದಾಹರಣೆಗಳು.','ಪರಿಸರಕ್ಕೆ ಹಾನಿ ಮಾಡದ, ನವೀಕರಿಸಬಹುದಾದ ಶಕ್ತಿ. ಉದಾ. ಸೌರ, ಪವನ, ಜಲ.','d7')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ವಿವರಣೆ</h2>${rv('ಅ) ಪಳೆಯುಳಿಕೆ ಶಕ್ತಿ ಹಸಿರು ಶಕ್ತಿಯ ಉದಾಹರಣೆ.','ತಪ್ಪು. ಪಳೆಯುಳಿಕೆ ಇಂಧನಗಳು ಮಾಲಿನ್ಯ ಮಾಡುತ್ತವೆ ಮತ್ತು ಮುಗಿದುಹೋಗುವಂಥವು.','d8a')}${rv('ಆ) ಶಕ್ತಿ ಉಳಿತಾಯ ಕಾಲದ ಅಗತ್ಯ','ಸಂಗ್ರಹ ಸೀಮಿತ; ಬೇಡಿಕೆ ಹೆಚ್ಚುತ್ತಿದೆ; ಮಾಲಿನ್ಯ ಕಡಿಮೆ ಮಾಡಲು ಉಳಿತಾಯ ಅಗತ್ಯ.','d8b')}</div>
+<div class="card"><h2>ಪ್ರ. 9) ಉತ್ತರಗಳು</h2>${rv('ಅ) ಅಣು ವಿದಳನ','ನ್ಯೂಟ್ರಾನ್ ಯುರೇನಿಯಂ ಕೇಂದ್ರಕಕ್ಕೆ ಬಡಿದು ಅದು ಒಡೆಯುತ್ತದೆ, ಉಷ್ಣತೆ ಮತ್ತು ಹೊಸ ನ್ಯೂಟ್ರಾನ್‌ಗಳು ಬಿಡುಗಡೆಯಾಗುತ್ತವೆ; ಸರಪಳಿ ಕ್ರಿಯೆ; ನಿಯಂತ್ರಕ ದಂಡದಿಂದ ನಿಯಂತ್ರಣ.','d9a')}${rv('ಆ) ಸೌರ ಫಲಕ ಜೋಡಣೆ','ಬೇಕು V ಗಾಗಿ ಶ್ರೇಣಿ, ಬೇಕು I ಗಾಗಿ ಸಮಾನಾಂತರ ಜೋಡಣೆ.','d9b')}${rv('ಇ) ಸೌರ ಶಕ್ತಿಯ ಪ್ರಯೋಜನ ಮತ್ತು ಮಿತಿ','ಪ್ರಯೋಜನ : ಸ್ವಚ್ಛ, ಅಕ್ಷಯ. ಮಿತಿ : ರಾತ್ರಿ/ಮೋಡದಲ್ಲಿ ಕಡಿಮೆ, ವೆಚ್ಚ, ಜಾಗ.','d9c')}</div>
+<div class="card"><h2>ಪ್ರ. 10) ಶಕ್ತಿ ರೂಪಾಂತರ</h2>${rv('ಅ–ಈ','ಉಷ್ಣ : ರಾಸಾಯನಿಕ→ಉಷ್ಣ→ಚಲನ→ವಿದ್ಯುತ್. ಅಣು : ಕೇಂದ್ರಕೀಯ→ಉಷ್ಣ→ಚಲನ→ವಿದ್ಯುತ್. ಸೌರ-ಉಷ್ಣ : ಬೆಳಕು→ಉಷ್ಣ→ಚಲನ→ವಿದ್ಯುತ್. ಜಲ : ಸ್ಥಿತಿಜ→ಚಲನ→ವಿದ್ಯುತ್.','d10')}</div>
+<div class="card"><h2>ಪ್ರ. 11) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು</h2>${rv('ಅ–ಉ','ಅ) ಅಣುಶಕ್ತಿಯ ಸಂಗ್ರಹ ಹೇರಳ. ಆ) ಮೂಲಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಟರ್ಬೈನ್ ರಚನೆ ಬದಲಾಗುತ್ತದೆ (ಹಬೆ/ನೀರು/ಗಾಳಿ). ಇ) ಅನಿಯಂತ್ರಿತ ವಿದಳನದಿಂದ ಸ್ಫೋಟ ಆಗುತ್ತದೆ. ಈ) ಅವು ಮತ್ತೆ ಮತ್ತೆ ಸಿಗುತ್ತವೆ. ಉ) ಘಟಕಗಳ ಸಂಖ್ಯೆ ಹೆಚ್ಚಿಸಿ ಶಕ್ತಿ ಹೆಚ್ಚಿಸಬಹುದು.','d11')}</div>
+<div class="card"><h2>ಪ್ರ. 13–14)</h2>${rv('13) ಜಲವಿದ್ಯುತ್ ಪರಿಸರಸ್ನೇಹಿಯೇ?','ಇಂಧನ-ಮಾಲಿನ್ಯ ಇಲ್ಲ, ಆದರೆ ಅಣೆಕಟ್ಟುಗಳಿಂದ ಕಾಡು ಮುಳುಗುತ್ತದೆ, ಸ್ಥಳಾಂತರ ಮತ್ತು ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಬದಲಾವಣೆ; ಆದ್ದರಿಂದ ಭಾಗಶಃ.','d13')}${rv('14 ಆ) 72 V, 9 A ಗಾಗಿ ಸೌರ ಸಮೂಹ','4 ಫಲಕ ಶ್ರೇಣಿಯಲ್ಲಿ (72 V), ಅಂತಹ 3 ಸಾಲುಗಳು ಸಮಾನಾಂತರ (9 A) = ಒಟ್ಟು 12 ಫಲಕಗಳು.','d14')}</div>`}
+function SWPDF(){return mkPdf(['1) ಜೋಡಿ ಹೊಂದಿಸಿ.','2) ಉಷ್ಣ ಇಂಧನ ಮತ್ತು ಸಮಸ್ಯೆ.','3) ಉಷ್ಣ ಬಳಸುವ ಕೇಂದ್ರಗಳು.','4) ಹೆಚ್ಚು/ಕಡಿಮೆ ಹಂತಗಳು.','6) ವ್ಯತ್ಯಾಸ.','7) ಹಸಿರು ಶಕ್ತಿ.','8) ವಿವರಣೆ.','9) ಉತ್ತರಗಳು.','10) ಶಕ್ತಿ ರೂಪಾಂತರ.','11) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು.','14 ಆ) 72 V, 9 A ಸೌರ ಸಮೂಹ.'],['1) ಕಲ್ಲಿದ್ದಲು-ಉಷ್ಣ, ಯುರೇನಿಯಂ-ಅಣು, ನೀರು-ಜಲ, ಗಾಳಿ-ಪವನ.','2) ಕಲ್ಲಿದ್ದಲು; ಮಾಲಿನ್ಯ.','3) ಅಣು, ಅನಿಲ, ಸೌರ-ಉಷ್ಣ.','4) ಹೆಚ್ಚು : ಉಷ್ಣ; ಕಡಿಮೆ : ಸೌರ PV.','6) ಪಾಠದ ಪ್ರಕಾರ.','7) ನವೀಕರಿಸಬಹುದಾದ, ಸ್ವಚ್ಛ.','8) ಪಾಠದ ಪ್ರಕಾರ.','9) ಪಾಠದ ಪ್ರಕಾರ.','10) ಪಾಠದ ಪ್ರಕಾರ.','11) ಪಾಠದ ಪ್ರಕಾರ.','14) 4 ಶ್ರೇಣಿ × 3 ಸಮಾನಾಂತರ = 12 ಫಲಕಗಳು.'])}
+const HO=[
+['ಸೌರ ಘಟಗಳನ್ನು ಶ್ರೇಣಿಯಲ್ಲಿ ಜೋಡಿಸಿದರೆ ಪ್ರವಾಹ ಏಕೆ ಬದಲಾಗುವುದಿಲ್ಲ?','ಶ್ರೇಣಿಯಲ್ಲಿ ಒಂದೇ ಮಾರ್ಗ ಇರುವುದರಿಂದ ಪ್ರವಾಹ ಸಮಾನವಾಗಿರುತ್ತದೆ.'],
+['ಗಾಳಿಯ ವೇಗ 3 ಪಟ್ಟಾದರೆ ಶಕ್ತಿ ಎಷ್ಟು ಪಟ್ಟು?','27 ಪಟ್ಟು (3³).'],
+['ಮಳೆಗಾಲದಲ್ಲಿ ಜಲವಿದ್ಯುತ್ ಉತ್ಪತ್ತಿ ಹೆಚ್ಚು ಏಕೆ?','ಅಣೆಕಟ್ಟಿನಲ್ಲಿ ನೀರಿನ ಸಂಗ್ರಹ ಹೆಚ್ಚಿರುತ್ತದೆ.'],
+['ಅಣು ಕೇಂದ್ರದಲ್ಲಿ ನೀರು ಏಕೆ ಬಳಸುತ್ತಾರೆ?','ಉಷ್ಣತೆಯನ್ನು ಹೊತ್ತೊಯ್ಯಲು ಮತ್ತು ಹಬೆ ಮಾಡಲು.'],
+['ಸೌರ ಫಲಕ ರಾತ್ರಿ ಏಕೆ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ?','ಬೆಳಕಿಲ್ಲದ್ದರಿಂದ ವಿದ್ಯುತ್ ಉತ್ಪತ್ತಿ ನಿಲ್ಲುತ್ತದೆ; ಬ್ಯಾಟರಿ ಸಂಗ್ರಹ ಬೇಕು.'],
+['ಹಳ್ಳಿಗಳಲ್ಲಿ ಸೌರ ದೀಪಗಳು ಲಾಭದಾಯಕ ಏಕೆ?','ಗ್ರಿಡ್‌ನ ಅಗತ್ಯವಿಲ್ಲ, ಇಂಧನ ಇಲ್ಲ, ಮಾಲಿನ್ಯ ಇಲ್ಲ.'],
+['ಉಷ್ಣ ಕೇಂದ್ರದ ಬಳಿ ಜಲಮೂಲ ಏಕೆ ಬೇಕು?','ಹಬೆ ತಂಪಾಗಿಸಲು ಮತ್ತು ಬಾಯ್ಲರ್‌ಗೆ ನೀರು.'],
+['12 ಫಲಕ (18 V, 3 A) ಒಂದು ಶ್ರೇಣಿಯಲ್ಲಿ ಜೋಡಿಸಿದರೆ V ಮತ್ತು I?','216 V ಮತ್ತು 3 A.'],
+['12 ಫಲಕಗಳನ್ನು ಎಲ್ಲವನ್ನೂ ಸಮಾನಾಂತರ ಜೋಡಿಸಿದರೆ V ಮತ್ತು I?','18 V ಮತ್ತು 36 A.'],
+['ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಶಕ್ತಿ ಉಳಿತಾಯದ 3 ಉಪಾಯಗಳನ್ನು ಹೇಳಿ.','LED, ಅಗತ್ಯ ಇಲ್ಲದಾಗ ಆರಿಸಿ, ಸೌರ ಹೀಟರ್/ಕುಕ್ಕರ್.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

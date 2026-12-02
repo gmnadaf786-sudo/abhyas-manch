@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳು</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>9. ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳು</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಕಾರ್ಬನ್‌ನ ಬಂಧಗಳು, ಹೈಡ್ರೋಕಾರ್ಬನ್, ಸಮಘಟಕ, IUPAC ನಾಮಕರಣ ಮತ್ತು ಅಭಿಕ್ರಿಯೆಗಳ ಆಕರ್ಷಕ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">62 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const U=44,EL={C:['#334155','#fff'],H:['#e2e8f0','#1e293b'],O:['#ef4444','#fff'],N:['#2563eb','#fff']};
+function drawMol(x,w,h,m,mode){x.clearRect(0,0,w,h);const cx=w/2,cy=h/2,P=m.a.map(a=>[cx+a[1]*U,cy+a[2]*U]);
+ m.b.forEach(([i,j,o])=>{const [x1,y1]=P[i],[x2,y2]=P[j],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  if(mode=='line'){x.strokeStyle='#475569';x.lineWidth=3;for(let k=0;k<o;k++){const off=(k-(o-1)/2)*7;x.beginPath();x.moveTo(x1+nx*off,y1+ny*off);x.lineTo(x2+nx*off,y2+ny*off);x.stroke()}}
+  else{for(let k=0;k<o;k++){const off=(k-(o-1)/2)*12;const mx=(x1+x2)/2+nx*off,my=(y1+y2)/2+ny*off;x.fillStyle=k%2?'#2563eb':'#ef4444';[-4,4].forEach(d=>{x.beginPath();x.arc(mx+dx/L*d,my+dy/L*d,3,0,7);x.fill()})}}});
+ m.a.forEach((a,i)=>{const [bg,fg]=EL[a[0]]||['#64748b','#fff'],r=m.sk?9:15;x.fillStyle=bg;x.beginPath();x.arc(P[i][0],P[i][1],r,0,7);x.fill();x.strokeStyle='#475569';x.lineWidth=1;x.stroke();if(!m.sk){x.fillStyle=fg;x.font='bold 15px sans-serif';x.textAlign='center';x.fillText(a[0],P[i][0],P[i][1]+5)}
+  if(mode=='dot'&&a[3]){for(let k=0;k<a[3];k++){const ang=-Math.PI/2+(k?Math.PI*.9:-Math.PI*.1)+(a[4]||0);[-.3,.3].forEach(d=>{x.fillStyle='#16a34a';x.beginPath();x.arc(P[i][0]+Math.cos(ang+d)*25,P[i][1]+Math.sin(ang+d)*25,3,0,7);x.fill()})}}})}
+const MOL={
+CH4:{n:'ಮೀಥೇನ್ CH₄',a:[['C',0,0],['H',0,-1.2],['H',0,1.2],['H',-1.4,0],['H',1.4,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+C2H6:{n:'ಈಥೇನ್ C₂H₆',a:[['C',-.7,0],['C',.7,0],['H',-.7,-1.2],['H',-.7,1.2],['H',-1.9,0],['H',.7,-1.2],['H',.7,1.2],['H',1.9,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]},
+C2H4:{n:'ಈಥೀನ್ C₂H₄',a:[['C',-.6,0],['C',.6,0],['H',-1.4,-1],['H',-1.4,1],['H',1.4,-1],['H',1.4,1]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+C2H2:{n:'ಈಥೈನ್ C₂H₂',a:[['H',-1.9,0],['C',-.6,0],['C',.6,0],['H',1.9,0]],b:[[0,1,1],[1,2,3],[2,3,1]]},
+CH3OH:{n:'ಮೀಥೆನಾಲ್ CH₃OH',a:[['C',-.9,0],['O',.7,0,2],['H',-.9,-1.2],['H',-.9,1.2],['H',-2.1,0],['H',1.5,-1]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1]]},
+H2O:{n:'ನೀರು H₂O',a:[['O',0,0,2],['H',-1,1],['H',1,1]],b:[[0,1,1],[0,2,1]]},
+nB:{sk:1,n:'n-ಬ್ಯೂಟೇನ್ (ನೇರ ಸರಪಳಿ)',a:[['C',-1.5,.5],['C',-.5,-.5],['C',.5,.5],['C',1.5,-.5]],b:[[0,1,1],[1,2,1],[2,3,1]]},
+iB:{sk:1,n:'ಐಸೊಬ್ಯೂಟೇನ್ (ಕವಲು)',a:[['C',0,0],['C',0,-1.1],['C',-1.1,.8],['C',1.1,.8]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+nP:{sk:1,n:'n-ಪೆಂಟೇನ್',a:[['C',-2,.5],['C',-1,-.5],['C',0,.5],['C',1,-.5],['C',2,.5]],b:[[0,1,1],[1,2,1],[2,3,1],[3,4,1]]},
+iP:{sk:1,n:'ಐಸೊಪೆಂಟೇನ್ (2-ಮೀಥೈಲ್‌ಬ್ಯೂಟೇನ್)',a:[['C',-1.5,.5],['C',-.5,-.5],['C',.5,.5],['C',1.5,-.5],['C',-.5,-1.7]],b:[[0,1,1],[1,2,1],[2,3,1],[1,4,1]]},
+neoP:{sk:1,n:'ನಿಯೋಪೆಂಟೇನ್ (2,2-ಡೈಮೀಥೈಲ್‌ಪ್ರೊಪೇನ್)',a:[['C',0,0],['C',0,-1.2],['C',0,1.2],['C',-1.3,0],['C',1.3,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}};
+const ST=['ಮೆಥ್','ಈಥ್','ಪ್ರೊಪ್','ಬ್ಯೂಟ್','ಪೆಂಟ್','ಹೆಕ್ಸ್','ಹೆಪ್ಟ್','ಆಕ್ಟ್','ನಾನ್','ಡೆಕ್'],SE=['meth','eth','prop','but','pent','hex','hept','oct','non','dec'];
+function condF(n,g){const mid=k=>'CH₂-'.repeat(Math.max(0,k));switch(g){case 'ane':return n==1?'CH₄':'CH₃-'+mid(n-2)+'CH₃';case 'ene':return n==2?'CH₂=CH₂':'CH₂=CH-'+mid(n-3)+'CH₃';case 'yne':return n==2?'CH≡CH':'CH≡C-'+mid(n-3)+'CH₃';case 'ol':return n==1?'CH₃-OH':'CH₃-'+mid(n-2)+'CH₂-OH';case 'al':return n==1?'H-CHO':'CH₃-'+mid(n-2)+'CHO';case 'one':return 'CH₃-CO-'+mid(n-3)+'CH₃';case 'oic':return n==1?'H-COOH':'CH₃-'+mid(n-2)+'COOH';case 'amine':return n==1?'CH₃-NH₂':'CH₃-'+mid(n-2)+'CH₂-NH₂'}}
+function nameF(n,g){const s=SE[n-1];switch(g){case 'ane':return s+'ane';case 'ene':return n==2?'ethene':s+'-1-ene';case 'yne':return n==2?'ethyne':s+'-1-yne';case 'ol':return n==1?'methanol':(n==2?'ethanol':s+'an-1-ol');case 'al':return s+'anal';case 'one':return s+'an-2-one';case 'oic':return s+'anoic acid';case 'amine':return n==1?'methanamine':s+'anamine'}}
+function hc(n,t){return t=='ane'?[n,2*n+2]:t=='ene'?[n,2*n]:[n,2*n-2]}
+function fmx(c,h){return 'C'+(c>1?String(c).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]):'')+'H'+String(h).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d])}
+STEPS.push({t:'ಕಾರ್ಬನ್ : ಒಂದು ವಿಶಿಷ್ಟ ಮೂಲವಸ್ತು',s:'ಕಾರ್ಬನ್‌ನ ಸಂಯೋಜಕತೆ ನಾಲ್ಕು ಮತ್ತು ಅದು ಇತರ ಪರಮಾಣುಗಳೊಂದಿಗೆ ಸಹಸಂಯೋಜಕ ಬಂಧ ರಚಿಸುತ್ತದೆ. ಕಾರ್ಬನ್ ಪರಮಾಣುಗಳು ಒಂದಕ್ಕೊಂದು ಜೋಡಣೆಯಾಗಿ ಉದ್ದ ಸರಪಳಿ, ಕವಲು ಮತ್ತು ಉಂಗುರಗಳನ್ನು ರಚಿಸಬಲ್ಲವು, ಇದಕ್ಕೆ ಕ್ಯಾಟೆನೇಶನ್ (ಸರಪಳಿ ರಚನೆ) ಎನ್ನುತ್ತಾರೆ. ಆದ್ದರಿಂದಲೇ ಕಾರ್ಬನ್‌ನ ಲಕ್ಷಾಂತರ ಸಂಯುಕ್ತಗಳು ತಿಳಿದಿವೆ. ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ದ್ರವನ ಬಿಂದು ಮತ್ತು ಕುದಿಯುವ ಬಿಂದು ಕಡಿಮೆ.',
+h:()=>`<p>ಸಂಯುಕ್ತ ಆರಿಸಿ ಮತ್ತು ಕಾರ್ಬನ್‌ನ 4 ಬಂಧಗಳನ್ನು ನೋಡಿ.</p><div class="row"><button class="btn sm" data-m="CH4">ಮೀಥೇನ್</button><button class="btn sm cy" data-m="C2H6">ಈಥೇನ್</button><button class="btn sm or" data-m="C2H4">ಈಥೀನ್</button><button class="btn sm gr" data-m="C2H2">ಈಥೈನ್</button><button class="btn sm pk" data-m="CH3OH">ಮೀಥೆನಾಲ್</button><button class="btn sm" data-m="H2O">ನೀರು</button></div><div class="row"><button class="btn sm" id="ml">ರೇಖಾ ರಚನೆ</button><button class="btn sm or" id="md">ಎಲೆಕ್ಟ್ರಾನ್-ಚುಕ್ಕೆ</button></div><canvas id="c1" class="lt" data-h="210"></canvas><div class="key" id="o1"></div>${chip('ಕಾರ್ಬನ್ ಪರಮಾಣುಗಳು ಒಂದಕ್ಕೊಂದು ಏಕೆ ಜೋಡಣೆಯಾಗುತ್ತವೆ?','ಕ್ಯಾಟೆನೇಶನ್ : C–C ಬಂಧಗಳು ತುಂಬಾ ಸ್ಥಿರ. ಆದ್ದರಿಂದ ನೇರ, ಕವಲು ಮತ್ತು ಉಂಗುರ ಸಂಯುಕ್ತಗಳು ಉಂಟಾಗುತ್ತವೆ.')}${chip('ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಗುಣಧರ್ಮಗಳು','ಅಂತರಾಣ್ವಿಕ ಆಕರ್ಷಣೆ ಕಡಿಮೆ, ಆದ್ದರಿಂದ ದ್ರವನ/ಕುದಿಯುವ ಬಿಂದು ಕಡಿಮೆ. ಹೆಚ್ಚಿನವು ವಿದ್ಯುತ್ ಅವಾಹಕ, ದಹನಶೀಲ.')}${mini('ಕಾರ್ಬನ್‌ನ ಸಂಯೋಜಕತೆ —',['4','2','1','8'],0,'ಕಾರ್ಬನ್‌ನ ಎಲೆಕ್ಟ್ರಾನ್ ವಿನ್ಯಾಸ 2,4. 4 ಎಲೆಕ್ಟ್ರಾನ್ ಹಂಚಿಕೊಂಡು ಅದು ಉದಾತ್ತ ಅನಿಲದಂತೆ ಸ್ಥಿರವಾಗುತ್ತದೆ.')}${mini('ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳಲ್ಲಿ ಬಂಧ —',['ಸಹಸಂಯೋಜಕ','ಅಯಾನಿಕ','ಲೋಹೀಯ','ಹೈಡ್ರೋಜನ್'],0,'ಎಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.')}${mini('ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಕಾರ್ಬನ್ ಸಂಯುಕ್ತ ಅಲ್ಲದ್ದು —',['CO₂','CH₄','C₂H₅OH','CH₃COOH'],0,'CO₂ ಇವು ಅಪವಾದಗಳು; ಇವನ್ನು ಅಜೈವಿಕ ಎಂದು ಪರಿಗಣಿಸುತ್ತಾರೆ.')}`,
+i:()=>{const {x,w,h}=mk('c1');let cur='CH4',mode='line';const go=()=>{drawMol(x,w,h,MOL[cur],mode);$('#o1').innerHTML=MOL[cur].n+' : '+(mode=='line'?'ಪ್ರತಿ ಗೆರೆ = ಒಂದು ಸಹಸಂಯೋಜಕ ಬಂಧ':'ಪ್ರತಿ ಜೋಡಿ ಚುಕ್ಕೆ = ಒಂದು ಹಂಚಿಕೆಯ ಎಲೆಕ್ಟ್ರಾನ್ ಜೋಡಿ; ಹಸಿರು ಚುಕ್ಕೆ = ಒಂಟಿ ಜೋಡಿ')};$$('[data-m]').forEach(b=>b.onclick=()=>{cur=b.dataset.m;go();addStar(1)});$('#ml').onclick=()=>{mode='line';go()};$('#md').onclick=()=>{mode='dot';go()};go()}});
+STEPS.push({t:'ಏಕ, ದ್ವಿ ಮತ್ತು ತ್ರಿ ಬಂಧಗಳು',s:'ಎರಡು ಪರಮಾಣುಗಳು ಒಂದು ಎಲೆಕ್ಟ್ರಾನ್ ಜೋಡಿಯನ್ನು ಹಂಚಿಕೊಂಡಾಗ ಏಕ ಬಂಧ ಉಂಟಾಗುತ್ತದೆ. ಎರಡು ಜೋಡಿ ಹಂಚಿದರೆ ದ್ವಿಬಂಧ ಮತ್ತು ಮೂರು ಜೋಡಿ ಹಂಚಿದರೆ ತ್ರಿಬಂಧ. ಈಥೇನ್‌ನಲ್ಲಿ ಏಕ ಬಂಧ, ಈಥೀನ್‌ನಲ್ಲಿ ದ್ವಿಬಂಧ ಮತ್ತು ಈಥೈನ್‌ನಲ್ಲಿ ತ್ರಿಬಂಧ ಇರುತ್ತದೆ.',
+h:()=>`<table class="t"><tr><th>ಸಂಯುಕ್ತ</th><th>C–C ಬಂಧ</th><th>ಹೈಡ್ರೋಕಾರ್ಬನ್</th></tr><tr><td>ಈಥೇನ್ C₂H₆</td><td>ಏಕ</td><td>ಸಂತೃಪ್ತ</td></tr><tr><td>ಈಥೀನ್ C₂H₄</td><td>ದ್ವಿ</td><td>ಅಸಂತೃಪ್ತ</td></tr><tr><td>ಈಥೈನ್ C₂H₂</td><td>ತ್ರಿ</td><td>ಅಸಂತೃಪ್ತ</td></tr></table><h3>🎮 ಬಂಧ ಗುರುತಿಸಿ</h3>${cg([['C₂H₆',0],['C₂H₄',1],['C₂H₂',2],['CH₄ (C–H)',0],['ಪ್ರೊಪೀನ್ C₃H₆ ನಲ್ಲಿರುವ C=C',1],['ಪ್ರೊಪೈನ್ C₃H₄ ನಲ್ಲಿರುವ C≡C',2]],['ಏಕ','ದ್ವಿ','ತ್ರಿ'])}${chip('ಸಂತೃಪ್ತ ಎಂದರೆ?','ಎಲ್ಲಾ ಕಾರ್ಬನ್-ಕಾರ್ಬನ್ ಬಂಧಗಳು ಏಕ. ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೈಡ್ರೋಜನ್ ಸೇರಿಸಲಾಗದು.')}${chip('ಅಸಂತೃಪ್ತ ಎಂದರೆ?','ದ್ವಿ ಅಥವಾ ತ್ರಿ ಬಂಧ ಇರುವವು; ಹೈಡ್ರೋಜನ್/ಬ್ರೋಮಿನ್‌ನಂತಹ ಪರಮಾಣುಗಳನ್ನು ಸೇರಿಸಬಹುದು.')}${mini('ಈಥೈನ್‌ನಲ್ಲಿನ ಬಂಧ —',['ತ್ರಿ','ದ್ವಿ','ಏಕ','ಅಯಾನಿಕ'],0,'H–C≡C–H.')}${mini('ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್ —',['C₂H₄','C₂H₆','CH₄','C₃H₈'],0,'C₂H₄ ನಲ್ಲಿ ದ್ವಿಬಂಧ.')}`});
+STEPS.push({t:'ಹೈಡ್ರೋಕಾರ್ಬನ್ : ಸೂತ್ರಗಳ ಸಾಮಾನ್ಯ ರೂಪ',s:'ಕೇವಲ ಕಾರ್ಬನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಇರುವ ಸಂಯುಕ್ತಗಳಿಗೆ ಹೈಡ್ರೋಕಾರ್ಬನ್ ಎನ್ನುತ್ತಾರೆ. ಆಲ್ಕೇನ್‌ನ ಸಾಮಾನ್ಯ ಸೂತ್ರ CₙH₂ₙ₊₂, ಆಲ್ಕೀನ್‌ನ CₙH₂ₙ ಮತ್ತು ಆಲ್ಕೈನ್‌ನ CₙH₂ₙ₋₂. ಒಂದು ಸದಸ್ಯದಿಂದ ಮುಂದಿನ ಸದಸ್ಯಕ್ಕೆ ಹೋಗುವಾಗ CH₂ ಹೆಚ್ಚುತ್ತದೆ ಮತ್ತು ಅಣುರಾಶಿ 14 u ರಷ್ಟು ಹೆಚ್ಚುತ್ತದೆ.',
+h:()=>`${ctl('ಕಾರ್ಬನ್ ಪರಮಾಣು (n)','n3',1,10,1,4,'')}<table class="t" id="t3"></table><div class="key" id="o3"></div><h3>🧮 ನೀವು ಹೇಳಿ</h3><div class="q"><b>ಆಲ್ಕೇನ್‌ನ 8ನೇ ಸದಸ್ಯದ ಸೂತ್ರ? C₈ ನಲ್ಲಿ H ಎಷ್ಟು?</b><div style="margin-top:6px">${numq('n3a',18,.01,'H')}</div></div><div class="q"><b>ಆಲ್ಕೇನ್‌ನ 12ನೇ ಸದಸ್ಯದಲ್ಲಿ H ಎಷ್ಟು?</b><div style="margin-top:6px">${numq('n3b',26,.01,'H')}</div></div>${mini('ಆಲ್ಕೀನ್‌ನ ಸಾಮಾನ್ಯ ಸೂತ್ರ —',['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],0,'C₃H₆ ಪ್ರೊಪೀನ್.')}${mini('ಸಮಜಾತೀಯ ಶ್ರೇಣಿಯಲ್ಲಿ ಅಣುರಾಶಿಯ ವ್ಯತ್ಯಾಸ —',['14 u','12 u','16 u','28 u'],0,'ಒಂದು CH₂ = 12 + 2 = 14.')}`,
+i:()=>{bindCtl(['n3'],()=>{const n=+$('#n3').value;const rows=[['ಆಲ್ಕೇನ್','ane'],['ಆಲ್ಕೀನ್','ene'],['ಆಲ್ಕೈನ್','yne']].map(([l,t])=>{if(t!='ane'&&n<2)return `<tr><td>${l}</td><td>—</td><td>—</td></tr>`;const [c,hh]=hc(n,t);return `<tr><td>${l}</td><td>${fmx(c,hh)}</td><td>${12*c+hh} u</td></tr>`}).join('');$('#t3').innerHTML='<tr><th>ಶ್ರೇಣಿ</th><th>ಸೂತ್ರ</th><th>ರಾಶಿ</th></tr>'+rows;$('#o3').innerHTML=`ಹೆಸರು : ${SE[n-1]}ane / ${SE[n-1]}ene / ${SE[n-1]}yne`})}});
+STEPS.push({t:'ಸಮಘಟಕತೆ : ಒಂದೇ ಸೂತ್ರ, ಬೇರೆ ರಚನೆ',s:'ಯಾವ ಸಂಯುಕ್ತಗಳ ಅಣುಸೂತ್ರ ಒಂದೇ ಆದರೆ ರಚನಾಸೂತ್ರ ಬೇರೆ ಇರುತ್ತದೋ ಅವಕ್ಕೆ ಸಮಘಟಕಗಳು ಎನ್ನುತ್ತಾರೆ ಮತ್ತು ಈ ಗುಣಕ್ಕೆ ರಚನಾ-ಸಮಘಟಕತೆ ಎನ್ನುತ್ತಾರೆ. C₄H₁₀ ನ ಎರಡು ಮತ್ತು C₅H₁₂ ನ ಮೂರು ಸಮಘಟಕಗಳಿರುತ್ತವೆ. ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಸಂಖ್ಯೆ ಅತಿ ದೊಡ್ಡದಾಗಿರಲು ಇದೂ ಒಂದು ಕಾರಣ.',
+h:()=>`<div class="row"><button class="btn sm" data-s="nB">n-ಬ್ಯೂಟೇನ್</button><button class="btn sm cy" data-s="iB">ಐಸೊಬ್ಯೂಟೇನ್</button><button class="btn sm or" data-s="nP">n-ಪೆಂಟೇನ್</button><button class="btn sm gr" data-s="iP">ಐಸೊಪೆಂಟೇನ್</button><button class="btn sm pk" data-s="neoP">ನಿಯೋಪೆಂಟೇನ್</button></div><canvas id="c4" class="lt" data-h="170"></canvas><div class="key" id="o4"></div>${chip('ಕಾರ್ಬನ್ ಎಣಿಸಿ','ಪ್ರತಿ ಚಿತ್ರದಲ್ಲಿ 4 ಅಥವಾ 5 ಕಾರ್ಬನ್; ಹೈಡ್ರೋಜನ್ ತಾನಾಗಿ ಸೇರುತ್ತವೆ (C₄H₁₀ ಮತ್ತು C₅H₁₂).')}${mini('C₄H₁₀ ನ ಎಷ್ಟು ಸಮಘಟಕಗಳು?',['2','1','3','4'],0,'n-ಬ್ಯೂಟೇನ್ ಮತ್ತು ಐಸೊಬ್ಯೂಟೇನ್.')}${mini('C₅H₁₂ ನ ಎಷ್ಟು ಸಮಘಟಕಗಳು?',['3','2','4','5'],0,'n-ಪೆಂಟೇನ್, ಐಸೊಪೆಂಟೇನ್, ನಿಯೋಪೆಂಟೇನ್.')}${mini('C₆H₁₄ ನ ಎಷ್ಟು ಸಮಘಟಕಗಳು?',['5','3','4','6'],0,'ಒಟ್ಟು 5 ರಚನೆಗಳು ಸಾಧ್ಯ.')}`,
+i:()=>{const {x,w,h}=mk('c4');const show=k=>{drawMol(x,w,h,MOL[k],'line');$('#o4').innerHTML=MOL[k].n;addStar(1)};$$('[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));show('nB')}});
+STEPS.push({t:'ಸರಪಳಿಯ ವಿಧಗಳು',s:'ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಸರಪಳಿಗಳು ನೇರ, ಕವಲು ಅಥವಾ ಉಂಗುರ ರೂಪದ್ದಾಗಿರುತ್ತವೆ. ಉಂಗುರ ಸಂಯುಕ್ತಗಳ ಉದಾಹರಣೆ ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್ C₆H₁₂ ಮತ್ತು ಬೆಂಜೀನ್ C₆H₆. ಸರಪಳಿ ಸಂತೃಪ್ತ ಅಥವಾ ಅಸಂತೃಪ್ತ ಆಗಿರಬಹುದು.',
+h:()=>`<h3>🎮 ಯಾವ ಪ್ರಕಾರದ ಸರಪಳಿ?</h3>${cg([['n-ಬ್ಯೂಟೇನ್',0],['ಐಸೊಬ್ಯೂಟೇನ್ (ಮೀಥೈಲ್ ಕವಲು)',1],['ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್',2],['n-ಪೆಂಟೇನ್',0],['ನಿಯೋಪೆಂಟೇನ್',1],['ಬೆಂಜೀನ್',2]],['ನೇರ ಸರಪಳಿ','ಕವಲು ಸರಪಳಿ','ಉಂಗುರ'])}${chip('ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್','C₆H₁₂. ಆರು ಕಾರ್ಬನ್ ಉಂಗುರದಲ್ಲಿ, ಎಲ್ಲಾ ಏಕ ಬಂಧ. ಸಾಮಾನ್ಯ ಆಲ್ಕೇನ್‌ಗಿಂತ 2 H ಕಡಿಮೆ.')}${mini('ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್‌ನ ಅಣುಸೂತ್ರ —',['C₆H₁₂','C₆H₁₄','C₆H₆','C₆H₁₀'],0,'ಉಂಗುರ ಆದಾಗ 2 H ಕಡಿಮೆ.')}`});
+STEPS.push({t:'ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು ಮತ್ತು ಸಮಜಾತೀಯ ಶ್ರೇಣಿ',s:'ಕಾರ್ಬನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಬಿಟ್ಟು ಇತರ ಪರಮಾಣುವಿಗೆ (ವಿಷಮ ಪರಮಾಣು) ಅಥವಾ ಪರಮಾಣುಗಳ ಗುಂಪಿಗೆ ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು ಎನ್ನುತ್ತಾರೆ. ಅದು ಸಂಯುಕ್ತದ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮಗಳನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ. ಆಲ್ಕೋಹಾಲ್‌ನಲ್ಲಿ –OH, ಆಲ್ಡಿಹೈಡ್‌ನಲ್ಲಿ –CHO, ಕೀಟೋನ್‌ನಲ್ಲಿ >C=O, ಆಮ್ಲದಲ್ಲಿ –COOH ಮತ್ತು ಅಮೀನ್‌ನಲ್ಲಿ –NH₂. ಒಂದೇ ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪಿನ ಸಂಯುಕ್ತಗಳು ಸಮಜಾತೀಯ ಶ್ರೇಣಿ ರಚಿಸುತ್ತವೆ.',
+h:()=>`<table class="t"><tr><th>ಗುಂಪು</th><th>ವರ್ಗ</th><th>ಉದಾಹರಣೆ</th></tr><tr><td>–OH</td><td>ಆಲ್ಕೋಹಾಲ್</td><td>CH₃OH</td></tr><tr><td>–CHO</td><td>ಆಲ್ಡಿಹೈಡ್</td><td>CH₃CHO</td></tr><tr><td>&gt;C=O</td><td>ಕೀಟೋನ್</td><td>CH₃COCH₃</td></tr><tr><td>–COOH</td><td>ಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ</td><td>CH₃COOH</td></tr><tr><td>–NH₂</td><td>ಅಮೀನ್</td><td>CH₃NH₂</td></tr></table><h3>🎮 ಯಾವ ವರ್ಗ?</h3>${cg([['CH₃CH₂OH',0],['CH₃CHO',1],['CH₃COCH₃',2],['CH₃COOH',3],['CH₃CH₂NH₂',4],['CH₃OH',0],['HCOOH',3],['CH₃CH₂CHO',1]],['ಆಲ್ಕೋಹಾಲ್','ಆಲ್ಡಿಹೈಡ್','ಕೀಟೋನ್','ಆಮ್ಲ','ಅಮೀನ್'])}${chip('ಮೂರು ವಿಭಿನ್ನ ವಿಷಮ ಪರಮಾಣುಗಳು','O (ಆಲ್ಕೋಹಾಲ್, ಆಮ್ಲ), N (ಅಮೀನ್), ಹ್ಯಾಲೋಜನ್ Cl/Br (ಹ್ಯಾಲೋಆಲ್ಕೇನ್, ಉದಾ. CH₃Cl).')}${mini('–COOH ಈ ಗುಂಪು ಯಾವ ಸಂಯುಕ್ತದಲ್ಲಿ?',['ಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ','ಆಲ್ಕೋಹಾಲ್','ಅಮೀನ್','ಕೀಟೋನ್'],0,'ಅಸಿಟಿಕ್ ಆಮ್ಲ CH₃COOH.')}${mini('ಸಮಜಾತೀಯ ಶ್ರೇಣಿಯ ವೈಶಿಷ್ಟ್ಯ —',['ಸಾಮಾನ್ಯ ಸೂತ್ರ ಒಂದೇ, ಗುಣಧರ್ಮಗಳಲ್ಲಿ ಕ್ರಮೇಣ ಬದಲಾವಣೆ','ಎಲ್ಲಾ ಒಂದೇ','ಪರಮಾಣು ಸಂಖ್ಯೆ ಒಂದೇ','ವಿದ್ಯುತ್ ವಾಹಕ'],0,'ಒಂದು CH₂ ನ ವ್ಯತ್ಯಾಸ.')}`});
+STEPS.push({t:'IUPAC ನಾಮಕರಣ : ನಿಮ್ಮ ಸಂಯುಕ್ತ ರಚಿಸಿ',s:'IUPAC ಹೆಸರಿನಲ್ಲಿ ಮೂರು ಭಾಗಗಳಿರುತ್ತವೆ : ಪೂರ್ವಪ್ರತ್ಯಯ, ಮೂಲ ಮತ್ತು ಅಂತ್ಯಪ್ರತ್ಯಯ. ಮೂಲ ಹೆಸರು ಕಾರ್ಬನ್ ಸಂಖ್ಯೆಯಿಂದ ನಿರ್ಧಾರವಾಗುತ್ತದೆ : ಮೆಥ್, ಈಥ್, ಪ್ರೊಪ್, ಬ್ಯೂಟ್, ಪೆಂಟ್, ಹೆಕ್ಸ್. ಅಂತ್ಯಪ್ರತ್ಯಯ ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪಿನಿಂದ : –ol ಆಲ್ಕೋಹಾಲ್, –al ಆಲ್ಡಿಹೈಡ್, –one ಕೀಟೋನ್, –oic acid ಆಮ್ಲ, –amine ಅಮೀನ್. ದ್ವಿಬಂಧಕ್ಕೆ –ene, ತ್ರಿಬಂಧಕ್ಕೆ –yne.',
+h:()=>`${ctl('ಕಾರ್ಬನ್ ಸಂಖ್ಯೆ','n7',1,8,1,3,'')}<div class="row"><select id="g7"><option value="ane">ಆಲ್ಕೇನ್</option><option value="ene">ಆಲ್ಕೀನ್</option><option value="yne">ಆಲ್ಕೈನ್</option><option value="ol">ಆಲ್ಕೋಹಾಲ್</option><option value="al">ಆಲ್ಡಿಹೈಡ್</option><option value="one">ಕೀಟೋನ್</option><option value="oic">ಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ</option><option value="amine">ಅಮೀನ್</option></select></div><div class="key" id="o7"></div><h3>🧪 ಸ್ವಾಧ್ಯಾಯದ ಸಂಯುಕ್ತಗಳ ಹೆಸರುಗಳು</h3>${mini('CH₃-CH₂-CH₂-CH₃',['ಬ್ಯೂಟೇನ್','ಪ್ರೊಪೇನ್','ಪೆಂಟೇನ್','ಬ್ಯೂಟನಾಲ್'],0,'4 ಕಾರ್ಬನ್, ಏಕ ಬಂಧ.')}${mini('CH₃-CHOH-CH₃',['ಪ್ರೊಪೇನ್-2-ಆಲ್','ಪ್ರೊಪೇನ್-1-ಆಲ್','ಪ್ರೊಪನೋನ್','ಈಥನಾಲ್'],0,'3 ಕಾರ್ಬನ್, ಮಧ್ಯದ ಕಾರ್ಬನ್ ಮೇಲೆ –OH.')}${mini('CH₃-CH₂-COOH',['ಪ್ರೊಪನೋಯಿಕ್ ಆಮ್ಲ','ಬ್ಯೂಟನೋಯಿಕ್ ಆಮ್ಲ','ಈಥನೋಯಿಕ್ ಆಮ್ಲ','ಪ್ರೊಪನಾಲ್'],0,'3 ಕಾರ್ಬನ್ (COOH ಸಹಿತ).')}${mini('CH₃-CH₂-NH₂',['ಈಥನಮೀನ್','ಪ್ರೊಪನಮೀನ್','ಮೀಥನಮೀನ್','ಈಥನಾಲ್'],0,'2 ಕಾರ್ಬನ್ + –NH₂.')}${mini('CH₃-CHO',['ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','ಮೀಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','ಪ್ರೊಪನಾಲ್','ಈಥನಾಲ್'],0,'2 ಕಾರ್ಬನ್ + –CHO.')}${mini('CH₃-CO-CH₂-CH₃',['ಬ್ಯೂಟನೋನ್','ಪ್ರೊಪನೋನ್','ಪೆಂಟನೋನ್','ಬ್ಯೂಟನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)'],0,'4 ಕಾರ್ಬನ್, –CO– ಮಧ್ಯದಲ್ಲೇ.')}`,
+i:()=>{const f=()=>{const n=+$('#n7').value,g=$('#g7').value;let ok=true,msg='';if((g=='ene'||g=='yne')&&n<2)ok=false;if(g=='one'&&n<3)ok=false;if(!ok){$('#o7').innerHTML='ಈ ಗುಂಪಿಗೆ ಹೆಚ್ಚು ಕಾರ್ಬನ್ ಅಗತ್ಯ (ಆಲ್ಕೀನ್/ಆಲ್ಕೈನ್‌ಗೆ ಕನಿಷ್ಠ 2, ಕೀಟೋನ್‌ಗೆ ಕನಿಷ್ಠ 3).';return}$('#o7').innerHTML=`<b>ಹೆಸರು (IUPAC) :</b> ${nameF(n,g)}<br><b>ರಚನಾಸೂತ್ರ :</b> ${condF(n,g)}`;addStar(1)};bindCtl(['n7'],f);$('#g7').onchange=f;f()}});
+STEPS.push({t:'ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆಗಳು',s:'ದಹನ, ಉತ್ಕರ್ಷಣ, ಸಂಕಲನ, ಪ್ರತಿಸ್ಥಾಪನೆ, ವಿಲೋಪನ, ತಟಸ್ಥೀಕರಣ ಮತ್ತು ಎಸ್ಟರೀಕರಣ ಅಭಿಕ್ರಿಯೆಗಳ ಪ್ರಮುಖ ವಿಧಗಳು. ಸಂತೃಪ್ತ ಸಂಯುಕ್ತಗಳು ಸ್ವಚ್ಛ ನೀಲಿ ಜ್ವಾಲೆಯಿಂದ ಉರಿಯುತ್ತವೆ ಮತ್ತು ಅಸಂತೃಪ್ತ ಸಂಯುಕ್ತಗಳು ಹಳದಿ ಜ್ವಾಲೆಯಿಂದ ಕಪ್ಪು ಹೊಗೆ ಕೊಟ್ಟು ಉರಿಯುತ್ತವೆ. ಅಸಂತೃಪ್ತ ಸಂಯುಕ್ತ ಬ್ರೋಮಿನ್ ನೀರಿನ ಬಣ್ಣ ಹೋಗಿಸುತ್ತದೆ.',
+h:()=>`<div class="row"><button class="btn sm" data-c="0">ಈಥೇನ್ ಉರಿಸಿ</button><button class="btn sm or" data-c="1">ಈಥೀನ್ ಉರಿಸಿ</button><button class="btn sm pk" data-c="2">ಬ್ರೋಮಿನ್ ನೀರು + ಈಥೇನ್</button><button class="btn sm gr" data-c="3">ಬ್ರೋಮಿನ್ ನೀರು + ಈಥೀನ್</button></div><canvas id="c8" class="lt" data-h="200"></canvas><div class="key" id="o8"></div><h3>🧪 ಸ್ವಾಧ್ಯಾಯ 6 : ಅಭಿಕ್ರಿಯೆಯ ಪ್ರಕಾರ</h3>${mini('CH₃CH₂CH₂OH → CH₃CH₂COOH',['ಉತ್ಕರ್ಷಣ','ದಹನ','ಸಂಕಲನ','ಪ್ರತಿಸ್ಥಾಪನೆ'],0,'ಆಕ್ಸಿಜನ್ ಸೇರುತ್ತದೆ.')}${mini('C₃H₈ + O₂ → 3CO₂ + 4H₂O',['ದಹನ','ಸಂಕಲನ','ವಿಲೋಪನ','ತಟಸ್ಥೀಕರಣ'],0,'ಪೂರ್ಣ ದಹನ.')}${mini('CH₃CH=CHCH₃ + Br₂ → CH₃CHBrCHBrCH₃',['ಸಂಕಲನ','ಪ್ರತಿಸ್ಥಾಪನೆ','ವಿಲೋಪನ','ದಹನ'],0,'ದ್ವಿಬಂಧ ಮುರಿಯುತ್ತದೆ, Br ಸೇರುತ್ತವೆ.')}${mini('CH₃CH₃ + Cl₂ → CH₃CH₂Cl + HCl',['ಪ್ರತಿಸ್ಥಾಪನೆ','ಸಂಕಲನ','ವಿಲೋಪನ','ಉತ್ಕರ್ಷಣ'],0,'H ನ ಸ್ಥಾನವನ್ನು Cl ಪಡೆಯುತ್ತದೆ.')}${mini('CH₃CH₂CH₂CH₂OH → CH₃CH₂CH=CH₂ + H₂O',['ವಿಲೋಪನ (ನಿರ್ಜಲೀಕರಣ)','ಸಂಕಲನ','ಪ್ರತಿಸ್ಥಾಪನೆ','ದಹನ'],0,'ನೀರಿನ ಅಣು ಹೊರಬರುತ್ತದೆ.')}${mini('CH₃CH₂COOH + NaOH → CH₃CH₂COONa + H₂O',['ತಟಸ್ಥೀಕರಣ','ಸಂಕಲನ','ದಹನ','ವಿಲೋಪನ'],0,'ಆಮ್ಲ + ಪ್ರತ್ಯಾಮ್ಲ = ಲವಣ + ನೀರು.')}${mini('CH₃COOH + CH₃OH → CH₃COOCH₃ + H₂O',['ಎಸ್ಟರೀಕರಣ','ಸಂಕಲನ','ವಿಲೋಪನ','ದಹನ'],0,'ಆಮ್ಲ + ಆಲ್ಕೋಹಾಲ್ = ಎಸ್ಟರ್ + ನೀರು.')}`,
+i:()=>{const {x,w,h}=mk('c8');let c=-1,t=0;const T=['ಈಥೇನ್ : ಸ್ವಚ್ಛ ನೀಲಿ ಜ್ವಾಲೆ, ಹೊಗೆ ಇಲ್ಲ (ಸಂತೃಪ್ತ).','ಈಥೀನ್ : ಹಳದಿ ಜ್ವಾಲೆ ಮತ್ತು ಕಪ್ಪು ಹೊಗೆ (ಅಸಂತೃಪ್ತ, ಕಾರ್ಬನ್ ಪ್ರಮಾಣ ಹೆಚ್ಚು).','ಈಥೇನ್ : ಬ್ರೋಮಿನ್ ನೀರಿನ ಕಿತ್ತಳೆ ಬಣ್ಣ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.','ಈಥೀನ್ : ದ್ವಿಬಂಧದ ಮೇಲೆ Br₂ ಸೇರುತ್ತದೆ ಮತ್ತು ಕಿತ್ತಳೆ ಬಣ್ಣ ಮಾಯವಾಗುತ್ತದೆ.'];$$('[data-c]').forEach(b=>b.onclick=()=>{c=+b.dataset.c;t=0;$('#o8').innerHTML=T[c];addStar(1)});$('#o8').innerHTML='ಒಂದು ಪ್ರಯೋಗ ಆರಿಸಿ.';
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(c<0)return;if(c<2){x.fillStyle='#64748b';x.fillRect(w/2-8,150,16,40);const fl=c==0?'#38bdf8':'#fb923c';x.fillStyle=fl;x.beginPath();x.ellipse(w/2,125+Math.sin(t*12)*2,16,30,0,0,7);x.fill();if(c==1){for(let i=0;i<14;i++){const yy=((t*40+i*17)%110);x.fillStyle=`rgba(30,41,59,${1-yy/110})`;x.beginPath();x.arc(w/2+Math.sin(t*3+i)*(10+yy/4),95-yy,4+yy/20,0,7);x.fill()}}}else{x.strokeStyle='#334155';x.lineWidth=3;x.strokeRect(w/2-45,50,90,130);const k=c==3?Math.max(0,1-t/3):1;x.fillStyle=`rgba(251,146,60,${.15+.7*k})`;x.fillRect(w/2-44,90,88,89);x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('ಬ್ರೋಮಿನ್ ನೀರು',w/2,40)}})}});
+STEPS.push({t:'ಈಥನಾಲ್ ಮತ್ತು ಈಥನೋಯಿಕ್ ಆಮ್ಲ (ಅಸಿಟಿಕ್ ಆಮ್ಲ)',s:'ಈಥನಾಲ್ ಒಂದು ಆಲ್ಕೋಹಾಲ್ ಆಗಿದ್ದು ಪೆಟ್ರೋಲ್‌ನೊಂದಿಗೆ ಬೆರೆಸಿ ಗ್ಯಾಸೋಹಾಲ್ ಮಾಡುತ್ತಾರೆ. ಈಥನೋಯಿಕ್ ಆಮ್ಲದ 5 ರಿಂದ 8% ಜಲೀಯ ದ್ರಾವಣವೇ ವಿನೆಗರ್. ಆಮ್ಲ ಕಾರ್ಬೊನೇಟ್‌ನೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡಿ CO₂ ಅನಿಲ ಕೊಡುತ್ತದೆ. ಆಮ್ಲ ಮತ್ತು ಆಲ್ಕೋಹಾಲ್‌ನಿಂದ ಸುಗಂಧಿತ ಎಸ್ಟರ್ ಆಗುತ್ತದೆ, ಇದು ಎಸ್ಟರೀಕರಣ ಅಭಿಕ್ರಿಯೆ; ಸಾಂದ್ರ H₂SO₄ ಅನ್ನು ವೇಗವರ್ಧಕವಾಗಿ ಬಳಸುತ್ತಾರೆ.',
+h:()=>`<p>ವಿನೆಗರ್‌ಗೆ ಅಡುಗೆ ಸೋಡಾ ಹಾಕಿ.</p><canvas id="c9" class="lt" data-h="190"></canvas><div class="row"><button class="btn sm gr" id="a9">ಸೋಡಾ ಹಾಕಿ</button><button class="btn sm or" id="r9">ಮತ್ತೆ</button></div><div class="key" id="o9">CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑</div>${chip('ಗ್ಯಾಸೋಹಾಲ್','ಪೆಟ್ರೋಲ್ + ಈಥನಾಲ್. ಮಾಲಿನ್ಯ ಕಡಿಮೆ ಮತ್ತು ನವೀಕರಿಸಬಹುದಾದ ಮೂಲದಿಂದ ಸಿಗುತ್ತದೆ.')}${chip('ವೇಗವರ್ಧಕ','ತಾನು ಬದಲಾಗದೆ ಅಭಿಕ್ರಿಯೆಯ ವೇಗ ಹೆಚ್ಚಿಸುವ ಪದಾರ್ಥ (ಉದಾ. ಎಸ್ಟರೀಕರಣದಲ್ಲಿ ಸಾಂದ್ರ H₂SO₄).')}${chip('ಎಸ್ಟರೀಕರಣ','CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O. ಹಣ್ಣಿನಂತಹ ಸುಗಂಧ.')}${mini('ವಿನೆಗರ್ ಎಂದರೆ —',['ಅಸಿಟಿಕ್ ಆಮ್ಲದ ಜಲೀಯ ದ್ರಾವಣ','ಈಥನಾಲ್','ಉಪ್ಪುನೀರು','ಸಕ್ಕರೆ ದ್ರಾವಣ'],0,'ಸುಮಾರು 5–8% ಈಥನೋಯಿಕ್ ಆಮ್ಲ.')}${mini('ಗ್ಯಾಸೋಹಾಲ್ ಎಂದರೆ —',['ಪೆಟ್ರೋಲ್ + ಈಥನಾಲ್','ಡೀಸೆಲ್ + ನೀರು','CNG','LPG'],0,'ಜೈವಿಕ ಇಂಧನ ಮಿಶ್ರಣ.')}${mini('ವೇಗವರ್ಧಕ —',['ಅಭಿಕ್ರಿಯೆಯ ವೇಗ ಬದಲಿಸುತ್ತದೆ, ತಾನು ಬದಲಾಗುವುದಿಲ್ಲ','ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಮುಗಿದುಹೋಗುತ್ತದೆ','ಹೊಸ ಪದಾರ್ಥ ಉಂಟುಮಾಡುತ್ತದೆ','ಅನಿಲ ಕೊಡುತ್ತದೆ'],0,'ಅಭಿಕ್ರಿಯೆಯ ನಂತರ ಹಾಗೆಯೇ ಉಳಿಯುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c9');let go=false,t=0,b=[];$('#a9').onclick=()=>{go=true;t=0;addStar(1)};$('#r9').onclick=()=>{go=false;b=[]};loop(dt=>{x.clearRect(0,0,w,h);x.strokeStyle='#334155';x.lineWidth=3;x.fillStyle='rgba(254,243,199,.8)';x.fillRect(w/2-50,60,100,110);x.strokeRect(w/2-50,40,100,130);if(go){t+=dt;if(t<6&&Math.random()<.8)b.push({x:w/2-40+Math.random()*80,y:165,v:25+Math.random()*40})}b.forEach(q=>{q.y-=q.v*dt;x.fillStyle='rgba(255,255,255,.95)';x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.arc(q.x,q.y,3+Math.random(),0,7);x.fill();x.stroke()});b=b.filter(q=>q.y>35);x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('ವಿನೆಗರ್',w/2,28)})}});
+STEPS.push({t:'ಬೃಹದಣು ಮತ್ತು ಪಾಲಿಮರ್‌ಗಳು',s:'ಅನೇಕ ಚಿಕ್ಕ ಮೊನೊಮರ್ ಅಣುಗಳು ಜೋಡಣೆಯಾಗಿ ಆದ ದೊಡ್ಡ ಅಣುವಿಗೆ ಪಾಲಿಮರ್ ಎನ್ನುತ್ತಾರೆ. ಈಥೀನ್‌ನಿಂದ ಪಾಲಿಎಥಿಲೀನ್ ಉಂಟಾಗುತ್ತದೆ. ಪಿಷ್ಟ, ಪ್ರೋಟೀನ್, ಸೆಲ್ಯುಲೋಸ್, ರಬ್ಬರ್ ಮತ್ತು DNA ಇವು ನೈಸರ್ಗಿಕ ಪಾಲಿಮರ್‌ಗಳು. ಪಾಲಿಎಥಿಲೀನ್, PVC, ಮತ್ತು ನೈಲಾನ್ ಇವು ಕೃತಕ ಪಾಲಿಮರ್‌ಗಳು.',
+h:()=>`<p>ಈಥೀನ್ ಅಣುಗಳನ್ನು ಒಂದರ ನಂತರ ಒಂದು ಜೋಡಿಸಿ.</p><canvas id="c10" class="lt" data-h="120"></canvas><div class="row"><button class="btn sm gr" id="a10">+ ಈಥೀನ್ ಸೇರಿಸಿ</button><button class="btn sm or" id="r10">ಮತ್ತೆ</button></div><div class="key" id="o10"></div><table class="t"><tr><th>ಪಾಲಿಮರ್</th><th>ಮೊನೊಮರ್</th><th>ಕಂಡುಬರುವುದು</th></tr><tr><td>ಪಿಷ್ಟ</td><td>ಗ್ಲೂಕೋಸ್</td><td>ಧಾನ್ಯ, ಆಲೂಗಡ್ಡೆ</td></tr><tr><td>ಪ್ರೋಟೀನ್‌ಗಳು</td><td>ಅಮೈನೋ ಆಮ್ಲಗಳು</td><td>ಸ್ನಾಯು, ಮೊಟ್ಟೆ</td></tr><tr><td>ಸೆಲ್ಯುಲೋಸ್</td><td>ಗ್ಲೂಕೋಸ್</td><td>ಮರ, ಹತ್ತಿ</td></tr><tr><td>ನೈಸರ್ಗಿಕ ರಬ್ಬರ್</td><td>ಐಸೊಪ್ರೀನ್</td><td>ರಬ್ಬರ್ ಮರ</td></tr></table><h3>🎮 ನೈಸರ್ಗಿಕವೋ ಕೃತಕವೋ?</h3>${cg([['ಪಿಷ್ಟ',0],['ನೈಲಾನ್',1],['ಪ್ರೋಟೀನ್‌ಗಳು',0],['ಪಾಲಿಎಥಿಲೀನ್',1],['ಸೆಲ್ಯುಲೋಸ್',0],['PVC',1]],['ನೈಸರ್ಗಿಕ','ಕೃತಕ'])}${mini('ಪಾಲಿಎಥಿಲೀನ್‌ನ ಮೊನೊಮರ್ —',['ಈಥೀನ್','ಮೀಥೇನ್','ಈಥೇನ್','ಪ್ರೊಪೀನ್'],0,'n C₂H₄ → (–CH₂–CH₂–)ₙ.')}${mini('ಪಿಷ್ಟದ ಮೊನೊಮರ್ —',['ಗ್ಲೂಕೋಸ್','ಅಮೈನೋ ಆಮ್ಲ','ಈಥೀನ್','ಐಸೊಪ್ರೀನ್'],0,'ಅನೇಕ ಗ್ಲೂಕೋಸ್ ಜೋಡಿಸಿ.')}`,
+i:()=>{const {x,w,h}=mk('c10');let n=1;const go=()=>{x.clearRect(0,0,w,h);const k=Math.min(n,10),sp=Math.min(36,(w-30)/Math.max(1,k));for(let i=0;i<k;i++){const px=20+i*sp,py=60;x.fillStyle='#334155';x.beginPath();x.arc(px,py,9,0,7);x.arc(px+sp*.5,py,9,0,7);x.fill();x.strokeStyle='#ef4444';x.lineWidth=3;x.beginPath();x.moveTo(px,py);x.lineTo(px+sp*.5,py);x.stroke();if(i<k-1){x.strokeStyle='#16a34a';x.beginPath();x.moveTo(px+sp*.5,py);x.lineTo(px+sp,py);x.stroke()}}$('#o10').innerHTML=`n = ${n} · ಅಣುರಾಶಿ = 28 × ${n} = ${28*n} u${n>=10?' (ದೊಡ್ಡ ಸರಪಳಿ, ಚಿತ್ರ 10 ಘಟಕಗಳವರೆಗೆ)':''}`};$('#a10').onclick=()=>{n++;go();addStar(1)};$('#r10').onclick=()=>{n=1;go()};go()}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['C₂H₆','ಸಂತೃಪ್ತ (ಏಕ ಬಂಧ)'],['C₂H₄','ದ್ವಿಬಂಧ'],['C₂H₂','ತ್ರಿಬಂಧ'],['–OH','ಆಲ್ಕೋಹಾಲ್'],['–COOH','ಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ'],['CₙH₂ₙ₊₂','ಆಲ್ಕೇನ್'],['ವಿನೆಗರ್','ಅಸಿಟಿಕ್ ಆಮ್ಲದ ದ್ರಾವಣ'],['ಗ್ಯಾಸೋಹಾಲ್','ಪೆಟ್ರೋಲ್ + ಈಥನಾಲ್']]));
+STEPS.push(checkStep(['ಕಾರ್ಬನ್‌ನ ಕ್ಯಾಟೆನೇಶನ್ ಮತ್ತು ಸಂಯೋಜಕತೆ ಹೇಳಬಲ್ಲೆ','ಏಕ, ದ್ವಿ, ತ್ರಿ ಬಂಧಗಳ ರಚನೆ ಬರೆಯಬಲ್ಲೆ','ಆಲ್ಕೇನ್, ಆಲ್ಕೀನ್, ಆಲ್ಕೈನ್‌ನ ಸೂತ್ರಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಸಮಘಟಕಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪುಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','IUPAC ಹೆಸರು ಕೊಡಬಲ್ಲೆ','ಅಭಿಕ್ರಿಯೆಗಳ ವಿಧಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಪಾಲಿಮರ್‌ಗಳ ಮೊನೊಮರ್ ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 9 : ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳು';
+const MR=[
+['ಕಾರ್ಬನ್‌ನ ಸಂಯೋಜಕತೆ —','4','2','3','1','2,4 ವಿನ್ಯಾಸ; 4 ಎಲೆಕ್ಟ್ರಾನ್ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ.'],
+['ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳಲ್ಲಿನ ಬಂಧ —','ಸಹಸಂಯೋಜಕ','ಅಯಾನಿಕ','ಲೋಹೀಯ','ಹೈಡ್ರೋಜನ್','ಎಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.'],
+['ಕಾರ್ಬನ್ ಪರಮಾಣುಗಳು ಒಂದಕ್ಕೊಂದು ಜೋಡಣೆಯಾಗಿ ಸರಪಳಿ ಮಾಡುವ ಗುಣಕ್ಕೆ —','ಕ್ಯಾಟೆನೇಶನ್','ಸಮಘಟಕತೆ','ಪಾಲಿಮರೀಕರಣ','ವೇಗವರ್ಧನೆ','Catenation.'],
+['ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಕುದಿಯುವ ಬಿಂದು ಸಾಮಾನ್ಯವಾಗಿ —','ಕಡಿಮೆ (300°C ಕ್ಕಿಂತ ಕಡಿಮೆ)','ತುಂಬಾ ಹೆಚ್ಚು','ಶೂನ್ಯ','ಇಲ್ಲ','ಅಂತರಾಣ್ವಿಕ ಆಕರ್ಷಣೆ ದುರ್ಬಲ.'],
+['ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳು ಹೆಚ್ಚಾಗಿ ವಿದ್ಯುತ್ತನ್ನು —','ಹರಿಸುವುದಿಲ್ಲ','ಹರಿಸುತ್ತವೆ','ಉತ್ಪಾದಿಸುತ್ತವೆ','ಹೀರುತ್ತವೆ','ಅಯಾನುಗಳಿರುವುದಿಲ್ಲ.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಅಜೈವಿಕ ಎಂದು ಪರಿಗಣಿಸಲಾದದ್ದು —','CO₂','CH₄','C₂H₅OH','CH₃COOH','ಕಾರ್ಬನ್ ಆಕ್ಸೈಡ್, ಕಾರ್ಬೊನೇಟ್ ಅಪವಾದ.'],
+['ಯೂರಿಯಾವನ್ನು ಪ್ರಯೋಗಶಾಲೆಯಲ್ಲಿ ಸಂಶ್ಲೇಷಿಸಿದವರು —','ವೋಲರ್','ನ್ಯೂಟನ್','ಡಾಲ್ಟನ್','ಮೆಂಡಲೀವ್','ಅಜೈವಿಕದಿಂದ ಕಾರ್ಬನ್ ಸಂಯುಕ್ತ.'],
+['ಕೇವಲ ಕಾರ್ಬನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಇರುವ ಸಂಯುಕ್ತಗಳು —','ಹೈಡ್ರೋಕಾರ್ಬನ್','ಕಾರ್ಬೋಹೈಡ್ರೇಟ್','ಆಮ್ಲ','ಆಲ್ಕೋಹಾಲ್','Hydrocarbon.'],
+['ಆಲ್ಕೇನ್‌ನ ಸಾಮಾನ್ಯ ಸೂತ್ರ —','CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ','ಸಂತೃಪ್ತ.'],
+['ಆಲ್ಕೀನ್‌ನ ಸಾಮಾನ್ಯ ಸೂತ್ರ —','CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁','ದ್ವಿಬಂಧ.'],
+['ಆಲ್ಕೈನ್‌ನ ಸಾಮಾನ್ಯ ಸೂತ್ರ —','CₙH₂ₙ₋₂','CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₊₁','ತ್ರಿಬಂಧ.'],
+['ಮೀಥೇನ್‌ನ ಸೂತ್ರ —','CH₄','C₂H₆','C₂H₄','CH₃OH','ಅತಿ ಸರಳ ಹೈಡ್ರೋಕಾರ್ಬನ್.'],
+['ಈಥೇನ್‌ನ ಸೂತ್ರ —','C₂H₆','C₂H₄','C₂H₂','CH₄','2 ಕಾರ್ಬನ್, ಏಕ ಬಂಧ.'],
+['ಈಥೀನ್‌ನ ಸೂತ್ರ —','C₂H₄','C₂H₆','C₂H₂','CH₄','CH₂=CH₂.'],
+['ಈಥೈನ್‌ನ ಸೂತ್ರ —','C₂H₂','C₂H₄','C₂H₆','CH₄','CH≡CH.'],
+['ಪ್ರೊಪೇನ್‌ನ ಸೂತ್ರ —','C₃H₈','C₃H₆','C₃H₄','C₂H₆','n=3: 2n+2 = 8.'],
+['ಬ್ಯೂಟೇನ್‌ನ ಸೂತ್ರ —','C₄H₁₀','C₄H₈','C₄H₆','C₃H₈','n=4.'],
+['ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್‌ನಲ್ಲಿ ಎಲ್ಲಾ C–C ಬಂಧ —','ಏಕ','ದ್ವಿ','ತ್ರಿ','ಅಯಾನಿಕ','ಏಕ.'],
+['ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್ —','C₂H₄','C₂H₆','CH₄','C₃H₈','ದ್ವಿಬಂಧ.'],
+['ಈಥೈನ್‌ನ ಕಾರ್ಬನ್‌ಗಳ ನಡುವಿನ ಬಂಧ —','ತ್ರಿ','ಏಕ','ದ್ವಿ','ಅಯಾನಿಕ','C≡C.'],
+['ಒಂದೇ ಸೂತ್ರಕ್ಕೆ ರಚನೆಗಳು ಬೇರೆ ಇರುವುದಕ್ಕೆ —','ಸಮಘಟಕತೆ','ಸಮಸ್ಥಾನಿಕತೆ','ಸಮಜಾತೀಯತೆ','ಸವೆತ','Isomerism.'],
+['C₄H₁₀ ನ ಸಮಘಟಕಗಳು —','2','1','3','4','n-ಬ್ಯೂಟೇನ್, ಐಸೊಬ್ಯೂಟೇನ್.'],
+['C₅H₁₂ ನ ಸಮಘಟಕಗಳು —','3','2','4','5','n, iso, neo.'],
+['C₆H₁₄ ನ ಸಮಘಟಕಗಳು —','5','3','4','6','ಐದು.'],
+['ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್‌ನ ಸೂತ್ರ —','C₆H₁₂','C₆H₁₄','C₆H₆','C₆H₁₀','ಉಂಗುರ.'],
+['ಬೆಂಜೀನ್‌ನ ಸೂತ್ರ —','C₆H₆','C₆H₁₂','C₆H₁₄','C₆H₁₀','ಉಂಗುರ ರೂಪದ್ದು.'],
+['ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು ಎಂದರೆ —','ಸಂಯುಕ್ತದ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮ ನಿರ್ಧರಿಸುವ ಪರಮಾಣು/ಗುಂಪು','ಕೇವಲ C','ಕೇವಲ H','ಲೋಹ','Functional group.'],
+['–OH ಗುಂಪು ಇರುವ ಸಂಯುಕ್ತ —','ಆಲ್ಕೋಹಾಲ್','ಆಲ್ಡಿಹೈಡ್','ಆಮ್ಲ','ಕೀಟೋನ್','CH₃OH.'],
+['–CHO ಗುಂಪು —','ಆಲ್ಡಿಹೈಡ್','ಕೀಟೋನ್','ಆಲ್ಕೋಹಾಲ್','ಅಮೀನ್','CH₃CHO.'],
+['–COOH ಗುಂಪು —','ಕಾರ್ಬಾಕ್ಸಿಲಿಕ್ ಆಮ್ಲ','ಆಲ್ಕೋಹಾಲ್','ಎಸ್ಟರ್','ಅಮೀನ್','CH₃COOH.'],
+['–NH₂ ಗುಂಪು —','ಅಮೀನ್','ಆಮ್ಲ','ಆಲ್ಕೋಹಾಲ್','ಈಥರ್','CH₃NH₂.'],
+['>C=O (ಮಧ್ಯದಲ್ಲಿ) ಇರುವ —','ಕೀಟೋನ್','ಆಲ್ಡಿಹೈಡ್','ಆಮ್ಲ','ಆಲ್ಕೋಹಾಲ್','CH₃COCH₃.'],
+['ಸಮಜಾತೀಯ ಶ್ರೇಣಿಯಲ್ಲಿ ಸದಸ್ಯರ ನಡುವಿನ ರಾಶಿಯ ವ್ಯತ್ಯಾಸ —','14 u','12 u','16 u','28 u','ಒಂದು CH₂.'],
+['ಸಮಜಾತೀಯ ಶ್ರೇಣಿಯಲ್ಲಿ ಸದಸ್ಯರ ನಡುವಿನ ವ್ಯತ್ಯಾಸ —','CH₂','CH₃','C','H','ಮೀಥಿಲೀನ್.'],
+['IUPAC ಹೆಸರಿನ ಮೂರು ಭಾಗಗಳು —','ಪೂರ್ವಪ್ರತ್ಯಯ, ಮೂಲ, ಅಂತ್ಯಪ್ರತ್ಯಯ','ಆರಂಭ, ಮಧ್ಯ, ಕೊನೆ','ಆಮ್ಲ, ಲವಣ, ನೀರು','C, H, O','Prefix, parent, suffix.'],
+['3 ಕಾರ್ಬನ್ ಆಲ್ಕೇನ್‌ನ ಮೂಲ ಹೆಸರು —','ಪ್ರೊಪೇನ್','ಬ್ಯೂಟೇನ್','ಈಥೇನ್','ಪೆಂಟೇನ್','prop-.'],
+['5 ಕಾರ್ಬನ್‌ಗೆ ಮೂಲ ಹೆಸರು —','ಪೆಂಟ್','ಬ್ಯೂಟ್','ಪ್ರೊಪ್','ಹೆಕ್ಸ್','pent-.'],
+['ಆಲ್ಕೋಹಾಲ್‌ನ ಅಂತ್ಯಪ್ರತ್ಯಯ —','–ಆಲ್ (–ol)','–ಅಲ್','–ಓನ್','–ಅಮೀನ್','CH₃CH₂OH = ethanol.'],
+['ಆಲ್ಡಿಹೈಡ್‌ನ ಅಂತ್ಯಪ್ರತ್ಯಯ —','–ಅಲ್ (–al)','–ಆಲ್','–ಓನ್','–ಓಯಿಕ್ ಆಮ್ಲ','CH₃CHO = ethanal.'],
+['ಕೀಟೋನ್‌ನ ಅಂತ್ಯಪ್ರತ್ಯಯ —','–ಓನ್ (–one)','–ಅಲ್','–ಆಲ್','–ಅಮೀನ್','CH₃COCH₃ = propanone.'],
+['ಆಮ್ಲದ ಅಂತ್ಯಪ್ರತ್ಯಯ —','–ಓಯಿಕ್ ಆಮ್ಲ','–ಆಲ್','–ಅಲ್','–ಓನ್','CH₃COOH = ethanoic acid.'],
+['CH₃CHO ನ ಹೆಸರು —','ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','ಈಥನಾಲ್','ಪ್ರೊಪನಾಲ್','ಈಥನೋಯಿಕ್ ಆಮ್ಲ','2 ಕಾರ್ಬನ್ + –CHO.'],
+['CH₃CH₂OH ನ ಹೆಸರು —','ಈಥನಾಲ್','ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','ಪ್ರೊಪೇನಾಲ್','ಮೀಥೆನಾಲ್','ethanol.'],
+['CH₃COOH ನ ಹೆಸರು —','ಈಥನೋಯಿಕ್ ಆಮ್ಲ','ಈಥನಾಲ್','ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','ಪ್ರೊಪನೋಯಿಕ್ ಆಮ್ಲ','ಅಸಿಟಿಕ್ ಆಮ್ಲ.'],
+['ಸಂತೃಪ್ತ ಸಂಯುಕ್ತಗಳ ಜ್ವಾಲೆ —','ಸ್ವಚ್ಛ ನೀಲಿ','ಕಪ್ಪು ಹೊಗೆಯೊಂದಿಗೆ ಹಳದಿ','ಹಸಿರು','ನೇರಳೆ','ಪೂರ್ಣ ದಹನ.'],
+['ಅಸಂತೃಪ್ತ ಸಂಯುಕ್ತಗಳ ಜ್ವಾಲೆ —','ಹಳದಿ, ಕಪ್ಪು ಹೊಗೆ','ಸ್ವಚ್ಛ ನೀಲಿ','ಹಸಿರು','ಹೊಗೆ ಇಲ್ಲ','ಕಾರ್ಬನ್ ಪ್ರಮಾಣ ಹೆಚ್ಚು.'],
+['ಅಸಂತೃಪ್ತ ಸಂಯುಕ್ತ ಬ್ರೋಮಿನ್ ನೀರಿನ ಬಣ್ಣವನ್ನು —','ಹೋಗಿಸುತ್ತದೆ','ಗಾಢ ಮಾಡುತ್ತದೆ','ಹಾಗೆಯೇ ಇಡುತ್ತದೆ','ನೀಲಿ ಮಾಡುತ್ತದೆ','ಸಂಕಲನ ಅಭಿಕ್ರಿಯೆ.'],
+['CH₄ + 2O₂ → CO₂ + 2H₂O ಯಾವ ಅಭಿಕ್ರಿಯೆ?','ದಹನ','ಸಂಕಲನ','ವಿಲೋಪನ','ಪ್ರತಿಸ್ಥಾಪನೆ','ದಹನ.'],
+['C₂H₄ + Br₂ → C₂H₄Br₂ ಯಾವುದು?','ಸಂಕಲನ','ಪ್ರತಿಸ್ಥಾಪನೆ','ವಿಲೋಪನ','ದಹನ','ದ್ವಿಬಂಧದ ಮೇಲೆ ಸೇರುವಿಕೆ.'],
+['CH₄ + Cl₂ → CH₃Cl + HCl ಯಾವುದು?','ಪ್ರತಿಸ್ಥಾಪನೆ','ಸಂಕಲನ','ವಿಲೋಪನ','ದಹನ','H ನ ಸ್ಥಾನದಲ್ಲಿ Cl.'],
+['ಆಮ್ಲ + ಆಲ್ಕೋಹಾಲ್ → ಎಸ್ಟರ್ + ನೀರು ಇದಕ್ಕೆ —','ಎಸ್ಟರೀಕರಣ','ತಟಸ್ಥೀಕರಣ','ವಿಲೋಪನ','ಸಂಕಲನ','ಸುಗಂಧಿತ ಎಸ್ಟರ್.'],
+['ಆಮ್ಲ + ಪ್ರತ್ಯಾಮ್ಲ → ಲವಣ + ನೀರು ಇದಕ್ಕೆ —','ತಟಸ್ಥೀಕರಣ','ಎಸ್ಟರೀಕರಣ','ವಿಲೋಪನ','ಸಂಕಲನ','Neutralisation.'],
+['ಈಥನಾಲ್ ಈಥನೋಯಿಕ್ ಆಮ್ಲವಾಗಿ ಪರಿವರ್ತನೆ —','ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ಸಂಕಲನ','ವಿಲೋಪನ','ಆಕ್ಸಿಜನ್ ಸೇರುತ್ತದೆ.'],
+['ಸೋಡಾ ಮತ್ತು ವಿನೆಗರ್ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಹೊರಬರುವ ಅನಿಲ —','CO₂','H₂','O₂','N₂','CO₂ ಗುಳ್ಳೆಗಳು.'],
+['ವಿನೆಗರ್ ಎಂದರೆ —','ಅಸಿಟಿಕ್ ಆಮ್ಲದ ಜಲೀಯ ದ್ರಾವಣ','ಈಥನಾಲ್','ಸಕ್ಕರೆ ನೀರು','ಉಪ್ಪು ನೀರು','5–8%.'],
+['ಗ್ಯಾಸೋಹಾಲ್ —','ಪೆಟ್ರೋಲ್ + ಈಥನಾಲ್','ಡೀಸೆಲ್ + ನೀರು','LPG','CNG','ಜೈವಿಕ ಇಂಧನ.'],
+['ವೇಗವರ್ಧಕ —','ತಾನು ಬದಲಾಗದೆ ವೇಗ ಬದಲಿಸುತ್ತದೆ','ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಮುಗಿದುಹೋಗುತ್ತದೆ','ಅನಿಲ','ಆಮ್ಲ','Catalyst.'],
+['ಪಾಲಿಎಥಿಲೀನ್‌ನ ಮೊನೊಮರ್ —','ಈಥೀನ್','ಮೀಥೇನ್','ಪ್ರೊಪೀನ್','ಗ್ಲೂಕೋಸ್','C₂H₄.'],
+['ನೈಸರ್ಗಿಕ ಪಾಲಿಮರ್ —','ಪಿಷ್ಟ','ನೈಲಾನ್','PVC','ಪಾಲಿಎಥಿಲೀನ್','ಗ್ಲೂಕೋಸ್ ಘಟಕ.'],
+['ಪ್ರೋಟೀನ್‌ನ ಮೊನೊಮರ್ —','ಅಮೈನೋ ಆಮ್ಲ','ಗ್ಲೂಕೋಸ್','ಈಥೀನ್','ಐಸೊಪ್ರೀನ್','ಅಮೈನೋ ಆಮ್ಲಗಳು.'],
+['ಪಿಷ್ಟದ ಮೊನೊಮರ್ —','ಗ್ಲೂಕೋಸ್','ಅಮೈನೋ ಆಮ್ಲ','ಈಥೀನ್','ಐಸೊಪ್ರೀನ್','ಗ್ಲೂಕೋಸ್.'],
+['ಅನೇಕ ಮೊನೊಮರ್ ಜೋಡಿಸಿ ಆದ ದೊಡ್ಡ ಅಣು —','ಪಾಲಿಮರ್','ಸಮಘಟಕ','ವೇಗವರ್ಧಕ','ಆಲ್ಕೇನ್','Polymer.']
+];
+const S1=[['ಅ','C₂H₆ —',['ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ಆಲ್ಕೋಹಾಲ್‌ನ ಸೂತ್ರ','ತ್ರಿಬಂಧ'],0,'ಆಲ್ಕೇನ್.'],['ಆ','C₂H₂ —',['ತ್ರಿಬಂಧ','ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ಆಲ್ಕೋಹಾಲ್‌ನ ಸೂತ್ರ','ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್ ಮಾತ್ರ'],0,'H–C≡C–H.'],['ಇ','CH₄O —',['ಆಲ್ಕೋಹಾಲ್‌ನ ಸೂತ್ರ (ಮೀಥೆನಾಲ್)','ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ತ್ರಿಬಂಧ','ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್'],0,'CH₃OH.'],['ಈ','C₃H₆ —',['ಅಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ತ್ರಿಬಂಧ','ಆಲ್ಕೋಹಾಲ್‌ನ ಸೂತ್ರ'],0,'ಪ್ರೊಪೀನ್.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(9)+`
+<div class="card"><h2>ಪ್ರ. 1) ಜೋಡಿ ಹೊಂದಿಸಿ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಎಲೆಕ್ಟ್ರಾನ್-ಚುಕ್ಕೆ ರಚನೆ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಮೀಥೇನ್','C ಮಧ್ಯದಲ್ಲಿ; ನಾಲ್ಕು H ನೊಂದಿಗೆ ನಾಲ್ಕು ಹಂಚಿಕೆ ಜೋಡಿಗಳು (ತಲಾ 2 ಚುಕ್ಕೆ).','z2a')}${rv('<span class="qn">ಆ)</span> ಈಥೀನ್','ಎರಡು C ನಲ್ಲಿ ಎರಡು ಹಂಚಿಕೆ ಜೋಡಿಗಳು; ಪ್ರತಿ C ಗೆ 2 H ನೊಂದಿಗೆ ತಲಾ ಒಂದು ಜೋಡಿ.','z2b')}${rv('<span class="qn">ಇ)</span> ಮೀಥೆನಾಲ್','C–H ಮೂರು ಜೋಡಿಗಳು; C–O ಒಂದು ಜೋಡಿ; O–H ಒಂದು ಜೋಡಿ; O ಮೇಲೆ 2 ಒಂಟಿ ಜೋಡಿಗಳು.','z2c')}${rv('<span class="qn">ಈ)</span> ನೀರು','O ಮೇಲೆ 2 ಒಂಟಿ ಜೋಡಿಗಳು ಮತ್ತು 2 O–H ಹಂಚಿಕೆ ಜೋಡಿಗಳು.','z2d')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಸಂಭಾವ್ಯ ರಚನಾಸೂತ್ರಗಳನ್ನು ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> C₃H₈','CH₃–CH₂–CH₃ (ಒಂದೇ).','z3a')}${rv('<span class="qn">ಆ)</span> C₄H₁₀','CH₃–CH₂–CH₂–CH₃ ಮತ್ತು CH₃–CH(CH₃)–CH₃.','z3b')}${rv('<span class="qn">ಇ)</span> C₃H₄','CH₃–C≡CH (ಪ್ರೊಪೈನ್) ಮತ್ತು CH₂=C=CH₂ (ಪ್ರೊಪಾಡೈಈನ್).','z3c')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಪದಗಳನ್ನು ಉದಾಹರಣೆಯೊಂದಿಗೆ ಸ್ಪಷ್ಟಪಡಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ರಚನಾ-ಸಮಘಟಕತೆ','ಅದೇ ಅಣುಸೂತ್ರ ಆದರೆ ಬೇರೆ ರಚನೆ. ಉದಾ. C₄H₁₀ : n-ಬ್ಯೂಟೇನ್ ಮತ್ತು ಐಸೊಬ್ಯೂಟೇನ್.','z4a')}${rv('<span class="qn">ಆ)</span> ಸಹಸಂಯೋಜಕ ಬಂಧ','ಪರಮಾಣುಗಳು ಎಲೆಕ್ಟ್ರಾನ್ ಹಂಚಿಕೊಂಡು ಆಗುವ ಬಂಧ. ಉದಾ. H₂, CH₄.','z4b')}${rv('<span class="qn">ಇ)</span> ವಿಷಮ ಪರಮಾಣು','ಜೈವಿಕ ಸಂಯುಕ್ತದಲ್ಲಿನ C ಮತ್ತು H ಬಿಟ್ಟು ಇತರ ಪರಮಾಣು. ಉದಾ. O, N, Cl.','z4c')}${rv('<span class="qn">ಈ)</span> ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು','ಸಂಯುಕ್ತದ ರಾಸಾಯನಿಕ ಗುಣಧರ್ಮ ನಿರ್ಧರಿಸುವ ಪರಮಾಣು/ಗುಂಪು. ಉದಾ. –OH.','z4d')}${rv('<span class="qn">ಉ)</span> ಆಲ್ಕೇನ್','ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್, CₙH₂ₙ₊₂. ಉದಾ. ಮೀಥೇನ್, ಈಥೇನ್.','z4e')}${rv('<span class="qn">ಊ)</span> ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್','ಕೇವಲ ಏಕ ಬಂಧ ಇರುವುದು. ಉದಾ. ಈಥೇನ್.','z4f')}${rv('<span class="qn">ಎ)</span> ಹೋಮೋಪಾಲಿಮರ್ / ಮೊನೊಮರ್','ಮೊನೊಮರ್ : ಪಾಲಿಮರ್‌ನ ಚಿಕ್ಕ ಘಟಕ (ಈಥೀನ್). ಪಾಲಿಮರ್ : ಅನೇಕ ಮೊನೊಮರ್ ಜೋಡಿಸಿ ಆದ ದೊಡ್ಡ ಅಣು.','z4g')}${rv('<span class="qn">ಒ)</span> ಅಪಕರ್ಷಣ','ಆಕ್ಸಿಜನ್ ಕಡಿಮೆಯಾಗುವುದು ಅಥವಾ ಹೈಡ್ರೋಜನ್ ಸಿಗುವುದು.','z4h')}${rv('<span class="qn">ಔ)</span> ಉತ್ಕರ್ಷಕ','ಆಕ್ಸಿಜನ್ ಕೊಟ್ಟು ಇನ್ನೊಂದನ್ನು ಉತ್ಕರ್ಷಣಗೊಳಿಸುವ ಪದಾರ್ಥ.','z4i')}</div>
+<div class="card"><h2>ಪ್ರ. 5) IUPAC ಹೆಸರುಗಳು</h2>${rv('<span class="qn">ಅ)</span> CH₃-CH₂-CH₂-CH₃','ಬ್ಯೂಟೇನ್ (butane).','z5a')}${rv('<span class="qn">ಆ)</span> CH₃-CHOH-CH₃','ಪ್ರೊಪೇನ್-2-ಆಲ್.','z5b')}${rv('<span class="qn">ಇ)</span> CH₃-CH₂-COOH','ಪ್ರೊಪನೋಯಿಕ್ ಆಮ್ಲ.','z5c')}${rv('<span class="qn">ಈ)</span> CH₃-CH₂-NH₂','ಈಥನಮೀನ್.','z5d')}${rv('<span class="qn">ಉ)</span> CH₃-CHO','ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್).','z5e')}${rv('<span class="qn">ಊ)</span> CH₃-CO-CH₂-CH₃','ಬ್ಯೂಟನೋನ್.','z5f')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಅಭಿಕ್ರಿಯೆಗಳ ವಿಧಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಆಲ್ಕೋಹಾಲ್ → ಆಮ್ಲ','ಉತ್ಕರ್ಷಣ.','z6a')}${rv('<span class="qn">ಆ)</span> ಪ್ರೊಪೇನ್ → CO₂ + H₂O','ದಹನ.','z6b')}${rv('<span class="qn">ಇ)</span> ಆಲ್ಕೀನ್ + Br₂','ಸಂಕಲನ.','z6c')}${rv('<span class="qn">ಈ)</span> ಈಥೇನ್ + Cl₂','ಪ್ರತಿಸ್ಥಾಪನೆ.','z6d')}${rv('<span class="qn">ಉ)</span> ಬ್ಯೂಟನಾಲ್ → ಬ್ಯೂಟೀನ್ + H₂O','ವಿಲೋಪನ (ನಿರ್ಜಲೀಕರಣ).','z6e')}${rv('<span class="qn">ಊ)</span> ಆಮ್ಲ + NaOH','ತಟಸ್ಥೀಕರಣ.','z6f')}${rv('<span class="qn">ಎ)</span> CH₃COOH + CH₃OH','ಎಸ್ಟರೀಕರಣ.','z6g')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ರಚನಾಸೂತ್ರಗಳನ್ನು ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಪೆಂಟೇನ್-2-ಓನ್','CH₃–CO–CH₂–CH₂–CH₃','z7a')}${rv('<span class="qn">ಆ)</span> 2-ಕ್ಲೋರೋಬ್ಯೂಟೇನ್','CH₃–CHCl–CH₂–CH₃','z7b')}${rv('<span class="qn">ಇ)</span> ಪ್ರೊಪೇನ್-2-ಆಲ್','CH₃–CHOH–CH₃','z7c')}${rv('<span class="qn">ಈ)</span> ಮೀಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್)','H–CHO','z7d')}${rv('<span class="qn">ಉ)</span> ಬ್ಯೂಟನೋಯಿಕ್ ಆಮ್ಲ','CH₃–CH₂–CH₂–COOH','z7e')}${rv('<span class="qn">ಊ)</span> 1-ಬ್ರೋಮೋಪ್ರೊಪೇನ್','CH₃–CH₂–CH₂–Br','z7f')}${rv('<span class="qn">ಎ)</span> ಈಥನಮೀನ್','CH₃–CH₂–NH₂','z7g')}${rv('<span class="qn">ಐ)</span> ಬ್ಯೂಟನೋನ್','CH₃–CO–CH₂–CH₃','z7h')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ಪ್ರಶ್ನೆಗಳ ಉತ್ತರ</h2>${rv('<span class="qn">ಅ)</span> ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಸಂಖ್ಯೆ ತುಂಬಾ ದೊಡ್ಡದು ಏಕೆ?','ಕಾರ್ಬನ್‌ನ ಸಂಯೋಜಕತೆ 4, ಕ್ಯಾಟೆನೇಶನ್, ಏಕ/ದ್ವಿ/ತ್ರಿ ಬಂಧ, ಕವಲು, ಉಂಗುರ, ಸಮಘಟಕತೆ, ಮತ್ತು O, N, ಹ್ಯಾಲೋಜನ್ ಇಂತಹ ಪರಮಾಣುಗಳೊಂದಿಗೆ ಬಂಧ.','z8a')}${rv('<span class="qn">ಆ)</span> ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್‌ಗಳ ವಿಧಗಳು','ನೇರ ಸರಪಳಿ (n-ಬ್ಯೂಟೇನ್), ಕವಲು ಸರಪಳಿ (ಐಸೊಬ್ಯೂಟೇನ್), ಉಂಗುರ (ಸೈಕ್ಲೋಹೆಕ್ಸೇನ್).','z8b')}${rv('<span class="qn">ಇ)</span> ಆಕ್ಸಿಜನ್ ಇರುವ ನಾಲ್ಕು ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪುಗಳು','–OH (ಈಥನಾಲ್), –CHO (ಈಥನಾಲ್ ಆಲ್ಡಿಹೈಡ್), >C=O (ಪ್ರೊಪನೋನ್), –COOH (ಈಥನೋಯಿಕ್ ಆಮ್ಲ).','z8c')}${rv('<span class="qn">ಈ)</span> ಮೂರು ವಿಷಮ ಪರಮಾಣುಗಳಿರುವ ಗುಂಪುಗಳು','O : –OH (ಮೀಥೆನಾಲ್), N : –NH₂ (ಈಥನಮೀನ್), Cl : –Cl (ಕ್ಲೋರೋಈಥೇನ್).','z8d')}${rv('<span class="qn">ಉ)</span> ಮೂರು ನೈಸರ್ಗಿಕ ಪಾಲಿಮರ್‌ಗಳು','ಪಿಷ್ಟ (ಧಾನ್ಯ, ಗ್ಲೂಕೋಸ್), ಪ್ರೋಟೀನ್ (ಮೊಟ್ಟೆ, ಅಮೈನೋ ಆಮ್ಲ), ಸೆಲ್ಯುಲೋಸ್ (ಹತ್ತಿ, ಗ್ಲೂಕೋಸ್).','z8e')}${rv('<span class="qn">ಊ)</span> ವಿನೆಗರ್ ಮತ್ತು ಗ್ಯಾಸೋಹಾಲ್','ವಿನೆಗರ್ : ಅಸಿಟಿಕ್ ಆಮ್ಲದ ಜಲೀಯ ದ್ರಾವಣ (ಆಹಾರ ಕೆಡದಂತೆ ಇಡಲು, ರುಚಿ). ಗ್ಯಾಸೋಹಾಲ್ : ಪೆಟ್ರೋಲ್ + ಈಥನಾಲ್ (ಇಂಧನ).','z8f')}${rv('<span class="qn">ಎ)</span> ವೇಗವರ್ಧಕ','ಅಭಿಕ್ರಿಯೆಯ ವೇಗ ಬದಲಿಸುವ ಆದರೆ ತಾನು ಬದಲಾಗದ ಪದಾರ್ಥ. ಉದಾ. ಎಸ್ಟರೀಕರಣದಲ್ಲಿ ಸಾಂದ್ರ H₂SO₄.','z8g')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ದಿನನಿತ್ಯ ಬಳಕೆಯ ವಿವಿಧ ಕಾರ್ಬನ್ ಸಂಯುಕ್ತಗಳ ಮಾಹಿತಿ ನೀಡುವ ಕೋಷ್ಟಕ ತಯಾರಿಸಿ ಅದರ ಬಗ್ಗೆ ಚರ್ಚಿಸಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಜೋಡಿಗಳು : C₂H₆, C₂H₂, CH₄O, C₃H₆ ↔ ಅಸಂತೃಪ್ತ, ಆಲ್ಕೋಹಾಲ್, ಸಂತೃಪ್ತ, ತ್ರಿಬಂಧ.','2) ಎಲೆಕ್ಟ್ರಾನ್-ಚುಕ್ಕೆ ರಚನೆ : ಮೀಥೇನ್, ಈಥೀನ್, ಮೀಥೆನಾಲ್, ನೀರು.','3) ರಚನಾಸೂತ್ರಗಳು : C₃H₈, C₄H₁₀, C₃H₄.','4) ಪದಗಳು : ರಚನಾ-ಸಮಘಟಕತೆ, ಸಹಸಂಯೋಜಕ ಬಂಧ, ವಿಷಮ ಪರಮಾಣು, ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು, ಆಲ್ಕೇನ್, ಸಂತೃಪ್ತ ಹೈಡ್ರೋಕಾರ್ಬನ್, ಮೊನೊಮರ್, ಅಪಕರ್ಷಣ, ಉತ್ಕರ್ಷಕ.','5) IUPAC ಹೆಸರುಗಳು : ಬ್ಯೂಟೇನ್, 2-ಪ್ರೊಪನಾಲ್, ಪ್ರೊಪನೋಯಿಕ್ ಆಮ್ಲ, ಈಥನಮೀನ್, ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್), ಬ್ಯೂಟನೋನ್.','6) ಅಭಿಕ್ರಿಯೆಗಳ ವಿಧಗಳು (ಅ ರಿಂದ ಎ).','7) ರಚನಾಸೂತ್ರಗಳು : ಪೆಂಟೇನ್-2-ಓನ್, 2-ಕ್ಲೋರೋಬ್ಯೂಟೇನ್, ಪ್ರೊಪೇನ್-2-ಆಲ್, ಮೀಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್), ಬ್ಯೂಟನೋಯಿಕ್ ಆಮ್ಲ, 1-ಬ್ರೋಮೋಪ್ರೊಪೇನ್, ಈಥನಮೀನ್, ಬ್ಯೂಟನೋನ್.','8) ಉತ್ತರ ಬರೆಯಿರಿ (ಅ ರಿಂದ ಎ).'],['1) C₂H₆-ಸಂತೃಪ್ತ; C₂H₂-ತ್ರಿಬಂಧ; CH₄O-ಆಲ್ಕೋಹಾಲ್; C₃H₆-ಅಸಂತೃಪ್ತ.','2) ಮೀಥೇನ್ : 4 ಜೋಡಿಗಳು C–H. ಈಥೀನ್ : C=C 2 ಜೋಡಿಗಳು. ಮೀಥೆನಾಲ್ : O ಮೇಲೆ 2 ಒಂಟಿ ಜೋಡಿಗಳು. ನೀರು : O ಮೇಲೆ 2 ಒಂಟಿ ಜೋಡಿಗಳು.','3) C₃H₈ : CH₃CH₂CH₃. C₄H₁₀ : n-ಬ್ಯೂಟೇನ್, ಐಸೊಬ್ಯೂಟೇನ್. C₃H₄ : ಪ್ರೊಪೈನ್, ಪ್ರೊಪಾಡೈಈನ್.','4) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.','5) ಬ್ಯೂಟೇನ್; ಪ್ರೊಪೇನ್-2-ಆಲ್; ಪ್ರೊಪನೋಯಿಕ್ ಆಮ್ಲ; ಈಥನಮೀನ್; ಈಥನಾಲ್ (ಆಲ್ಡಿಹೈಡ್); ಬ್ಯೂಟನೋನ್.','6) ಉತ್ಕರ್ಷಣ; ದಹನ; ಸಂಕಲನ; ಪ್ರತಿಸ್ಥಾಪನೆ; ವಿಲೋಪನ; ತಟಸ್ಥೀಕರಣ; ಎಸ್ಟರೀಕರಣ.','7) CH₃COCH₂CH₂CH₃; CH₃CHClCH₂CH₃; CH₃CHOHCH₃; HCHO; CH₃CH₂CH₂COOH; CH₃CH₂CH₂Br; CH₃CH₂NH₂; CH₃COCH₂CH₃.','8) ಉತ್ತರಗಳು ಪಾಠದ ಪ್ರಕಾರ.'])}
+const HO=[
+['ಮೀಥೇನ್ ಮತ್ತು ಕಾರ್ಬನ್ ಟೆಟ್ರಾಕ್ಲೋರೈಡ್‌ನ ರಚನೆಗಳು ಒಂದೇ ರೀತಿ ಕಾಣುವುದೇಕೆ?','ಎರಡರಲ್ಲೂ C ಗೆ 4 ಸಹಸಂಯೋಜಕ ಬಂಧಗಳಿವೆ. ಮೀಥೇನ್‌ನಲ್ಲಿ H ಮತ್ತು CCl₄ ನಲ್ಲಿ Cl.'],
+['ವಜ್ರ ಮತ್ತು ಗ್ರ್ಯಾಫೈಟ್ ಎರಡೂ ಕಾರ್ಬನ್ ಆದರೂ ಗುಣಧರ್ಮ ಬೇರೆ ಏಕೆ?','ಅವುಗಳ ಪರಮಾಣುಗಳ ಜೋಡಣೆ ಬೇರೆ. ವಜ್ರದಲ್ಲಿ ಪ್ರತಿ C ನಾಲ್ಕು C ಜೊತೆ ಬಂಧಿತ, ಗ್ರ್ಯಾಫೈಟ್‌ನಲ್ಲಿ ಪದರಗಳು.'],
+['LPG ಗೆ ವಾಸನೆ ಏಕೆ?','ಸೋರಿಕೆ ಗುರುತಿಸಲು ಮರ್ಕ್ಯಾಪ್ಟಾನ್ ಬೆರೆಸುತ್ತಾರೆ.'],
+['ಮೇಣದಬತ್ತಿ ಉರಿಯುವಾಗ ಕಪ್ಪು ಮಸಿ ಏಕೆ ಬರುತ್ತದೆ?','ಮೇಣದಲ್ಲಿ ಕಾರ್ಬನ್ ಪ್ರಮಾಣ ಹೆಚ್ಚು; ಪೂರ್ಣ ದಹನ ಆಗದ್ದರಿಂದ ಕಾರ್ಬನ್ ಕಣಗಳು ಉಳಿಯುತ್ತವೆ.'],
+['ಸಾಬೂನು ಕಾರ್ಬನ್ ಸಂಯುಕ್ತವೇ?','ಹೌದು. ಅದು ಕೊಬ್ಬಿನಾಮ್ಲದ ಲವಣವಾಗಿದ್ದು ಕಾರ್ಬನ್ ಸರಪಳಿ ಇರುತ್ತದೆ.'],
+['ಈಥನಾಲ್ ಮತ್ತು ಈಥರ್‌ನ ಅಣುಸೂತ್ರ C₂H₆O ಇದ್ದರೂ ಗುಣಧರ್ಮ ಬೇರೆ ಏಕೆ?','ಕ್ರಿಯಾತ್ಮಕ ಗುಂಪು ಬೇರೆ (–OH ಮತ್ತು –O–), ಅವು ಸಮಘಟಕಗಳು.'],
+['ಪ್ಲಾಸ್ಟಿಕ್ ಬಳಕೆ ಏಕೆ ಕಡಿಮೆ ಮಾಡಬೇಕು?','ಪಾಲಿಮರ್‌ಗಳು ಜೈವಿಕವಾಗಿ ವಿಘಟನೆಯಾಗುವುದಿಲ್ಲ, ಮಾಲಿನ್ಯ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ವಿನೆಗರ್ ಅನ್ನು ಲೋಹದ ಪಾತ್ರೆಯಲ್ಲಿ ಇಡಬಾರದು, ಏಕೆ?','ಅದರಲ್ಲಿನ ಆಮ್ಲ ಲೋಹದೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುತ್ತದೆ.'],
+['CH₃Cl ನಲ್ಲಿ Cl ಇದು ವಿಷಮ ಪರಮಾಣುವೇ?','ಹೌದು. C ಮತ್ತು H ಹೊರತಾಗಿ ಇರುವುದರಿಂದ ವಿಷಮ ಪರಮಾಣು; ಹ್ಯಾಲೋಆಲ್ಕೇನ್.'],
+['C₁₀H₂₂ ಇದು ಆಲ್ಕೇನ್ ಹೌದೇ? ಹೇಗೆ?','ಹೌದು. n = 10 ಗೆ 2n + 2 = 22.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

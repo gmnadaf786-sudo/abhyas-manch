@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. ಲೋಹ ವಿಜ್ಞಾನ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>8. ಲೋಹ ವಿಜ್ಞಾನ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಲೋಹಗಳು, ಕ್ರಿಯಾಶೀಲತಾ ಶ್ರೇಣಿ, ಹೊರತೆಗೆಯುವಿಕೆ, ಅಲ್ಯುಮಿನಿಯಂ ಮತ್ತು ಸವೆತದ ಆಕರ್ಷಕ ಪ್ರಯೋಗಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">58 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${['','or','gr','cy'][i]}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+const RS=[['K','ಪೊಟ್ಯಾಸಿಯಂ',0],['Na','ಸೋಡಿಯಂ',0],['Li','ಲಿಥಿಯಂ',0],['Ca','ಕ್ಯಾಲ್ಸಿಯಂ',0],['Mg','ಮ್ಯಾಗ್ನೀಷಿಯಂ',0],['Al','ಅಲ್ಯುಮಿನಿಯಂ',0],['Zn','ಸತು',1],['Fe','ಕಬ್ಬಿಣ',1],['Sn','ತವರ',1],['Pb','ಸೀಸ',1],['Cu','ತಾಮ್ರ',2],['Hg','ಪಾದರಸ',2],['Ag','ಬೆಳ್ಳಿ',2],['Au','ಚಿನ್ನ',2]];
+const GC=['#dc2626','#f59e0b','#16a34a'],GN=['ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ','ಮಧ್ಯಮ ಕ್ರಿಯಾಶೀಲ','ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ'];
+const ORE={Na:['ಸೋಡಿಯಂ','ಖನಿಜ ಉಪ್ಪು NaCl','ವಿದ್ಯುತ್ ವಿಭಜನೆ'],Al:['ಅಲ್ಯುಮಿನಿಯಂ','ಬಾಕ್ಸೈಟ್ Al₂O₃·2H₂O','ವಿದ್ಯುದ್ವಿಭಜನೆ (ಹಾಲ್ ವಿಧಾನ)'],Zn:['ಸತು','ಸತು ಬ್ಲೆಂಡ್ ZnS','ಭರ್ಜನ + ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ'],Fe:['ಕಬ್ಬಿಣ','ಹೆಮಟೈಟ್ Fe₂O₃','ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ (ಕುಲುಮೆ)'],Cu:['ತಾಮ್ರ','ಕಾಪರ್ ಪೈರೈಟ್ CuFeS₂ / ಕ್ಯುಪ್ರೈಟ್ Cu₂O','ಭರ್ಜನ'],Hg:['ಪಾದರಸ','ಸಿನ್ನಬಾರ್ HgS','ಕೇವಲ ಉಷ್ಣತೆ (ಭರ್ಜನ)'],Sn:['ತವರ','ಕ್ಯಾಸಿಟರೈಟ್ SnO₂','ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ'],Pb:['ಸೀಸ','ಗ್ಯಾಲೇನಾ PbS','ಭರ್ಜನ + ಅಪಕರ್ಷಣ']};
+STEPS.push({t:'ಲೋಹ ಮತ್ತು ಅಲೋಹ : ಗುಣಧರ್ಮಗಳ ಆಟ',s:'ಲೋಹಗಳು ಹೊಳೆಯುತ್ತವೆ, ತಂತಿಯಾಗಿ ಎಳೆಯಬಹುದು, ಹಾಳೆಯಾಗಿ ಬಡಿಯಬಹುದು ಮತ್ತು ಉಷ್ಣ ಹಾಗೂ ವಿದ್ಯುತ್ತಿನ ಉತ್ತಮ ವಾಹಕಗಳು. ಅಲೋಹಗಳು ಹೆಚ್ಚಾಗಿ ಸುಲಭವಾಗಿ ಮುರಿಯುತ್ತವೆ ಮತ್ತು ಕುವಾಹಕ. ಅಯೋಡಿನ್ ಹೊಳೆಯುವ ಅಲೋಹ ಮತ್ತು ಗ್ರ್ಯಾಫೈಟ್ ವಿದ್ಯುತ್ ವಾಹಕ ಅಲೋಹ ಇವು ಅಪವಾದಗಳು. ಪಾದರಸ ದ್ರವ ಲೋಹ.',
+h:()=>`<p>ಗುಣಧರ್ಮಗಳನ್ನು ಓದಿ ಲೋಹವೋ ಅಲೋಹವೋ ಗುರುತಿಸಿ.</p>${cg([['ಹೊಳಪು, ಹಾಳೆಗಳನ್ನು ಮಾಡಬಹುದು',0],['ಸುಲಭವಾಗಿ ಮುರಿಯುತ್ತದೆ, ಪೆಟ್ಟಿನಿಂದ ಒಡೆಯುತ್ತದೆ',1],['ವಿದ್ಯುತ್ತಿನ ಉತ್ತಮ ವಾಹಕ (ಗ್ರ್ಯಾಫೈಟ್ ಬಿಟ್ಟು)',0],['ತಂತಿಗಳನ್ನು ಎಳೆಯಬಹುದು (ತನ್ಯತೆ)',0],['ವಿದ್ಯುತ್ತಿನ ಕುವಾಹಕ',1],['ಟಣ್ ಟಣ್ ಶಬ್ದ ಬರುತ್ತದೆ (ನಾದಮಯತೆ)',0],['ಪಾದರಸ : ಕೋಣೆಯ ತಾಪದಲ್ಲಿ ದ್ರವ',0,'ಇದೊಂದೇ ಸಾಮಾನ್ಯ ದ್ರವ ಲೋಹ.'],['ಗ್ರ್ಯಾಫೈಟ್ : ವಿದ್ಯುತ್ ವಾಹಕ',1,'ಇದು ಅಲೋಹ ಆದರೂ ಉತ್ತಮ ವಾಹಕ.']],['ಲೋಹ','ಅಲೋಹ'])}${chip('ಅಪವಾದಗಳು ಯಾವುವು?','ಪಾದರಸ (ದ್ರವ ಲೋಹ), ಗ್ರ್ಯಾಫೈಟ್ (ವಾಹಕ ಅಲೋಹ), ಅಯೋಡಿನ್ (ಹೊಳೆಯುವ ಅಲೋಹ), ಸೋಡಿಯಂ/ಪೊಟ್ಯಾಸಿಯಂ (ಮೃದು ಲೋಹ, ಚಾಕುವಿನಿಂದ ಕತ್ತರಿಸಬಹುದು).')}${mini('ಅತಿ ತನ್ಯ ಲೋಹ —',['ಚಿನ್ನ','ಕಬ್ಬಿಣ','ಸೀಸ','ಸತು'],0,'ಚಿನ್ನದ ಅತಿ ತೆಳು ತಂತಿ/ಹಾಳೆ ಆಗುತ್ತದೆ.')}`});
+STEPS.push({t:'ಲೋಹಗಳ ಅಭಿಕ್ರಿಯೆ : ಗಾಳಿ, ನೀರು, ಆಮ್ಲ',s:'ಲೋಹಗಳು ಆಕ್ಸಿಜನ್‌ನೊಂದಿಗೆ ಸಂಯೋಗವಾಗಿ ಆಕ್ಸೈಡ್ ಉಂಟುಮಾಡುತ್ತವೆ. ಪೊಟ್ಯಾಸಿಯಂ ಮತ್ತು ಸೋಡಿಯಂ ತಣ್ಣೀರಿನೊಂದಿಗೆ ತೀವ್ರವಾಗಿ ಅಭಿಕ್ರಿಯೆ ಮಾಡುತ್ತವೆ, ಮ್ಯಾಗ್ನೀಷಿಯಂ ಬಿಸಿ ನೀರಿನೊಂದಿಗೆ. ಸತು ಮತ್ತು ಕಬ್ಬಿಣ ಹಬೆಯೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುತ್ತವೆ. ತಾಮ್ರ, ಬೆಳ್ಳಿ ಮತ್ತು ಚಿನ್ನ ನೀರು ಅಥವಾ ತೆಳು ಆಮ್ಲದೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವುದಿಲ್ಲ.',
+h:()=>`<p>ಲೋಹ ಆರಿಸಿ ಮತ್ತು ತೆಳು HCl ನಲ್ಲಿನ ಅಭಿಕ್ರಿಯೆ ನೋಡಿ.</p><div class="row" id="b1"></div><canvas id="c1" class="lt" data-h="200"></canvas><div class="key" id="o1"></div>${chip('ಸೋಡಿಯಂ ಅನ್ನು ಸೀಮೆಎಣ್ಣೆಯಲ್ಲಿ ಏಕೆ ಇಡುತ್ತಾರೆ?','ಗಾಳಿಯಲ್ಲಿನ O₂ ಮತ್ತು ನೀರಿನೊಂದಿಗೆ ಅತಿ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ಆಗಿ ಬೆಂಕಿ ಹತ್ತಬಹುದು. ಸೀಮೆಎಣ್ಣೆ ಗಾಳಿ ಮತ್ತು ನೀರಿನಿಂದ ದೂರ ಇಡುತ್ತದೆ.')}${mini('ಯಾವ ಲೋಹ ತೆಳು HCl ಜೊತೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವುದಿಲ್ಲ?',['ತಾಮ್ರ','ಸತು','ಕಬ್ಬಿಣ','ಮ್ಯಾಗ್ನೀಷಿಯಂ'],0,'ತಾಮ್ರ H ಗಿಂತ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ.')}${mini('ಸೋಡಿಯಂನ ನೀರಿನೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ — ಈ ಅನಿಲ ಹೊರಬರುತ್ತದೆ :',['ಹೈಡ್ರೋಜನ್','ಆಕ್ಸಿಜನ್','ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್','ನೈಟ್ರೋಜನ್'],0,'2Na + 2H₂O → 2NaOH + H₂↑.')}`,
+i:()=>{const {x,w,h}=mk('c1');const R={K:[10,'ಸ್ಫೋಟಕ ಅಭಿಕ್ರಿಯೆ, H₂ ಬೆಂಕಿ ಹಿಡಿಯುತ್ತದೆ'],Na:[9,'ತೀವ್ರ, H₂ ಹೊರಬರುತ್ತದೆ'],Li:[8,'ವೇಗವಾಗಿ'],Ca:[7,'ಒಳ್ಳೆಯದು, ನೊರೆ'],Mg:[5,'ಮಧ್ಯಮ (ಬಿಸಿ ನೀರು/ಆಮ್ಲ)'],Al:[4,'ನಿಧಾನ, ಆಕ್ಸೈಡ್ ಪದರ ಅಡ್ಡಿ'],Zn:[3,'ನಿಧಾನ ಗುಳ್ಳೆಗಳು'],Fe:[2,'ಬಹಳ ನಿಧಾನ'],Sn:[1,'ಅತಿ ನಿಧಾನ'],Pb:[.7,'ಅತಿ ನಿಧಾನ'],Cu:[0,'ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ'],Hg:[0,'ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ'],Ag:[0,'ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ'],Au:[0,'ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ']};let cur='Na',bub=[];$('#b1').innerHTML=RS.map(m=>`<button class="btn sm" style="background:${GC[m[2]]}" data-m="${m[0]}">${m[0]}</button>`).join('');$$('#b1 button').forEach(b=>b.onclick=()=>{cur=b.dataset.m;bub=[];const m=RS.find(r=>r[0]==cur);$('#o1').innerHTML=`${m[1]} (${cur}) : ${R[cur][1]}`;addStar(1)});
+ loop(dt=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(186,230,253,.55)';x.fillRect(w/2-60,40,120,150);x.strokeStyle='#334155';x.lineWidth=3;x.strokeRect(w/2-60,40,120,150);x.fillStyle='#64748b';x.fillRect(w/2-14,150,28,28);x.fillStyle='#fff';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText(cur,w/2,169);const r=R[cur][0];if(Math.random()<r/10)bub.push({x:w/2-12+Math.random()*24,y:148,v:30+Math.random()*50});bub.forEach(b=>{b.y-=b.v*dt;x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(b.x,b.y,3,0,7);x.fill()});bub=bub.filter(b=>b.y>42);x.fillStyle='#1e293b';x.fillText('ತೆಳು HCl',w/2,28)})}});
+STEPS.push({t:'ಕ್ರಿಯಾಶೀಲತಾ ಶ್ರೇಣಿ : ಸ್ಥಾನಪಲ್ಲಟ ಗುರುತಿಸಿ',s:'ಲೋಹಗಳನ್ನು ಅವುಗಳ ಕ್ರಿಯಾಶೀಲತೆಯ ಇಳಿಮುಖ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದ ಅನುಕ್ರಮಕ್ಕೆ ಕ್ರಿಯಾಶೀಲತಾ ಶ್ರೇಣಿ ಎನ್ನುತ್ತಾರೆ. ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ ಲೋಹವನ್ನು ಅದರ ಲವಣದ ದ್ರಾವಣದಿಂದ ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ. ಶ್ರೇಣಿಯಿಂದ ಯಾವ ಅಭಿಕ್ರಿಯೆ ಆಗುತ್ತದೆ ಎಂದು ಹೇಳಬಹುದು.',
+h:()=>`<div id="s2"></div><div class="key">K &gt; Na &gt; Li &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Sn &gt; Pb &gt; (H) &gt; Cu &gt; Hg &gt; Ag &gt; Au</div><h3>🔬 ಸ್ಥಾನಪಲ್ಲಟ ಆಗುತ್ತದೆಯೇ?</h3><div class="row"><select id="pa"></select><select id="pb"></select><button class="btn sm gr" id="pg">ಪರಿಶೀಲಿಸಿ</button></div><div class="key" id="o2"></div>${mini('ತಾಮ್ರದ ನಾಣ್ಯ AgNO₃ ದ್ರಾವಣದಲ್ಲಿ ಮುಳುಗಿಸಿದರೆ ಏನಾಗುತ್ತದೆ?',['ಬೆಳ್ಳಿಯ ಪದರ ಸೇರುತ್ತದೆ','ಏನೂ ಇಲ್ಲ','ಅನಿಲ ಹೊರಬರುತ್ತದೆ','ನಾಣ್ಯ ಕರಗುತ್ತದೆ'],0,'Cu &gt; Ag : Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.')}${mini('Zn + FeSO₄ → ?',['ZnSO₄ + Fe','ಏನೂ ಇಲ್ಲ','Fe₂O₃','ZnFe'],0,'Zn ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ.')}`,
+i:()=>{$('#s2').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:4px">'+RS.map(m=>`<span style="background:${GC[m[2]]};color:#fff;padding:6px 8px;border-radius:8px;font-weight:700" title="${m[1]}">${m[0]}</span>`).join('')+'</div><div class="ex">🔴 ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ · 🟠 ಮಧ್ಯಮ · 🟢 ಕಡಿಮೆ</div>';const S=['Zn','Fe','Cu','Mg','Ag','Pb'],M=['Zn','Fe','Cu','Mg','Ag','Pb','Al'];$('#pa').innerHTML=S.map(m=>`<option>${m}</option>`).join('');$('#pb').innerHTML=M.map(m=>`<option>${m}</option>`).join('');$('#pg').onclick=()=>{const a=$('#pa').value,b=$('#pb').value;if(a==b){$('#o2').innerHTML='ಲೋಹ ಮತ್ತು ಲವಣದ ಲೋಹ ಒಂದೇ.';return}const ia=RS.findIndex(m=>m[0]==a),ib=RS.findIndex(m=>m[0]==b);$('#o2').innerHTML=ia<ib?`✔ ${a} ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ : ${a} + ${b} ಲವಣದ ದ್ರಾವಣ → ${a} ಲವಣ + ${b} (ಸ್ಥಾನಪಲ್ಲಟ)`:`✘ ${a} ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ : ಅಭಿಕ್ರಿಯೆ ಆಗುವುದಿಲ್ಲ`;addStar(1)}}});
+STEPS.push({t:'ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳ ಗುಣಧರ್ಮಗಳು',s:'ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳು ಸ್ಫಟಿಕಮಯ ಮತ್ತು ಗಟ್ಟಿ. ಅವುಗಳ ದ್ರವನ ಬಿಂದು ಮತ್ತು ಕುದಿಯುವ ಬಿಂದು ಹೆಚ್ಚು ಏಕೆಂದರೆ ಅಯಾನುಗಳ ನಡುವಿನ ಆಕರ್ಷಣೆ ಪ್ರಬಲ. ಘನ ಅವಸ್ಥೆಯಲ್ಲಿ ಅವು ವಿದ್ಯುತ್ ಅವಾಹಕ, ಆದರೆ ದ್ರಾವಣದಲ್ಲಿ ಅಥವಾ ಕರಗಿದ ಅವಸ್ಥೆಯಲ್ಲಿ ವಿದ್ಯುತ್ ವಾಹಕ. ಹೆಚ್ಚಿನ ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳು ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತವೆ.',
+h:()=>`<p>ಸೋಡಿಯಂ ಕ್ಲೋರೈಡ್ (ಉಪ್ಪು) ಮತ್ತು ಸಕ್ಕರೆಯ ವಿದ್ಯುತ್ ವಾಹಕತೆ ಪರೀಕ್ಷಿಸಿ.</p><div class="row"><button class="btn sm" data-s="0">ಉಪ್ಪು : ಘನ</button><button class="btn sm cy" data-s="1">ಉಪ್ಪು : ದ್ರಾವಣ</button><button class="btn sm or" data-s="2">ಉಪ್ಪು : ಕರಗಿದ</button><button class="btn sm pk" data-s="3">ಸಕ್ಕರೆ : ದ್ರಾವಣ</button></div><canvas id="c3" class="lt" data-h="190"></canvas><div class="key" id="o3"></div><table class="t"><tr><th>ಸಂಯುಕ್ತ</th><th>ದ್ರವನ ಬಿಂದು °C</th></tr><tr><td>NaCl</td><td>801</td></tr><tr><td>MgCl₂</td><td>714</td></tr><tr><td>KBr</td><td>734</td></tr></table>${mini('ಘನ NaCl ವಿದ್ಯುತ್ತಿನ —',['ಕುವಾಹಕ','ಉತ್ತಮ ವಾಹಕ','ಅರೆವಾಹಕ','ಬೆಳಕು ಕೊಡುತ್ತದೆ'],0,'ಅಯಾನುಗಳು ಜಾಗದಲ್ಲಿ ಬಂಧಿತ.')}${mini('ಅಯಾನಿಕ ಸಂಯುಕ್ತದ ದ್ರವನ ಬಿಂದು ಹೆಚ್ಚು ಏಕೆ?',['ಅಯಾನುಗಳ ನಡುವಿನ ಪ್ರಬಲ ಆಕರ್ಷಣೆ','ಅಣುಗಳು ದೊಡ್ಡವು','ಅನಿಲ','ಲೋಹ'],0,'ಅಯಾನಿಕ ಬಂಧ ಮುರಿಯಲು ಹೆಚ್ಚು ಶಕ್ತಿ ಬೇಕು.')}`,
+i:()=>{const {x,w,h}=mk('c3');let s=0;const T=['ಘನ NaCl : ಅಯಾನುಗಳು ಜಾಗದಲ್ಲಿ ಬಂಧಿತ, ಮುಕ್ತ ಅಯಾನುಗಳಿಲ್ಲ. ಬಲ್ಬ್ ಆಫ್.','NaCl ದ್ರಾವಣ : ಅಯಾನುಗಳು ಮುಕ್ತ, ವಿದ್ಯುತ್ ವಾಹಕ. ಬಲ್ಬ್ ಆನ್.','ಕರಗಿದ NaCl : ಅಯಾನುಗಳು ಮುಕ್ತ, ವಿದ್ಯುತ್ ವಾಹಕ. ಬಲ್ಬ್ ಆನ್.','ಸಕ್ಕರೆ ದ್ರಾವಣ : ಅಣುಗಳು ತಟಸ್ಥ, ಅಯಾನುಗಳಿಲ್ಲ. ಬಲ್ಬ್ ಆಫ್.'];$$('[data-s]').forEach(b=>b.onclick=()=>{s=+b.dataset.s;$('#o3').innerHTML=T[s];addStar(1)});$('#o3').innerHTML=T[0];const P=[];for(let i=0;i<24;i++)P.push([Math.random(),Math.random(),Math.random()*6]);
+ loop(dt=>{x.clearRect(0,0,w,h);const on=s==1||s==2;x.fillStyle=on?'#fde047':'#e2e8f0';x.beginPath();x.arc(w/2,28,18,0,7);x.fill();x.strokeStyle='#334155';x.lineWidth=3;x.stroke();x.fillStyle='#e0f2fe';x.fillRect(40,70,w-80,100);x.strokeRect(40,70,w-80,100);x.beginPath();x.moveTo(60,70);x.lineTo(60,40);x.lineTo(w/2-18,28);x.moveTo(w-60,70);x.lineTo(w-60,40);x.lineTo(w/2+18,28);x.stroke();
+  P.forEach((p,i)=>{let px,py;if(s==0){px=60+(i%6)*((w-120)/6)+20;py=85+Math.floor(i/6)*22}else if(s==3){px=60+((p[0]*(w-120)+Math.sin(performance.now()/500+p[2])*14));py=80+p[1]*80;x.fillStyle='#a855f7';x.fillRect(px-4,py-4,8,8);return}else{px=60+((p[0]*(w-120)+performance.now()*.03*(i%2?1:-1))%(w-120)+(w-120))%(w-120);py=80+p[1]*80+Math.sin(performance.now()/400+p[2])*4}x.fillStyle=i%2?'#ef4444':'#2563eb';x.beginPath();x.arc(px,py,6,0,7);x.fill();x.fillStyle='#fff';x.font='9px sans-serif';x.textAlign='center';x.fillText(i%2?'Cl⁻':'Na⁺',px,py+3)})})}});
+STEPS.push({t:'ಲೋಹ ವಿಜ್ಞಾನ : ಖನಿಜ, ಅದಿರು ಮತ್ತು ಮಣ್ಣಿನ ಕಲ್ಮಶ',s:'ಪ್ರಕೃತಿಯಲ್ಲಿ ಲೋಹಗಳು ಖನಿಜಗಳ ರೂಪದಲ್ಲಿ ಸಿಗುತ್ತವೆ. ಯಾವ ಖನಿಜದಿಂದ ಲೋಹವನ್ನು ಲಾಭದಾಯಕವಾಗಿ ಮತ್ತು ಅಗ್ಗವಾಗಿ ಪಡೆಯಬಹುದೋ ಆ ಖನಿಜಕ್ಕೆ ಅದಿರು ಎನ್ನುತ್ತಾರೆ. ಅದಿರಿನೊಂದಿಗಿನ ಮಣ್ಣು, ಮರಳಿನಂತಹ ಕಲ್ಮಶಗಳಿಗೆ ಮಣ್ಣಿನ ಕಲ್ಮಶ ಎನ್ನುತ್ತಾರೆ. ಅದಿರಿನಿಂದ ಶುದ್ಧ ಲೋಹ ಪಡೆಯುವ ಪ್ರಕ್ರಿಯೆಗೆ ಲೋಹ ವಿಜ್ಞಾನ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>ಲೋಹ ಪಡೆಯುವ ಪ್ರಯಾಣವನ್ನು ಹಂತ ಹಂತವಾಗಿ ನೋಡಿ.</p>${chip('1. ಖನಿಜ ಉತ್ಖನನ','ಗಣಿಯಿಂದ ಅದಿರಿನ ಕಲ್ಲುಗಳು.')}${chip('2. ಪುಡಿ ಮಾಡುವುದು','ಜಾ ಕ್ರಶರ್, ಬಾಲ್ ಮಿಲ್ ಬಳಸಿ.')}${chip('3. ಅದಿರಿನ ಸಾಂದ್ರೀಕರಣ','ಮಣ್ಣಿನ ಕಲ್ಮಶ ಬೇರ್ಪಡಿಸುವುದು (ತೊಳೆಯುವಿಕೆ, ಕಾಂತೀಯ, ನೊರೆ ತೇಲುವಿಕೆ, ಲೀಚಿಂಗ್).')}${chip('4. ಲೋಹ ಹೊರತೆಗೆಯುವಿಕೆ','ಕ್ರಿಯಾಶೀಲತೆಗನುಸಾರ : ವಿದ್ಯುದ್ವಿಭಜನೆ, ಅಪಕರ್ಷಣ, ಭರ್ಜನ.')}${chip('5. ಲೋಹದ ಶುದ್ಧೀಕರಣ','ವಿದ್ಯುತ್ ಶುದ್ಧೀಕರಣ ಇತ್ಯಾದಿ.')}
+<h3>🎮 ಅದಿರೋ ಮಣ್ಣಿನ ಕಲ್ಮಶವೋ?</h3>${cg([['ಬಾಕ್ಸೈಟ್',0],['ಮರಳು ಮತ್ತು ಮಣ್ಣು',1],['ಹೆಮಟೈಟ್',0],['ಸಿನ್ನಬಾರ್',0],['ಕ್ಯಾಸಿಟರೈಟ್',0],['ಬಂಡೆಯ ತುಂಡುಗಳು (ಗ್ಯಾಂಗ್)',1]],['ಅದಿರು','ಮಣ್ಣಿನ ಕಲ್ಮಶ'])}${mini('ಅದಿರು ಎಂದರೆ —',['ಯಾವುದರಿಂದ ಲೋಹ ಲಾಭದಾಯಕವಾಗಿ ಸಿಗುತ್ತದೋ ಆ ಖನಿಜ','ಯಾವುದೇ ಖನಿಜ','ಮಣ್ಣು','ಲೋಹದ ತುಂಡುಗಳು'],0,'ಆರ್ಥಿಕವಾಗಿ ಹೊಂದುವ ಖನಿಜ.')}${mini('ಬಾಕ್ಸೈಟ್ ಯಾವ ಲೋಹದ ಅದಿರು?',['ಅಲ್ಯುಮಿನಿಯಂ','ಕಬ್ಬಿಣ','ಪಾದರಸ','ತವರ'],0,'Al₂O₃·2H₂O.')}${mini('ಸಿನ್ನಬಾರ್ ಯಾವ ಲೋಹದ ಅದಿರು?',['ಪಾದರಸ','ತಾಮ್ರ','ಸತು','ತವರ'],0,'HgS.')}`});
+STEPS.push({t:'ಅದಿರಿನ ಸಾಂದ್ರೀಕರಣ : ನಾಲ್ಕು ವಿಧಾನಗಳು',s:'ಅದಿರಿನ ಮಣ್ಣಿನ ಕಲ್ಮಶ ತೆಗೆಯಲು ನಾಲ್ಕು ವಿಧಾನಗಳನ್ನು ಬಳಸುತ್ತಾರೆ. ನೀರಿನ ಹರಿವು ಆಧಾರಿತ ಬೇರ್ಪಡಿಸುವಿಕೆಯಲ್ಲಿ ಭಾರ ಅದಿರಿನ ಕಣಗಳು ಕೆಳಗೆ ಕೂರುತ್ತವೆ. ಕಾಂತೀಯ ಬೇರ್ಪಡಿಸುವಿಕೆಯಲ್ಲಿ ಕಾಂತೀಯ ಅದಿರು ಕಾಂತದ ಕಡೆ ಆಕರ್ಷಿತವಾಗುತ್ತದೆ. ನೊರೆ ತೇಲುವಿಕೆಯಲ್ಲಿ ಸಲ್ಫೈಡ್ ಅದಿರು ನೊರೆಯೊಂದಿಗೆ ಮೇಲೆ ಬರುತ್ತದೆ. ಲೀಚಿಂಗ್‌ನಲ್ಲಿ ಅದಿರನ್ನು ರಾಸಾಯನಿಕದಲ್ಲಿ ಕರಗಿಸುತ್ತಾರೆ.',
+h:()=>`<div class="row"><button class="btn sm cy" data-k="0">ನೀರಿನ ಹರಿವು</button><button class="btn sm or" data-k="1">ಕಾಂತೀಯ</button><button class="btn sm gr" data-k="2">ನೊರೆ ತೇಲುವಿಕೆ</button><button class="btn sm pk" data-k="3">ಲೀಚಿಂಗ್</button></div><canvas id="c5" class="lt" data-h="230"></canvas><div class="key" id="o5"></div>${mini('ನೊರೆ ತೇಲುವಿಕೆಯಲ್ಲಿ ಯಾವ ಅದಿರಿನ ಬೇರ್ಪಡಿಕೆ ಆಗುತ್ತದೆ?',['ಸಲ್ಫೈಡ್ ಅದಿರು','ಆಕ್ಸೈಡ್ ಅದಿರು','ಉಪ್ಪು','ಮರಳು'],0,'ಪೈನ್ ಎಣ್ಣೆ ಅದಿರಿನ ಕಣಗಳನ್ನು ನೊರೆಗೆ ಅಂಟಿಸುತ್ತದೆ.')}${mini('ಕಾಂತೀಯ ಬೇರ್ಪಡಿಕೆ ಯಾವ ಅದಿರಿಗೆ?',['ಕಾಂತೀಯ (ಉದಾ. ಕಬ್ಬಿಣದ ಅದಿರು)','ಎಲ್ಲಾ','ಅಕಾಂತೀಯ','ಪ್ಲಾಸ್ಟಿಕ್'],0,'ಅಕಾಂತೀಯ ಕಲ್ಮಶ ಕೆಳಗೆ ಬೀಳುತ್ತದೆ.')}${mini('ಬಾಕ್ಸೈಟ್‌ನ ಸಾಂದ್ರೀಕರಣ —',['ಲೀಚಿಂಗ್ (ಸಾಂದ್ರ NaOH)','ಕಾಂತೀಯ','ನೊರೆ ತೇಲುವಿಕೆ','ನೀರಿನ ಹರಿವು'],0,'Al₂O₃ NaOH ನಲ್ಲಿ ಕರಗುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c5');let k=0,t=0;const T=['ನೀರಿನ ಹರಿವು : ಭಾರ ಅದಿರಿನ ಕಣಗಳು ನೀರಿನ ಹರಿವಿನಲ್ಲಿ ಕೆಳಗೆ ಕೂರುತ್ತವೆ, ಹಗುರ ಮಣ್ಣಿನ ಕಲ್ಮಶ ಕೊಚ್ಚಿಹೋಗುತ್ತದೆ.','ಕಾಂತೀಯ : ಕಾಂತೀಯ ಅದಿರಿನ ಕಣಗಳು ಕಾಂತದ ಕಡೆ ತಿರುಗುತ್ತವೆ, ಅಕಾಂತೀಯ ಕಲ್ಮಶ ನೇರ ಕೆಳಗೆ ಬೀಳುತ್ತದೆ.','ನೊರೆ ತೇಲುವಿಕೆ : ಪೈನ್ ಎಣ್ಣೆ, ನೀರು ಮತ್ತು ಗಾಳಿಯ ಗುಳ್ಳೆಗಳು. ಸಲ್ಫೈಡ್ ಅದಿರು ನೊರೆಯೊಂದಿಗೆ ಮೇಲೆ ಬರುತ್ತದೆ, ಮಣ್ಣಿನ ಕಲ್ಮಶ ತಳದಲ್ಲಿ.','ಲೀಚಿಂಗ್ : ಅದಿರು ಸೂಕ್ತ ರಾಸಾಯನಿಕದಲ್ಲಿ (ಉದಾ. NaOH) ಕರಗುತ್ತದೆ, ಕಲ್ಮಶ ಕರಗದೆ ಉಳಿಯುತ್ತದೆ.'];$$('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;t=0;$('#o5').innerHTML=T[k];addStar(1)});$('#o5').innerHTML=T[0];const P=Array.from({length:30},(_,i)=>({o:i%2==0,r:Math.random(),r2:Math.random()}));
+ loop(dt=>{t+=dt;x.clearRect(0,0,w,h);if(k==0){x.fillStyle='rgba(186,230,253,.5)';x.fillRect(20,60,w-40,120);P.forEach((p,i)=>{const px=30+((p.r*(w-60)+t*(p.o?25:70))%(w-60)),py=p.o?Math.min(170,70+t*30*(1+p.r2)):80+p.r2*40;x.fillStyle=p.o?'#b45309':'#d6d3d1';x.beginPath();x.arc(px,Math.min(py,170),5,0,7);x.fill()})}
+  else if(k==1){x.fillStyle='#dc2626';x.fillRect(w/2-50,20,40,30);x.fillStyle='#2563eb';x.fillRect(w/2-10,20,40,30);x.fillStyle='#fff';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText('ಕಾಂತ',w/2,40);P.forEach((p,i)=>{const prog=Math.min(1,t/3+(i%5)*.05);const px=p.o?w/2-60-(40*(1-prog))+(i%7)*3:w/2+30+prog*(i%7)*8,py=60+prog*140*(p.o?.4:1)+(i%5)*4;x.fillStyle=p.o?'#b45309':'#a8a29e';x.beginPath();x.arc(px,py,5,0,7);x.fill()})}
+  else if(k==2){x.fillStyle='rgba(186,230,253,.5)';x.fillRect(20,80,w-40,120);x.fillStyle='#fef3c7';x.fillRect(20,50,w-40,30);P.forEach((p,i)=>{if(p.o){const py=Math.max(60,190-t*20*(1+p.r2));x.fillStyle='#b45309';x.beginPath();x.arc(30+p.r*(w-60),py,5,0,7);x.fill();x.strokeStyle='#fff';x.beginPath();x.arc(30+p.r*(w-60),py,9,0,7);x.stroke()}else{x.fillStyle='#d6d3d1';x.beginPath();x.arc(30+p.r*(w-60),195-p.r2*10,5,0,7);x.fill()}})}
+  else{x.fillStyle='rgba(253,224,71,.35)';x.fillRect(40,60,w-80,130);P.forEach(p=>{if(p.o){x.fillStyle=`rgba(180,83,9,${Math.max(0,1-t/4)})`;x.beginPath();x.arc(60+p.r*(w-120),80+p.r2*80,5,0,7);x.fill()}else{x.fillStyle='#a8a29e';x.beginPath();x.arc(60+p.r*(w-120),175,5,0,7);x.fill()}});x.fillStyle='#1e293b';x.font='13px sans-serif';x.textAlign='center';x.fillText('ಸಾಂದ್ರ NaOH (ಕರಗಿಸುವ)',w/2,50)}})}});
+STEPS.push({t:'ಹೊರತೆಗೆಯುವ ವಿಧಾನ : ಲೋಹದ ಕ್ರಿಯಾಶೀಲತೆಯ ಮೇಲೆ ಅವಲಂಬಿತ',s:'ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹಗಳನ್ನು ವಿದ್ಯುದ್ವಿಭಜನೆಯಿಂದ ಪಡೆಯುತ್ತಾರೆ. ಮಧ್ಯಮ ಕ್ರಿಯಾಶೀಲ ಲೋಹಗಳನ್ನು ಅದಿರನ್ನು ಆಕ್ಸೈಡ್ ಆಗಿ ಪರಿವರ್ತಿಸಿ ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ ಮಾಡಿ ಪಡೆಯುತ್ತಾರೆ. ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ ಲೋಹಗಳು ಕೇವಲ ಭರ್ಜನದಿಂದ ಅಂದರೆ ಉಷ್ಣತೆಯಿಂದ ಸಿಗುತ್ತವೆ.',
+h:()=>`<p>ಲೋಹದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</p><div id="t6" style="display:flex;flex-wrap:wrap;gap:4px"></div><div class="key" id="o6">ಒಂದು ಲೋಹ ಆರಿಸಿ.</div><table class="t"><tr><th>ಗುಂಪು</th><th>ವಿಧಾನ</th></tr><tr><td style="color:#dc2626">ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ (K ರಿಂದ Al)</td><td>ಕರಗಿದ ಸಂಯುಕ್ತದ ವಿದ್ಯುದ್ವಿಭಜನೆ</td></tr><tr><td style="color:#d97706">ಮಧ್ಯಮ (Zn ರಿಂದ Pb)</td><td>ಆಕ್ಸೈಡ್ + ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ</td></tr><tr><td style="color:#16a34a">ಕಡಿಮೆ (Cu, Hg, Ag, Au)</td><td>ಭರ್ಜನ / ನೈಸರ್ಗಿಕ</td></tr></table><h3>🎮 ಯಾವ ವಿಧಾನ?</h3>${cg([['ಸೋಡಿಯಂ',0],['ಅಲ್ಯುಮಿನಿಯಂ',0],['ಕಬ್ಬಿಣ',1],['ಸತು',1],['ಸೀಸ',1],['ಪಾದರಸ',2],['ಚಿನ್ನ (ನೈಸರ್ಗಿಕ)',2],['ಬೆಳ್ಳಿ',2]],['ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ','ಭರ್ಜನ/ನೈಸರ್ಗಿಕ'])}`,
+i:()=>{$('#t6').innerHTML=RS.map(m=>`<span data-m="${m[0]}" style="background:${GC[m[2]]};color:#fff;padding:6px 9px;border-radius:8px;font-weight:700;cursor:pointer">${m[0]}</span>`).join('');$$('#t6 span').forEach(s=>s.onclick=()=>{const m=RS.find(r=>r[0]==s.dataset.m),o=ORE[m[0]];$('#o6').innerHTML=`<b>${m[1]} (${m[0]})</b> · ${GN[m[2]]}<br>`+(o?`ಅದಿರು : ${o[1]}<br>ವಿಧಾನ : ${o[2]}`:'ಪ್ರಕೃತಿಯಲ್ಲಿ ಮುಕ್ತವಾಗಿ ಅಥವಾ ಭರ್ಜನದಿಂದ ಸಿಗುತ್ತದೆ.');addStar(1)})}});
+STEPS.push({t:'ಅಲ್ಯುಮಿನಿಯಂ ಹೊರತೆಗೆಯುವಿಕೆ (ಹಾಲ್ ವಿಧಾನ)',s:'ಬಾಕ್ಸೈಟ್‌ನಿಂದ ಸಾಂದ್ರ ಸೋಡಿಯಂ ಹೈಡ್ರಾಕ್ಸೈಡ್ ಸಹಾಯದಿಂದ ಶುದ್ಧ ಅಲ್ಯುಮಿನಾ ಪಡೆಯುತ್ತಾರೆ. ನಂತರ ಕ್ರಯೋಲೈಟ್‌ನಲ್ಲಿ ಬೆರೆಸಿದ ಕರಗಿದ ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆ ಮಾಡುತ್ತಾರೆ. ಕ್ಯಾಥೋಡ್‌ನಲ್ಲಿ ಅಲ್ಯುಮಿನಿಯಂ ಸಂಗ್ರಹವಾಗುತ್ತದೆ ಮತ್ತು ಆನೋಡ್‌ನಲ್ಲಿ ಆಕ್ಸಿಜನ್ ಉಂಟಾಗಿ ಗ್ರ್ಯಾಫೈಟ್ ಆನೋಡ್ ಉರಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ಬದಲಿಸಬೇಕಾಗುತ್ತದೆ.',
+h:()=>`<canvas id="c8" class="lt" data-h="250"></canvas>${ctl('ವಿದ್ಯುತ್ ಒತ್ತಡ','v8',0,6,1,3,'V')}<div class="key" id="o8"></div>${chip('ಹಂತ 1 : ಸಾಂದ್ರೀಕರಣ','ಬಾಕ್ಸೈಟ್ + ಸಾಂದ್ರ NaOH (ಉಷ್ಣತೆ) → ಸೋಡಿಯಂ ಅಲ್ಯುಮಿನೇಟ್; ಶುದ್ಧ Al₂O₃ ಸಿಗುತ್ತದೆ.')}${chip('ಹಂತ 2 : ಕ್ರಯೋಲೈಟ್ ಏಕೆ?','Al₂O₃ ನ ದ್ರವನ ಬಿಂದು ≈ 2000°C. ಕ್ರಯೋಲೈಟ್ ಬೆರೆಸಿದರೆ ಅದು ≈ 950°C ನಲ್ಲಿ ಕರಗುತ್ತದೆ, ಶಕ್ತಿ ಉಳಿತಾಯ.')}${chip('ಅಭಿಕ್ರಿಯೆ','ಕ್ಯಾಥೋಡ್ : Al³⁺ + 3e⁻ → Al. ಆನೋಡ್ : 2O²⁻ → O₂ + 4e⁻. C + O₂ → CO₂ ಆದ್ದರಿಂದ ಆನೋಡ್ ಉರಿಯುತ್ತದೆ.')}${mini('ವಿದ್ಯುದ್ವಿಭಜನೆಯಲ್ಲಿ Al ಎಲ್ಲಿ ಸಂಗ್ರಹವಾಗುತ್ತದೆ?',['ಕ್ಯಾಥೋಡ್','ಆನೋಡ್','ದ್ರಾವಣದಲ್ಲಿ','ಹೊರಗೆ'],0,'Al³⁺ ಎಲೆಕ್ಟ್ರಾನ್ ಪಡೆದು ಕ್ಯಾಥೋಡ್‌ನಲ್ಲಿ.')}${mini('ಆನೋಡ್ ಅನ್ನು ಪದೇ ಪದೇ ಏಕೆ ಬದಲಿಸುತ್ತಾರೆ?',['ಉಂಟಾದ ಆಕ್ಸಿಜನ್‌ನಿಂದ ಕಾರ್ಬನ್ ಆನೋಡ್ ಉರಿಯುತ್ತದೆ','ಕರಗುತ್ತದೆ','ಬಾಗುತ್ತದೆ','ಸೋರುತ್ತದೆ'],0,'C + O₂ → CO₂.')}`,
+i:()=>{const {x,w,h}=mk('c8');bindCtl(['v8'],()=>{});let t=0,bub=[];loop(dt=>{const V=+$('#v8').value;t+=dt*V;x.clearRect(0,0,w,h);x.fillStyle='#78716c';x.fillRect(30,60,w-60,160);x.fillStyle='#fb923c';x.fillRect(40,70,w-80,130);x.fillStyle='#94a3b8';const al=Math.min(40,t*1.5);x.fillRect(40,200-al,w-80,al);x.fillStyle='#334155';x.fillRect(w*.25,26,24,86);x.fillRect(w*.7,26,24,86);x.font='12px sans-serif';x.textAlign='center';x.fillStyle='#1e293b';x.fillText('ಆನೋಡ್ (C)',w*.25+12,18);x.fillText('ಕ್ಯಾಥೋಡ್ (−)',w*.7+12,18);x.fillStyle='#fef3c7';x.fillText('ಕರಗಿದ Al₂O₃ + ಕ್ರಯೋಲೈಟ್',w/2,95);if(V>0&&Math.random()<V/6)bub.push({x:w*.25+4+Math.random()*16,y:112});bub.forEach(b=>{b.y-=40*dt;x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(b.x,b.y,3,0,7);x.fill()});bub=bub.filter(b=>b.y>75);x.fillStyle='#fff';x.fillText('Al (ಕ್ಯಾಥೋಡ್ ಬಳಿ ತಳದಲ್ಲಿ)',w/2,200-al/2+4);$('#o8').innerHTML=V==0?'ವಿದ್ಯುತ್ ಒತ್ತಡ ಚಾಲೂ ಮಾಡಿ.':`ಆನೋಡ್‌ನಲ್ಲಿ O₂ ಗುಳ್ಳೆಗಳು, ತಳದಲ್ಲಿ ಕರಗಿದ Al ಸಂಗ್ರಹವಾಗುತ್ತದೆ (${al.toFixed(0)} ಘಟಕಗಳು).`})}});
+STEPS.push({t:'ಮಿಶ್ರಲೋಹ, ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್ ಮತ್ತು ಸವೆತ',s:'ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಲೋಹಗಳನ್ನು ಕರಗಿಸಿ ಮಾಡಿದ ಮಿಶ್ರಣಕ್ಕೆ ಮಿಶ್ರಲೋಹ ಎನ್ನುತ್ತಾರೆ. ಪಾದರಸದೊಂದಿಗಿನ ಮಿಶ್ರಲೋಹಕ್ಕೆ ಅಮಲ್ಗಮ್ ಎನ್ನುತ್ತಾರೆ. ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್‌ನಲ್ಲಿ ಕಬ್ಬಿಣದ ಆಕ್ಸೈಡ್ ಮತ್ತು ಅಲ್ಯುಮಿನಿಯಂ ಪುಡಿಯನ್ನು ಹೊತ್ತಿಸಿ ಕರಗಿದ ಕಬ್ಬಿಣ ಪಡೆಯುತ್ತಾರೆ. ಗಾಳಿ-ನೀರಿನಿಂದ ಲೋಹ ನಿಧಾನವಾಗಿ ನಾಶವಾಗುವುದಕ್ಕೆ ಸವೆತ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<p>ಥರ್ಮಿಟ್ ಅಭಿಕ್ರಿಯೆ : <b>Fe₂O₃ + 2Al → Al₂O₃ + 2Fe + ಉಷ್ಣತೆ</b></p><canvas id="c9" class="lt" data-h="190"></canvas><div class="row"><button class="btn sm or" id="g9">ಹೊತ್ತಿಸಿ 🔥</button></div>${chip('ಮಿಶ್ರಲೋಹ ಏಕೆ?','ಶುದ್ಧ ಲೋಹಕ್ಕಿಂತ ಹೆಚ್ಚು ಗಟ್ಟಿ, ತುಕ್ಕು ನಿರೋಧಕ, ಹೆಚ್ಚು ರೋಧಕತೆ (ಉದಾ. ನಿಕ್ರೋಮ್, ಹಿತ್ತಾಳೆ, ಸ್ಟೇನ್‌ಲೆಸ್ ಸ್ಟೀಲ್).')}${chip('ಸವೆತದ ಪರಿಣಾಮಗಳು','ಕಬ್ಬಿಣಕ್ಕೆ ತುಕ್ಕು, ತಾಮ್ರದ ಮೇಲೆ ಹಸಿರು ಪದರ, ಬೆಳ್ಳಿ ಕಪ್ಪಾಗುತ್ತದೆ.')}${chip('ಹಸಿರಾದ ಪಾತ್ರೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಲು ನಿಂಬೆ/ಹುಣಸೆ ಏಕೆ?','ಹಸಿರು ಪದರ ಕ್ಷಾರೀಯ ಕಾಪರ್ ಕಾರ್ಬೊನೇಟ್. ನಿಂಬೆ/ಹುಣಸೆಯ ಆಮ್ಲ ಅದರೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡಿ ಅದನ್ನು ತೆಗೆಯುತ್ತದೆ.')}${chip('ಆನೋಡೀಕರಣ','ಅಲ್ಯುಮಿನಿಯಂ ಮೇಲೆ ವಿದ್ಯುತ್ ಪ್ರಕ್ರಿಯೆಯಿಂದ ದಪ್ಪ ಆಕ್ಸೈಡ್ ಪದರ ನಿರ್ಮಿಸಿ ತುಕ್ಕಿನಿಂದ ರಕ್ಷಣೆ.')}${mini('ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್ ಯಾವುದಕ್ಕೆ?',['ರೈಲು ಹಳಿಗಳನ್ನು ಜೋಡಿಸಲು','ಗಾಜು ಕತ್ತರಿಸಲು','ನೀರು ಕಾಯಿಸಲು','ಬಣ್ಣ ಹಚ್ಚಲು'],0,'ಕರಗಿದ ಕಬ್ಬಿಣ ಸಂದಿಯಲ್ಲಿ ತುಂಬುತ್ತದೆ.')}${mini('ಸೋಡಿಯಂನ ಪಾದರಸದೊಂದಿಗಿನ ಮಿಶ್ರಣ —',['ಅಮಲ್ಗಮ್','ಮಿಶ್ರಲೋಹ ಅಲ್ಲ','ಅದಿರು','ಮಣ್ಣು'],0,'ಪಾದರಸದೊಂದಿಗಿನ ಮಿಶ್ರಲೋಹ ಅಮಲ್ಗಮ್ (amalgam).')}`,
+i:()=>{const {x,w,h}=mk('c9');let go=false,t=0;$('#g9').onclick=()=>{go=true;t=0;addStar(1)};loop(dt=>{if(go)t+=dt;x.clearRect(0,0,w,h);x.fillStyle='#78716c';x.beginPath();x.moveTo(w/2-60,50);x.lineTo(w/2+60,50);x.lineTo(w/2+35,130);x.lineTo(w/2-35,130);x.closePath();x.fill();x.fillStyle=go?'#fb923c':'#a16207';x.beginPath();x.moveTo(w/2-56,56);x.lineTo(w/2+56,56);x.lineTo(w/2+34,126);x.lineTo(w/2-34,126);x.closePath();x.fill();x.fillStyle='#334155';x.fillRect(w/2-90,150,180,16);x.fillRect(w/2-90,150,76,16);if(go&&t>1){x.fillStyle='#f97316';const fl=Math.min(1,(t-1)/2);x.fillRect(w/2-14,130,28,20*fl);x.fillStyle='#fde047';x.fillRect(w/2-14,150,28,16)}if(go){for(let i=0;i<8;i++){x.fillStyle='#fde047';x.fillRect(w/2+Math.sin(t*9+i)*50,40-Math.abs(Math.sin(t*7+i*2))*30,3,3)}}x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='center';x.fillText(go?(t>1?'ಕರಗಿದ ಕಬ್ಬಿಣ ಹಳಿಯ ಸಂದಿಯಲ್ಲಿ':'ಅಭಿಕ್ರಿಯೆ ಆರಂಭ'):'Fe₂O₃ + Al ಪುಡಿ',w/2,28)})}});
+STEPS.push({t:'ಕ್ರಿಯಾಶೀಲ, ಮಧ್ಯಮ ಮತ್ತು ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ : ಆಟ',s:'ಈಗ ಲೋಹಗಳನ್ನು ಕ್ರಿಯಾಶೀಲತೆಗನುಸಾರ ವರ್ಗೀಕರಿಸಿ ನೋಡಿ. ಸ್ವಾಧ್ಯಾಯದಲ್ಲಿ ಕೇಳಿದ ಲೋಹಗಳು ತಾಮ್ರ, ಸತು, ಕ್ಯಾಲ್ಸಿಯಂ, ಮ್ಯಾಗ್ನೀಷಿಯಂ, ಕಬ್ಬಿಣ, ಸೋಡಿಯಂ ಮತ್ತು ಲಿಥಿಯಂ.',
+h:()=>`<h3>🎮 ವರ್ಗೀಕರಿಸಿ</h3>${cg([['Cu',2],['Zn',1],['Ca',0],['Mg',0],['Fe',1],['Na',0],['Li',0]],['ಕ್ರಿಯಾಶೀಲ','ಮಧ್ಯಮ ಕ್ರಿಯಾಶೀಲ','ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ'])}<h3>🧪 ಸ್ವಾಧ್ಯಾಯ-ಪ್ರಶ್ನೆಗಳು</h3>${mini("ಲೋಹ 'ಅ' ನ ವಿನ್ಯಾಸ 2,8,1 (Na) ಮತ್ತು 'ಬ' ನ 2,8,8,2 (Ca). ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಯಾವುದು?",['ಅ (Na)','ಬ (Ca)','ಎರಡೂ ಸಮಾನ','ಹೇಳಲಾಗದು'],0,'ಶ್ರೇಣಿಯಲ್ಲಿ Na ಇದು Ca ಗಿಂತ ಮೇಲಿದೆ. 2Na + 2HCl → 2NaCl + H₂↑ ; Ca + 2HCl → CaCl₂ + H₂↑.')}<div class="warn">ನೆನಪಿಡಿ : ಶ್ರೇಣಿಯಲ್ಲಿ K, Na, Li, Ca, Mg ಮೇಲ್ಭಾಗದಲ್ಲಿರುತ್ತವೆ, ಆದ್ದರಿಂದ ಅವನ್ನು ಅತಿ ಕ್ರಿಯಾಶೀಲ ಎನ್ನುತ್ತಾರೆ.</div>`});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['ಬಾಕ್ಸೈಟ್','ಅಲ್ಯುಮಿನಿಯಂನ ಅದಿರು'],['ಸಿನ್ನಬಾರ್','ಪಾದರಸದ ಅದಿರು'],['ಕ್ಯಾಸಿಟರೈಟ್','ತವರದ ಅದಿರು'],['ನೊರೆ ತೇಲುವಿಕೆ','ಪೈನ್ ಎಣ್ಣೆ, ಸಲ್ಫೈಡ್ ಅದಿರು'],['ಕಾಂತೀಯ ಬೇರ್ಪಡಿಕೆ','ಕಾಂತೀಯ ಅದಿರಿಗೆ'],['ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹಗಳ ಹೊರತೆಗೆಯುವಿಕೆ'],['ಥರ್ಮಿಟ್','Fe₂O₃ + Al'],['ಅಮಲ್ಗಮ್','ಪಾದರಸದ ಮಿಶ್ರಲೋಹ']]));
+STEPS.push(checkStep(['ಲೋಹ-ಅಲೋಹಗಳ ಗುಣಧರ್ಮ ಮತ್ತು ಅಪವಾದ ಹೇಳಬಲ್ಲೆ','ಲೋಹಗಳ ಗಾಳಿ, ನೀರು, ಆಮ್ಲದೊಂದಿಗಿನ ಅಭಿಕ್ರಿಯೆ ಹೇಳಬಲ್ಲೆ','ಕ್ರಿಯಾಶೀಲತಾ ಶ್ರೇಣಿಯಿಂದ ಸ್ಥಾನಪಲ್ಲಟ ಗುರುತಿಸಬಲ್ಲೆ','ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳ ಗುಣಧರ್ಮ ಹೇಳಬಲ್ಲೆ','ಅದಿರು, ಖನಿಜ, ಸಾಂದ್ರೀಕರಣದ ವಿಧಾನಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಕ್ರಿಯಾಶೀಲತೆಗನುಸಾರ ಹೊರತೆಗೆಯುವ ವಿಧಾನ ಹೇಳಬಲ್ಲೆ','ಅಲ್ಯುಮಿನಿಯಂ ಹೊರತೆಗೆಯುವಿಕೆ ಹೇಳಬಲ್ಲೆ','ಮಿಶ್ರಲೋಹ, ಸವೆತ, ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್ ಹೇಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 8 : ಲೋಹ ವಿಜ್ಞಾನ';
+const MR=[
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ದ್ರವ ಲೋಹ?','ಪಾದರಸ','ಬ್ರೋಮಿನ್','ಸೋಡಿಯಂ','ಸತು','ಪಾದರಸ ಕೋಣೆಯ ತಾಪದಲ್ಲಿ ದ್ರವ ಲೋಹ. ಬ್ರೋಮಿನ್ ದ್ರವ ಅಲೋಹ.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಹೊಳೆಯುವ ಅಲೋಹ ಯಾವುದು?','ಅಯೋಡಿನ್','ಸಲ್ಫರ್','ಕಾರ್ಬನ್ (ಇದ್ದಿಲು)','ರಂಜಕ','ಅಯೋಡಿನ್ ಅಲೋಹ ಆದರೂ ಹೊಳೆಯುತ್ತದೆ.'],
+['ವಿದ್ಯುತ್ ವಾಹಕ ಅಲೋಹ —','ಗ್ರ್ಯಾಫೈಟ್','ವಜ್ರ','ಗಂಧಕ','ರಂಜಕ','ಗ್ರ್ಯಾಫೈಟ್‌ನಲ್ಲಿ ಮುಕ್ತ ಎಲೆಕ್ಟ್ರಾನ್‌ಗಳಿರುತ್ತವೆ.'],
+['ಲೋಹಗಳನ್ನು ತಂತಿಯಾಗಿ ಎಳೆಯುವ ಗುಣಕ್ಕೆ —','ತನ್ಯತೆ','ಬಡಿಯುವಿಕೆ (ಆಘಾತವರ್ಧ್ಯತೆ)','ನಾದಮಯತೆ','ವಿದ್ಯತೆ (ಕರಗುವಿಕೆ)','ತನ್ಯತೆ = ductility.'],
+['ಲೋಹಗಳನ್ನು ಹಾಳೆಯಾಗಿ ಬಡಿಯುವ ಗುಣಕ್ಕೆ —','ಬಡಿಯುವಿಕೆ (ಆಘಾತವರ್ಧ್ಯತೆ)','ತನ್ಯತೆ','ಸುಲಭ ಮುರಿಯುವಿಕೆ','ಸಾಂದ್ರತೆ','ಬಡಿಯುವಿಕೆ (ಆಘಾತವರ್ಧ್ಯತೆ) = malleability.'],
+['ಅತಿ ತನ್ಯ ಲೋಹ —','ಚಿನ್ನ','ಕಬ್ಬಿಣ','ಸೀಸ','ಸತು','ಚಿನ್ನದ ಅತಿ ತೆಳು ತಂತಿಗಳಾಗುತ್ತವೆ.'],
+['ಸೋಡಿಯಂ ಲೋಹವನ್ನು ಯಾವುದರಲ್ಲಿ ಇಡುತ್ತಾರೆ?','ಸೀಮೆಎಣ್ಣೆ','ನೀರು','ಗಾಳಿ','ಆಲ್ಕೋಹಾಲ್','ಗಾಳಿ ಮತ್ತು ನೀರಿನೊಂದಿಗೆ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ತಪ್ಪಿಸಲು.'],
+['ಸೋಡಿಯಂನ ಗಾಳಿಯಲ್ಲಿನ ದಹನ : 4Na + O₂ →','2Na₂O','2NaO','Na₂O₂','NaO₂','Na₂O ಸೋಡಿಯಂ ಆಕ್ಸೈಡ್.'],
+['ಲೋಹಗಳ ಆಕ್ಸೈಡ್ ಹೆಚ್ಚಾಗಿ —','ಕ್ಷಾರೀಯ','ಆಮ್ಲೀಯ','ಯಾವಾಗಲೂ ತಟಸ್ಥ','ಅನಿಲ','ಲೋಹ ಆಕ್ಸೈಡ್‌ಗಳು ಮುಖ್ಯವಾಗಿ ಕ್ಷಾರೀಯ.'],
+['ಅಲೋಹಗಳ ಆಕ್ಸೈಡ್ ಹೆಚ್ಚಾಗಿ —','ಆಮ್ಲೀಯ','ಕ್ಷಾರೀಯ','ಯಾವಾಗಲೂ ತಟಸ್ಥ','ಲೋಹರೂಪ','CO₂ ನೀರಿನಲ್ಲಿ ಬೆರೆತು ಕಾರ್ಬೊನಿಕ್ ಆಮ್ಲ.'],
+['ಆಮ್ಲ ಮತ್ತು ಪ್ರತ್ಯಾಮ್ಲ ಎರಡರೊಂದಿಗೂ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವ ಆಕ್ಸೈಡ್ —','ಉಭಯಧರ್ಮೀ (Al₂O₃)','ಆಮ್ಲೀಯ','ಕ್ಷಾರೀಯ','ಉದಾಸೀನ','Al₂O₃ ಮತ್ತು ZnO ಉಭಯಧರ್ಮೀ.'],
+['2Na + 2H₂O → 2NaOH + ?','H₂','O₂','CO₂','N₂','ಹೈಡ್ರೋಜನ್ ಅನಿಲ ಹೊರಬರುತ್ತದೆ.'],
+['ತಣ್ಣೀರಿನೊಂದಿಗೆ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವ ಲೋಹ —','ಪೊಟ್ಯಾಸಿಯಂ','ತಾಮ್ರ','ಬೆಳ್ಳಿ','ಚಿನ್ನ','K ಅತಿ ಕ್ರಿಯಾಶೀಲ.'],
+['ಹಬೆಯೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವ ಲೋಹ —','ಸತು','ಚಿನ್ನ','ಬೆಳ್ಳಿ','ತಾಮ್ರ','Zn ಹಬೆಯೊಂದಿಗೆ ZnO + H₂.'],
+['ತೆಳು HCl ನೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡದ ಲೋಹ —','ತಾಮ್ರ','ಸತು','ಕಬ್ಬಿಣ','ಮ್ಯಾಗ್ನೀಷಿಯಂ','Cu ಹೈಡ್ರೋಜನ್‌ಗಿಂತ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ.'],
+['Mg + 2HCl → MgCl₂ + ?','H₂','O₂','Cl₂','H₂O','ಹೈಡ್ರೋಜನ್ ಅನಿಲ ಹೊರಬರುತ್ತದೆ.'],
+['ಲೋಹಗಳ ಸಾಪೇಕ್ಷ ಕ್ರಿಯಾಶೀಲತೆ ನಿರ್ಧರಿಸಲು ಯಾವ ಅಭಿಕ್ರಿಯೆ ಬಳಸುತ್ತಾರೆ?','ಲೋಹ ಮತ್ತು ಇನ್ನೊಂದು ಲೋಹದ ಲವಣದ ದ್ರಾವಣದ ಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆ','ಕೇವಲ ದಹನ','ನೀರು ಮಾತ್ರ','ಕೇವಲ ಆಮ್ಲ','ಎಲ್ಲಾ ಲೋಹಗಳು ಎಲ್ಲಾ ಕಾರಕಗಳೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವುದಿಲ್ಲ.'],
+['Fe + CuSO₄ → ?','FeSO₄ + Cu','Fe₂O₃ + Cu','ಏನೂ ಇಲ್ಲ','FeCu','ಕಬ್ಬಿಣ ತಾಮ್ರವನ್ನು ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ.'],
+['ತಾಮ್ರದ ನಾಣ್ಯ AgNO₃ ನಲ್ಲಿ ಮುಳುಗಿಸಿದಾಗ —','ಬೆಳ್ಳಿಯ ಹೊಳೆಯುವ ಪದರ ಸೇರುತ್ತದೆ','ಏನೂ ಇಲ್ಲ','ನಾಣ್ಯ ಕರಗುತ್ತದೆ','H₂ ಹೊರಬರುತ್ತದೆ','Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.'],
+['ಕ್ರಿಯಾಶೀಲತಾ ಶ್ರೇಣಿಯಲ್ಲಿ ಅತಿ ಮೇಲೆ —','ಪೊಟ್ಯಾಸಿಯಂ','ಚಿನ್ನ','ತಾಮ್ರ','ಕಬ್ಬಿಣ','K ಅತಿ ಕ್ರಿಯಾಶೀಲ.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಅತಿ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ —','ಚಿನ್ನ','ಕಬ್ಬಿಣ','ಸತು','ಸೋಡಿಯಂ','Au ಶ್ರೇಣಿಯ ತಳದಲ್ಲಿ.'],
+['ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ ಲೋಹವನ್ನು ಅದರ ಲವಣದ ದ್ರಾವಣದಿಂದ —','ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ','ಹೀರುತ್ತದೆ','ಕರಗಿಸುತ್ತದೆ','ಹೆಪ್ಪುಗಟ್ಟಿಸುತ್ತದೆ','ಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆ.'],
+['Zn + FeSO₄ →','ZnSO₄ + Fe','ಏನೂ ಇಲ್ಲ','ZnO + Fe','Fe₂O₃','Zn > Fe.'],
+['ಲೋಹಗಳು ಎಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು —','ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ','ಪಡೆಯುತ್ತವೆ','ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ','ಸೃಷ್ಟಿಸುತ್ತವೆ','ಧನ ಅಯಾನ್ ಆಗುತ್ತವೆ.'],
+['ಅಲೋಹಗಳು ಎಲೆಕ್ಟ್ರಾನ್‌ಗಳನ್ನು —','ಪಡೆಯುತ್ತವೆ','ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ','ನಾಶ ಮಾಡುತ್ತವೆ','ಏನೂ ಇಲ್ಲ','ಋಣ ಅಯಾನ್ ಆಗುತ್ತವೆ.'],
+['NaCl ಇದು —','ಅಯಾನಿಕ ಸಂಯುಕ್ತ','ಸಹಸಂಯೋಜಕ ಸಂಯುಕ್ತ','ಲೋಹ','ಮಿಶ್ರಲೋಹ','Na⁺ ಮತ್ತು Cl⁻.'],
+['ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳ ದ್ರವನ ಬಿಂದು —','ಹೆಚ್ಚು','ಅತಿ ಕಡಿಮೆ','ಶೂನ್ಯ','ಇಲ್ಲ','ಅಯಾನಿಕ ಬಂಧ ಪ್ರಬಲ.'],
+['ಘನ NaCl ವಿದ್ಯುತ್ —','ಹರಿಸುವುದಿಲ್ಲ','ಹರಿಸುತ್ತದೆ','ಅರ್ಧ ಹರಿಸುತ್ತದೆ','ಸೃಷ್ಟಿಸುತ್ತದೆ','ಅಯಾನುಗಳು ಜಾಗದಲ್ಲಿ ಬಂಧಿತ.'],
+['ಕರಗಿದ NaCl —','ವಿದ್ಯುತ್ ವಾಹಕ','ವಿದ್ಯುತ್ ಅವಾಹಕ','ಕಾಂತೀಯ','ಅನಿಲ','ಅಯಾನುಗಳು ಮುಕ್ತವಾಗುತ್ತವೆ.'],
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಅಯಾನಿಕ ಸಂಯುಕ್ತ —','KBr','ಸಕ್ಕರೆ','ಆಲ್ಕೋಹಾಲ್','ಗ್ಲೂಕೋಸ್','K⁺ ಮತ್ತು Br⁻.'],
+['ಯಾವ ಖನಿಜದಿಂದ ಲೋಹವನ್ನು ಲಾಭದಾಯಕವಾಗಿ ಪಡೆಯಬಹುದೋ ಅದಕ್ಕೆ —','ಅದಿರು','ಮಣ್ಣು','ಅಮಲ್ಗಮ್','ಮರಳು','ಅದಿರು.'],
+['ಅದಿರಿನೊಂದಿಗಿನ ಮಣ್ಣು, ಮರಳಿಗೆ —','ಮಣ್ಣಿನ ಕಲ್ಮಶ','ಅದಿರು','ಮಿಶ್ರಲೋಹ','ಅಮಲ್ಗಮ್','Gangue.'],
+['ಬಾಕ್ಸೈಟ್ ಈ ಲೋಹದ ಅದಿರು —','ಅಲ್ಯುಮಿನಿಯಂ','ಕಬ್ಬಿಣ','ತವರ','ಪಾದರಸ','Al₂O₃·2H₂O.'],
+['ಕ್ಯಾಸಿಟರೈಟ್ ಈ ಲೋಹದ ಅದಿರು —','ತವರ','ಪಾದರಸ','ತಾಮ್ರ','ಸತು','SnO₂.'],
+['ಸಿನ್ನಬಾರ್ ಈ ಲೋಹದ ಅದಿರು —','ಪಾದರಸ','ತವರ','ಕಬ್ಬಿಣ','ಅಲ್ಯುಮಿನಿಯಂ','HgS.'],
+['ಅದಿರಿನ ಸಾಂದ್ರೀಕರಣ ಎಂದರೆ —','ಮಣ್ಣಿನ ಕಲ್ಮಶ ತೆಗೆಯುವುದು','ಲೋಹ ಕರಗಿಸುವುದು','ಲೋಹಕ್ಕೆ ಬಣ್ಣ ಹಚ್ಚುವುದು','ಲೋಹ ಸೋಸುವುದು','Ore dressing.'],
+['ಭಾರ ಅದಿರಿನ ಕಣಗಳನ್ನು ನೀರಿನ ಹರಿವಿನಿಂದ ಬೇರ್ಪಡಿಸುವ ವಿಧಾನ —','ನೀರಿನ ಹರಿವು ಆಧಾರಿತ ಬೇರ್ಪಡಿಕೆ (ತೊಳೆಯುವಿಕೆ)','ಕಾಂತೀಯ','ನೊರೆ ತೇಲುವಿಕೆ','ಲೀಚಿಂಗ್','ಗುರುತ್ವ ಮತ್ತು ಹರಿವು.'],
+['ಕಾಂತೀಯ ಅದಿರನ್ನು ಯಾವ ವಿಧಾನದಿಂದ ಬೇರ್ಪಡಿಸುತ್ತಾರೆ?','ಕಾಂತೀಯ ಬೇರ್ಪಡಿಕೆ','ನೊರೆ ತೇಲುವಿಕೆ','ಲೀಚಿಂಗ್','ಜರಡಿ','ಕಾಂತದ ಕಡೆ ಆಕರ್ಷಿತವಾಗುತ್ತದೆ.'],
+['ನೊರೆ ತೇಲುವಿಕೆಯಲ್ಲಿ ಯಾವ ಎಣ್ಣೆ ಬಳಸುತ್ತಾರೆ?','ಪೈನ್ ಎಣ್ಣೆ','ಸಾಸಿವೆ ಎಣ್ಣೆ','ಸೀಮೆಎಣ್ಣೆ','ಹರಳೆಣ್ಣೆ','ಪೈನ್ ಎಣ್ಣೆ ಕಣಗಳನ್ನು ನೊರೆಗೆ ಅಂಟಿಸುತ್ತದೆ.'],
+['ನೊರೆ ತೇಲುವಿಕೆ ಯಾವ ಅದಿರಿಗೆ?','ಸಲ್ಫೈಡ್ ಅದಿರು','ಆಕ್ಸೈಡ್ ಅದಿರು','ಕಾರ್ಬೊನೇಟ್','ಕ್ಲೋರೈಡ್','ಸಲ್ಫೈಡ್ ಅದಿರು ಉದಾ. ಗ್ಯಾಲೇನಾ.'],
+['ಬಾಕ್ಸೈಟ್‌ನ ಲೀಚಿಂಗ್‌ಗಾಗಿ —','ಸಾಂದ್ರ NaOH','ಸಾಂದ್ರ HCl','ನೀರು','ಆಲ್ಕೋಹಾಲ್','Al₂O₃ NaOH ನಲ್ಲಿ ಕರಗುತ್ತದೆ.'],
+['ಅದಿರು ಪುಡಿ ಮಾಡಲು ಬಳಸುತ್ತಾರೆ —','ಜಾ ಕ್ರಶರ್ / ಬಾಲ್ ಮಿಲ್','ಇಕ್ಕಳ','ಸುತ್ತಿಗೆ ಮಾತ್ರ','ಜರಡಿ ಮಾತ್ರ','ಅದಿರನ್ನು ಪುಡಿ ಮಾಡಲು.'],
+['ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹ ಪಡೆಯುವ ವಿಧಾನ —','ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಕೇವಲ ಉಷ್ಣತೆ','ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ','ಸೋಸುವುದು','K ರಿಂದ Al.'],
+['ಮಧ್ಯಮ ಕ್ರಿಯಾಶೀಲ ಲೋಹ —','ಆಕ್ಸೈಡ್ + ಕಾರ್ಬನ್‌ನಿಂದ ಅಪಕರ್ಷಣ','ವಿದ್ಯುತ್ ವಿಭಜನೆ','ನೀರಿನಿಂದ ತೊಳೆಯುವುದು','ಕಾಂತದಿಂದ','Zn, Fe, Pb.'],
+['ಸಿನ್ನಬಾರ್‌ನಿಂದ ಪಾದರಸ ಪಡೆಯುವ ವಿಧಾನ —','ಭರ್ಜನ (ಉಷ್ಣತೆ)','ವಿದ್ಯುತ್ ವಿಭಜನೆ','ನೊರೆ ತೇಲುವಿಕೆ','ಕಾಂತ','HgS + O₂ → Hg + SO₂.'],
+['ಅಲ್ಯುಮಿನಿಯಂ ಹೊರತೆಗೆಯುವ ವಿಧಾನ —','ಹಾಲ್ ವಿಧಾನ','ಭರ್ಜನ','ಕಾಂತೀಯ','ಲೀಚಿಂಗ್ ಮಾತ್ರ','Hall–Héroult.'],
+['ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆಯಲ್ಲಿ Al ಸಂಗ್ರಹವಾಗುತ್ತದೆ —','ಕ್ಯಾಥೋಡ್‌ನಲ್ಲಿ','ಆನೋಡ್‌ನಲ್ಲಿ','ದ್ರಾವಣದ ಮೇಲೆ','ಎಲ್ಲಿಯೂ ಇಲ್ಲ','Al³⁺ + 3e⁻ → Al.'],
+['ಕ್ರಯೋಲೈಟ್ ಬೆರೆಸುವ ಕಾರಣ —','ದ್ರವನ ಬಿಂದು ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಬಣ್ಣ ಬರುತ್ತದೆ','ವೇಗ ಕಡಿಮೆ','ಆಮ್ಲ ಆಗುತ್ತದೆ','ಶಕ್ತಿ ಉಳಿತಾಯ.'],
+['ಆನೋಡ್ ಅನ್ನು ಕಾಲಕಾಲಕ್ಕೆ ಬದಲಿಸಬೇಕಾಗುತ್ತದೆ ಏಕೆಂದರೆ —','ಕಾರ್ಬನ್ ಆನೋಡ್ O₂ ನಿಂದ ಉರಿಯುತ್ತದೆ','ಕರಗುತ್ತದೆ','ತುಕ್ಕು ಹಿಡಿಯುತ್ತದೆ','ಕಳುವಾಗುತ್ತದೆ','C + O₂ → CO₂.'],
+['ಥರ್ಮಿಟ್ ಅಭಿಕ್ರಿಯೆ —','Fe₂O₃ + 2Al → Al₂O₃ + 2Fe','Fe + Al','Al + O₂','Fe₂O₃ + C','ಅಲ್ಯುಮಿನಿಯಂ ಅಪಕರ್ಷಕ.'],
+['ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್ ಯಾವುದಕ್ಕೆ?','ರೈಲು ಹಳಿ ಜೋಡಿಸಲು','ಬಟ್ಟೆ ಹೊಲಿಯಲು','ಗಾಜು ಕತ್ತರಿಸಲು','ಬಣ್ಣಕ್ಕಾಗಿ','ಕರಗಿದ ಕಬ್ಬಿಣ ಸಂದಿಯಲ್ಲಿ ತುಂಬುತ್ತದೆ.'],
+['ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಲೋಹಗಳನ್ನು ಕರಗಿಸಿ ಮಾಡಿದ ಮಿಶ್ರಣಕ್ಕೆ —','ಮಿಶ್ರಲೋಹ','ಅದಿರು','ಅಮಲ್ಗಮ್ ಮಾತ್ರ','ಕಲ್ಮಶ','Alloy.'],
+['ಪಾದರಸದೊಂದಿಗಿನ ಮಿಶ್ರಲೋಹಕ್ಕೆ —','ಅಮಲ್ಗಮ್','ಹಿತ್ತಾಳೆ','ಕಂಚು','ಉಕ್ಕು','Amalgam.'],
+['ಗಾಳಿ-ನೀರಿನಿಂದ ಲೋಹ ನಿಧಾನವಾಗಿ ನಾಶವಾಗುವುದಕ್ಕೆ —','ಸವೆತ','ಆನೋಡೀಕರಣ','ಲೀಚಿಂಗ್','ಲೋಹ ವಿಜ್ಞಾನ','Corrosion.'],
+['ತಾಮ್ರದ ಪಾತ್ರೆಗಳ ಮೇಲೆ ಹಸಿರು ಪದರ —','ಕ್ಷಾರೀಯ ಕಾಪರ್ ಕಾರ್ಬೊನೇಟ್','ತುಕ್ಕು','ಕಾಪರ್ ಆಕ್ಸೈಡ್ ಮಾತ್ರ','ಚಿನ್ನ','Cu ಸವೆತ.'],
+['ಹಸಿರಾದ ಪಾತ್ರೆಗಳು ನಿಂಬೆ/ಹುಣಸೆಯಿಂದ ಸ್ವಚ್ಛವಾಗುತ್ತವೆ, ಏಕೆಂದರೆ —','ಅದರಲ್ಲಿನ ಆಮ್ಲ ಹಸಿರು ಪದರ ತೆಗೆಯುತ್ತದೆ','ಅದರಲ್ಲಿ ಲವಣ','ಅದರಲ್ಲಿ ನೀರು','ಅದರಲ್ಲಿ ಬಣ್ಣ','ಆಮ್ಲ + ಪ್ರತ್ಯಾಮ್ಲ.'],
+['ಆನೋಡೀಕರಣ ಯಾವ ಲೋಹದ್ದು?','ಅಲ್ಯುಮಿನಿಯಂ','ಚಿನ್ನ','ಬೆಳ್ಳಿ','ಪಾದರಸ','ದಪ್ಪ ಆಕ್ಸೈಡ್ ಪದರ.'],
+['ಕಬ್ಬಿಣದ ಪುಡಿ CuSO₄ ದ್ರಾವಣದಲ್ಲಿ ಹಾಕಿದರೆ ದ್ರಾವಣದ ನೀಲಿ ಬಣ್ಣ —','ತಿಳಿಯಾಗುತ್ತದೆ','ಗಾಢವಾಗುತ್ತದೆ','ಹಾಗೆಯೇ','ಕಪ್ಪು','Cu ದ್ರಾವಣದಿಂದ ಕಡಿಮೆಯಾಗುತ್ತದೆ.']
+];
+const S1=[['','ಪದಾರ್ಥ ↔ ಗುಣಧರ್ಮ : KBr —',['ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತದೆ','ದಹನಶೀಲ','ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ','ಹೆಚ್ಚು ತನ್ಯತೆ'],0,'ಅಯಾನಿಕ ಸಂಯುಕ್ತ ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತದೆ.'],['','ಚಿನ್ನ —',['ಹೆಚ್ಚು ತನ್ಯತೆ','ದಹನಶೀಲ','ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತದೆ','ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ'],0,'ಚಿನ್ನದ ಅತಿ ತೆಳು ತಂತಿ ಆಗುತ್ತದೆ.'],['','ಗಂಧಕ —',['ದಹನಶೀಲ','ಹೆಚ್ಚು ತನ್ಯತೆ','ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತದೆ','ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ'],0,'S + O₂ → SO₂.'],['','ನಿಯಾನ್ —',['ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ','ದಹನಶೀಲ','ಹೆಚ್ಚು ತನ್ಯತೆ','ನೀರಿನಲ್ಲಿ ಕರಗುತ್ತದೆ'],0,'ಉದಾತ್ತ ಅನಿಲ ನಿಷ್ಕ್ರಿಯ.']];
+const S3=[['ಅ','ಬಾಕ್ಸೈಟ್ —',['ಅಲ್ಯುಮಿನಿಯಂ','ಪಾದರಸ','ತವರ','ಸತು'],0,'Al₂O₃·2H₂O.'],['ಆ','ಕ್ಯಾಸಿಟರೈಟ್ —',['ತವರ','ಪಾದರಸ','ಅಲ್ಯುಮಿನಿಯಂ','ಕಬ್ಬಿಣ'],0,'SnO₂.'],['ಇ','ಸಿನ್ನಬಾರ್ —',['ಪಾದರಸ','ತವರ','ಅಲ್ಯುಮಿನಿಯಂ','ತಾಮ್ರ'],0,'HgS.']];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(8)+`
+<div class="card"><h2>ಪ್ರ. 1) ಹೆಸರು ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಸೋಡಿಯಂನ ಪಾದರಸದೊಂದಿಗಿನ ಅಮಲ್ಗಮ್ ಪದಾರ್ಥ','ಸೋಡಿಯಂ ಅಮಲ್ಗಮ್.','y1a')}${rv('<span class="qn">ಆ)</span> ಅಲ್ಯುಮಿನಿಯಂನ ಸಾಮಾನ್ಯ ಅದಿರಿನ ಅಣುಸೂತ್ರ','Al₂O₃·2H₂O (ಬಾಕ್ಸೈಟ್).','y1b')}${rv('<span class="qn">ಇ)</span> ಆಮ್ಲ ಮತ್ತು ಪ್ರತ್ಯಾಮ್ಲ ಎರಡರೊಂದಿಗೂ ಅಭಿಕ್ರಿಯೆ ಮಾಡಿ ಲವಣ ಮತ್ತು ನೀರು ಕೊಡುವ ಆಕ್ಸೈಡ್','ಉಭಯಧರ್ಮೀ ಆಕ್ಸೈಡ್, ಉದಾ. Al₂O₃.','y1c')}${rv('<span class="qn">ಈ)</span> ಅದಿರನ್ನು ಪುಡಿ ಮಾಡುವ ಸಾಧನ','ಜಾ ಕ್ರಶರ್ / ಬಾಲ್ ಮಿಲ್.','y1d')}${rv('<span class="qn">ಉ)</span> ವಿದ್ಯುತ್ ವಾಹಕ ಅಲೋಹ','ಗ್ರ್ಯಾಫೈಟ್.','y1e')}${rv('<span class="qn">ಊ)</span> ಉದಾತ್ತ ಲೋಹಗಳನ್ನು ಕರಗಿಸುವ ಅಭಿಕರ್ತೃ','ಅಕ್ವಾ ರೀಜಿಯಾ (Aqua regia) : ಸಾಂದ್ರ HCl : ಸಾಂದ್ರ HNO₃ = 3 : 1.','y1f')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಪದಾರ್ಥ ಮತ್ತು ಗುಣಧರ್ಮಗಳ ಜೋಡಿ ಹೊಂದಿಸಿ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಲೋಹ ಮತ್ತು ಅದಿರುಗಳ ಜೋಡಿ</h2>${mc(S3)}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಪದಗಳನ್ನು ಸ್ಪಷ್ಟಪಡಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ಲೋಹ ವಿಜ್ಞಾನ','ಅದಿರಿನಿಂದ ಶುದ್ಧ ಲೋಹ ಪಡೆಯುವ ಸಂಪೂರ್ಣ ಪ್ರಕ್ರಿಯೆಗೆ ಲೋಹ ವಿಜ್ಞಾನ ಎನ್ನುತ್ತಾರೆ.','y4a')}${rv('<span class="qn">ಆ)</span> ಖನಿಜಗಳು','ಪ್ರಕೃತಿಯಲ್ಲಿ ಸಿಗುವ ಲೋಹಗಳ ನೈಸರ್ಗಿಕ ಸಂಯುಕ್ತ/ಪದಾರ್ಥ ಖನಿಜಗಳು.','y4b')}${rv('<span class="qn">ಇ)</span> ಅದಿರುಗಳು','ಯಾವ ಖನಿಜದಿಂದ ಲೋಹ ಲಾಭದಾಯಕವಾಗಿ ಮತ್ತು ಅಗ್ಗವಾಗಿ ಪಡೆಯಬಹುದೋ ಅದು ಅದಿರು.','y4c')}${rv('<span class="qn">ಈ)</span> ಮಣ್ಣಿನ ಕಲ್ಮಶ','ಅದಿರಿನೊಂದಿಗಿರುವ ಮಣ್ಣು, ಮರಳು ಇತ್ಯಾದಿ ಅನಗತ್ಯ ಪದಾರ್ಥ.','y4d')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ವೈಜ್ಞಾನಿಕ ಕಾರಣಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಹಸಿರಾದ ತಾಮ್ರದ ಪಾತ್ರೆ ಸ್ವಚ್ಛಗೊಳಿಸಲು ನಿಂಬೆ/ಹುಣಸೆ ಬಳಸುತ್ತಾರೆ.','ಹಸಿರು ಪದರ ಕ್ಷಾರೀಯ. ನಿಂಬೆ/ಹುಣಸೆಯ ಆಮ್ಲದೊಂದಿಗೆ ಅಭಿಕ್ರಿಯೆಯಾಗಿ ಅದು ಹೋಗುತ್ತದೆ.','y5a')}${rv('<span class="qn">ಆ)</span> ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳ ದ್ರವನ ಬಿಂದು ಹೆಚ್ಚು.','ಅಯಾನುಗಳ ನಡುವಿನ ಆಕರ್ಷಣೆ ಪ್ರಬಲ. ಅದನ್ನು ಮುರಿಯಲು ಹೆಚ್ಚು ಶಕ್ತಿ ಬೇಕು.','y5b')}${rv('<span class="qn">ಇ)</span> ಸೋಡಿಯಂ ಅನ್ನು ಯಾವಾಗಲೂ ಸೀಮೆಎಣ್ಣೆಯಲ್ಲಿ ಇಡುತ್ತಾರೆ.','ಗಾಳಿ ಮತ್ತು ನೀರಿನೊಂದಿಗೆ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ಆಗಿ ಬೆಂಕಿ ಹತ್ತಬಹುದು. ಸೀಮೆಎಣ್ಣೆ ಅದರಿಂದ ರಕ್ಷಿಸುತ್ತದೆ.','y5c')}${rv('<span class="qn">ಈ)</span> ನೊರೆ ತೇಲುವಿಕೆಯಲ್ಲಿ ಪೈನ್ ಎಣ್ಣೆ ಬಳಸುತ್ತಾರೆ.','ಪೈನ್ ಎಣ್ಣೆ ಸಲ್ಫೈಡ್ ಅದಿರಿನ ಕಣಗಳನ್ನು ನೊರೆಗೆ ಅಂಟಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವು ಮೇಲೆ ಬರುತ್ತವೆ ಮತ್ತು ಕಲ್ಮಶ ಕೆಳಗೆ ಉಳಿಯುತ್ತದೆ.','y5d')}${rv('<span class="qn">ಉ)</span> ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆಯಲ್ಲಿ ಆನೋಡ್ ಬದಲಿಸಬೇಕಾಗುತ್ತದೆ.','ಆನೋಡ್‌ನಲ್ಲಿ ಉಂಟಾಗುವ O₂ ಕಾರ್ಬನ್ ಆನೋಡ್‌ನೊಂದಿಗೆ ಸಂಯೋಗವಾಗಿ CO₂ ಉಂಟುಮಾಡುತ್ತದೆ. ಆದ್ದರಿಂದ ಆನೋಡ್ ಸವೆಯುತ್ತದೆ.','y5e')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ತಾಮ್ರದ ನಾಣ್ಯ AgNO₃ ನಲ್ಲಿ ಮುಳುಗಿಸಿದಾಗ ಹೊಳಪು ಏಕೆ?</h2>${rv('','Cu ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲವಾದ್ದರಿಂದ Ag ಅನ್ನು ಅದರ ಲವಣದಿಂದ ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ. ನಾಣ್ಯದ ಮೇಲೆ ಬೆಳ್ಳಿಯ ಪದರ ಸೇರುತ್ತದೆ. Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag','y6')}</div>
+<div class="card"><h2>ಪ್ರ. 7) 'ಅ' (2,8,1) ಮತ್ತು 'ಬ' (2,8,8,2)</h2>${rv('ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಯಾವುದು? HCl ಜೊತೆ ಅಭಿಕ್ರಿಯೆ ಬರೆಯಿರಿ.','ಅ = Na, ಬ = Ca. ಶ್ರೇಣಿಯ ಪ್ರಕಾರ Na ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ. 2Na + 2HCl → 2NaCl + H₂↑ ; Ca + 2HCl → CaCl₂ + H₂↑.','y7')}</div>
+<div class="card"><h2>ಪ್ರ. 8) ಚಿತ್ರಗಳನ್ನು ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಕಾಂತೀಯ ಬೇರ್ಪಡಿಕೆ','ಕಾಂತದ ಸುತ್ತ ತಿರುಗುವ ಪಟ್ಟಿ, ಒಂದು ಬದಿಗೆ ಕಾಂತೀಯ ಅದಿರು, ಇನ್ನೊಂದು ಬದಿಗೆ ಕಲ್ಮಶ, ಎರಡು ರಾಶಿಗಳು ಹೆಸರುಗಳೊಂದಿಗೆ.','y8a')}${rv('<span class="qn">ಆ)</span> ನೊರೆ ತೇಲುವಿಕೆ','ನೀರು + ಪೈನ್ ಎಣ್ಣೆ, ಗಾಳಿಯ ಗುಳ್ಳೆಗಳು, ಮೇಲೆ ನೊರೆ (ಅದಿರು), ತಳದಲ್ಲಿ ಮಣ್ಣಿನ ಕಲ್ಮಶ.','y8b')}${rv('<span class="qn">ಇ)</span> ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆ','ಗ್ರ್ಯಾಫೈಟ್ ಆನೋಡ್, ಉಕ್ಕಿನ ಪಾತ್ರೆ (ಕ್ಯಾಥೋಡ್), ಕರಗಿದ Al₂O₃ + ಕ್ರಯೋಲೈಟ್, ತಳದಲ್ಲಿ Al.','y8c')}${rv('<span class="qn">ಈ)</span> ನೀರಿನ ಹರಿವು ಆಧಾರಿತ ಬೇರ್ಪಡಿಕೆ','ಇಳಿಜಾರು ಮೇಲ್ಮೈ ಮೇಲೆ ನೀರಿನ ಹರಿವು, ಭಾರ ಅದಿರಿನ ಕಣಗಳು ಮೊದಲು ಕೆಳಗೆ, ಹಗುರ ಕಲ್ಮಶ ಮುಂದೆ ಹರಿಯುತ್ತದೆ.','y8d')}</div>
+<div class="card"><h2>ಪ್ರ. 9) ರಾಸಾಯನಿಕ ಸಮೀಕರಣಗಳು</h2>${rv('<span class="qn">ಅ)</span> ಅಲ್ಯುಮಿನಿಯಂನ ಗಾಳಿಯೊಂದಿಗಿನ ಸಂಪರ್ಕ','4Al + 3O₂ → 2Al₂O₃','y9a')}${rv('<span class="qn">ಆ)</span> ಕಬ್ಬಿಣದ ಪುಡಿ CuSO₄ ದ್ರಾವಣದಲ್ಲಿ','Fe + CuSO₄ → FeSO₄ + Cu','y9b')}${rv('<span class="qn">ಇ)</span> Fe₂O₃ ಮತ್ತು Al ನ ಅಭಿಕ್ರಿಯೆ','Fe₂O₃ + 2Al → Al₂O₃ + 2Fe','y9c')}${rv('<span class="qn">ಈ)</span> ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆ','2Al₂O₃ → 4Al + 3O₂ (ವಿದ್ಯುದ್ವಿಭಜನೆ)','y9d')}${rv('<span class="qn">ಉ)</span> ZnO ತೆಳು HCl ನಲ್ಲಿ','ZnO + 2HCl → ZnCl₂ + H₂O','y9e')}</div>
+<div class="card"><h2>ಪ್ರ. 10) ಹೇಳಿಕೆ ಪೂರ್ಣಗೊಳಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ಬಾಕ್ಸೈಟ್‌ನಲ್ಲಿನ ಮಣ್ಣಿನ ಕಲ್ಮಶ','Fe₂O₃, SiO₂, TiO₂ ಇತ್ಯಾದಿ.','y10a')}${rv('<span class="qn">ಆ)</span> ಸಾಂದ್ರೀಕರಣದಲ್ಲಿ ತೊಳೆಯುವಿಕೆಯ ಉಪಯೋಗ','ಭಾರ ಅದಿರಿನ ಕಣಗಳು ಮತ್ತು ಹಗುರ ಕಲ್ಮಶ ನೀರಿನ ಹರಿವಿನಿಂದ ಬೇರ್ಪಡಿಸಲು.','y10b')}${rv('<span class="qn">ಇ)</span> ಬಾಕ್ಸೈಟ್‌ನ Al₂O₃ ಆಗಿ ಪರಿವರ್ತನೆ','Al₂O₃·2H₂O + 2NaOH → 2NaAlO₂ + 3H₂O ; ನಂತರ NaAlO₂ ಇಂದ Al₂O₃ ಪಡೆಯುತ್ತಾರೆ.','y10c')}${rv('<span class="qn">ಈ)</span> ಸಾಂದ್ರ NaOH ಜೊತೆ ಉಷ್ಣತೆ','ಅದಿರು ಸಾಂದ್ರ NaOH ಜೊತೆ ಕಾಯಿಸಿ ಸೋಡಿಯಂ ಅಲ್ಯುಮಿನೇಟ್ ಮಾಡುತ್ತಾರೆ; ಕಲ್ಮಶ ಪ್ರತ್ಯೇಕ ಉಳಿಯುತ್ತದೆ.','y10d')}</div>
+<div class="card"><h2>ಪ್ರ. 11) Cu, Zn, Ca, Mg, Fe, Na, Li ಇವುಗಳ ಗುಂಪುಗಳು</h2>${rv('','ಕ್ರಿಯಾಶೀಲ : Na, Li, Ca, Mg. ಮಧ್ಯಮ : Zn, Fe. ಕಡಿಮೆ : Cu.','y11')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಲೋಹದ ಪಾತ್ರೆಗಳು ಮತ್ತು ವಸ್ತುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ. ಶಿಕ್ಷಕರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಅವಕ್ಕೆ ಹೊಳಪು ಕೊಡುವ ವಿಧಾನವನ್ನು ಬರೆಯಿರಿ.</p></div>`}
+function SWPDF(){return mkPdf(['1) ಹೆಸರು ಬರೆಯಿರಿ : ಸೋಡಿಯಂ-ಪಾದರಸದ ಅಮಲ್ಗಮ್; ಬಾಕ್ಸೈಟ್‌ನ ಅಣುಸೂತ್ರ; ಉಭಯಧರ್ಮೀ ಆಕ್ಸೈಡ್; ಅದಿರು ಪುಡಿ ಮಾಡುವ ಸಾಧನ; ವಿದ್ಯುತ್ ವಾಹಕ ಅಲೋಹ; ಉದಾತ್ತ ಲೋಹ ಕರಗಿಸುವ ಅಭಿಕರ್ತೃ.','2) ಜೋಡಿ ಹೊಂದಿಸಿ : KBr, ಚಿನ್ನ, ಗಂಧಕ, ನಿಯಾನ್ ↔ ದಹನಶೀಲ, ಕರಗುವ, ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ, ಹೆಚ್ಚು ತನ್ಯತೆ.','3) ಬಾಕ್ಸೈಟ್, ಕ್ಯಾಸಿಟರೈಟ್, ಸಿನ್ನಬಾರ್ ↔ ಅಲ್ಯುಮಿನಿಯಂ, ತವರ, ಪಾದರಸ.','4) ಪದಗಳು : ಲೋಹ ವಿಜ್ಞಾನ, ಖನಿಜಗಳು, ಅದಿರುಗಳು, ಮಣ್ಣಿನ ಕಲ್ಮಶ.','5) ಕಾರಣಗಳು : ಅ) ನಿಂಬೆ/ಹುಣಸೆಯಿಂದ ಪಾತ್ರೆ ಸ್ವಚ್ಛ ಆ) ಅಯಾನಿಕ ಸಂಯುಕ್ತಗಳ ದ್ರವನ ಬಿಂದು ಹೆಚ್ಚು ಇ) ಸೋಡಿಯಂ ಸೀಮೆಎಣ್ಣೆಯಲ್ಲಿ ಈ) ನೊರೆ ತೇಲುವಿಕೆಯಲ್ಲಿ ಪೈನ್ ಎಣ್ಣೆ ಉ) ಆನೋಡ್ ಬದಲಿಸಬೇಕು.','6) ತಾಮ್ರದ ನಾಣ್ಯ AgNO₃ ನಲ್ಲಿ ಮುಳುಗಿಸಿದರೆ ಹೊಳಪು ಏಕೆ? ಸಮೀಕರಣ ಬರೆಯಿರಿ.','7) ಅ (2,8,1) ಮತ್ತು ಬ (2,8,8,2) : ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಯಾವುದು? HCl ಜೊತೆ ಅಭಿಕ್ರಿಯೆ ಬರೆಯಿರಿ.','8) ಚಿತ್ರಗಳು : ಕಾಂತೀಯ ಬೇರ್ಪಡಿಕೆ, ನೊರೆ ತೇಲುವಿಕೆ, ಅಲ್ಯುಮಿನಾದ ವಿದ್ಯುದ್ವಿಭಜನೆ, ನೀರಿನ ಹರಿವು ಆಧಾರಿತ ಬೇರ್ಪಡಿಕೆ.','9) ಸಮೀಕರಣಗಳು : ಅ) Al + ಗಾಳಿ ಆ) Fe + CuSO₄ ಇ) Fe₂O₃ + Al ಈ) Al₂O₃ ವಿದ್ಯುದ್ವಿಭಜನೆ ಉ) ZnO + HCl.','10) ಹೇಳಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ : Al ಹೊರತೆಗೆಯುವಿಕೆಗೆ ಸಂಬಂಧಿಸಿದ ಅ ರಿಂದ ಈ.','11) Cu, Zn, Ca, Mg, Fe, Na, Li ಇವುಗಳನ್ನು ಕ್ರಿಯಾಶೀಲತೆಗನುಸಾರ ಮೂರು ಗುಂಪು ಮಾಡಿ.'],['1) ಸೋಡಿಯಂ ಅಮಲ್ಗಮ್; Al₂O₃·2H₂O; ಉಭಯಧರ್ಮೀ ಆಕ್ಸೈಡ್; ಜಾ ಕ್ರಶರ್/ಬಾಲ್ ಮಿಲ್; ಗ್ರ್ಯಾಫೈಟ್; ಅಕ್ವಾ ರೀಜಿಯಾ.','2) KBr-ಕರಗುವ; ಚಿನ್ನ-ಹೆಚ್ಚು ತನ್ಯತೆ; ಗಂಧಕ-ದಹನಶೀಲ; ನಿಯಾನ್-ಅಭಿಕ್ರಿಯೆ ಇಲ್ಲ.','3) ಬಾಕ್ಸೈಟ್-Al; ಕ್ಯಾಸಿಟರೈಟ್-ತವರ; ಸಿನ್ನಬಾರ್-ಪಾದರಸ.','4) ಲೋಹ ವಿಜ್ಞಾನ : ಅದಿರಿನಿಂದ ಶುದ್ಧ ಲೋಹ ಪಡೆಯುವ ಪ್ರಕ್ರಿಯೆ. ಖನಿಜಗಳು : ಪ್ರಕೃತಿಯ ಲೋಹ ಸಂಯುಕ್ತಗಳು. ಅದಿರು : ಲಾಭದಾಯಕ ಖನಿಜ. ಮಣ್ಣಿನ ಕಲ್ಮಶ : ಮಣ್ಣು, ಮರಳು.','5) ಅ) ಹಸಿರು ಪದರ ಕ್ಷಾರೀಯ, ಆಮ್ಲದಿಂದ ಹೋಗುತ್ತದೆ ಆ) ಅಯಾನಿಕ ಬಂಧ ಪ್ರಬಲ ಇ) ಗಾಳಿ-ನೀರಿನೊಂದಿಗೆ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ಈ) ಕಣಗಳು ನೊರೆಗೆ ಅಂಟುತ್ತವೆ ಉ) O₂ ನಿಂದ ಕಾರ್ಬನ್ ಆನೋಡ್ ಉರಿಯುತ್ತದೆ.','6) Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (Cu > Ag).','7) ಅ = Na ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ. 2Na + 2HCl → 2NaCl + H₂ ; Ca + 2HCl → CaCl₂ + H₂.','8) ಚಿತ್ರಗಳು ಪಾಠದಲ್ಲಿರುವಂತೆ.','9) ಅ) 4Al + 3O₂ → 2Al₂O₃ ಆ) Fe + CuSO₄ → FeSO₄ + Cu ಇ) Fe₂O₃ + 2Al → Al₂O₃ + 2Fe ಈ) 2Al₂O₃ → 4Al + 3O₂ ಉ) ZnO + 2HCl → ZnCl₂ + H₂O.','10) ಅ) Fe₂O₃, SiO₂, TiO₂ ಆ) ಭಾರ ಕಣಗಳನ್ನು ಬೇರ್ಪಡಿಸುವುದು ಇ) ಬಾಕ್ಸೈಟ್ + NaOH → NaAlO₂ ಈ) ಸಾಂದ್ರ NaOH ಜೊತೆ ಕಾಯಿಸಿ.','11) ಕ್ರಿಯಾಶೀಲ : Na, Li, Ca, Mg. ಮಧ್ಯಮ : Zn, Fe. ಕಡಿಮೆ : Cu.'])}
+const HO=[
+['ಚಿನ್ನವನ್ನು ಆಭರಣಕ್ಕೂ ಕಬ್ಬಿಣವನ್ನು ಕಟ್ಟಡಕ್ಕೂ ಏಕೆ ಬಳಸುತ್ತಾರೆ?','ಚಿನ್ನ ತುಕ್ಕು ನಿರೋಧಕ ಮತ್ತು ತನ್ಯ, ಆದ್ದರಿಂದ ಸುಂದರ ಆಭರಣ ಆಗುತ್ತದೆ. ಕಬ್ಬಿಣ ಬಲಿಷ್ಠ ಮತ್ತು ಅಗ್ಗ, ಆದ್ದರಿಂದ ಕಟ್ಟಡ ನಿರ್ಮಾಣದಲ್ಲಿ ಬಳಸುತ್ತಾರೆ.'],
+['ಕಬ್ಬಿಣದ ಮೊಳೆ CuSO₄ ದ್ರಾವಣದಲ್ಲಿ ಇಟ್ಟರೆ ಏನು ಬದಲಾವಣೆ ಕಾಣುತ್ತದೆ?','ಮೊಳೆಯ ಮೇಲೆ ಕೆಂಪು ತಾಮ್ರದ ಪದರ ಸೇರುತ್ತದೆ ಮತ್ತು ನೀಲಿ ಬಣ್ಣ ತಿಳಿಯಾಗುತ್ತದೆ, ಏಕೆಂದರೆ Fe ಇದು Cu ಗಿಂತ ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ.'],
+['Na, Li, K ಇವನ್ನು ಸೀಮೆಎಣ್ಣೆಯಲ್ಲಿ ಇಡಬೇಕೇ ಮತ್ತು ಏಕೆ?','ಹೌದು. ಇವು ಅತಿ ಕ್ರಿಯಾಶೀಲ ಲೋಹಗಳು. ಗಾಳಿ ಮತ್ತು ನೀರಿನೊಂದಿಗೆ ತೀವ್ರ ಅಭಿಕ್ರಿಯೆ ಮಾಡುತ್ತವೆ.'],
+['ಚಿನ್ನದ ಆಭರಣಗಳನ್ನು ಅಕ್ವಾ ರೀಜಿಯಾದಿಂದ ಏಕೆ ಸ್ವಚ್ಛ ಮಾಡುವುದಿಲ್ಲ?','ಅಕ್ವಾ ರೀಜಿಯಾ ಚಿನ್ನವನ್ನು ಕರಗಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಳಸುವುದಿಲ್ಲ.'],
+['ಅಲ್ಯುಮಿನಿಯಂ ಪಾತ್ರೆಗಳಿಗೆ ತುಕ್ಕು ಏಕೆ ಹಿಡಿಯುವುದಿಲ್ಲ?','Al ಮೇಲೆ ತೆಳು Al₂O₃ ನ ಪದರ ತಕ್ಷಣ ಉಂಟಾಗಿ ಒಳಗಿನ ಲೋಹವನ್ನು ರಕ್ಷಿಸುತ್ತದೆ.'],
+['ಕಬ್ಬಿಣದ ಹಳಿಯನ್ನು ಥರ್ಮಿಟ್ ವೆಲ್ಡಿಂಗ್‌ನಿಂದ ಏಕೆ ಜೋಡಿಸುತ್ತಾರೆ?','ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಅಪಾರ ಉಷ್ಣತೆ ಸಿಗುತ್ತದೆ. ಕರಗಿದ ಕಬ್ಬಿಣ ಸಂದಿಯಲ್ಲಿ ತುಂಬಿ ಹಳಿಯನ್ನು ಬಿಗಿಯಾಗಿ ಜೋಡಿಸುತ್ತದೆ.'],
+['ಮಿಶ್ರಲೋಹ ಏಕೆ ತಯಾರಿಸುತ್ತಾರೆ?','ಶುದ್ಧ ಲೋಹಕ್ಕಿಂತ ಹೆಚ್ಚು ಗಟ್ಟಿ, ತುಕ್ಕು ನಿರೋಧಕ ಮತ್ತು ಉಪಯುಕ್ತ ಗುಣಗಳು ಸಿಗುತ್ತವೆ (ಉದಾ. ಉಕ್ಕು, ಹಿತ್ತಾಳೆ).'],
+['ಸ್ಟೇನ್‌ಲೆಸ್ ಸ್ಟೀಲ್ ಮತ್ತು ಕಬ್ಬಿಣದ ನಡುವಿನ ವ್ಯತ್ಯಾಸ ಯಾವುದು?','ಸ್ಟೇನ್‌ಲೆಸ್ ಸ್ಟೀಲ್ ಕಬ್ಬಿಣ, ಕ್ರೋಮಿಯಂ ಮತ್ತು ನಿಕ್ಕಲ್‌ನ ಮಿಶ್ರಲೋಹ; ಅದು ತುಕ್ಕು ಹಿಡಿಯುವುದಿಲ್ಲ. ಕಬ್ಬಿಣ ತುಕ್ಕು ಹಿಡಿಯುತ್ತದೆ.'],
+['ಸೋಡಿಯಂ ನೀರಿಗೆ ಹಾಕಿದಾಗ ಉಂಟಾದ ದ್ರಾವಣ ಕೆಂಪು ಲಿಟ್ಮಸ್ ಅನ್ನು ಏನು ಮಾಡುತ್ತದೆ?','ನೀಲಿ ಮಾಡುತ್ತದೆ, ಏಕೆಂದರೆ NaOH ಇದು ಪ್ರತ್ಯಾಮ್ಲ (ಕ್ಷಾರ).'],
+['Cu, Ag, Au ಈ ಲೋಹಗಳು ಪ್ರಕೃತಿಯಲ್ಲಿ ಮುಕ್ತವಾಗಿ ಏಕೆ ಸಿಗುತ್ತವೆ?','ಅವು ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ. ಗಾಳಿ, ನೀರು, ಆಮ್ಲದೊಂದಿಗೆ ಸುಲಭವಾಗಿ ಅಭಿಕ್ರಿಯೆ ಮಾಡುವುದಿಲ್ಲ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

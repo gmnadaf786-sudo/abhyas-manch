@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>9. ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಒತ್ತಡ ಮಾಪಕ, ವ್ಯಸನ, ಸೈಬರ್ ಸುರಕ್ಷತೆ ಮತ್ತು ಸಂದರ್ಭ-ನಿರ್ಧಾರದ ಆಟಗಳು</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">47 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row">${g.L.map((l,i)=>`<button class="btn ${(['','or','gr','cy','pk'][i]||'')}" onclick="cgp('${id}',${i})">${l}</button>`).join('')}</div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+STEPS.push({t:'ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಎಂದರೇನು?',s:'ಆರೋಗ್ಯ ಎಂದರೆ ದೈಹಿಕ, ಮಾನಸಿಕ ಮತ್ತು ಸಾಮಾಜಿಕ ಸ್ವಾಸ್ಥ್ಯ. ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಎಂದರೆ ಸಮಾಜದಲ್ಲಿ ಇತರರೊಂದಿಗೆ ಒಳ್ಳೆಯ ಸಂಬಂಧ ಇಟ್ಟುಕೊಳ್ಳುವ ಮತ್ತು ಜವಾಬ್ದಾರಿಯಿಂದ ನಡೆದುಕೊಳ್ಳುವ ಸಾಮರ್ಥ್ಯ. ಅದರ ಮೇಲೆ ಕುಟುಂಬ, ಶಿಕ್ಷಣ, ಆರ್ಥಿಕ ಸ್ಥಿತಿ, ವಾಸದ ಪರಿಸರ, ಸ್ನೇಹಿತರು, ಮಾಧ್ಯಮಗಳು, ಸರ್ಕಾರಿ ಸೇವೆಗಳ ಪರಿಣಾಮ ಇರುತ್ತದೆ.',
+h:()=>`<h3>🎮 ಸಾಮಾಜಿಕ ಆರೋಗ್ಯದ ಮೇಲೆ ಪರಿಣಾಮ : ಒಳ್ಳೆಯದೋ ಕೆಟ್ಟದೋ?</h3>${cg([['ಪ್ರೀತಿಯ ಕುಟುಂಬ ಮತ್ತು ಸಂವಾದ',0],['ಸ್ವಚ್ಛ ವಾಸದ ಪರಿಸರ ಮತ್ತು ಮೈದಾನ',0],['ವ್ಯಸನಾಧೀನತೆ',1],['ಸದಾ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಇರುವುದು',1],['ಶಿಕ್ಷಣದ ಅವಕಾಶ',0],['ಸೈಬರ್ ವಂಚನೆ',1],['ಸ್ನೇಹ ಮತ್ತು ಸಹಕಾರ',0],['ಗಾಳಿಸುದ್ದಿ ಹರಡುವುದು',1]],['ಸಕಾರಾತ್ಮಕ','ನಕಾರಾತ್ಮಕ'])}${chip('ಆರೋಗ್ಯದ ಮೂರು ಆಯಾಮಗಳು','ದೈಹಿಕ, ಮಾನಸಿಕ, ಸಾಮಾಜಿಕ — ಮೂರೂ ಸಮತೋಲನದಲ್ಲಿದ್ದರೆ ಮಾತ್ರ ಪೂರ್ಣ ಆರೋಗ್ಯ.')}${mini('ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ನಿರ್ಧರಿಸುವ ಘಟಕಗಳು —',['ಕುಟುಂಬ, ಶಿಕ್ಷಣ, ವಾಸದ ಪರಿಸರ, ಅರ್ಥವ್ಯವಸ್ಥೆ','ಕೇವಲ ಹಣ','ಕೇವಲ ವಯಸ್ಸು','ಕೇವಲ ಎತ್ತರ'],0,'ಅನೇಕ ಘಟಕಗಳ ಒಟ್ಟು ಪರಿಣಾಮ.')}${mini('ಸಂವಾದದ ಮಹತ್ವ —',['ತಪ್ಪುಕಲ್ಪನೆ ದೂರ, ಸಂಬಂಧ ಗಟ್ಟಿ','ವಾದಗಳು ಹೆಚ್ಚುತ್ತವೆ','ಒಂಟಿತನ','ಏನೂ ಇಲ್ಲ'],0,'ಸಂವಾದ = ಸೇತುವೆ.')}`});
+STEPS.push({t:'ಒತ್ತಡ ಮಾಪಕ : ನಿಮ್ಮ ಒತ್ತಡ ಎಷ್ಟು?',s:'ಒತ್ತಡ ಎಂದರೆ ಸವಾಲಿಗೆ ದೇಹ-ಮನಸ್ಸಿನ ಪ್ರತಿಕ್ರಿಯೆ. ಸ್ವಲ್ಪ ಒತ್ತಡ ಪ್ರೇರಣೆ ಕೊಡುತ್ತದೆ, ಆದರೆ ತುಂಬಾ ಒತ್ತಡ ಆರೋಗ್ಯ ಕೆಡಿಸುತ್ತದೆ. ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವ ಮಾರ್ಗಗಳು : ಹವ್ಯಾಸ, ವ್ಯಾಯಾಮ, ಧ್ಯಾನ-ಪ್ರಾಣಾಯಾಮ, ಸಾಕಷ್ಟು ನಿದ್ರೆ, ಸಂವಾದ, ನಗುವಿನ ಬಳಗ, ಸಂಗೀತ, ಸಮಯದ ಯೋಜನೆ.',
+h:()=>`<p>ನಿಮ್ಮ ವಾರ ಸಾಮಾನ್ಯವಾಗಿ ಹೇಗೆ ಅನಿಸಿತು?</p>${ctl('ಅಧ್ಯಯನದ ಒತ್ತಡ','a9',0,10,1,4,'')}${ctl('ನಿದ್ರೆ (ಗಂಟೆ)','z9',3,10,1,7,'ಗಂಟೆ')}${ctl('ಆಟ/ವ್ಯಾಯಾಮ (ದಿನ)','e9',0,7,1,3,'')}${ctl('ಸ್ನೇಹಿತ-ಕುಟುಂಬ ಸಂವಾದ','s9',0,10,1,6,'')}<canvas id="c9" class="lt" data-h="90"></canvas><div class="key" id="o9"></div><div class="warn">ಇದು ಕಲಿಕೆಗಾಗಿ ಮಾತ್ರ ಮಾದರಿ; ತೊಂದರೆ ಅನಿಸಿದರೆ ಪೋಷಕರು/ಶಿಕ್ಷಕರು/ಸಮಾಲೋಚಕರೊಂದಿಗೆ ಮಾತನಾಡಿ.</div>${cg([['ಹವ್ಯಾಸ ಬೆಳೆಸಿಕೊಳ್ಳುವುದು',0],['ಪ್ರಾಣಾಯಾಮ',0],['ನಗುವಿನ ಬಳಗ',0],['ರಾತ್ರಿಯೆಲ್ಲಾ ಮೊಬೈಲ್',1],['ಆಟ',0],['ಸದಾ ದೂರು ಹೇಳುವುದು',1]],['ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವವು','ಒತ್ತಡ ಹೆಚ್ಚಿಸುವವು'])}${mini('ನಗುವಿನ ಬಳಗ —',['ಒತ್ತಡ ದೂರ ಮಾಡುವ ಉಪಾಯ','ರೋಗ','ಆಟ','ಅಪರಾಧ'],0,'ನಗುವಿನಿಂದ ಮನಸ್ಸು ಹಗುರ.')}`,
+i:()=>{const {x,w,h}=mk('c9');bindCtl(['a9','z9','e9','s9'],()=>{const a=+$('#a9').value,z=+$('#z9').value,e=+$('#e9').value,s=+$('#s9').value;let t=a*6+(8-Math.min(z,8))*5-e*3-s*2+20;t=Math.max(0,Math.min(100,t));x.clearRect(0,0,w,h);const g=x.createLinearGradient(20,0,w-20,0);g.addColorStop(0,'#16a34a');g.addColorStop(.5,'#facc15');g.addColorStop(1,'#dc2626');x.fillStyle=g;x.fillRect(20,35,w-40,20);x.fillStyle='#1e293b';x.beginPath();x.moveTo(20+(w-40)*t/100,30);x.lineTo(14+(w-40)*t/100,12);x.lineTo(26+(w-40)*t/100,12);x.fill();$('#o9').innerHTML=`ಒತ್ತಡ ಮಟ್ಟ ≈ ${t.toFixed(0)}% — ${t<35?'ಉತ್ತಮ ಸಮತೋಲನ!':t<65?'ಸ್ವಲ್ಪ ಒತ್ತಡ; ನಿದ್ರೆ, ಆಟ, ಸಂವಾದ ಹೆಚ್ಚಿಸಿ.':'ಒತ್ತಡ ಹೆಚ್ಚು; ವಿಶ್ರಾಂತಿ, ಧ್ಯಾನ, ಹಿರಿಯರೊಂದಿಗೆ ಮಾತನಾಡುವುದು ಅಗತ್ಯ.'}`})}});
+STEPS.push({t:'ವ್ಯಸನಮುಕ್ತಿ : ತಂಬಾಕು ಮತ್ತು ಮದ್ಯದ ಪರಿಣಾಮಗಳು',s:'ತಂಬಾಕು-ಮದ್ಯ ಸೇವನೆಯಿಂದ ನರವ್ಯೂಹ, ಯಕೃತ್ತು, ಶ್ವಾಸಕೋಶ ಮತ್ತು ಹೃದಯಕ್ಕೆ ಅಪಾಯ ಉಂಟಾಗುತ್ತದೆ; ಕ್ಯಾನ್ಸರ್ ಸಾಧ್ಯತೆ ಹೆಚ್ಚುತ್ತದೆ. ಕುಟುಂಬದಲ್ಲಿ ಕಲಹ, ಆರ್ಥಿಕ ನಷ್ಟ, ಅಪಘಾತಗಳಿಂದ ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಕೆಡುತ್ತದೆ. ವ್ಯಸನಕ್ಕೆ ನಿರಾಕರಿಸುವುದು ಮತ್ತು ಸ್ನೇಹಿತನಿಗೆ ಸಹಾಯ ಮಾಡುವುದು ಮುಖ್ಯ.',
+h:()=>`${ctl('ತಂಬಾಕು ಸೇವನೆ (ವರ್ಷ)','y8',0,30,2,0,'ವರ್ಷ')}<canvas id="c8" class="lt" data-h="140"></canvas><div class="key" id="o8"></div><div class="warn">ಪ್ರಾತಿನಿಧಿಕ ನಕ್ಷೆ; ವೈದ್ಯಕೀಯ ಅಂದಾಜು ಅಲ್ಲ.</div>${mini('ಮದ್ಯ ಸೇವನೆಯಿಂದ ಮುಖ್ಯವಾಗಿ ಅಪಾಯ —',['ನರವ್ಯೂಹಕ್ಕೆ','ಕೇವಲ ಕೂದಲಿಗೆ','ಕೇವಲ ಉಗುರಿಗೆ','ಯಾರಿಗೂ ಇಲ್ಲ'],0,'ಮೆದುಳು ಮತ್ತು ಯಕೃತ್ತು.')}${mini('ತಂಬಾಕಿನಿಂದ ಹೆಚ್ಚುವ ರೋಗ —',['ಬಾಯಿ/ಶ್ವಾಸಕೋಶದ ಕ್ಯಾನ್ಸರ್','ಕೇವಲ ನೆಗಡಿ','ಕಣ್ಣು ನೀಲಿ','ಏನೂ ಇಲ್ಲ'],0,'ಮಾರಕ.')}${mini('ಸ್ನೇಹಿತ ತಂಬಾಕು ತಿನ್ನಲು ಒತ್ತಾಯಿಸಿದರೆ —',['ನಿರಾಕರಿಸಿ ದುಷ್ಪರಿಣಾಮ ಹೇಳಬೇಕು','ಒಪ್ಪಬೇಕು','ಮುಚ್ಚಿಡಬೇಕು','ವಾದ ಮಾಡಬೇಕು'],0,'ದೃಢ ನಿರಾಕರಣೆ.')}`,
+i:()=>{const {x,w,h}=mk('c8');bindCtl(['y8'],()=>{const y=+$('#y8').value,r=Math.min(100,y*3.3);x.clearRect(0,0,w,h);const L=[['ಶ್ವಾಸಕೋಶ',1],['ಹೃದಯ',.8],['ಬಾಯಿ',1.1],['ನರವ್ಯೂಹ',.7]];L.forEach((l,i)=>{const v=Math.min(100,r*l[1]);x.fillStyle='#e2e8f0';x.fillRect(80,15+i*30,w-110,18);x.fillStyle=v<35?'#16a34a':v<65?'#f59e0b':'#dc2626';x.fillRect(80,15+i*30,(w-110)*v/100,18);x.fillStyle='#1e293b';x.font='12px sans-serif';x.textAlign='left';x.fillText(l[0],8,29+i*30)});$('#o8').innerHTML=y==0?'ವ್ಯಸನ ಇಲ್ಲ : ಅಪಾಯ ಕಡಿಮೆ.':`${y} ವರ್ಷಗಳ ಸೇವನೆಯಿಂದ ಆರೋಗ್ಯದ ಅಪಾಯ ಹೆಚ್ಚುತ್ತದೆ (ಪ್ರಾತಿನಿಧಿಕ). ವ್ಯಸನಮುಕ್ತಿ ಕೇಂದ್ರ/ವೈದ್ಯರ ಸಹಾಯ ಪಡೆಯಿರಿ.`})}});
+STEPS.push({t:'ಸೈಬರ್ ಸುರಕ್ಷತೆ : ಸುರಕ್ಷಿತವೋ ಅಪಾಯಕಾರಿಯೋ?',s:'ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಮೊಬೈಲ್‌ನ ಅತಿಬಳಕೆ ನಿದ್ರೆ, ಗಮನ, ಸಂಬಂಧಗಳು ಮತ್ತು ಕಣ್ಣುಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ. ಸೈಬರ್ ಅಪರಾಧಗಳು : ಆನ್‌ಲೈನ್ ವಂಚನೆ, ನಕಲಿ ಲಿಂಕ್, ಪಾಸ್‌ವರ್ಡ್ ಕಳ್ಳತನ, ಮಾನನಷ್ಟ, ಸೈಬರ್ ಬುಲ್ಲಿಂಗ್. ಅವುಗಳನ್ನು ತಡೆಯಲು ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಕಾಯ್ದೆ (IT Act, 2000) ಇದೆ. ಸೈಬರ್ ಅಪರಾಧದ ದೂರನ್ನು 1930 (ರಾಷ್ಟ್ರೀಯ ಸೈಬರ್ ಹೆಲ್ಪ್‌ಲೈನ್) ಮತ್ತು cybercrime.gov.in ನಲ್ಲಿ ಮಾಡಬಹುದು.',
+h:()=>`<h3>🎮 ಸುರಕ್ಷಿತವೋ ಅಪಾಯಕಾರಿಯೋ?</h3>${cg([['OTP ಯಾರಿಗೆ ಹೇಳುವುದು',1],['ಬಲವಾದ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು 2-ಹಂತ',0],['ಅಪರಿಚಿತ ಲಿಂಕ್ ಕ್ಲಿಕ್',1],['ಅಧಿಕೃತ ಆ್ಯಪ್ ಸ್ಟೋರ್‌ನಿಂದಲೇ ಆ್ಯಪ್',0],['ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮದಲ್ಲಿ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಬಹಿರಂಗವಾಗಿ',1],['ಖಚಿತಪಡಿಸಿಕೊಂಡ ನಂತರವೇ ಫಾರ್ವರ್ಡ್',0],['ರಾತ್ರಿಯೆಲ್ಲಾ ಗೇಮ್',1]],['ಸುರಕ್ಷಿತ','ಅಪಾಯಕಾರಿ'])}${chip('ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?','ಆನ್‌ಲೈನ್ ವಂಚನೆಯಾದರೆ : ತಕ್ಷಣ ಪೋಷಕರು/ಶಿಕ್ಷಕರಿಗೆ ಹೇಳಿ, ಬ್ಯಾಂಕ್‌ಗೆ ತಿಳಿಸಿ, 1930 ಗೆ ದೂರು ನೀಡಿ.')}${mini('ಸೈಬರ್ ಅಪರಾಧ ತಡೆ ಕಾಯ್ದೆ —',['ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಕಾಯ್ದೆ 2000','ಆಪತ್ತು ಕಾಯ್ದೆ','ಶಿಕ್ಷಣ ಹಕ್ಕು','ಅರಣ್ಯ ಕಾಯ್ದೆ'],0,'IT Act.')}${mini('OTP ಯಾರಿಗೂ —',['ಹೇಳಬಾರದು','ಹೇಳಬೇಕು','ಮಾರಬೇಕು','ಪೋಸ್ಟ್ ಮಾಡಬೇಕು'],0,'ಗೋಪ್ಯ.')}${mini('ಮೊಬೈಲ್ ಅತಿಬಳಕೆಯ ಪರಿಣಾಮ —',['ನಿದ್ರೆ ಕಡಿಮೆ, ಏಕಾಗ್ರತೆ ಕಡಿಮೆ','ಸ್ಮರಣಶಕ್ತಿ ಹೆಚ್ಚಳ','ಬೆಳವಣಿಗೆ ವೇಗ','ಏನೂ ಇಲ್ಲ'],0,'ದೈಹಿಕ-ಮಾನಸಿಕ ತೊಂದರೆ.')}`});
+STEPS.push({t:'ಏನು ಮಾಡುತ್ತೀರಿ? ಸಂದರ್ಭ-ನಿರ್ಧಾರ',s:'ಕೆಲವು ಸಂದರ್ಭಗಳಲ್ಲಿ ಸರಿಯಾದ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುವುದು ಸಾಮಾಜಿಕ ಆರೋಗ್ಯಕ್ಕೆ ಅಗತ್ಯ. ಶಾಂತವಾಗಿ ಯೋಚಿಸಿ, ಸಹಾಯ ಕೇಳಿ ಮತ್ತು ಸಹಾನುಭೂತಿ ತೋರಿಸಿ.',
+h:()=>`<div id="sc"></div><div class="key" id="os"></div>${mini('ಮೌನವಾಗಿರುವ ತಂಗಿಗಾಗಿ —',['ಸಂವಾದ ಮತ್ತು ಸಹಾನುಭೂತಿ','ಕೀಟಲೆ ಮಾಡುವುದು','ನಿರ್ಲಕ್ಷ್ಯ','ಕಿರುಚುವುದು'],0,'ವಿಶ್ವಾಸ ನಿರ್ಮಾಣ.')}${mini('ಖಾಲಿ ಜಾಗ ಸದುಪಯೋಗಕ್ಕೆ —',['ಮರ ನೆಡುವುದು/ತೋಟ','ಕಸ ಹಾಕುವುದು','ನಿರ್ಲಕ್ಷ್ಯ','ಒತ್ತುವರಿ'],0,'ಸಮಾಜೋಪಯೋಗಿ.')}`,
+i:()=>{const S=[['ನಿಮ್ಮ ಸ್ನೇಹಿತ ದಿನವಿಡೀ ಗೇಮ್ ಆಡತೊಡಗಿದ್ದಾನೆ.',['ಅವನೊಂದಿಗೆ ಮಾತನಾಡಿ ಆಟದ ವೇಳಾಪಟ್ಟಿ/ಇತರ ಹವ್ಯಾಸ ಸೂಚಿಸಿ','ಕೀಟಲೆ ಮಾಡಿ'],0],['ಪಕ್ಕದ ಮನೆಯ ಹುಡುಗ ತಂಬಾಕು ತಿನ್ನುತ್ತಾನೆ.',['ದುಷ್ಪರಿಣಾಮ ತಿಳಿಸಿ, ಹಿರಿಯರ ಸಹಾಯ ಪಡೆಯಿರಿ','ನಿರ್ಲಕ್ಷಿಸಿ'],0],['ಪಿಯುಸಿಯಲ್ಲಿರುವ ಅಣ್ಣನಿಗೆ ಅಧ್ಯಯನದ ಒತ್ತಡವಿದೆ.',['ಧೈರ್ಯ ಕೊಡಿ, ಸಮಯದ ಯೋಜನೆ ಮತ್ತು ಪ್ರಾಣಾಯಾಮ ಸೂಚಿಸಿ','ಇನ್ನಷ್ಟು ಒತ್ತಡ ಹಾಕಿ'],0],['ಮನೆಯ ವೃದ್ಧರು ಒಂಟಿಯಾಗಿದ್ದಾರೆ.',['ಸಮಯ ಕೊಡಿ, ಹರಟೆ ಹೊಡೆಯಿರಿ, ಭಾಗವಹಿಸುವಂತೆ ಮಾಡಿ','ದೂರ ಇಡಿ'],0]];$('#sc').innerHTML=S.map((s,i)=>`<div class="q"><b>${s[0]}</b><div class="row">${s[1].map((o,k)=>`<button class="btn sm ${k?'or':'gr'}" data-i="${i}" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('');$$('#sc button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k==0;$('#os').innerHTML=ok?'✔ ಸರಿಯಾದ ನಿರ್ಧಾರ! ಸಹಾನುಭೂತಿ ಮತ್ತು ಸಹಾಯ.':'✘ ಯೋಚಿಸಿ : ನಿರ್ಲಕ್ಷ್ಯ/ಕೀಟಲೆ ಸಮಸ್ಯೆ ಹೆಚ್ಚಿಸುತ್ತದೆ.';if(ok)addStar(1)})}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಮುಖ್ಯ ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಹೊಂದಿಸಿ.',[['ನಗುವಿನ ಬಳಗ','ಒತ್ತಡ ನಿವಾರಣೆ'],['ಮದ್ಯ ಸೇವನೆ','ನರವ್ಯೂಹಕ್ಕೆ ಅಪಾಯ'],['IT Act 2000','ಸೈಬರ್ ಅಪರಾಧಗಳ ತಡೆ'],['ಸೈಬರ್ ಹೆಲ್ಪ್‌ಲೈನ್','1930'],['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ','ಇತರರೊಂದಿಗೆ ಒಳ್ಳೆಯ ಸಂಬಂಧ'],['OTP','ಯಾರಿಗೂ ಹೇಳಬಾರದು'],['ಪ್ರಾಣಾಯಾಮ','ಒತ್ತಡ ಕಡಿಮೆ'],['ವ್ಯಸನ','ಆರೋಗ್ಯ ಮತ್ತು ಕುಟುಂಬ ಹಾನಿ']]));
+STEPS.push(checkStep(['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಅರ್ಥವಾಯಿತು','ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವ ಮಾರ್ಗಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ವ್ಯಸನದ ದುಷ್ಪರಿಣಾಮ ತಿಳಿದಿದೆ','ಸೈಬರ್ ಸುರಕ್ಷತೆಯ ನಿಯಮ ತಿಳಿದಿದೆ','ಸಂದರ್ಭಗಳಲ್ಲಿ ಸರಿಯಾದ ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-2 · ಪಾಠ 9 : ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ';
+const MR=[
+['ಆರೋಗ್ಯ ಎಂದರೆ —','ದೈಹಿಕ, ಮಾನಸಿಕ, ಸಾಮಾಜಿಕ ಸ್ವಾಸ್ಥ್ಯ','ಕೇವಲ ರೋಗಮುಕ್ತಿ','ಕೇವಲ ಹಣ','ಕೇವಲ ವಯಸ್ಸು','WHO ವ್ಯಾಖ್ಯೆ.'],
+['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಎಂದರೆ —','ಸಮಾಜದಲ್ಲಿ ಒಳ್ಳೆಯ ಸಂಬಂಧ ಇಟ್ಟುಕೊಳ್ಳುವ ಸಾಮರ್ಥ್ಯ','ಕೇವಲ ಆಟ','ಕೇವಲ ಶಿಕ್ಷಣ','ಕೇವಲ ಆಹಾರ','ಸಾಮಾಜಿಕ ಸ್ವಾಸ್ಥ್ಯ.'],
+['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಘಟಕ —','ಕುಟುಂಬ','ಕೇವಲ ಹವಾಮಾನ','ಕೇವಲ ಪರ್ವತ','ಕೇವಲ ಬಣ್ಣ','ಅನೇಕ ಘಟಕಗಳು.'],
+['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ನಿರ್ಧಾರಕ ಅಲ್ಲ —','ಕಣ್ಣಿನ ಬಣ್ಣ','ಶಿಕ್ಷಣ','ವಾಸದ ಪರಿಸರ','ಆರ್ಥಿಕ ಸ್ಥಿತಿ','ಅಪ್ರಸ್ತುತ.'],
+['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯವನ್ನು ಅಪಾಯಕ್ಕೆ ಒಡ್ಡುವವು —','ವ್ಯಸನ, ಸೈಬರ್ ಅಪರಾಧಗಳು','ವ್ಯಾಯಾಮ','ಸಂವಾದ','ಓದು','ನಕಾರಾತ್ಮಕ.'],
+['ನಗುವಿನ ಬಳಗ —','ಒತ್ತಡ ದೂರ ಮಾಡುವ ಉಪಾಯ','ಆಟದ ಮೈದಾನ','ಗ್ರಂಥಾಲಯ','ಬ್ಯಾಂಕ್','ನಗು.'],
+['ಮದ್ಯ ಸೇವನೆಯಿಂದ ಮುಖ್ಯವಾಗಿ ಅಪಾಯ —','ನರವ್ಯೂಹಕ್ಕೆ','ಕೂದಲಿಗೆ','ಉಗುರಿಗೆ','ಕೇವಲ ಹಲ್ಲಿಗೆ','ಮೆದುಳು.'],
+['ತಂಬಾಕಿನಿಂದ ಆಗಬಹುದು —','ಕ್ಯಾನ್ಸರ್','ದೃಷ್ಟಿ ಹೆಚ್ಚಳ','ಎತ್ತರ ಹೆಚ್ಚಳ','ಕೇವಲ ತೂಕ ಇಳಿಕೆ','ಅಪಾಯಕಾರಿ.'],
+['ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡಲು ಉಪಯುಕ್ತ —','ಹವ್ಯಾಸ, ಪ್ರಾಣಾಯಾಮ','ರಾತ್ರಿ ಎಚ್ಚರ','ಸದಾ ಗೇಮ್','ಚಿಂತೆ','ಸಕಾರಾತ್ಮಕ.'],
+['ಸಾಕಷ್ಟು ನಿದ್ರೆ —','ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ','ಒತ್ತಡ ಹೆಚ್ಚಿಸುತ್ತದೆ','ನಿರುಪಯುಕ್ತ','ಹಾನಿಕಾರಕ','ವಿಶ್ರಾಂತಿ.'],
+['ಸಂವಾದದ ಮಹತ್ವ —','ತಪ್ಪುಕಲ್ಪನೆ ದೂರ','ವಾದ ಹೆಚ್ಚಳ','ಒಂಟಿತನ','ನಿರ್ಲಕ್ಷ್ಯ','ಸಂಬಂಧ ಗಟ್ಟಿ.'],
+['ಸೈಬರ್ ಅಪರಾಧ ಎಂದರೆ —','ಕಂಪ್ಯೂಟರ್/ಇಂಟರ್ನೆಟ್ ಬಳಸಿ ಮಾಡಿದ ಅಪರಾಧ','ರಸ್ತೆಯಲ್ಲಿನ ಕಳ್ಳತನ','ಆಟ','ವಾದ','Cyber crime.'],
+['ಸೈಬರ್ ಅಪರಾಧಗಳನ್ನು ತಡೆಯುವ ಕಾಯ್ದೆ —','ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಕಾಯ್ದೆ 2000','ಅರಣ್ಯ ಕಾಯ್ದೆ','ಶಿಕ್ಷಣ ಹಕ್ಕು','ಆಪತ್ತು ಕಾಯ್ದೆ','IT Act.'],
+['ಸೈಬರ್ ಹೆಲ್ಪ್‌ಲೈನ್ —','1930','100','108','112','ರಾಷ್ಟ್ರೀಯ ಸಂಖ್ಯೆ.'],
+['OTP —','ಯಾರಿಗೂ ಹೇಳಬಾರದು','ಸ್ನೇಹಿತನಿಗೆ ಹೇಳಬೇಕು','ಪೋಸ್ಟ್ ಮಾಡಬೇಕು','ಮಾರಬೇಕು','ಗೋಪ್ಯ.'],
+['ಅಪರಿಚಿತ ಲಿಂಕ್ —','ಕ್ಲಿಕ್ ಮಾಡಬಾರದು','ತಕ್ಷಣ ಕ್ಲಿಕ್','ಫಾರ್ವರ್ಡ್','ಶೇರ್','ವಂಚನೆ.'],
+['ಸೆಲ್ಫಿಯ ಅತಿರೇಕ —','ಅಪಘಾತ ಆಗಬಹುದು','ಸುರಕ್ಷಿತ','ಆರೋಗ್ಯದಾಯಕ','ಅಗತ್ಯ','ಅಪಾಯಕಾರಿ ಸ್ಥಳಗಳಲ್ಲಿ.'],
+['ಮೊಬೈಲ್ ನೋಡುತ್ತಾ ಊಟ ಮಾಡುವುದರಿಂದ —','ಕುಟುಂಬ ಸಂವಾದ ಕಡಿಮೆ','ಸಂವಾದ ಹೆಚ್ಚಳ','ಜೀರ್ಣಕ್ರಿಯೆ ಸುಧಾರಿಸುತ್ತದೆ','ಏನೂ ಇಲ್ಲ','ಸಂಬಂಧ ನಿರ್ಲಕ್ಷ್ಯ.'],
+['ಸದಾ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕದಲ್ಲಿರುವುದರಿಂದ —','ಏಕಾಗ್ರತೆ, ನಿದ್ರೆ, ಸಂಬಂಧಗಳ ಮೇಲೆ ಪರಿಣಾಮ','ಸ್ಮರಣೆ ಹೆಚ್ಚಳ','ಎತ್ತರ ಹೆಚ್ಚಳ','ತೂಕ ಇಳಿಕೆ','ವಿಪರೀತ.'],
+['ಗ್ರಾಹಕ ವಂಚನೆ ತಪ್ಪಿಸಲು —','ರಶೀದಿ ಮತ್ತು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳುವುದು','ನಂಬಿಕೆ ಇಡಿ','ಆತುರ ಮಾಡಿ','ನಿರ್ಲಕ್ಷ್ಯ','ಎಚ್ಚರಿಕೆ.'],
+['ಒಳ್ಳೆಯ ಸ್ನೇಹ —','ಸಹಕಾರ ಮತ್ತು ಗೌರವ','ಒತ್ತಡ','ವ್ಯಸನ','ಕೇವಲ ಸ್ಪರ್ಧೆ','ಆರೋಗ್ಯಕರ ಸಂಬಂಧ.'],
+['ತಂಬಾಕು ಸೇವನೆಗೆ —','ನಿರಾಕರಿಸಬೇಕು','ಪ್ರೋತ್ಸಾಹಿಸಬೇಕು','ಒಪ್ಪಬೇಕು','ಮುಚ್ಚಿಡಬೇಕು','ದೃಢ.'],
+['ಒತ್ತಡರಹಿತ ಜೀವನಕ್ಕಾಗಿ —','ಸಕಾರಾತ್ಮಕ ವಾತಾವರಣ','ಸದಾ ಸ್ಪರ್ಧೆ','ಆರೋಪ','ಒಂಟಿತನ','ಸಂತೋಷ.'],
+['ವೃದ್ಧರೊಂದಿಗೆ ವರ್ತನೆ —','ಗೌರವ ಮತ್ತು ಸಮಯ','ನಿರ್ಲಕ್ಷ್ಯ','ಕೀಟಲೆ ಮಾಡುವುದು','ದೂರ ಇಡುವುದು','ಸಹಾನುಭೂತಿ.'],
+['ಮೌನವಾಗಿರುವ ಹುಡುಗಿಯೊಂದಿಗೆ —','ಸಂವಾದ ಮಾಡಿ','ಕೀಟಲೆ ಮಾಡಿ','ಕಿರುಚಿ','ದೂರ ಇರಿ','ವಿಶ್ವಾಸ.'],
+['ಖಾಲಿ ಜಾಗದ ಸದುಪಯೋಗ —','ಉದ್ಯಾನ, ಮರ ನೆಡುವುದು','ಕಸ ಹಾಕುವುದು','ಒತ್ತುವರಿ','ಏನೂ ಇಲ್ಲ','ಸಮಾಜಕ್ಕೆ ಕೊಡುಗೆ.'],
+['ಒತ್ತಡ ಹೆಚ್ಚಾದರೆ —','ಹಿರಿಯರೊಂದಿಗೆ ಮಾತನಾಡಬೇಕು','ಮುಚ್ಚಿಡಬೇಕು','ಮೊಬೈಲ್ ಬಳಸಬೇಕು','ವ್ಯಸನ ಮಾಡಬೇಕು','ಸಹಾಯ ಪಡೆಯಿರಿ.'],
+['ಪ್ರಾಣಾಯಾಮ —','ಉಸಿರಾಟದ ನಿಯಂತ್ರಿತ ವ್ಯಾಯಾಮ','ಔಷಧಿ','ಆಹಾರ','ಆಟ','ಒತ್ತಡ ಕಡಿಮೆ.'],
+['ಹವ್ಯಾಸ —','ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುತ್ತವೆ','ಒತ್ತಡ ಹೆಚ್ಚಿಸುತ್ತವೆ','ಸಮಯ ವ್ಯರ್ಥ','ನಿರರ್ಥಕ','ಮನರಂಜನೆ ಮತ್ತು ಶಿಕ್ಷಣ.'],
+['ವ್ಯಾಯಾಮ —','ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಆರೋಗ್ಯ ಸುಧಾರಿಸುತ್ತದೆ','ಒತ್ತಡ ಹೆಚ್ಚಳ','ನಿದ್ರೆ ಕಡಿಮೆ','ಏನೂ ಇಲ್ಲ','ಎಂಡಾರ್ಫಿನ್.'],
+['ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮದ ಸುರಕ್ಷಿತ ಬಳಕೆ —','ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ಗೋಪ್ಯವಾಗಿಡುವುದು','ಎಲ್ಲವನ್ನೂ ಶೇರ್','ಪಾಸ್‌ವರ್ಡ್ ಹೇಳುವುದು','ಫೋಟೋ ಎಲ್ಲರಿಗೂ','ಸೈಬರ್ ಸುರಕ್ಷತೆ.'],
+['ಸೈಬರ್ ಬುಲ್ಲಿಂಗ್ ಎಂದರೆ —','ಆನ್‌ಲೈನ್ ಕಿರುಕುಳ','ಆಟ','ಓದು','ಅಧ್ಯಯನ','Cyber bullying.'],
+['ಬಲವಾದ ಪಾಸ್‌ವರ್ಡ್ —','ಅಕ್ಷರ, ಅಂಕಿ, ಚಿಹ್ನೆಗಳ ಮಿಶ್ರಣ','1234','ಹೆಸರು','ಹುಟ್ಟಿದ ದಿನಾಂಕ','ಸುರಕ್ಷಿತ.'],
+['ಸೈಬರ್ ಅಪರಾಧದ ದೂರು —','cybercrime.gov.in / 1930','ನಿರ್ಲಕ್ಷ್ಯ','ನೆರೆಯವರು','ಕೇವಲ ಸ್ನೇಹಿತ','ಅಧಿಕೃತ.'],
+['ವ್ಯಸನಮುಕ್ತಿ ಕೇಂದ್ರ —','ವ್ಯಸನ ಬಿಡಲು ಸಹಾಯ','ಅಂಗಡಿ','ಶಾಲೆ','ಆಟ','ಚಿಕಿತ್ಸೆ.'],
+['ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಕೆಟ್ಟರೆ —','ಕಲಹ, ಒಂಟಿತನ','ಆನಂದ','ಪ್ರಗತಿ','ಸಹಕಾರ','ನಕಾರಾತ್ಮಕ.'],
+['ಆಹಾರ ತಯಾರಿಸುವ ಕಲೆ —','ಪಾಕಕಲೆ','ಚಿತ್ರಕಲೆ','ನೃತ್ಯ','ಗಾಯನ','ಹವ್ಯಾಸ.'],
+['ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಸಂಬಂಧ —','ಸೌಹಾರ್ದದ್ದು ಬೇಕು','ವಾದದ್ದು','ಮುರಿದದ್ದು','ಏನೂ ಇಲ್ಲ','ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ.'],
+['ಕೆಟ್ಟ ಸಹವಾಸ —','ವ್ಯಸನದತ್ತ ಕೊಂಡೊಯ್ಯಬಹುದು','ಒಳ್ಳೆಯ ತಿರುವು','ಅಧ್ಯಯನ','ಆಟ','ಸ್ನೇಹಿತರನ್ನು ಆರಿಸಿ.'],
+['ಗಾಳಿಸುದ್ದಿ ಹರಡುವುದು —','ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಕೆಡಿಸುತ್ತದೆ','ಸಹಾಯ','ಸಂವಾದ','ಶಿಕ್ಷಣ','ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.'],
+['ಕುಟುಂಬದ ಭಾಗವಹಿಸುವಿಕೆ —','ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಸುಧಾರಿಸುತ್ತದೆ','ಕೆಡಿಸುತ್ತದೆ','ಅನಾವಶ್ಯಕ','ಹಾನಿಕಾರಕ','ಒಟ್ಟಿಗೆ ಊಟ.'],
+['ನಿದ್ರೆಗೆ ಮೊದಲು ಮೊಬೈಲ್ —','ನಿದ್ರೆ ಕೆಡಿಸುತ್ತದೆ','ನಿದ್ರೆ ಹೆಚ್ಚಿಸುತ್ತದೆ','ಏನೂ ಇಲ್ಲ','ಸುಧಾರಿಸುತ್ತದೆ','ನೀಲಿ ಬೆಳಕು.'],
+['ಮದ್ಯ ಸೇವನೆ —','ಕುಟುಂಬ ಮತ್ತು ಆರೋಗ್ಯಕ್ಕೆ ಹಾನಿಕಾರಕ','ಲಾಭದಾಯಕ','ಅಗತ್ಯ','ಒಳ್ಳೆಯದು','ಸಾಮಾಜಿಕ ಸಮಸ್ಯೆ.'],
+['ಒತ್ತಡ ನಿರ್ವಹಣೆ —','ಸರಿಯಾದ ಉಪಾಯ ಮಾಡುವುದು','ನಿರ್ಲಕ್ಷ್ಯ','ದೂರು','ಓಡಿ ಹೋಗುವುದು','ಕೌಶಲ.'],
+['ಸಮಯದ ಯೋಜನೆ —','ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ','ಒತ್ತಡ ಹೆಚ್ಚಿಸುತ್ತದೆ','ನಿರುಪಯುಕ್ತ','ಹಾನಿಕಾರಕ','ಅಧ್ಯಯನ ಸುಲಭ.'],
+['ಜಾಗೃತ ನಾಗರಿಕ —','ಜವಾಬ್ದಾರಿಯಿಂದ ನಡೆದುಕೊಳ್ಳುತ್ತಾನೆ','ನಿರ್ಲಕ್ಷಿಸುತ್ತಾನೆ','ನಿರ್ಲಕ್ಷ್ಯದವನು','ಹಾನಿ ಮಾಡುತ್ತಾನೆ','ಸಮಾಜಹಿತ.'],
+['ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮದಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳದೆ ಫಾರ್ವರ್ಡ್ —','ತಪ್ಪು','ಸರಿ','ಅಗತ್ಯ','ಉತ್ತಮ','ಗಾಳಿಸುದ್ದಿ ತಪ್ಪಿಸಿ.']
+];
+function swa(){done.C=1;
+$('#vC').innerHTML=swHead(9)+`
+<div class="card"><h2>ಪ್ರ. 1) ಖಾಲಿ ಜಾಗಗಳು</h2>${rv('ಅ) ನಗುವಿನ ಬಳಗ ...... ದೂರ ಮಾಡುವ ಉಪಾಯ','ಒತ್ತಡ.','d1a')}${rv('ಆ) ಮದ್ಯ ಸೇವನೆಯಿಂದ ಮುಖ್ಯವಾಗಿ ...... ವ್ಯೂಹಕ್ಕೆ ಅಪಾಯ','ನರವ್ಯೂಹ.','d1b')}${rv('ಇ) ಸೈಬರ್ ಅಪರಾಧಗಳನ್ನು ತಡೆಯಲು ...... ಕಾಯ್ದೆ','ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಕಾಯ್ದೆ, 2000.','d1c')}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಉತ್ತರಗಳು</h2>${rv('ಅ) ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ನಿರ್ಧರಿಸುವ ಘಟಕಗಳು','ಕುಟುಂಬ, ಶಿಕ್ಷಣ, ಆರ್ಥಿಕ ಸ್ಥಿತಿ, ವಾಸದ ಪರಿಸರ, ಆರೋಗ್ಯ ಸೇವೆ, ಮಾಧ್ಯಮಗಳು, ಸ್ನೇಹಿತರು.','d2a')}${rv('ಆ) ಇಂಟರ್ನೆಟ್/ಮೊಬೈಲ್‌ನ ನಿರಂತರ ಸಂಪರ್ಕದ ಬದಲಾವಣೆಗಳು','ಏಕಾಗ್ರತೆ ಕಡಿಮೆ, ನಿದ್ರೆ ಕೆಡುವುದು, ಕಿರಿಕಿರಿ, ಒಂಟಿತನ, ಕಣ್ಣಿನ ತೊಂದರೆ, ಸಂಬಂಧಗಳ ಮೇಲೆ ಪರಿಣಾಮ.','d2b')}${rv('ಇ) ಸೈಬರ್ ಅಪರಾಧಗಳ ದುಷ್ಪರಿಣಾಮ','ಆರ್ಥಿಕ ನಷ್ಟ, ಮಾನಹಾನಿ, ಮಾನಸಿಕ ಒತ್ತಡ, ಗೋಪ್ಯತೆ ಭಂಗ.','d2c')}${rv('ಈ) ಸಂವಾದದ ಮಹತ್ವ','ತಪ್ಪುಕಲ್ಪನೆ ದೂರ, ಸಂಬಂಧ ಗಟ್ಟಿ, ಒತ್ತಡ ಕಡಿಮೆ, ಸಹಕಾರ ಹೆಚ್ಚುತ್ತದೆ.','d2d')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವ ಮಾರ್ಗಗಳು</h2>${rv('','ಹವ್ಯಾಸ, ವ್ಯಾಯಾಮ, ಪ್ರಾಣಾಯಾಮ/ಧ್ಯಾನ, ಸಾಕಷ್ಟು ನಿದ್ರೆ, ಸಂವಾದ, ಸಂಗೀತ, ಸಮಯದ ಯೋಜನೆ, ನಗುವಿನ ಬಳಗ.','d4')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ತಲಾ ಮೂರು ಉದಾಹರಣೆಗಳು</h2>${rv('ಅ) ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವ ಹವ್ಯಾಸಗಳು','ಓದು, ಚಿತ್ರಕಲೆ, ಸಂಗೀತ, ತೋಟಗಾರಿಕೆ.','d5a')}${rv('ಆ) ಸಾಮಾಜಿಕ ಆರೋಗ್ಯವನ್ನು ಅಪಾಯಕ್ಕೆ ಒಡ್ಡುವ ರೋಗಗಳು','ಏಡ್ಸ್, ಕ್ಷಯರೋಗ, ಕಾಮಾಲೆ, ಕೋವಿಡ್ (ಸಾಂಕ್ರಾಮಿಕ); ವ್ಯಸನಜನ್ಯ ರೋಗಗಳು.','d5b')}${rv('ಇ) ಮೊಬೈಲ್ ಅತಿಬಳಕೆಯ ದೈಹಿಕ ತೊಂದರೆ','ಕಣ್ಣು ಒಣಗುವುದು, ಕುತ್ತಿಗೆ-ಬೆನ್ನು ನೋವು, ನಿದ್ರಾಹೀನತೆ.','d5c')}${rv('ಈ) ಸೈಬರ್ ಅಪರಾಧದ ವಿಧಗಳು','ಆನ್‌ಲೈನ್ ವಂಚನೆ, ಪಾಸ್‌ವರ್ಡ್ ಕಳ್ಳತನ, ಸೈಬರ್ ಬುಲ್ಲಿಂಗ್.','d5d')}</div>
+<div class="card"><h2>ಪ್ರ. 6–7) ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?</h2>${rv('ಅ) ಹೆಚ್ಚು ಸಮಯ ಗೇಮ್/ಫೋನ್‌ನಲ್ಲಿ ಕಳೆದರೆ','ವೇಳಾಪಟ್ಟಿ ನಿಗದಿ, ಹೊರಾಂಗಣ ಆಟ, ಹವ್ಯಾಸ, ಪೋಷಕರೊಂದಿಗೆ ಚರ್ಚೆ.','d6a')}${rv('ಆ) ಪಕ್ಕದ ಮನೆಯ ಹುಡುಗ ತಂಬಾಕು ತಿನ್ನುತ್ತಾನೆ','ಅವನಿಗೆ ದುಷ್ಪರಿಣಾಮ ತಿಳಿಸುವುದು, ಹಿರಿಯರಿಗೆ ಹೇಳುವುದು, ಸಹಾಯ.','d6b')}${rv('ಇ) ಮೌನವಾಗಿರುವ ತಂಗಿ','ಅವಳೊಂದಿಗೆ ಸಂವಾದ, ಅವಳ ಹವ್ಯಾಸ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು.','d6c')}${rv('ಈ) ಖಾಲಿ ಜಾಗ','ಮರ ನೆಡುವುದು, ಹಿತ್ತಲ ತೋಟ, ಆಟದ ಜಾಗ.','d6d')}${rv('ಉ) ಸ್ನೇಹಿತನಿಗೆ ವ್ಯಸನ','ಸಹಾನುಭೂತಿಯಿಂದ ತಿಳಿಸುವುದು, ಪೋಷಕರು/ಸಮಾಲೋಚಕರ ಸಹಾಯ.','d6e')}${rv('ಊ) ಪಿಯುಸಿಯಲ್ಲಿರುವ ಅಣ್ಣನಿಗೆ ಒತ್ತಡ','ಧೈರ್ಯ, ಯೋಜನೆ, ಪ್ರಾಣಾಯಾಮ, ವಿಶ್ರಾಂತಿ.','d6f')}${rv('7) ವೃದ್ಧರು ಇದ್ದರೆ ಮನೆಯ ವಾತಾವರಣ','ಗೌರವ, ಸಮಯ ಕೊಡುವುದು, ಸಂವಾದ, ಸಹಾಯ, ಸಂತೋಷದ ವಾತಾವರಣ.','d7')}</div>`}
+function SWPDF(){return mkPdf(['1) ಖಾಲಿ ಜಾಗಗಳು.','2) ಉತ್ತರಗಳು (ಅ–ಈ).','4) ಒತ್ತಡ ಕಡಿಮೆ ಮಾಡುವ ಮಾರ್ಗಗಳು.','5) ತಲಾ ಮೂರು ಉದಾಹರಣೆಗಳು.','6–7) ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?'],['1) ಒತ್ತಡ, ನರವ್ಯೂಹ, IT ಕಾಯ್ದೆ 2000.','2) ಪಾಠದ ಪ್ರಕಾರ.','4) ಹವ್ಯಾಸ, ವ್ಯಾಯಾಮ, ಪ್ರಾಣಾಯಾಮ, ನಿದ್ರೆ, ಸಂವಾದ.','5) ಪಾಠದ ಪ್ರಕಾರ.','6–7) ಪಾಠದ ಪ್ರಕಾರ.'])}
+const HO=[
+['ಮೊಬೈಲ್ ರಾತ್ರಿ ತಡವಾಗಿ ಬಳಸಿದರೆ ಬೆಳಿಗ್ಗೆ ಏನಾಗುತ್ತದೆ?','ನಿದ್ರೆ ಸಾಲದು, ಆಯಾಸ, ಏಕಾಗ್ರತೆ ಕಡಿಮೆ.'],
+['ಸುಳ್ಳು ಸುದ್ದಿಯನ್ನು ಹೇಗೆ ತಡೆಯುತ್ತೀರಿ?','ಖಚಿತಪಡಿಸಿಕೊಳ್ಳದೆ ಫಾರ್ವರ್ಡ್ ಮಾಡದಿರುವುದು, ಅಧಿಕೃತ ಮೂಲ ಪರಿಶೀಲಿಸುವುದು.'],
+['ವ್ಯಸನಿಯ ಕುಟುಂಬದ ಮೇಲೆ ಪರಿಣಾಮವೇನು?','ಆರ್ಥಿಕ ಅಡಚಣೆ, ಕಲಹ, ಮಕ್ಕಳ ಮೇಲೆ ಮಾನಸಿಕ ಪರಿಣಾಮ.'],
+['ಒತ್ತಡ ಯಾವಾಗಲೂ ಕೆಟ್ಟದೇ?','ಇಲ್ಲ; ಸ್ವಲ್ಪ ಒತ್ತಡ ಪ್ರೇರಣೆ ಕೊಡುತ್ತದೆ, ಹೆಚ್ಚು ಒತ್ತಡ ಹಾನಿಕಾರಕ.'],
+['ಬಲವಾದ ಪಾಸ್‌ವರ್ಡ್ ಹೇಗೆ ಮಾಡುತ್ತೀರಿ?','ಉದ್ದ, ಅಕ್ಷರ-ಅಂಕಿ-ಚಿಹ್ನೆಗಳ ಮಿಶ್ರಣ, ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ ತಪ್ಪಿಸುವುದು.'],
+['ಒಂಟಿತನ ಅನುಭವಿಸುವ ಸ್ನೇಹಿತನಿಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತೀರಿ?','ಅವನೊಂದಿಗೆ ಮಾತನಾಡುವುದು, ಆಟದಲ್ಲಿ ಸೇರಿಸುವುದು, ಹಿರಿಯರ ಸಹಾಯ.'],
+['‘ಸಂವಾದ ಒಂದು ಸೇತುವೆ’ — ವಿವರಿಸಿ.','ಸಂವಾದದಿಂದ ಜನರು ಬೆಸೆಯುತ್ತಾರೆ, ತಪ್ಪುಕಲ್ಪನೆ ಅಳಿಯುತ್ತದೆ.'],
+['ಆನ್‌ಲೈನ್ ಖರೀದಿಯಲ್ಲಿ ವಂಚನೆ ಹೇಗೆ ತಪ್ಪಿಸುತ್ತೀರಿ?','ಅಧಿಕೃತ ಸೈಟ್, ಸುರಕ್ಷಿತ ಪಾವತಿ, OTP ಹೇಳದಿರುವುದು.'],
+['ನಿಮ್ಮ ವಾಸದ ಪರಿಸರದ 2 ಸಾಮಾಜಿಕ ಆರೋಗ್ಯ ಘಟಕಗಳನ್ನು ಸೂಚಿಸಿ ಮತ್ತು ಸುಧಾರಣೆ ತಿಳಿಸಿ.','ಸ್ವಚ್ಛತೆ, ಆಟದ ಮೈದಾನ; ಶ್ರಮದಾನ ಮತ್ತು ಜನಜಾಗೃತಿ.'],
+['ವ್ಯಸನಕ್ಕೆ ನಿರಾಕರಿಸಲು ಯಾವ ವಾಕ್ಯಗಳನ್ನು ಬಳಸುತ್ತೀರಿ?','ನನಗೆ ಇಷ್ಟವಿಲ್ಲ; ನನಗೆ ನನ್ನ ಆರೋಗ್ಯ ಮುಖ್ಯ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

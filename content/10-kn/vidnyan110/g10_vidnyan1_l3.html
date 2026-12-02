@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಮತ್ತು ಸಮೀಕರಣಗಳು</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>3. ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಮತ್ತು ಸಮೀಕರಣಗಳು</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ವಸ್ತುಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ? ಅಭಿಕ್ರಿಯೆ ನಡೆಸಿ, ಸಮೀಕರಣಗಳನ್ನು ಸಮತೋಲನಗೊಳಿಸಿ, ಅಭಿಕ್ರಿಯೆಯ ದರ ಬದಲಿಸಿ ನೋಡಿ ಮತ್ತು ತುಕ್ಕಿನ ಪ್ರಯೋಗ ಮಾಡಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">40 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+const STEPS=[];
+
+/* ---- shared helpers for lessons 3+ ---- */
+let _u=0;const sh2=a=>a.slice().sort(()=>Math.random()-.5);
+document.head.insertAdjacentHTML('beforeend','<style>.bt{display:inline-flex;align-items:center;gap:3px;margin:3px 2px;padding:2px 5px;background:#eef2ff;border-radius:10px;font-size:16px}.bt button{border:0;background:#6366f1;color:#fff;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer}.eq{line-height:2.2;margin:6px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cgc{font-size:20px;font-weight:700;text-align:center;padding:16px 10px;background:#fff7ed;border-radius:14px;margin:8px 0}</style>');
+const fm=f=>String(f).replace(/(\d+)/g,'<sub>$1</sub>');
+function parseF(f){const st=[{}];let i=0;while(i<f.length){const c=f[i];if(c=='('){st.push({});i++}else if(c==')'){i++;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const t=st.pop(),p=st[st.length-1];for(const k in t)p[k]=(p[k]||0)+t[k]*n}else{const e=f.slice(i).match(/^[A-Z][a-z]?/)[0];i+=e.length;let n='';while(/\d/.test(f[i]||''))n+=f[i++];n=+n||1;const p=st[st.length-1];p[e]=(p[e]||0)+n}}return st[0]}
+/* equation balancer */
+const BQ={},BS={},BK={};
+function bal(eqs){return eqs.map(e=>{const id='b'+(_u++);BQ[id]=e;BS[id]=[...e[0],...e[1]].map(_=>1);return `<div class="q" id="${id}">${brnd(id)}</div>`}).join('')}
+function brnd(id){const e=BQ[id],c=BS[id],nr=e[0].length;
+const side=(a,o)=>a.map((f,i)=>`<span class="bt"><button onclick="bst('${id}',${o+i},-1)">−</button><b>${c[o+i]}</b><button onclick="bst('${id}',${o+i},1)">+</button> ${fm(f)}</span>`).join(' + ');
+const L={},R={};e[0].forEach((f,i)=>{const p=parseF(f);for(const k in p)L[k]=(L[k]||0)+p[k]*c[i]});e[1].forEach((f,i)=>{const p=parseF(f);for(const k in p)R[k]=(R[k]||0)+p[k]*c[nr+i]});
+const els=[...new Set([...Object.keys(L),...Object.keys(R)])];const ok=els.every(k=>(L[k]||0)==(R[k]||0));BK[id]=ok;
+return `<div class="eq">${side(e[0],0)} → ${side(e[1],nr)}</div><table class="t"><tr><th>ಪರಮಾಣು</th>${els.map(k=>`<th>${k}</th>`).join('')}</tr><tr><td>ಎಡಭಾಗ</td>${els.map(k=>`<td>${L[k]||0}</td>`).join('')}</tr><tr><td>ಬಲಭಾಗ</td>${els.map(k=>`<td style="${(L[k]||0)==(R[k]||0)?'':'background:#fee2e2'}">${R[k]||0}</td>`).join('')}</tr></table><div class="${ok?'good':'warn'}">${ok?'✔ ಸಮತೋಲಿತ! (ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮ)':'ಇನ್ನೂ ಅಸಮತೋಲಿತ. + / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.'}</div>`}
+function bst(id,i,d){const c=BS[id];c[i]=Math.max(1,Math.min(9,c[i]+d));const el=document.getElementById(id),was=BK[id];el.innerHTML=brnd(id);if(BK[id]&&!el.dataset.s){el.dataset.s=1;addStar(1)}}
+/* match step */
+function matchStep(t,s,P,pre,post){const id='mt'+(_u++);return{t,s,h:()=>`${pre||''}<div class="g2"><div class="mt" id="${id}L"></div><div class="mt" id="${id}R"></div></div><div class="good" id="${id}o">0 / ${P.length} ಜೋಡಿಗಳು</div>${post||''}`,
+i:()=>{let sel=null,n=0;const idx=P.map((p,i)=>i);$('#'+id+'L').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#'+id+'R').innerHTML=sh2(idx).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#'+id+'L .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#'+id+'L .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#'+id+'R .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#'+id+'o').textContent=n+' / '+P.length+' ಜೋಡಿಗಳು';if(n==P.length){addStar(3);$('#'+id+'o').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}}}
+/* checklist step */
+function checkStep(C){return{t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಪ್ರತಿ ಅಂಶ ಅರ್ಥವಾದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.',h:()=>`<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map(c=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ ಮುಖಪುಟದಿಂದ <b>MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ.</div>`}}
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* classify game: items [[text,0|1,why]], labs [A,B] */
+const CG={};
+function cg(items,labs){const id='cg'+(_u++);CG[id]={it:sh2(items),k:0,s:0,L:labs};return `<div class="q" id="${id}">${cgr(id)}</div>`}
+function cgr(id){const g=CG[id];if(g.k>=g.it.length){if(!g.d){g.d=1;addStar(2)}return `<div class="good">🎉 ಆಟ ಮುಗಿಯಿತು! ಅಂಕ : <b>${g.s} / ${g.it.length}</b></div><button class="btn sm ln" onclick="CG['${id}'].k=0;CG['${id}'].s=0;CG['${id}'].it=sh2(CG['${id}'].it);document.getElementById('${id}').innerHTML=cgr('${id}')">↺ ಮತ್ತೆ ಆಡಿ</button>`}
+const it=g.it[g.k];return `<div class="cgc">${it[0]}</div><div class="row"><button class="btn" onclick="cgp('${id}',0)">${g.L[0]}</button><button class="btn or" onclick="cgp('${id}',1)">${g.L[1]}</button></div><div class="ex">${g.k+1} / ${g.it.length} · ಅಂಕ ${g.s}</div>`}
+function cgp(id,a){const g=CG[id],it=g.it[g.k],ok=it[1]==a;if(ok)g.s++;const el=document.getElementById(id);el.innerHTML=`<div class="cgc">${it[0]}</div><div class="${ok?'good':'warn'}">${ok?'✔ ಸರಿ':'✘ ತಪ್ಪು'} · ಉತ್ತರ : <b>${g.L[it[1]]}</b>${it[2]?'<br>'+it[2]:''}</div><button class="btn sm gr" onclick="CG['${id}'].k++;document.getElementById('${id}').innerHTML=cgr('${id}')">ಮುಂದಿನದು ➜</button>`}
+/* swadhyay helpers */
+const rv=(q,a,id)=>`<div class="q"><div>${q}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('${id}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="${id}">${a}</div></div>`;
+function mc(arr){return arr.map(q=>{const o=shuf(q[2]),a=o.indexOf(q[2][q[3]]);return mini(`<span class="qn">${q[0]})</span> ${q[1]}`,o,a,q[4])}).join('')}
+const swHead=(n,t)=>`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಪಾಠ ${n}</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>`;
+function mkPdf(qs,as){return[qs.map(q=>`<div class="avoid"><div class="pq">${q}</div><div class="pl"></div><div class="pl"></div></div>`).join(''),as.join('<br>')]}
+
+/* ---- lesson 3 data ---- */
+const AC={H:'#60a5fa',O:'#ef4444',Mg:'#94a3b8',C:'#374151',Zn:'#64748b',Cu:'#f97316',Cl:'#22c55e',Ag:'#cbd5e1',Na:'#f59e0b',Ba:'#a855f7',SO4:'#eab308',NO3:'#14b8a6',Cl2:'#22c55e','Cl₂':'#22c55e','SO₄':'#eab308','NO₃':'#14b8a6',N:'#8b5cf6'};
+const RX={
+ c1:{n:'2H₂ + O₂ → 2H₂O',r:[[2,['H','H']],[1,['O','O']]],p:[[2,['O','H','H']]]},
+ c2:{n:'2Mg + O₂ → 2MgO',r:[[2,['Mg']],[1,['O','O']]],p:[[2,['Mg','O']]]},
+ d1:{n:'2H₂O → 2H₂ + O₂',r:[[2,['O','H','H']]],p:[[2,['H','H']],[1,['O','O']]]},
+ d2:{n:'CaCO₃ → CaO + CO₂',r:[[1,['Ca','C','O','O','O']]],p:[[1,['Ca','O']],[1,['C','O','O']]]},
+ v1:{n:'CuSO₄ + Zn → ZnSO₄ + Cu',r:[[1,['Cu','SO₄']],[1,['Zn']]],p:[[1,['Zn','SO₄']],[1,['Cu']]]},
+ e1:{n:'AgNO₃ + NaCl → AgCl + NaNO₃',r:[[1,['Ag','NO₃']],[1,['Na','Cl']]],p:[[1,['Ag','Cl']],[1,['Na','NO₃']]]},
+ e2:{n:'BaCl₂ + ZnSO₄ → BaSO₄ + ZnCl₂',r:[[1,['Ba','Cl₂']],[1,['Zn','SO₄']]],p:[[1,['Ba','SO₄']],[1,['Zn','Cl₂']]]},
+ b1:{n:'C + O₂ → CO₂',r:[[1,['C']],[1,['O','O']]],p:[[1,['C','O','O']]]}};
+AC.Ca='#a3e635';AC['CO₃']='#78716c';
+function rxnAnim(cv,sp,sl){const {x,w,h}=mk(cv);const R=sp.r,P=sp.p;
+ const lay=(M)=>{const m=M.reduce((a,b)=>a+b[0],0),out=[];let k=0;M.forEach(g=>{for(let c=0;c<g[0];c++){k++;const cx=w*k/(m+1),cy=h/2,n=g[1].length;g[1].forEach((e,i)=>{let dx,dy;if(n==1){dx=0;dy=0}else if(n==2){dx=(i?1:-1)*16;dy=0}else if(i==0){dx=0;dy=0}else if(n==3){dx=(i==1?-1:1)*19;dy=16}else{const a=2*Math.PI*(i-1)/(n-1);dx=Math.cos(a)*25;dy=Math.sin(a)*25}out.push({e,x:cx+dx,y:cy+dy,cx,cy,r:(e.length>2||e=='Ca')?(e.length>2?17:14):13,mol:k})})}});return out};
+ const A=lay(R),B=lay(P),mp=[];const used=new Set();A.forEach(a=>{const j=B.findIndex((b,i)=>!used.has(i)&&b.e==a.e);used.add(j);mp.push(B[j])});
+ const draw=t=>{x.clearRect(0,0,w,h);const e=t*t*(3-2*t);
+  const outl=(L,al)=>{if(al<=0)return;const ms={};L.forEach(a=>{(ms[a.mol]=ms[a.mol]||[]).push(a)});x.save();x.globalAlpha=al;x.strokeStyle='#6366f1';x.setLineDash([4,3]);x.lineWidth=2;for(const k in ms){const g=ms[k];const x0=Math.min(...g.map(a=>a.x-a.r))-6,x1=Math.max(...g.map(a=>a.x+a.r))+6,y0=Math.min(...g.map(a=>a.y-a.r))-6,y1=Math.max(...g.map(a=>a.y+a.r))+6;x.strokeRect(x0,y0,x1-x0,y1-y0)}x.restore()};
+  outl(A,1-t*5);outl(B,1-(1-t)*5);
+  A.forEach((a,i)=>{const b=mp[i],px=a.x+(b.x-a.x)*e,py=a.y+(b.y-a.y)*e+Math.sin(e*Math.PI)*-26*((i%2)?1:-1);x.beginPath();x.arc(px,py,a.r,0,7);x.fillStyle=AC[a.e]||'#64748b';x.fill();x.fillStyle='#fff';x.font='bold '+(a.e.length>2?10:12)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(a.e,px,py)});
+  x.fillStyle='#475569';x.font='13px sans-serif';x.textAlign='center';x.fillText(t<.05?'ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು':t>.95?'ಉತ್ಪಾದಿತಗಳು':'ಬಂಧಗಳು ಮುರಿದು ಹೊಸ ಬಂಧಗಳು ಉಂಟಾಗುತ್ತವೆ...',w/2,h-8)};
+ draw(0);const s=$('#'+sl);s.oninput=()=>draw(s.value/100);return{play:()=>{let t=0;loop(dt=>{t+=dt/2.2;if(t>1)t=1;s.value=t*100;draw(t);if(t>=1)stopAnim()})}}}
+function rxTabs(pre,keys,defs){return `<div class="row">${keys.map((k,i)=>`<button class="btn sm ${i?'cy':''}" id="${pre}b${i}">${defs[i]}</button>`).join('')}</div><div class="key" id="${pre}n"></div><canvas id="${pre}c" class="lt" data-h="160"></canvas><input type="range" id="${pre}s" min="0" max="100" value="0" style="width:100%"><div class="row"><button class="btn sm gr" id="${pre}p">▶ ಅಭಿಕ್ರಿಯೆ ನಡೆಸಿ</button></div>`}
+function rxInit(pre,keys,notes){let cur=null;const set=i=>{const sp=RX[keys[i]];$('#'+pre+'n').innerHTML='<b>'+sp.n+'</b><br>'+notes[i];$('#'+pre+'s').value=0;cur=rxnAnim(pre+'c',sp,pre+'s');keys.forEach((k,j)=>$('#'+pre+'b'+j).style.opacity=j==i?1:.55);addStar(1)};keys.forEach((k,i)=>$('#'+pre+'b'+i).onclick=()=>set(i));$('#'+pre+'p').onclick=()=>cur&&cur.play();set(0)}
+/* ---- steps ---- */
+STEPS.push({t:'ಭೌತಿಕ ಬದಲಾವಣೆಯೋ ರಾಸಾಯನಿಕ ಬದಲಾವಣೆಯೋ?',s:'ಭೌತಿಕ ಬದಲಾವಣೆಯಲ್ಲಿ ವಸ್ತುವಿನ ಅವಸ್ಥೆ ಅಥವಾ ರೂಪ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ, ಸಂಯೋಜನೆ ಅದೇ ಇರುತ್ತದೆ ಮತ್ತು ಬದಲಾವಣೆ ಹೆಚ್ಚಾಗಿ ತಾತ್ಕಾಲಿಕ. ರಾಸಾಯನಿಕ ಬದಲಾವಣೆಯಲ್ಲಿ ಹೊಸ ವಸ್ತುಗಳು ಉಂಟಾಗುತ್ತವೆ ಮತ್ತು ಬದಲಾವಣೆ ಶಾಶ್ವತ. ಆಟ ಆಡಿ ಗುರುತಿಸಿ.',
+h:()=>`<p>ಮಂಜುಗಡ್ಡೆ ಕರಗಿದಾಗ ನೀರೇ ಉಳಿಯುತ್ತದೆ (ಭೌತಿಕ ಬದಲಾವಣೆ). ಹಾಲು ಹೆಪ್ಪಾದಾಗ ಮೊಸರಾಗುತ್ತದೆ, ಹಾಲು ಮರಳಿ ಸಿಗುವುದಿಲ್ಲ (ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ).</p><table class="t"><tr><th>ಭೌತಿಕ ಬದಲಾವಣೆ</th><th>ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ</th></tr><tr><td>ಸಂಯೋಜನೆ ಅದೇ</td><td>ಸಂಯೋಜನೆ ಬದಲಾಗುತ್ತದೆ, ಹೊಸ ವಸ್ತು</td></tr><tr><td>ಹೆಚ್ಚಾಗಿ ಹಿಂತಿರುಗಿಸಬಹುದು</td><td>ಶಾಶ್ವತ</td></tr><tr><td>ತಾಪ/ಒತ್ತಡದಿಂದ ಆಗುತ್ತದೆ</td><td>ರಾಸಾಯನಿಕ ಬಂಧ ಮುರಿದು ಹೊಸವು ಉಂಟಾಗುತ್ತವೆ</td></tr></table>
+<h3>🎮 ಗುರುತಿಸಿ ನೋಡೋಣ</h3>${cg([['ಮಂಜುಗಡ್ಡೆ ನೀರಾಗುವುದು',0,'ಅವಸ್ಥೆ ಬದಲಾಯಿತು, ವಸ್ತು ಅದೇ (H₂O).'],['ಆಹಾರ ಬೇಯುವುದು',1,'ಹೊಸ ವಸ್ತುಗಳು ಉಂಟಾಗುತ್ತವೆ.'],['ಹಣ್ಣು ಮಾಗುವುದು',1,'ಬಣ್ಣ, ರುಚಿ, ರಾಸಾಯನಿಕಗಳು ಬದಲಾಗುತ್ತವೆ.'],['ಹಾಲು ಮೊಸರಾಗುವುದು',1,'ಲ್ಯಾಕ್ಟಿಕ್ ಆಮ್ಲ ಉಂಟಾಗುತ್ತದೆ.'],['ನೀರಿನ ಬಾಷ್ಪೀಭವನ',0,'ಅವಸ್ಥೆ ಬದಲಾವಣೆ ಮಾತ್ರ.'],['ಜಠರದಲ್ಲಿ ಆಹಾರ ಜೀರ್ಣವಾಗುವುದು',1,'ಕಿಣ್ವಗಳಿಂದ ಹೊಸ ವಸ್ತುಗಳು.'],['ನಾಫ್ತಲೀನ್ ಗುಳಿಗೆ ತೆರೆದಿಟ್ಟಾಗ ಚಿಕ್ಕದಾಗುವುದು',0,'ಉತ್ಪತನ, ವಸ್ತು ಅದೇ.'],['ಶಹಾಬಾದ್ ಕಲ್ಲಿನ ಮೇಲೆ ನಿಂಬೆರಸದ ಕಲೆ',1,'CaCO₃ + ಆಮ್ಲದ ಅಭಿಕ್ರಿಯೆ.'],['ಗಾಜಿನ ವಸ್ತು ಒಡೆಯುವುದು',0,'ಆಕಾರ ಮಾತ್ರ ಬದಲಾಯಿತು.']],['ಭೌತಿಕ ಬದಲಾವಣೆ','ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ'])}`});
+STEPS.push({t:'ಚಟುವಟಿಕೆ ಮಾಡಿ ನೋಡಿ : 5 ಪ್ರಯೋಗಗಳು',s:'ಐದು ಪ್ರಯೋಗಗಳನ್ನು ನೋಡೋಣ. ಸುಣ್ಣದ ಕಲ್ಲು ಕಾಯಿಸುವುದು, ಕಾಪರ್ ಸಲ್ಫೇಟ್‌ನಲ್ಲಿ ಸತು, ಬೇರಿಯಂ ಸಲ್ಫೇಟ್‌ನಲ್ಲಿ ಪೊಟ್ಯಾಸಿಯಂ ಕ್ರೋಮೇಟ್, ಕ್ಯಾಲ್ಸಿಯಂ ಕ್ಲೋರೈಡ್‌ನಲ್ಲಿ ಸೋಡಿಯಂ ಕಾರ್ಬೊನೇಟ್ ಮತ್ತು ಥ್ಯಾಲಿಕ್ ಅನ್‌ಹೈಡ್ರೈಡ್ ಕಾಯಿಸುವುದು. ಪ್ರತಿ ಪ್ರಯೋಗದಲ್ಲಿ ಬಣ್ಣ, ಅನಿಲ, ತಾಪ ಮತ್ತು ಅವಕ್ಷೇಪ ಗಮನಿಸಿ.',
+h:()=>`<p>ಪ್ರತಿ ಪ್ರಯೋಗದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ವೀಕ್ಷಣೆ ಓದಿ.</p>${chip('1. ಸುಣ್ಣದ ಕಲ್ಲು (CaCO₃) ಚೆನ್ನಾಗಿ ಕಾಯಿಸುವುದು','ಅನಿಲ ಹೊರಬರುತ್ತದೆ (CO₂), ಬಿಳಿ ಪುಡಿ CaO ಉಳಿಯುತ್ತದೆ. ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ.')}${chip('2. CuSO₄ ನ ನೀಲಿ ದ್ರಾವಣದಲ್ಲಿ ಸತುವಿನ ಪುಡಿ','ನೀಲಿ ಬಣ್ಣ ಹೋಗಿ ದ್ರಾವಣ ಬಣ್ಣರಹಿತವಾಗುತ್ತದೆ, ತಾಮ್ರದ ಕೆಂಪು ಕಣಗಳು ಉಂಟಾಗುತ್ತವೆ, ತಾಪ ಹೆಚ್ಚುತ್ತದೆ. ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ.')}${chip('3. BaSO₄ + K₂CrO₄ ದ್ರಾವಣ','ಹಳದಿ ಅವಕ್ಷೇಪ (BaCrO₄) ಉಂಟಾಗುತ್ತದೆ. ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ.')}${chip('4. CaCl₂ + Na₂CO₃ ದ್ರಾವಣ','ಬಿಳಿ ಅವಕ್ಷೇಪ (CaCO₃) ಉಂಟಾಗುತ್ತದೆ. ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ.')}${chip('5. ಥ್ಯಾಲಿಕ್ ಅನ್‌ಹೈಡ್ರೈಡ್ ನಿಧಾನವಾಗಿ ಕಾಯಿಸುವುದು','ಘನ ವಸ್ತು ಆವಿಯಾಗಿ ಕೊಳವೆಯಲ್ಲಿ ಮತ್ತೆ ಘನ ಹರಳುಗಳಾಗಿ ಸಂಗ್ರಹವಾಗುತ್ತದೆ. ಭೌತಿಕ ಬದಲಾವಣೆ (ಉತ್ಪತನ). ರಾಸಾಯನಿಕ ರಚನೆ ಅದೇ.')}
+<div class="key"><b>ರಾಸಾಯನಿಕ ಬದಲಾವಣೆಯ ಲಕ್ಷಣಗಳು :</b> ಬಣ್ಣ ಬದಲಾವಣೆ · ಅನಿಲ ಹೊರಬರುವುದು · ಅವಕ್ಷೇಪ ಉಂಟಾಗುವುದು · ತಾಪ ಬದಲಾಗುವುದು.</div>${mini('ದ್ರಾವಣದಲ್ಲಿ ಬಿಳಿ ಅಥವಾ ಹಳದಿ ಘನ ವಸ್ತು ಉಂಟಾಗುವುದನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?',['ಅವಕ್ಷೇಪ','ಬಾಷ್ಪ','ವಿರಲನ','ಹರಳುಗಟ್ಟುವಿಕೆ'],0,'ದ್ರಾವಣದಿಂದ ಘನರೂಪದಲ್ಲಿ ಬೇರ್ಪಡುವ ವಸ್ತುವೇ ಅವಕ್ಷೇಪ.')}${mini('ಥ್ಯಾಲಿಕ್ ಅನ್‌ಹೈಡ್ರೈಡ್ ಕಾಯಿಸಿದಾಗ ಯಾವ ಬದಲಾವಣೆ ಆಗುತ್ತದೆ?',['ಭೌತಿಕ','ರಾಸಾಯನಿಕ','ಎರಡೂ','ಯಾವುದೂ ಅಲ್ಲ'],0,'ವಸ್ತು ಅದೇ ಉಳಿಯುತ್ತದೆ, ಅವಸ್ಥೆ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ.')}`});
+STEPS.push({t:'ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ : ಅಭಿಕ್ರಿಯಾಕಾರಕ ಮತ್ತು ಉತ್ಪಾದಿತಗಳು',s:'ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಹಳೆಯ ರಾಸಾಯನಿಕ ಬಂಧಗಳು ಮುರಿದು ಹೊಸ ಬಂಧಗಳು ಉಂಟಾಗುತ್ತವೆ. ಭಾಗವಹಿಸುವ ವಸ್ತುಗಳು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು, ಹೊಸದಾಗಿ ಉಂಟಾಗುವವು ಉತ್ಪಾದಿತಗಳು. ಪರಮಾಣುಗಳು ಅವೇ ಇರುತ್ತವೆ, ಅವುಗಳ ಜೋಡಣೆ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ.',
+h:()=>`<p>ಇದ್ದಿಲು (C) ಗಾಳಿಯಲ್ಲಿ ಉರಿಯುವಾಗ <b>C + O₂ → CO₂</b>. C ಮತ್ತು O₂ ಇವು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು ಮತ್ತು CO₂ ಇದು ಉತ್ಪಾದಿತ. ಸ್ಲೈಡರ್ ಎಳೆಯಿರಿ : ಪರಮಾಣುಗಳು ಅವೇ, ಜೋಡಣೆ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ.</p><canvas id="r3c" class="lt" data-h="160"></canvas><input type="range" id="r3s" min="0" max="100" value="0" style="width:100%"><div class="row"><button class="btn sm gr" id="r3p">▶ ಅಭಿಕ್ರಿಯೆ ನಡೆಸಿ</button></div>
+<div class="key">ಶಾಬ್ದಿಕ ಸಮೀಕರಣ : ಕಾರ್ಬನ್ + ಆಕ್ಸಿಜನ್ → ಕಾರ್ಬನ್ ಡೈಆಕ್ಸೈಡ್<br>ರಾಸಾಯನಿಕ ಸಮೀಕರಣ : C + O₂ → CO₂</div>${mini('CuSO₄ + Zn → ZnSO₄ + Cu ನಲ್ಲಿ ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು ಯಾವುವು?',['CuSO₄ ಮತ್ತು Zn','ZnSO₄ ಮತ್ತು Cu','CuSO₄ ಮತ್ತು Cu','Zn ಮತ್ತು ZnSO₄'],0,'ಬಾಣದ ಎಡಭಾಗದ ವಸ್ತುಗಳು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು.')}${mini('ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಏನು ಬದಲಾಗುತ್ತದೆ?',['ಪರಮಾಣುಗಳ ಜೋಡಣೆ (ಬಂಧ)','ಪರಮಾಣುಗಳ ಸಂಖ್ಯೆ','ಪರಮಾಣುಗಳ ಪ್ರಕಾರ','ಪರಮಾಣುಗಳ ದ್ರವ್ಯರಾಶಿ'],0,'ಪರಮಾಣುಗಳ ಸಂಖ್ಯೆ ಮತ್ತು ಪ್ರಕಾರ ಅದೇ ಉಳಿಯುತ್ತವೆ, ಬಂಧಗಳು ಬದಲಾಗುತ್ತವೆ.')}`,
+i:()=>{const a=rxnAnim('r3c',RX.b1,'r3s');$('#r3p').onclick=a.play}});
+STEPS.push({t:'ರಾಸಾಯನಿಕ ಸಮೀಕರಣ ಬರೆಯುವ ಸಂಕೇತಗಳು',s:'ಸಮೀಕರಣದಲ್ಲಿ ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳನ್ನು ಎಡಕ್ಕೆ, ಉತ್ಪಾದಿತಗಳನ್ನು ಬಲಕ್ಕೆ, ನಡುವೆ ಬಾಣ ಬರೆಯುತ್ತಾರೆ. ಅವಸ್ಥೆ ತೋರಿಸಲು s, l, g, aq ಈ ಸಂಕೇತಗಳನ್ನು ಬಳಸುತ್ತಾರೆ. ಉಷ್ಣತೆ ಅಥವಾ ವೇಗವರ್ಧಕವನ್ನು ಬಾಣದ ಮೇಲೆ ಬರೆಯುತ್ತಾರೆ. ಅನಿಲಕ್ಕೆ ಮೇಲ್ಮುಖ ಬಾಣ, ಅವಕ್ಷೇಪಕ್ಕೆ ಕೆಳಮುಖ ಬಾಣ ತೋರಿಸುತ್ತಾರೆ.',
+h:()=>`<p>ಪ್ರತಿ ನಿಯಮದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.</p>${chip('1. ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು ಎಡಕ್ಕೆ, ಉತ್ಪಾದಿತಗಳು ಬಲಕ್ಕೆ','ನಡುವೆ ಬಾಣ (→), ಅದು "ಉಂಟಾಗುತ್ತದೆ" ಎಂದು ತೋರಿಸುತ್ತದೆ. ಉದಾ. Zn + CuSO₄ → ZnSO₄ + Cu')}${chip('2. ಹಲವು ವಸ್ತುಗಳ ನಡುವೆ + ಚಿಹ್ನೆ','Mg + O₂ → MgO')}${chip('3. ಅವಸ್ಥೆ ತೋರಿಸುವ ಸಂಕೇತಗಳು','(s) ಘನ · (l) ದ್ರವ · (g) ಅನಿಲ · (aq) ಜಲೀಯ ದ್ರಾವಣ. ಉದಾ. NH₃(g) + HCl(g) → NH₄Cl(s)')}${chip('4. ಷರತ್ತುಗಳು ಬಾಣದ ಮೇಲೆ/ಕೆಳಗೆ','ಉಷ್ಣತೆ (Δ), ವೇಗವರ್ಧಕ, ತಾಪ. ಉದಾ. CaCO₃ —Δ→ CaO + CO₂')}${chip('5. ಅನಿಲ ↑ ಮತ್ತು ಅವಕ್ಷೇಪ ↓','CO₂↑ ಹೊರಬರುತ್ತದೆ, AgCl↓ ಉಂಟಾಗುತ್ತದೆ.')}${chip('6. ಸಮೀಕರಣ ಸಮತೋಲಿತವಾಗಿರಬೇಕು','ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪ್ರತಿ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣುಗಳು ಸಮ.')}
+${mini('(aq) ಈ ಸಂಕೇತದ ಅರ್ಥವೇನು?',['ಜಲೀಯ ದ್ರಾವಣ','ಅನಿಲ','ಘನ','ದ್ರವ'],0,'aq = aqueous = ನೀರಿನಲ್ಲಿರುವ ದ್ರಾವಣ.')}${mini('ವಿಘಟನೆಗೆ ಉಷ್ಣತೆಯನ್ನು ಎಲ್ಲಿ ಬರೆಯುತ್ತಾರೆ?',['ಬಾಣದ ಮೇಲೆ','ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳ ಒಳಗೆ','ಉತ್ಪಾದಿತಗಳ ಕೊನೆಯಲ್ಲಿ ಮಾತ್ರ','ಎಲ್ಲೂ ಇಲ್ಲ'],0,'ಷರತ್ತುಗಳನ್ನು ಬಾಣದ ಮೇಲೆ (ಅಥವಾ ಕೆಳಗೆ) ಬರೆಯುತ್ತಾರೆ.')}`});
+STEPS.push({t:'ಸಮತೋಲಿತ ಸಮೀಕರಣ : ನೀವೇ ಸಮತೋಲನಗೊಳಿಸಿ',s:'ದ್ರವ್ಯರಾಶಿ ಸಂರಕ್ಷಣಾ ನಿಯಮದಂತೆ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ದ್ರವ್ಯರಾಶಿ ಸೃಷ್ಟಿಯೂ ಆಗುವುದಿಲ್ಲ, ನಾಶವೂ ಆಗುವುದಿಲ್ಲ. ಆದ್ದರಿಂದ ಸಮೀಕರಣದ ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪ್ರತಿ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣುಗಳು ಸಮವಾಗಿರಬೇಕು. ಸೂತ್ರಗಳನ್ನು ಬದಲಿಸಬೇಡಿ, ಮುಂದಿನ ಗುಣಕಗಳನ್ನು ಮಾತ್ರ ಬದಲಿಸಿ.',
+h:()=>`<div class="warn">ನಿಯಮ : ಸೂತ್ರದ ಒಳಗಿನ ಚಿಕ್ಕ ಅಂಕೆಗಳನ್ನು (₂, ₃) ಬದಲಿಸಬೇಡಿ. ಸೂತ್ರದ ಮುಂದಿನ ದೊಡ್ಡ ಗುಣಕಗಳನ್ನು ಮಾತ್ರ ಬದಲಿಸಿ.</div><h3>⚖️ ಪ್ರಯತ್ನಿಸಿ</h3>${bal([[['H2','O2'],['H2O']],[['Mg','O2'],['MgO']],[['N2','H2'],['NH3']],[['Fe','O2'],['Fe2O3']]])}<div class="key">ಉತ್ತರಗಳು : 2, 1, 2 · 2, 1, 2 · 1, 3, 2 · 4, 3, 2</div>`});
+STEPS.push({t:'ಸಮತೋಲನದ ಹಂತಗಳು (ಪ್ರಯತ್ನ-ತಪ್ಪು ವಿಧಾನ)',s:'ಅತಿ ಹೆಚ್ಚು ಪರಮಾಣುಗಳಿರುವ ಸೂತ್ರದಿಂದ ಆರಂಭಿಸಿ. ಒಮ್ಮೆಗೆ ಒಂದೇ ಮೂಲವಸ್ತುವನ್ನು ಸಮತೋಲನಗೊಳಿಸಿ. ಆಕ್ಸಿಜನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಕೊನೆಯಲ್ಲಿ ಹಿಡಿಯಿರಿ. ಗುಣಕಗಳು ಪೂರ್ಣಾಂಕಗಳಾಗಿರಲಿ, ಕೊನೆಯಲ್ಲಿ ಮತ್ತೆ ಎಣಿಸಿ.',
+h:()=>`<div class="key"><b>ಉದಾ. H₂S₂O₇ + H₂O → H₂SO₄</b></div>${chip('ಹಂತ 1 : ಪರಮಾಣು ಎಣಿಸಿ','ಎಡಭಾಗ : H = 4, S = 2, O = 8 · ಬಲಭಾಗ : H = 2, S = 1, O = 4')}${chip('ಹಂತ 2 : S ಸಮತೋಲನಗೊಳಿಸಿ','H₂SO₄ ನ ಮುಂದೆ 2 : H₂S₂O₇ + H₂O → 2H₂SO₄')}${chip('ಹಂತ 3 : ಮತ್ತೆ ಎಣಿಸಿ','ಎಡಭಾಗ H = 4, S = 2, O = 8 · ಬಲಭಾಗ H = 4, S = 2, O = 8 ✔')}${chip('ಉತ್ತರ','H₂S₂O₇ + H₂O → 2H₂SO₄')}
+<h3>⚖️ ನಿಮ್ಮ ಸರದಿ</h3>${bal([[['Al','O2'],['Al2O3']],[['CH4','O2'],['CO2','H2O']],[['KClO3'],['KCl','O2']],[['Fe','H2O'],['Fe3O4','H2']]])}<div class="key">ಉತ್ತರಗಳು : 4, 3, 2 · 1, 2, 1, 2 · 2, 2, 3 · 3, 4, 1, 4</div>`});
+STEPS.push({t:'ಸಂಯೋಗ ಮತ್ತು ವಿಘಟನ ಅಭಿಕ್ರಿಯೆಗಳು',s:'ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು ಸೇರಿ ಒಂದೇ ಉತ್ಪಾದಿತ ಉಂಟಾಗುತ್ತದೆ. ವಿಘಟನ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಒಂದೇ ಅಭಿಕ್ರಿಯಾಕಾರಕದಿಂದ ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಉತ್ಪಾದಿತಗಳು ದೊರೆಯುತ್ತವೆ. ಉಷ್ಣತೆ, ಬೆಳಕು ಅಥವಾ ವಿದ್ಯುತ್ ಶಕ್ತಿಯಿಂದ ವಿಘಟನೆ ಆಗುತ್ತದೆ.',
+h:()=>`<p>ಕೆಳಗೆ ಒಂದೊಂದು ಅಭಿಕ್ರಿಯೆ ಆರಿಸಿ, ಸ್ಲೈಡರ್ ಎಳೆದು ಪರಮಾಣುಗಳ ಪ್ರಯಾಣ ನೋಡಿ.</p>${rxTabs('r6',['c1','c2','d1','d2'],['ಸಂಯೋಗ : H₂ + O₂','ಸಂಯೋಗ : Mg + O₂','ವಿಘಟನೆ : H₂O','ವಿಘಟನೆ : CaCO₃'])}
+<table class="t"><tr><th></th><th>ಸಂಯೋಗ</th><th>ವಿಘಟನೆ</th></tr><tr><td>ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು</td><td>2 ಅಥವಾ ಹೆಚ್ಚು</td><td>1</td></tr><tr><td>ಉತ್ಪಾದಿತಗಳು</td><td>1</td><td>2 ಅಥವಾ ಹೆಚ್ಚು</td></tr></table>${mini('2Mg + O₂ → 2MgO ಯಾವ ಅಭಿಕ್ರಿಯೆ?',['ಸಂಯೋಗ','ವಿಘಟನೆ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ'],0,'ಎರಡು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು, ಒಂದೇ ಉತ್ಪಾದಿತ.')}${mini('2H₂O₂ → 2H₂O + O₂ ಯಾವ ಅಭಿಕ್ರಿಯೆ?',['ವಿಘಟನೆ','ಸಂಯೋಗ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ'],0,'ಒಂದು ಅಭಿಕ್ರಿಯಾಕಾರಕ, ಎರಡು ಉತ್ಪಾದಿತಗಳು.')}${mini('ಆಮ್ಲೀಯ ನೀರಿನಲ್ಲಿ ವಿದ್ಯುತ್ ಪ್ರವಾಹ ಹಾಯಿಸಿದರೆ ನೀರಿಗೆ ಏನಾಗುತ್ತದೆ?',['ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಸಂಯೋಗ','ಉದಾಸೀನೀಕರಣ','ವಿರಲನ'],0,'ವಿದ್ಯುತ್ ಶಕ್ತಿಯಿಂದ H₂ ಮತ್ತು O₂ ನಲ್ಲಿ ವಿಘಟನೆ.')}`,
+i:()=>rxInit('r6',['c1','c2','d1','d2'],['ಹೈಡ್ರೋಜನ್ ಮತ್ತು ಆಕ್ಸಿಜನ್ ಸೇರಿ ನೀರು. ಒಂದೇ ಉತ್ಪಾದಿತ.','ಮೆಗ್ನೀಷಿಯಂ ಉರಿಯುವಾಗ ಆಕ್ಸಿಜನ್‌ನೊಂದಿಗೆ ಸೇರಿ ಬಿಳಿ ಪುಡಿ MgO ಉಂಟಾಗುತ್ತದೆ.','ವಿದ್ಯುತ್ ಶಕ್ತಿಯಿಂದ ನೀರು H₂ ಮತ್ತು O₂ ಆಗಿ ಒಡೆಯುತ್ತದೆ.','ಸುಣ್ಣದ ಕಲ್ಲು ಕಾಯಿಸಿದಾಗ CaO ಮತ್ತು CO₂ ಉಂಟಾಗುತ್ತವೆ. CO₂ ಸುಣ್ಣದ ತಿಳಿನೀರನ್ನು ಹಾಲಿನಂತೆ ಮಾಡುತ್ತದೆ.'])});
+STEPS.push({t:'ಸ್ಥಾನಪಲ್ಲಟ ಮತ್ತು ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ',s:'ಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಮೂಲವಸ್ತು ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ ಮೂಲವಸ್ತುವನ್ನು ಅದರ ಸಂಯುಕ್ತದಿಂದ ಹೊರಹಾಕುತ್ತದೆ. ದ್ವಿಸ್ಥಾನಪಲ್ಲಟದಲ್ಲಿ ಎರಡು ಸಂಯುಕ್ತಗಳ ಅಯಾನ್‌ಗಳು ಪರಸ್ಪರ ಬದಲಾಗಿ ಅವಕ್ಷೇಪ ಉಂಟಾಗುತ್ತದೆ.',
+h:()=>`<p>ಟ್ಯಾಪ್ ಮಾಡಿ ನೋಡಿ : ಪರಮಾಣುಗಳ ಅದಲು-ಬದಲು ಹೇಗೆ ಆಗುತ್ತದೆ.</p>${rxTabs('r7',['v1','e1','e2'],['ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿ : AgCl','ದ್ವಿ : BaSO₄'])}<div class="warn">ಸ್ಥಾನಪಲ್ಲಟ : ಒಂದೇ ಮೂಲವಸ್ತು ಸ್ಥಾನ ಬದಲಿಸುತ್ತದೆ. ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ : ಎರಡೂ ಸಂಯುಕ್ತಗಳ ಅಯಾನ್‌ಗಳ ಅದಲು-ಬದಲು + ಅವಕ್ಷೇಪ.</div>${mini('CuSO₄ + Fe → ......',['FeSO₄ + Cu','Fe₂O₃ + Cu','CuFe + SO₄','ಏನೂ ಇಲ್ಲ'],0,'ಕಬ್ಬಿಣ ತಾಮ್ರವನ್ನು ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ (Fe ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ).')}${mini('BaCl₂ + ZnSO₄ → BaSO₄↓ + ZnCl₂ ಯಾವ ಅಭಿಕ್ರಿಯೆ?',['ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಸ್ಥಾನಪಲ್ಲಟ','ಸಂಯೋಗ','ವಿಘಟನೆ'],0,'ಅಯಾನ್‌ಗಳ ಅದಲು-ಬದಲು ಮತ್ತು ಬಿಳಿ ಅವಕ್ಷೇಪ.')}${mini('AgNO₃ + NaCl ನಲ್ಲಿ ಬಿಳಿ ಅವಕ್ಷೇಪ ಯಾವುದು?',['AgCl','NaNO₃','Ag','NaCl'],0,'ಸಿಲ್ವರ್ ಕ್ಲೋರೈಡ್ ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವಕ್ಷೇಪ.')}`,
+i:()=>rxInit('r7',['v1','e1','e2'],['Zn ಇದು Cu ಗಿಂತ ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲವಾದ್ದರಿಂದ CuSO₄ ನಲ್ಲಿರುವ Cu ನ ಸ್ಥಾನ ಪಡೆಯುತ್ತದೆ. ನೀಲಿ ದ್ರಾವಣ ಬಣ್ಣರಹಿತವಾಗುತ್ತದೆ ಮತ್ತು ಕೆಂಪು ತಾಮ್ರ ದೊರೆಯುತ್ತದೆ.','Ag ಮತ್ತು Na ನ ಅದಲು-ಬದಲು, AgCl ನ ಬಿಳಿ ಅವಕ್ಷೇಪ.','Ba ಮತ್ತು Zn ನ ಅದಲು-ಬದಲು, BaSO₄ ನ ಬಿಳಿ ಅವಕ್ಷೇಪ.'])});
+STEPS.push({t:'ಉಷ್ಣತಾಗ್ರಾಹಕ ಮತ್ತು ಉಷ್ಣೋತ್ಸರ್ಜಕ',s:'ಪರಿಸರದ ಉಷ್ಣತೆಯನ್ನು ಹೀರಿಕೊಳ್ಳುವ ಪ್ರಕ್ರಿಯೆ ಉಷ್ಣತಾಗ್ರಾಹಕ, ಇದರಲ್ಲಿ ತಾಪ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಉಷ್ಣತೆ ಹೊರಬರುವ ಪ್ರಕ್ರಿಯೆ ಉಷ್ಣೋತ್ಸರ್ಜಕ, ಇದರಲ್ಲಿ ತಾಪ ಹೆಚ್ಚುತ್ತದೆ. ಸೋಡಿಯಂ ಹೈಡ್ರಾಕ್ಸೈಡ್ ಕರಗಿಸುವಾಗ ತಾಪ ಹೆಚ್ಚುತ್ತದೆ, ಪೊಟ್ಯಾಸಿಯಂ ನೈಟ್ರೇಟ್ ಕರಗಿಸುವಾಗ ಕಡಿಮೆಯಾಗುತ್ತದೆ.',
+h:()=>`<p>100 ml ನೀರಿನಲ್ಲಿ (30°C) ಪ್ರತಿ ವಸ್ತುವನ್ನು ಹಾಕಿ, ಥರ್ಮಾಮೀಟರ್ ನೋಡಿ.</p><div class="row"><button class="btn sm cy" data-k="0">KNO₃ ಕರಗಿಸಿ</button><button class="btn sm or" data-k="1">NaOH ಕರಗಿಸಿ</button><button class="btn sm" data-k="2">CaO + H₂O</button><button class="btn sm pk" data-k="3">CaCO₃ ಕಾಯಿಸಿ</button></div><canvas id="c8" class="lt" data-h="230"></canvas><div class="key" id="n8">ಒಂದು ಪ್ರಯೋಗ ಆರಿಸಿ.</div>
+<h3>🎮 ಉಷ್ಣತಾಗ್ರಾಹಕವೋ ಉಷ್ಣೋತ್ಸರ್ಜಕವೋ?</h3>${cg([['ಮಂಜುಗಡ್ಡೆ ಕರಗುವುದು',0,'ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ.'],['ನೀರು ಮಂಜುಗಡ್ಡೆಯಾಗುವುದು',1,'ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.'],['NaOH ನೀರಿನಲ್ಲಿ ಕರಗುವುದು',1,'ತಾಪ ಹೆಚ್ಚುತ್ತದೆ.'],['KNO₃ ನೀರಿನಲ್ಲಿ ಕರಗುವುದು',0,'ತಾಪ ಕಡಿಮೆಯಾಗುತ್ತದೆ.'],['CaO + H₂O → Ca(OH)₂',1,'ಬಹಳ ಉಷ್ಣತೆ ದೊರೆಯುತ್ತದೆ.'],['CaCO₃ ಕಾಯಿಸಿ CaO ಪಡೆಯುವುದು',0,'ನಿರಂತರ ಉಷ್ಣತೆ ಕೊಡಬೇಕು.'],['HCl + NaOH → NaCl + H₂O',1,'ಉದಾಸೀನೀಕರಣದಲ್ಲಿ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.']],['ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉಷ್ಣೋತ್ಸರ್ಜಕ'])}
+<div class="warn">ಸುರಕ್ಷತೆ : ಸಾಂದ್ರ H₂SO₄ ಗೆ ನೀರು ಸುರಿಯಬೇಡಿ. ನೀರಿಗೆ ಆಮ್ಲವನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಸುರಿದು ಕಲಕಿ, ಏಕೆಂದರೆ ಬಹಳ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.</div>`,
+i:()=>{const {x,w,h}=mk('c8');const D=[[30,25,'ಉಷ್ಣತಾಗ್ರಾಹಕ ಪ್ರಕ್ರಿಯೆ : KNO₃ ಕರಗುವಾಗ ಪರಿಸರದ ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ, ತಾಪ ಕಡಿಮೆ.',0],[30,39,'ಉಷ್ಣೋತ್ಸರ್ಜಕ ಪ್ರಕ್ರಿಯೆ : NaOH ಕರಗುವಾಗ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ, ತಾಪ ಹೆಚ್ಚುತ್ತದೆ.',1],[30,48,'ಉಷ್ಣೋತ್ಸರ್ಜಕ ಅಭಿಕ್ರಿಯೆ : CaO + H₂O → Ca(OH)₂ + ಉಷ್ಣತೆ',1],[30,24,'ಉಷ್ಣತಾಗ್ರಾಹಕ ಅಭಿಕ್ರಿಯೆ : CaCO₃ + ಉಷ್ಣತೆ → CaO + CO₂ (ನಿರಂತರ ಉಷ್ಣತೆ ಕೊಡಬೇಕು)',0]];let T=30,tg=30,ex=null;
+ const draw=()=>{x.clearRect(0,0,w,h);const bx=50,top=20,bot=h-40,ht=bot-top;x.strokeStyle='#334155';x.lineWidth=3;x.beginPath();x.roundRect(bx-8,top,16,ht,8);x.stroke();const lv=(T-10)/60;x.fillStyle=T>32?'#ef4444':T<28?'#3b82f6':'#f59e0b';x.fillRect(bx-5,bot-ht*lv,10,ht*lv);x.beginPath();x.arc(bx,bot+10,13,0,7);x.fill();x.fillStyle='#1e293b';x.font='bold 16px sans-serif';x.textAlign='left';x.fillText(T.toFixed(1)+' °C',bx+22,bot-ht*lv+5);
+  if(ex!==null){const X0=170,W=w-X0-20,yr=ex?60:130,yp=ex?130:60;x.strokeStyle='#64748b';x.beginPath();x.moveTo(X0,20);x.lineTo(X0,h-30);x.lineTo(X0+W,h-30);x.stroke();x.fillStyle='#64748b';x.font='12px sans-serif';x.fillText('ಶಕ್ತಿ',X0+4,16);x.fillStyle='#2563eb';x.fillRect(X0+10,yr,W*.35,5);x.fillRect(X0+W*.6,yp,W*.35,5);x.fillStyle='#1e293b';x.fillText('ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು',X0+10,yr-6);x.fillText('ಉತ್ಪಾದಿತಗಳು',X0+W*.6,yp-6);x.strokeStyle=ex?'#ef4444':'#3b82f6';x.lineWidth=3;x.beginPath();x.moveTo(X0+W*.5,yr);x.lineTo(X0+W*.5,yp);x.stroke();x.fillStyle=ex?'#ef4444':'#3b82f6';x.fillText(ex?'ಉಷ್ಣತೆ ಹೊರಗೆ ↓':'ಉಷ್ಣತೆ ಒಳಗೆ ↑',X0+W*.38,(yr+yp)/2+(ex?-4:14))}};
+ loop(dt=>{T+=(tg-T)*Math.min(1,dt*1.5);draw()});$$('[data-k]').forEach(b=>b.onclick=()=>{const d=D[b.dataset.k];T=d[0];tg=d[1];ex=d[3];$('#n8').innerHTML=d[2];addStar(1)})}});
+STEPS.push({t:'ಅಭಿಕ್ರಿಯೆಯ ದರ : ನೀವೇ ಪ್ರಯೋಗ ಮಾಡಿ',s:'ಕೆಲವು ಅಭಿಕ್ರಿಯೆಗಳು ವೇಗವಾಗಿ, ಕೆಲವು ನಿಧಾನವಾಗಿ ನಡೆಯುತ್ತವೆ. ಅಭಿಕ್ರಿಯೆಯ ದರ ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳ ಸ್ವರೂಪ, ಕಣಗಳ ಗಾತ್ರ, ಸಾಂದ್ರತೆ, ತಾಪ ಮತ್ತು ವೇಗವರ್ಧಕದ ಮೇಲೆ ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಸಿಮ್ಯುಲೇಶನ್‌ನಲ್ಲಿ ಈ ಅಂಶಗಳನ್ನು ಬದಲಿಸಿ ದರ ನೋಡಿ.',
+h:()=>`<p>ನೀಲಿ ಕಣಗಳು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು. ಕೆಳಗಿನ ಬೂದು ಘನವಸ್ತುವಿಗೆ ಬಡಿದಾಗ ಉತ್ಪಾದಿತ ಉಂಟಾಗುತ್ತದೆ. ದರ ಎಂದರೆ ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ ಎಷ್ಟು ಉತ್ಪಾದಿತಗಳು ಉಂಟಾಗುತ್ತವೆ ಎಂಬುದು.</p><canvas id="c9" class="lt" data-h="250"></canvas><div class="key" id="r9o"></div>${ctl('ತಾಪ','t9',1,5,1,2,'')}${ctl('ಸಾಂದ್ರತೆ (ಕಣಗಳ ಸಂಖ್ಯೆ)','n9',10,60,5,20,'')}<div class="row"><button class="btn sm cy" id="s9">ಘನ ತುಂಡು / ಪುಡಿ : ತುಂಡು</button><button class="btn sm or" id="k9">ವೇಗವರ್ಧಕ : ಇಲ್ಲ</button><button class="btn sm ln" id="z9">↺ ಮತ್ತೆ ಆರಂಭ</button></div>
+<div class="key"><b>ತೀರ್ಮಾನ :</b> ತಾಪ ↑ → ದರ ↑ · ಸಾಂದ್ರತೆ ↑ → ದರ ↑ · ಕಣ ಚಿಕ್ಕ (ಪುಡಿ) → ದರ ↑ · ವೇಗವರ್ಧಕ → ದರ ↑ (ತಾನು ಬದಲಾಗುವುದಿಲ್ಲ).</div>${mini('ಶಹಾಬಾದ್ ಕಲ್ಲಿನ ಪುಡಿ ತುಂಡುಗಳಿಗಿಂತ ಬೇಗ ಏಕೆ ಮಾಯವಾಗುತ್ತದೆ?',['ಮೇಲ್ಮೈ ಹೆಚ್ಚು ತೆರೆದಿರುತ್ತದೆ','ಅದು ಹಗುರ','ಅದರ ಅಣುಗಳು ಬೇರೆ','ತಾಪ ಕಡಿಮೆ ಇರುತ್ತದೆ'],0,'ಕಣ ಚಿಕ್ಕದಾದಷ್ಟು ಮೇಲ್ಮೈ ಹೆಚ್ಚು, ದರ ಹೆಚ್ಚು.')}${mini('KClO₃ ನ ವಿಘಟನೆಯಲ್ಲಿ ದರ ಹೆಚ್ಚಿಸಲು ಯಾವುದನ್ನು ಬಳಸುತ್ತಾರೆ?',['MnO₂ (ವೇಗವರ್ಧಕ)','ನೀರು','ಉಪ್ಪು','ಸಕ್ಕರೆ'],0,'ಮ್ಯಾಂಗನೀಸ್ ಡೈಆಕ್ಸೈಡ್ ವೇಗವರ್ಧಕವಾಗಿ.')}${mini('ಚಳಿಗಾಲದಲ್ಲಿ ಮೊಸರು ತಡವಾಗಿ ಹೆಪ್ಪಾಗುತ್ತದೆ, ಏಕೆಂದರೆ —',['ತಾಪ ಕಡಿಮೆ, ಆದ್ದರಿಂದ ದರ ಕಡಿಮೆ','ಸಾಂದ್ರತೆ ಹೆಚ್ಚು','ವೇಗವರ್ಧಕ ಹೆಚ್ಚು','ಕಣಗಳು ದೊಡ್ಡವು'],0,'ಕಡಿಮೆ ತಾಪದಲ್ಲಿ ದರ ಕಡಿಮೆ.')}`,
+i:()=>{const {x,w,h}=mk('c9');let P=[],pw=false,cat=false,hits=[],cnt=0,tm=0;const spawn=()=>({x:Math.random()*(w-20)+10,y:Math.random()*(h-80)+10,a:Math.random()*6.28});
+ const reset=()=>{P=[];const n=+$('#n9').value;for(let i=0;i<n;i++)P.push(spawn());hits=[];cnt=0;tm=0};reset();bindCtl(['t9','n9'],()=>{});$('#n9').addEventListener('input',reset);
+ $('#s9').onclick=()=>{pw=!pw;$('#s9').textContent='ಘನ ತುಂಡು / ಪುಡಿ : '+(pw?'ಪುಡಿ':'ತುಂಡು');hits=[]};$('#k9').onclick=()=>{cat=!cat;$('#k9').textContent='ವೇಗವರ್ಧಕ : '+(cat?'ಇದೆ':'ಇಲ್ಲ');hits=[]};$('#z9').onclick=reset;
+ loop(dt=>{tm+=dt;const sp=+$('#t9').value*45,pr=0.04*(pw?3:1)*(cat?3:1);x.clearRect(0,0,w,h);x.fillStyle='#94a3b8';if(pw){for(let i=0;i<w/14;i++){x.fillRect(i*14+2,h-32+(i%3)*4,10,10);x.fillRect(i*14+2,h-18+(i%2)*3,10,10)}}else{x.fillRect(0,h-30,w,30)}
+  P.forEach(p=>{p.x+=Math.cos(p.a)*sp*dt;p.y+=Math.sin(p.a)*sp*dt;if(p.x<6||p.x>w-6){p.a=Math.PI-p.a;p.x=Math.max(6,Math.min(w-6,p.x))}if(p.y<6){p.a=-p.a;p.y=6}if(p.y>h-34){p.y=h-34;p.a=-p.a;if(Math.random()<pr){cnt++;hits.push(tm);Object.assign(p,spawn(),{y:10})}}x.beginPath();x.arc(p.x,p.y,5,0,7);x.fillStyle='#2563eb';x.fill()});
+  hits=hits.filter(t=>tm-t<5);const rate=hits.length/Math.min(5,Math.max(tm,1));$('#r9o').innerHTML=`ಉಂಟಾದ ಉತ್ಪಾದಿತಗಳು : <b>${cnt}</b> · ಅಭಿಕ್ರಿಯೆಯ ದರ ≈ <b>${rate.toFixed(1)}</b> ಪ್ರತಿ ಸೆಕೆಂಡಿಗೆ`})}});
+STEPS.push({t:'ಉತ್ಕರ್ಷಣ ಮತ್ತು ಅಪಕರ್ಷಣ',s:'ಆಕ್ಸಿಜನ್ ಪಡೆಯುವುದು ಅಥವಾ ಹೈಡ್ರೋಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು ಉತ್ಕರ್ಷಣ. ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು ಅಥವಾ ಹೈಡ್ರೋಜನ್ ಪಡೆಯುವುದು ಅಪಕರ್ಷಣ. ಎರಡೂ ಒಂದೇ ಸಮಯದಲ್ಲಿ ನಡೆಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಈ ಅಭಿಕ್ರಿಯೆಯನ್ನು ರೆಡಾಕ್ಸ್ ಅಭಿಕ್ರಿಯೆ ಎನ್ನುತ್ತಾರೆ.',
+h:()=>`<div class="key"><b>ಉತ್ಕರ್ಷಣ :</b> O ಪಡೆಯುವುದು / H ಕಳೆದುಕೊಳ್ಳುವುದು<br><b>ಅಪಕರ್ಷಣ :</b> O ಕಳೆದುಕೊಳ್ಳುವುದು / H ಪಡೆಯುವುದು</div><p><b>ಉದಾ. CuO + H₂ → Cu + H₂O</b> : CuO ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿತು → CuO ನ <b>ಅಪಕರ್ಷಣ</b>. H₂ ಆಕ್ಸಿಜನ್ ಪಡೆಯಿತು → H₂ ನ <b>ಉತ್ಕರ್ಷಣ</b>.</p><h3>🎮 ಉತ್ಕರ್ಷಣವೋ ಅಪಕರ್ಷಣವೋ?</h3>${cg([['ಆಕ್ಸಿಜನ್ ಪಡೆಯುವುದು',0],['ಹೈಡ್ರೋಜನ್ ಪಡೆಯುವುದು',1],['ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು',1],['ಹೈಡ್ರೋಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು',0],['Mg → MgO',0,'Mg ಆಕ್ಸಿಜನ್ ಪಡೆಯಿತು.'],['CuO → Cu',1,'ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿತು.'],['C → CO₂',0,'ಕಾರ್ಬನ್ ಆಕ್ಸಿಜನ್ ಪಡೆಯಿತು.'],['NiO → Ni',1,'ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿತು.']],['ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ'])}
+${mini('Fe + S → FeS ನಲ್ಲಿ Fe ನಿಗೆ ಏನಾಗುತ್ತದೆ?',['ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ಏನೂ ಇಲ್ಲ','ವಿಘಟನೆ'],0,'Fe  S ಜೊತೆ ಸೇರಿ ಧನ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಪಡೆಯಿತು (ಇಲೆಕ್ಟ್ರಾನ್ ಕಳೆದುಕೊಂಡಿತು), ಆದ್ದರಿಂದ ಉತ್ಕರ್ಷಣ.')}${mini('2Ag₂O → 4Ag + O₂ ನಲ್ಲಿ Ag₂O ನ —',['ಅಪಕರ್ಷಣ','ಉತ್ಕರ್ಷಣ','ಸಂಯೋಗ','ಸ್ಥಾನಪಲ್ಲಟ'],0,'ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿತು.')}${mini('ಫೆರಸ್ ಸಲ್ಫೇಟ್ → ಫೆರಿಕ್ ಸಲ್ಫೇಟ್ ಇಲ್ಲಿ ಯಾವ ಕ್ರಿಯೆ?',['ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ವಿಘಟನೆ','ಉದಾಸೀನೀಕರಣ'],0,'ಕಬ್ಬಿಣದ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ +2 ರಿಂದ +3.')}`});
+STEPS.push({t:'ತುಕ್ಕು ಹಿಡಿಯುವುದು ಮತ್ತು ಕಮಟುವಿಕೆ',s:'ಕಬ್ಬಿಣಕ್ಕೆ ಗಾಳಿ ಮತ್ತು ನೀರು ಎರಡೂ ಸಿಕ್ಕರೆ ತುಕ್ಕು ಹಿಡಿಯುತ್ತದೆ. ಇದು ಉತ್ಕರ್ಷಣದ ಉದಾಹರಣೆ. ಎಣ್ಣೆ ಅಥವಾ ತುಪ್ಪ ಗಾಳಿಯಲ್ಲಿ ಉತ್ಕರ್ಷಣಗೊಂಡು ಕಮಟು ವಾಸನೆ ಬರುತ್ತದೆ. ಪ್ರತಿಉತ್ಕರ್ಷಕ ಮತ್ತು ಗಾಳಿಬಿಗಿ ಡಬ್ಬಿಗಳನ್ನು ಬಳಸಿ ಇದನ್ನು ತಡೆಯುತ್ತಾರೆ.',
+h:()=>`<p>ನಾಲ್ಕು ಪರೀಕ್ಷಾನಳಿಕೆಗಳಲ್ಲಿ ಮೊಳೆಗಳನ್ನು ಇಡಲಾಗಿದೆ. ದಿನಗಳನ್ನು ಮುಂದಕ್ಕೆ ಸರಿಸಿ.</p><canvas id="c11" class="lt" data-h="230"></canvas>${ctl('ದಿನ','d11',0,12,1,0,'')}<div class="key" id="n11"></div>
+<h3>ತುಕ್ಕು ತಡೆಯುವ ಉಪಾಯಗಳು</h3>${chip('ಸತುವಿನ ಲೇಪ (ಗ್ಯಾಲ್ವನೈಸೇಶನ್)','ಕಬ್ಬಿಣದ ತಗಡುಗಳ ಮೇಲೆ ಸತುವಿನ ಲೇಪ ಹಾಕಿದರೆ ತುಕ್ಕು ಹಿಡಿಯುವುದಿಲ್ಲ.')}${chip('ಬಣ್ಣ / ಎಣ್ಣೆ / ಗ್ರೀಸ್','ಗಾಳಿ ಮತ್ತು ನೀರಿನ ಸಂಪರ್ಕ ತಪ್ಪಿಸುತ್ತದೆ.')}${chip('ಪ್ರತಿಉತ್ಕರ್ಷಕ ಮತ್ತು ಗಾಳಿಬಿಗಿ ಡಬ್ಬಿ','ಎಣ್ಣೆ, ತುಪ್ಪದಲ್ಲಿನ ಕಮಟುವಿಕೆ ತಡೆಯುತ್ತದೆ.')}${mini('ತುಕ್ಕು ಹಿಡಿಯಲು ಏನು ಅಗತ್ಯ?',['ಗಾಳಿ ಮತ್ತು ನೀರು ಎರಡೂ','ಗಾಳಿ ಮಾತ್ರ','ನೀರು ಮಾತ್ರ','ಉಷ್ಣತೆ'],0,'ಎರಡೂ ಸಿಕ್ಕಿದರೆ ಮಾತ್ರ ಬೇಗ ತುಕ್ಕು ಹಿಡಿಯುತ್ತದೆ; ಉಪ್ಪುನೀರು ಅದನ್ನು ಹೆಚ್ಚಿಸುತ್ತದೆ.')}${mini('ಅಡುಗೆ ಎಣ್ಣೆ ಕಮಟಾಗದಿರಲು —',['ಗಾಳಿಬಿಗಿ ಡಬ್ಬಿಯಲ್ಲಿ ಇಡುತ್ತಾರೆ','ತೆರೆದಿಡುತ್ತಾರೆ','ಬಿಸಿಲಲ್ಲಿ ಇಡುತ್ತಾರೆ','ನೀರು ಬೆರೆಸುತ್ತಾರೆ'],0,'ಗಾಳಿಯ ಆಕ್ಸಿಜನ್ ಸಂಪರ್ಕ ತಪ್ಪುತ್ತದೆ.')}`,
+i:()=>{const {x,w,h}=mk('c11');const T=[['ಒಣ ಗಾಳಿ','(CaCl₂ ನಿಂದ ಒಣ)',0],['ಕುದಿಸಿದ ನೀರು','+ ಎಣ್ಣೆಯ ಪದರ',0],['ಸಾಮಾನ್ಯ ನೀರು','+ ಗಾಳಿ',1],['ಉಪ್ಪುನೀರು','+ ಗಾಳಿ',1.8]];
+ const draw=()=>{const d=+$('#d11').value;x.clearRect(0,0,w,h);const cw=w/4;T.forEach((t,i)=>{const cx=cw*i+cw/2,top=20,bot=150;x.strokeStyle='#475569';x.lineWidth=3;x.beginPath();x.moveTo(cx-24,top);x.lineTo(cx-24,bot);x.lineTo(cx+24,bot);x.lineTo(cx+24,top);x.stroke();if(i>0){x.fillStyle=i==3?'rgba(14,165,233,.5)':'rgba(56,189,248,.35)';x.fillRect(cx-22,70,44,bot-72);if(i==1){x.fillStyle='#fde68a';x.fillRect(cx-22,66,44,8)}}
+  const r=Math.min(1,d*t[2]/12);const rr=Math.round(120+r*40),g=Math.round(120-r*60),b=Math.round(130-r*100);x.strokeStyle=`rgb(${rr},${g},${b})`;x.lineWidth=7;x.beginPath();x.moveTo(cx,45);x.lineTo(cx,138);x.stroke();if(r>0){x.fillStyle=`rgba(180,83,9,${r})`;for(let k=0;k<6;k++)x.fillRect(cx-7+(k%2)*8,60+k*13,5+r*3,7)}
+  x.fillStyle='#1e293b';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText(t[0],cx,172);x.font='11px sans-serif';x.fillText(t[1],cx,188);x.fillStyle=r>0.15?'#b45309':'#16a34a';x.fillText(r>0.15?'ತುಕ್ಕು ✔':'ತುಕ್ಕಿಲ್ಲ',cx,210)});
+  $('#n11').innerHTML=d>=8?'<b>ತೀರ್ಮಾನ :</b> ಕೇವಲ ನಳಿಕೆ 3 ಮತ್ತು 4 ರಲ್ಲಿ ತುಕ್ಕು ಹಿಡಿಯಿತು (ಗಾಳಿ + ನೀರು). ಉಪ್ಪುನೀರು ತುಕ್ಕು ಹೆಚ್ಚಿಸುತ್ತದೆ. ನಳಿಕೆ 1 ರಲ್ಲಿ ನೀರಿಲ್ಲ, ನಳಿಕೆ 2 ರಲ್ಲಿ ಗಾಳಿ ಇಲ್ಲ.':'ದಿನಗಳನ್ನು ಮುಂದಕ್ಕೆ ಸರಿಸಿ.'};
+ bindCtl(['d11'],draw)}});
+STEPS.push(matchStep('ಸಾರಾಂಶ : ಜೋಡಿಸಿ','ಈಗ ಮುಖ್ಯ ಕಲ್ಪನೆಗಳನ್ನು ಜೋಡಿಸಿ ಭದ್ರಪಡಿಸಿಕೊಳ್ಳಿ.',[['ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆ','ಹಲವು ಅಭಿಕ್ರಿಯಾಕಾರಕ → ಒಂದೇ ಉತ್ಪಾದಿತ'],['ವಿಘಟನ ಅಭಿಕ್ರಿಯೆ','ಒಂದು ಅಭಿಕ್ರಿಯಾಕಾರಕ → ಹಲವು ಉತ್ಪಾದಿತಗಳು'],['ಸ್ಥಾನಪಲ್ಲಟ','ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಲೋಹ ಸಂಯುಕ್ತದ ಲೋಹವನ್ನು ಹೊರಹಾಕುತ್ತದೆ'],['ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಅಯಾನ್ ಅದಲು-ಬದಲು, ಅವಕ್ಷೇಪ'],['ಉಷ್ಣೋತ್ಸರ್ಜಕ','ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ'],['ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ'],['ಉತ್ಕರ್ಷಣ','ಆಕ್ಸಿಜನ್ ಪಡೆಯುವುದು / ಹೈಡ್ರೋಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು'],['ಅಪಕರ್ಷಣ','ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು / ಹೈಡ್ರೋಜನ್ ಪಡೆಯುವುದು']]));
+STEPS.push(checkStep(['ಭೌತಿಕ ಮತ್ತು ರಾಸಾಯನಿಕ ಬದಲಾವಣೆಯ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಅಭಿಕ್ರಿಯಾಕಾರಕ ಮತ್ತು ಉತ್ಪಾದಿತಗಳನ್ನು ಗುರುತಿಸಬಲ್ಲೆ','ಸಮೀಕರಣ ಬರೆಯುವ ಸಂಕೇತಗಳು (s, l, g, aq, ↑, ↓) ತಿಳಿದಿವೆ','ಸಮೀಕರಣವನ್ನು ಪ್ರಯತ್ನ-ತಪ್ಪು ವಿಧಾನದಿಂದ ಸಮತೋಲನಗೊಳಿಸಬಲ್ಲೆ','ಸಂಯೋಗ, ವಿಘಟನೆ, ಸ್ಥಾನಪಲ್ಲಟ, ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ ಗುರುತಿಸಬಲ್ಲೆ','ಉಷ್ಣತಾಗ್ರಾಹಕ ಮತ್ತು ಉಷ್ಣೋತ್ಸರ್ಜಕ ಪ್ರಕ್ರಿಯೆಯ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಅಭಿಕ್ರಿಯೆಯ ದರದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಅಂಶಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','ಉತ್ಕರ್ಷಣ, ಅಪಕರ್ಷಣ ಮತ್ತು ತುಕ್ಕಿನ ಬಗ್ಗೆ ವಿವರಿಸಬಲ್ಲೆ']));
+
+const LT='ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 3 : ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ ಮತ್ತು ಸಮೀಕರಣಗಳು';
+const MR=[
+['ಕೆಳಗಿನವುಗಳಲ್ಲಿ ರಾಸಾಯನಿಕ ಬದಲಾವಣೆ ಯಾವುದು?','ಹಾಲು ಮೊಸರಾಗುವುದು','ಮಂಜುಗಡ್ಡೆ ಕರಗುವುದು','ನೀರಿನ ಬಾಷ್ಪೀಭವನ','ಗಾಜು ಒಡೆಯುವುದು','ಮೊಸರಿನಲ್ಲಿ ಹೊಸ ವಸ್ತು ಉಂಟಾಗುತ್ತದೆ.'],
+['ಭೌತಿಕ ಬದಲಾವಣೆಯಲ್ಲಿ ಏನು ಬದಲಾಗುವುದಿಲ್ಲ?','ವಸ್ತುವಿನ ಸಂಯೋಜನೆ','ಆಕಾರ','ಅವಸ್ಥೆ','ತಾಪ','ಸಂಯೋಜನೆ ಅದೇ ಉಳಿಯುತ್ತದೆ.'],
+['ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಹೊಸದಾಗಿ ಉಂಟಾಗುವ ವಸ್ತುಗಳನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?','ಉತ್ಪಾದಿತಗಳು','ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು','ವೇಗವರ್ಧಕ','ದ್ರಾವಕಗಳು','ಬಾಣದ ಬಲಭಾಗದಲ್ಲಿ ಉತ್ಪಾದಿತಗಳು.'],
+['C + O₂ → CO₂ ನಲ್ಲಿ ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು ಯಾವುವು?','C ಮತ್ತು O₂','CO₂','C ಮತ್ತು CO₂','O₂ ಮತ್ತು CO₂','ಎಡಭಾಗದ ವಸ್ತುಗಳು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು.'],
+['ರಾಸಾಯನಿಕ ಸೂತ್ರಗಳ ಸಹಾಯದಿಂದ ಅಭಿಕ್ರಿಯೆಯನ್ನು ಬರೆಯುವುದಕ್ಕೆ ಏನೆನ್ನುತ್ತಾರೆ?','ರಾಸಾಯನಿಕ ಸಮೀಕರಣ','ಶಾಬ್ದಿಕ ಸಮೀಕರಣ','ಸೂತ್ರ','ಸಂಯುಕ್ತ','ಸೂತ್ರಗಳನ್ನು ಬಳಸಿ ಬರೆದರೆ ರಾಸಾಯನಿಕ ಸಮೀಕರಣ.'],
+['(aq) ಈ ಸಂಕೇತ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ?','ಜಲೀಯ ದ್ರಾವಣ','ಅನಿಲ','ಘನ','ದ್ರವ','aq = aqueous.'],
+['(g) ಈ ಸಂಕೇತ ಏನನ್ನು ತೋರಿಸುತ್ತದೆ?','ಅನಿಲ ಅವಸ್ಥೆ','ದ್ರವ','ಘನ','ಜಲೀಯ ದ್ರಾವಣ','g = gas.'],
+['ಸಮೀಕರಣದಲ್ಲಿ ಅವಕ್ಷೇಪ ತೋರಿಸಲು ಯಾವ ಸಂಕೇತ ಬಳಸುತ್ತಾರೆ?','↓','↑','Δ','→','ಅವಕ್ಷೇಪ ಕೆಳಗೆ ಬೀಳುತ್ತದೆ.'],
+['ಸಮೀಕರಣದಲ್ಲಿ ಅನಿಲ ಹೊರಬಂದುದನ್ನು ತೋರಿಸಲು —','↑','↓','Δ','(aq)','ಅನಿಲ ಮೇಲೆ ಹೋಗುತ್ತದೆ.'],
+['ದ್ರವ್ಯರಾಶಿ ಸಂರಕ್ಷಣಾ ನಿಯಮ ಹೇಳುತ್ತದೆ, ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ —','ದ್ರವ್ಯರಾಶಿ ಸೃಷ್ಟಿಯೂ ಆಗುವುದಿಲ್ಲ, ನಾಶವೂ ಆಗುವುದಿಲ್ಲ','ದ್ರವ್ಯರಾಶಿ ಹೆಚ್ಚುತ್ತದೆ','ದ್ರವ್ಯರಾಶಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಪರಮಾಣುಗಳು ನಾಶವಾಗುತ್ತವೆ','ಆದ್ದರಿಂದ ಸಮೀಕರಣ ಸಮತೋಲಿತವಾಗಿರಬೇಕು.'],
+['ಸಮೀಕರಣ ಸಮತೋಲನಗೊಳಿಸುವಾಗ ಏನನ್ನು ಬದಲಿಸುತ್ತೇವೆ?','ಸೂತ್ರದ ಮುಂದಿನ ಗುಣಕ','ಸೂತ್ರದ ಒಳಗಿನ ಚಿಕ್ಕ ಅಂಕೆಗಳು','ಮೂಲವಸ್ತುಗಳ ಸಂಕೇತಗಳು','ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು','ಸೂತ್ರ ಬದಲಿಸಿದರೆ ವಸ್ತುವೇ ಬದಲಾಗುತ್ತದೆ.'],
+['H₂ + O₂ → H₂O ನ ಸಮತೋಲಿತ ರೂಪ —','2H₂ + O₂ → 2H₂O','H₂ + O₂ → H₂O₂','H₂ + 2O₂ → 2H₂O','2H₂ + 2O₂ → 2H₂O','ಎರಡೂ ಬದಿಗಳಲ್ಲಿ 4 H ಮತ್ತು 2 O.'],
+['Mg + O₂ → MgO ಸಮತೋಲನಗೊಳಿಸಿದಾಗ MgO ನ ಗುಣಕ —','2','1','3','4','2Mg + O₂ → 2MgO.'],
+['N₂ + H₂ → NH₃ ಸಮತೋಲನಗೊಳಿಸಿದಾಗ ಗುಣಕ —','1, 3, 2','1, 1, 1','2, 3, 1','1, 2, 3','N₂ + 3H₂ → 2NH₃.'],
+['4Fe + 3O₂ → 2Fe₂O₃ ನಲ್ಲಿ ಬಲಭಾಗದಲ್ಲಿ Fe ನ ಪರಮಾಣುಗಳು ಎಷ್ಟು?','4','2','3','6','2 × 2 = 4.'],
+['ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳಿಂದ ಒಂದೇ ಉತ್ಪಾದಿತ ಉಂಟಾಗುವುದು —','ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆ','ವಿಘಟನ ಅಭಿಕ್ರಿಯೆ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಹಲವು → ಒಂದು = ಸಂಯೋಗ.'],
+['ಒಂದು ಅಭಿಕ್ರಿಯಾಕಾರಕದಿಂದ ಎರಡು ಅಥವಾ ಹೆಚ್ಚು ಉತ್ಪಾದಿತಗಳು ಉಂಟಾಗುವುದು —','ವಿಘಟನ ಅಭಿಕ್ರಿಯೆ','ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆ','ಸ್ಥಾನಪಲ್ಲಟ','ಉದಾಸೀನೀಕರಣ','ಒಂದು → ಹಲವು = ವಿಘಟನೆ.'],
+['CaO + H₂O → Ca(OH)₂ ಇದು ಯಾವ ಅಭಿಕ್ರಿಯೆ?','ಸಂಯೋಗ','ವಿಘಟನೆ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಎರಡು ಅಭಿಕ್ರಿಯಾಕಾರಕ, ಒಂದು ಉತ್ಪಾದಿತ.'],
+['CaCO₃ → CaO + CO₂ ಇದು ಯಾವ ಅಭಿಕ್ರಿಯೆ?','ವಿಘಟನೆ','ಸಂಯೋಗ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಒಂದು ಅಭಿಕ್ರಿಯಾಕಾರಕ, ಎರಡು ಉತ್ಪಾದಿತಗಳು.'],
+['ಸುಣ್ಣದ ತಿಳಿನೀರನ್ನು ಹಾಲಿನಂತೆ ಮಾಡುವ ಅನಿಲ —','CO₂','O₂','H₂','N₂','CO₂  CaCO₃ ನ ಬಿಳಿ ಅವಕ್ಷೇಪ ಉಂಟಾಗುತ್ತದೆ.'],
+['ಆಮ್ಲೀಯ ನೀರಿನಲ್ಲಿ ವಿದ್ಯುತ್ ಪ್ರವಾಹ ಹಾಯಿಸಿದಾಗ ಯಾವ ಅನಿಲಗಳು ಸಿಗುತ್ತವೆ?','H₂ ಮತ್ತು O₂','H₂ ಮತ್ತು Cl₂','O₂ ಮತ್ತು N₂','CO₂ ಮತ್ತು H₂','2H₂O → 2H₂ + O₂.'],
+['ವಿದ್ಯುತ್ ಶಕ್ತಿಯಿಂದ ಆಗುವ ವಿಘಟನೆಗೆ ಏನೆನ್ನುತ್ತಾರೆ?','ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ಸಂಯೋಗ','ವಿದ್ಯುತ್ ಶಕ್ತಿ ಬಳಸಲಾಗಿದೆ.'],
+['CuSO₄ + Zn → ZnSO₄ + Cu ಇದು ಯಾವ ಅಭಿಕ್ರಿಯೆ?','ಸ್ಥಾನಪಲ್ಲಟ','ಸಂಯೋಗ','ವಿಘಟನೆ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','Zn  Cu ಅನ್ನು ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸಿತು.'],
+['CuSO₄ ನ ದ್ರಾವಣದಲ್ಲಿ ಕಬ್ಬಿಣದ ಮೊಳೆ ಮುಳುಗಿಸಿದರೆ —','ತಾಮ್ರದ ಪದರ ಸಂಗ್ರಹವಾಗುತ್ತದೆ','ದ್ರಾವಣ ನೀಲಿಯಾಗುತ್ತದೆ','ಅನಿಲ ಹೊರಬರುತ್ತದೆ','ಏನೂ ಆಗುವುದಿಲ್ಲ','Fe ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ.'],
+['BaCl₂ + ZnSO₄ → BaSO₄ + ZnCl₂ ನಲ್ಲಿ ಅವಕ್ಷೇಪ ಯಾವುದು?','BaSO₄','ZnCl₂','BaCl₂','ZnSO₄','BaSO₄ ನೀರಿನಲ್ಲಿ ಕರಗುವುದಿಲ್ಲ.'],
+['ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆಯ ವೈಶಿಷ್ಟ್ಯ —','ಅಯಾನ್‌ಗಳ ಅದಲು-ಬದಲು ಮತ್ತು ಅವಕ್ಷೇಪ','ಒಂದೇ ಅಭಿಕ್ರಿಯಾಕಾರಕ','ಒಂದೇ ಉತ್ಪಾದಿತ','ಉಷ್ಣತೆ ಹೀರುವುದು','ಎರಡೂ ಸಂಯುಕ್ತಗಳ ಅಯಾನ್‌ಗಳು ಬದಲಾಗುತ್ತವೆ.'],
+['AgNO₃ + NaCl → AgCl + NaNO₃ ನಲ್ಲಿ AgCl ನ ಬಣ್ಣ —','ಬಿಳಿ','ಹಳದಿ','ನೀಲಿ','ಕೆಂಪು','ಸಿಲ್ವರ್ ಕ್ಲೋರೈಡ್‌ನ ಬಿಳಿ ಅವಕ್ಷೇಪ.'],
+['ಹೊರಗಿನ ಉಷ್ಣತೆಯನ್ನು ಹೀರುವ ಪ್ರಕ್ರಿಯೆ —','ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉಷ್ಣೋತ್ಸರ್ಜಕ','ಉದಾಸೀನ','ವಿದ್ಯುತ್','ಉಷ್ಣತೆಯನ್ನು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.'],
+['ಉಷ್ಣತೆಯನ್ನು ಹೊರಹಾಕುವ ಪ್ರಕ್ರಿಯೆ —','ಉಷ್ಣೋತ್ಸರ್ಜಕ','ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉದಾಸೀನ','ವೇಗವರ್ಧಕ','ತಾಪ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ನೀರಿನಲ್ಲಿ NaOH ಕರಗಿದಾಗ ತಾಪ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅಷ್ಟೇ ಇರುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಉಷ್ಣೋತ್ಸರ್ಜಕ.'],
+['ನೀರಿನಲ್ಲಿ KNO₃ ಕರಗಿದಾಗ ತಾಪ —','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅಷ್ಟೇ ಇರುತ್ತದೆ','ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ','ಉಷ್ಣತಾಗ್ರಾಹಕ.'],
+['ಸಾಂದ್ರ H₂SO₄ ನ್ನು ತಿಳಿಗೊಳಿಸುವಾಗ —','ಆಮ್ಲವನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ನೀರಿಗೆ ಸುರಿಯುತ್ತಾರೆ','ನೀರನ್ನು ಆಮ್ಲಕ್ಕೆ ಸುರಿಯುತ್ತಾರೆ','ಎರಡನ್ನೂ ಒಮ್ಮೆಗೇ ಸುರಿಯುತ್ತಾರೆ','ಬಿಸಿ ಮಾಡುತ್ತಾರೆ','ಬಹಳ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.'],
+['CaO + H₂O → Ca(OH)₂ + ಉಷ್ಣತೆ ಇದು —','ಉಷ್ಣೋತ್ಸರ್ಜಕ ಅಭಿಕ್ರಿಯೆ','ಉಷ್ಣತಾಗ್ರಾಹಕ ಅಭಿಕ್ರಿಯೆ','ವಿಘಟನೆ','ಸ್ಥಾನಪಲ್ಲಟ','ಉಷ್ಣತೆ ದೊರೆಯುತ್ತದೆ.'],
+['ತಾಪ ಹೆಚ್ಚಿಸಿದಾಗ ಅಭಿಕ್ರಿಯೆಯ ದರ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅದೇ ಉಳಿಯುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಕಣಗಳ ವೇಗ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಕಣಗಳ ಗಾತ್ರ ಚಿಕ್ಕದಾದರೆ ಅಭಿಕ್ರಿಯೆಯ ದರ —','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅದೇ ಉಳಿಯುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಮೇಲ್ಮೈ ಹೆಚ್ಚುತ್ತದೆ.'],
+['ಅಭಿಕ್ರಿಯೆಯ ದರ ಹೆಚ್ಚಿಸುವ ಆದರೆ ತಾನು ಬದಲಾಗದ ವಸ್ತು —','ವೇಗವರ್ಧಕ','ಅವಕ್ಷೇಪ','ಉತ್ಪಾದಿತ','ಅಭಿಕ್ರಿಯಾಕಾರಕ','ಉದಾ. MnO₂.'],
+['ಆಕ್ಸಿಜನ್ ಪಡೆಯುವುದು ಎಂದರೆ —','ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ವಿಘಟನೆ','ಸಂಯೋಗವಲ್ಲ','O ಪಡೆಯುವುದು = ಉತ್ಕರ್ಷಣ.'],
+['ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು ಎಂದರೆ —','ಅಪಕರ್ಷಣ','ಉತ್ಕರ್ಷಣ','ಸಂಯೋಗ','ಉದಾಸೀನೀಕರಣ','O ಹೋಗುವುದು = ಅಪಕರ್ಷಣ.'],
+['ಕಬ್ಬಿಣಕ್ಕೆ ತುಕ್ಕು ಹಿಡಿಯಲು ಅಗತ್ಯ —','ಗಾಳಿ ಮತ್ತು ನೀರು','ಗಾಳಿ ಮಾತ್ರ','ನೀರು ಮಾತ್ರ','ಎಣ್ಣೆ','ಎರಡೂ ಅಗತ್ಯ.'],
+['ಕಬ್ಬಿಣದ ತಗಡಿನ ಮೇಲೆ ಯಾವ ಲೋಹ ಲೇಪಿಸಿ ತುಕ್ಕು ತಡೆಯುತ್ತಾರೆ?','ಸತು','ತಾಮ್ರ','ಚಿನ್ನ','ಬೆಳ್ಳಿ','ಗ್ಯಾಲ್ವನೈಸೇಶನ್.']
+];
+const S1=[['ಅ','ಕಬ್ಬಿಣದ ತಗಡುಗಳಿಗೆ ತುಕ್ಕು ಹಿಡಿಯದಿರಲು ಅವುಗಳ ಮೇಲೆ ............ ಲೋಹದ ಲೇಪ ಹಾಕಲಾಗುತ್ತದೆ.',['ಸತು','ತಾಮ್ರ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಅಪಕರ್ಷಣ'],0,'ಸತುವಿನ ಲೇಪ ಗಾಳಿ-ನೀರಿನ ಸಂಪರ್ಕ ತಪ್ಪಿಸುತ್ತದೆ (ಗ್ಯಾಲ್ವನೈಸೇಶನ್).'],['ಆ','ಫೆರಸ್ ಸಲ್ಫೇಟ್ ಫೆರಿಕ್ ಸಲ್ಫೇಟ್ ಆಗಿ ಬದಲಾಗುವುದು ಒಂದು ............ ಅಭಿಕ್ರಿಯೆ.',['ಉತ್ಕರ್ಷಣ','ಅಪಕರ್ಷಣ','ವಿಘಟನೆ','ಸತು'],0,'Fe²⁺ → Fe³⁺ : ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚುತ್ತದೆ, ಆದ್ದರಿಂದ ಉತ್ಕರ್ಷಣ.'],['ಇ','ಆಮ್ಲೀಯ ನೀರಿನಲ್ಲಿ ವಿದ್ಯುತ್ ಪ್ರವಾಹ ಹಾಯಿಸಿದರೆ ನೀರಿನ ............ ಆಗುತ್ತದೆ.',['ವಿದ್ಯುತ್ ವಿಭಜನೆ','ಸ್ಥಾನಪಲ್ಲಟ','ಅಪಕರ್ಷಣ','ಉತ್ಕರ್ಷಣ'],0,'ವಿದ್ಯುತ್ ಶಕ್ತಿಯಿಂದ H₂ ಮತ್ತು O₂ ದೊರೆಯುತ್ತವೆ.'],['ಈ','BaCl₂ ನ ಜಲೀಯ ದ್ರಾವಣಕ್ಕೆ ZnSO₄ ಜಲೀಯ ದ್ರಾವಣ ಬೆರೆಸಿದಾಗ ಬಿಳಿ ಅವಕ್ಷೇಪ ಉಂಟಾಗುವುದು ............ ಅಭಿಕ್ರಿಯೆಯ ಉದಾಹರಣೆ.',['ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','ಸ್ಥಾನಪಲ್ಲಟ','ಅಪಕರ್ಷಣ','ಉತ್ಕರ್ಷಣ'],0,'ಅಯಾನ್‌ಗಳ ಅದಲು-ಬದಲಾಗಿ BaSO₄ ನ ಅವಕ್ಷೇಪ.']];
+const S8=[['ಅ','HCl + NaOH → NaCl + H₂O + ಉಷ್ಣತೆ',['ಉಷ್ಣೋತ್ಸರ್ಜಕ','ಉಷ್ಣತಾಗ್ರಾಹಕ'],0,'ಉಷ್ಣತೆ ಉತ್ಪಾದಿತದ ಬದಿಯಲ್ಲಿ ಹೊರಬರುತ್ತದೆ.'],['ಆ','2KClO₃ —Δ→ 2KCl + 3O₂',['ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉಷ್ಣೋತ್ಸರ್ಜಕ'],0,'ನಿರಂತರ ಉಷ್ಣತೆ ಕೊಡಬೇಕು.'],['ಇ','CaO + H₂O → Ca(OH)₂ + ಉಷ್ಣತೆ',['ಉಷ್ಣೋತ್ಸರ್ಜಕ','ಉಷ್ಣತಾಗ್ರಾಹಕ'],0,'ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ.'],['ಈ','CaCO₃ —Δ→ CaO + CO₂',['ಉಷ್ಣತಾಗ್ರಾಹಕ','ಉಷ್ಣೋತ್ಸರ್ಜಕ'],0,'ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುತ್ತದೆ.']];
+const T9=[['BaCl₂(aq) + ZnSO₄(aq)','BaSO₄ + ZnCl₂(aq)','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ'],['2AgCl(s)','2Ag(s) + Cl₂(g)','ವಿಘಟನೆ'],['CuSO₄(aq) + Fe(s)','FeSO₄(aq) + Cu(s)','ಸ್ಥಾನಪಲ್ಲಟ'],['H₂O(l) + CO₂(g)','H₂CO₃(aq)','ಸಂಯೋಗ']];
+const TY=['ಸಂಯೋಗ','ವಿಘಟನೆ','ಸ್ಥಾನಪಲ್ಲಟ','ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ'];
+function swa(){done.C=1;const pr=sh2(T9.map(t=>t[1]));
+$('#vC').innerHTML=swHead(3)+`
+<div class="card"><h2>ಪ್ರ. 1) ಆವರಣದಲ್ಲಿನ ಸರಿಯಾದ ಆಯ್ಕೆ ಆರಿಸಿ ಹೇಳಿಕೆ ಪೂರ್ಣಗೊಳಿಸಿ</h2>${mc(S1)}</div>
+<div class="card"><h2>ಪ್ರ. 2) ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಒಂದೇ ಸಮಯದಲ್ಲಿ ಉತ್ಕರ್ಷಣ ಮತ್ತು ಅಪಕರ್ಷಣ ನಡೆಯುವ ಅಭಿಕ್ರಿಯೆಗೆ ಏನೆನ್ನುತ್ತಾರೆ? ಉದಾಹರಣೆಯೊಂದಿಗೆ ವಿವರಿಸಿ.','<b>ರೆಡಾಕ್ಸ್ ಅಭಿಕ್ರಿಯೆ.</b> ಉದಾ. CuO + H₂ → Cu + H₂O. CuO ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿತು (ಅಪಕರ್ಷಣ) ಮತ್ತು H₂ ಆಕ್ಸಿಜನ್ ಪಡೆಯಿತು (ಉತ್ಕರ್ಷಣ).','x2a')}${rv('<span class="qn">ಆ)</span> ಹೈಡ್ರೋಜನ್ ಪೆರಾಕ್ಸೈಡ್‌ನ ವಿಘಟನೆಯ ದರವನ್ನು ಹೇಗೆ ಹೆಚ್ಚಿಸಬಹುದು?','ವೇಗವರ್ಧಕ (ಉದಾ. MnO₂) ಹಾಕಿ, ತಾಪ ಹೆಚ್ಚಿಸಿ, ಸಾಂದ್ರತೆ ಹೆಚ್ಚಿಸಿ.','x2b')}${rv('<span class="qn">ಇ)</span> ಆಕ್ಸಿಜನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಸಂದರ್ಭದಲ್ಲಿ ಅಭಿಕ್ರಿಯೆಗಳ ಯಾವ ಪ್ರಕಾರಗಳಿವೆ? ಉದಾಹರಣೆಯೊಂದಿಗೆ ಬರೆಯಿರಿ.','<b>ಉತ್ಕರ್ಷಣ :</b> ಆಕ್ಸಿಜನ್ ಪಡೆಯುವುದು ಅಥವಾ ಹೈಡ್ರೋಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು (2Mg + O₂ → 2MgO). <b>ಅಪಕರ್ಷಣ :</b> ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಳ್ಳುವುದು ಅಥವಾ ಹೈಡ್ರೋಜನ್ ಪಡೆಯುವುದು (CuO + H₂ → Cu + H₂O).','x2c')}${rv('<span class="qn">ಈ)</span> ಅಭಿಕ್ರಿಯಾಕಾರಕ ಮತ್ತು ಉತ್ಪಾದಿತ ಎಂದರೇನು? ಉದಾಹರಣೆ ಕೊಡಿ.','ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಭಾಗವಹಿಸುವ ವಸ್ತುಗಳು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು, ಹೊಸದಾಗಿ ಉಂಟಾಗುವ ವಸ್ತುಗಳು ಉತ್ಪಾದಿತಗಳು. ಉದಾ. C + O₂ → CO₂ : C, O₂ ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು; CO₂ ಉತ್ಪಾದಿತ.','x2d')}${rv('<span class="qn">ಉ)</span> NaOH ಮತ್ತು CaO ನೀರಿನಲ್ಲಿ ಬೆರೆಸುವುದು ಇವುಗಳ ನಡುವಿನ ಸಾಮ್ಯ ಮತ್ತು ವ್ಯತ್ಯಾಸ.','<b>ಸಾಮ್ಯ :</b> ಎರಡರಲ್ಲೂ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ (ಉಷ್ಣೋತ್ಸರ್ಜಕ), ತಾಪ ಹೆಚ್ಚುತ್ತದೆ. <b>ವ್ಯತ್ಯಾಸ :</b> NaOH ನೀರಿನಲ್ಲಿ ಕರಗುವುದು ಭೌತಿಕ ಪ್ರಕ್ರಿಯೆ (ಹೊಸ ವಸ್ತು ಇಲ್ಲ). CaO + H₂O → Ca(OH)₂ ಇದು ರಾಸಾಯನಿಕ ಅಭಿಕ್ರಿಯೆ (ಹೊಸ ವಸ್ತು ಉಂಟಾಗುತ್ತದೆ).','x2e')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ಉದಾಹರಣೆಗಳೊಂದಿಗೆ ವಿವರಿಸಿ</h2>${rv('<span class="qn">ಅ)</span> ಉಷ್ಣತಾಗ್ರಾಹಕ ಅಭಿಕ್ರಿಯೆ','ಉಷ್ಣತೆ ಹೀರಲ್ಪಡುವ ಅಭಿಕ್ರಿಯೆ. ಉದಾ. CaCO₃ + ಉಷ್ಣತೆ → CaO + CO₂.','x3a')}${rv('<span class="qn">ಆ)</span> ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆ','ಹಲವು ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳಿಂದ ಒಂದೇ ಉತ್ಪಾದಿತ. ಉದಾ. 2Mg + O₂ → 2MgO.','x3b')}${rv('<span class="qn">ಇ)</span> ಸಮತೋಲಿತ ಸಮೀಕರಣ','ಎರಡೂ ಬದಿಗಳಲ್ಲಿ ಪ್ರತಿ ಮೂಲವಸ್ತುವಿನ ಪರಮಾಣು ಸಂಖ್ಯೆ ಸಮವಾಗಿರುವ ಸಮೀಕರಣ. ಉದಾ. 2H₂ + O₂ → 2H₂O.','x3c')}${rv('<span class="qn">ಈ)</span> ಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆ','ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲ ಮೂಲವಸ್ತು ಸಂಯುಕ್ತದಲ್ಲಿರುವ ಕಡಿಮೆ ಕ್ರಿಯಾಶೀಲ ಮೂಲವಸ್ತುವಿನ ಸ್ಥಾನ ಪಡೆಯುತ್ತದೆ. ಉದಾ. CuSO₄ + Zn → ZnSO₄ + Cu.','x3d')}</div>
+<div class="card"><h2>ಪ್ರ. 4) ವೈಜ್ಞಾನಿಕ ಕಾರಣ ಬರೆಯಿರಿ</h2>${rv('<span class="qn">ಅ)</span> ಸುಣ್ಣದ ಕಲ್ಲು ಕಾಯಿಸಿ ಸಿಕ್ಕ ಅನಿಲವನ್ನು ತಾಜಾ ಸುಣ್ಣದ ತಿಳಿನೀರಿನಲ್ಲಿ ಹಾಯಿಸಿದರೆ ತಿಳಿನೀರು ಹಾಲಿನಂತಾಗುತ್ತದೆ.','ಸುಣ್ಣದ ಕಲ್ಲಿನ ವಿಘಟನೆಯಲ್ಲಿ CO₂ ದೊರೆಯುತ್ತದೆ. CO₂ ಸುಣ್ಣದ ತಿಳಿನೀರಿನೊಂದಿಗೆ (Ca(OH)₂) ಅಭಿಕ್ರಿಯೆ ನಡೆಸಿ ಬಿಳಿ CaCO₃ ಅವಕ್ಷೇಪ ಉಂಟುಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ತಿಳಿನೀರು ಹಾಲಿನಂತೆ ಕಾಣುತ್ತದೆ.','x4a')}${rv('<span class="qn">ಆ)</span> ಕಲ್ಲಿನ ತುಂಡುಗಳು HCl ನಲ್ಲಿ ಮಾಯವಾಗಲು ಸಮಯ ಹಿಡಿಯುತ್ತದೆ, ಪುಡಿ ಬೇಗ ಮಾಯವಾಗುತ್ತದೆ.','ಪುಡಿಯ ಒಟ್ಟು ಮೇಲ್ಮೈ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ ಆಮ್ಲದೊಂದಿಗೆ ಸಂಪರ್ಕ ಹೆಚ್ಚಿ ಅಭಿಕ್ರಿಯೆಯ ದರ ಹೆಚ್ಚುತ್ತದೆ.','x4b')}${rv('<span class="qn">ಇ)</span> ಸಾಂದ್ರ H₂SO₄ ನಿಂದ ತಿಳಿ ಆಮ್ಲ ಮಾಡುವಾಗ ನೀರಿಗೆ ಆಮ್ಲವನ್ನು ನಿಧಾನ ಧಾರೆಯಾಗಿ ಬಿಟ್ಟು ಗಾಜಿನ ಕಡ್ಡಿಯಿಂದ ಕಲಕುತ್ತಾರೆ.','ತಿಳಿಗೊಳಿಸುವುದು ಉಷ್ಣೋತ್ಸರ್ಜಕ, ಬಹಳ ಉಷ್ಣತೆ ಹೊರಬರುತ್ತದೆ. ವಿರುದ್ಧವಾಗಿ ನೀರನ್ನು ಆಮ್ಲಕ್ಕೆ ಸುರಿದರೆ ನೀರು ತಕ್ಷಣ ಕುದಿದು ಆಮ್ಲ ಸಿಡಿದು ಅಪಘಾತವಾಗುತ್ತದೆ. ನಿಧಾನ ಧಾರೆ ಮತ್ತು ಕಲಕುವುದರಿಂದ ಉಷ್ಣತೆ ನಿಧಾನವಾಗಿ ಹರಡುತ್ತದೆ.','x4c')}${rv('<span class="qn">ಈ)</span> ಅಡುಗೆ ಎಣ್ಣೆಯನ್ನು ದೀರ್ಘಕಾಲ ಸಂಗ್ರಹಿಸಲು ಗಾಳಿಬಿಗಿ ಡಬ್ಬಿ ಬಳಸುತ್ತಾರೆ.','ಗಾಳಿಯ ಆಕ್ಸಿಜನ್ ಸಂಪರ್ಕ ತಪ್ಪುತ್ತದೆ, ಆದ್ದರಿಂದ ಉತ್ಕರ್ಷಣ ನಿಧಾನವಾಗಿ ಎಣ್ಣೆ ಕಮಟಾಗುವುದಿಲ್ಲ.','x4d')}</div>
+<div class="card"><h2>ಪ್ರ. 5) ತುಕ್ಕಿನ ಚಿತ್ರ ಗಮನಿಸಿ ಅಭಿಕ್ರಿಯೆ ಬರೆಯಿರಿ</h2>${rv('ಕಬ್ಬಿಣದ ಮೊಳೆಯನ್ನು ಗಾಳಿ ಮತ್ತು ನೀರಿನಲ್ಲಿ ಇಟ್ಟರೆ ಏನಾಗುತ್ತದೆ? ಸಮೀಕರಣ ಬರೆಯಿರಿ.','ಕಬ್ಬಿಣಕ್ಕೆ ಗಾಳಿಯ ಆಕ್ಸಿಜನ್ ಮತ್ತು ನೀರಿನಿಂದ ತುಕ್ಕು (ಜಲಯುಕ್ತ ಫೆರಿಕ್ ಆಕ್ಸೈಡ್) ಹಿಡಿಯುತ್ತದೆ. 4Fe + 3O₂ → 2Fe₂O₃ (+ ನೀರು). ಇದು ಉತ್ಕರ್ಷಣ. ನೀರಿನಲ್ಲಿ ಋಣಾಗ್ರ/ಧನಾಗ್ರ ಭಾಗಗಳು ಉಂಟಾಗಿ ತುಕ್ಕು ಸಂಗ್ರಹವಾಗುತ್ತದೆ.','x5')}</div>
+<div class="card"><h2>ಪ್ರ. 6) ಯಾವ ಅಭಿಕ್ರಿಯಾಕಾರಕದ ಉತ್ಕರ್ಷಣ ಮತ್ತು ಅಪಕರ್ಷಣ ಆಗುತ್ತದೆ?</h2>${rv('<span class="qn">ಅ)</span> Fe + S → FeS','Fe : ಉತ್ಕರ್ಷಣ, S : ಅಪಕರ್ಷಣ (Fe ನ ಸಂಯೋಗ ಸಾಮರ್ಥ್ಯ ಹೆಚ್ಚುತ್ತದೆ, S ಇಲೆಕ್ಟ್ರಾನ್ ಪಡೆಯುತ್ತದೆ).','x6a')}${rv('<span class="qn">ಆ)</span> 2Ag₂O → 4Ag + O₂','Ag₂O : ಆಕ್ಸಿಜನ್ ಕಳೆದುಕೊಂಡಿದ್ದರಿಂದ ಅಪಕರ್ಷಣ (Ag⁺ → Ag). ಆಕ್ಸೈಡ್‌ನಲ್ಲಿರುವ O²⁻ ನ ಉತ್ಕರ್ಷಣವಾಗಿ O₂ ದೊರೆಯುತ್ತದೆ.','x6b')}${rv('<span class="qn">ಇ)</span> 2Mg + O₂ → 2MgO','Mg : ಉತ್ಕರ್ಷಣ (O ಪಡೆಯಿತು), O₂ : ಅಪಕರ್ಷಣ.','x6c')}${rv('<span class="qn">ಈ)</span> NiO + H₂ → Ni + H₂O','NiO : ಅಪಕರ್ಷಣ (O ಕಳೆದುಕೊಂಡಿತು), H₂ : ಉತ್ಕರ್ಷಣ (O ಪಡೆಯಿತು).','x6d')}</div>
+<div class="card"><h2>ಪ್ರ. 7) ಸಮೀಕರಣಗಳನ್ನು ಹಂತ ಹಂತವಾಗಿ ಸಮತೋಲನಗೊಳಿಸಿ</h2><p class="ex">+ / − ಒತ್ತಿ ಗುಣಕ ಬದಲಿಸಿ.</p><div><b>ಅ)</b></div>${bal([[['H2S2O7','H2O'],['H2SO4']]])}<div><b>ಆ)</b></div>${bal([[['SO2','H2S'],['S','H2O']]])}<div><b>ಇ)</b></div>${bal([[['Ag','HCl'],['AgCl','H2']]])}<div><b>ಈ)</b></div>${bal([[['NaOH','H2SO4'],['Na2SO4','H2O']]])}<div class="key">ಉತ್ತರಗಳು : ಅ) 1, 1, 2 · ಆ) 1, 2, 3, 2 · ಇ) 2, 2, 2, 1 · ಈ) 2, 1, 1, 2</div></div>
+<div class="card"><h2>ಪ್ರ. 8) ಉಷ್ಣತಾಗ್ರಾಹಕವೋ ಉಷ್ಣೋತ್ಸರ್ಜಕವೋ?</h2>${mc(S8)}</div>
+<div class="card"><h2>ಪ್ರ. 9) ಕೋಷ್ಟಕ ಜೋಡಿಸಿ</h2><table class="t"><tr><th>ಅಭಿಕ್ರಿಯಾಕಾರಕಗಳು</th><th>ಉತ್ಪಾದಿತಗಳು</th><th>ಪ್ರಕಾರ</th></tr>${T9.map((r,i)=>`<tr><td>${r[0]}</td><td><select id="p${i}"><option value="">—</option>${pr.map(v=>`<option>${v}</option>`).join('')}</select></td><td><select id="y${i}"><option value="">—</option>${TY.map(v=>`<option>${v}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn gr" onclick="s9chk()">ಪರಿಶೀಲಿಸಿ</button> <span id="s9o"></span></div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ಪ್ರಯೋಗಶಾಲೆಯ ವಿವಿಧ ಲವಣಗಳ ಜಲೀಯ ದ್ರಾವಣ ತಯಾರಿಸಿ. ಪ್ರತಿಯೊಂದರಲ್ಲಿ NaOH ನ ದ್ರಾವಣ ಬೆರೆಸಿ ಗಮನಿಸಿ ಮತ್ತು ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆಗಳ ಕೋಷ್ಟಕ ಮಾಡಿ (ಅವಕ್ಷೇಪದ ಬಣ್ಣ ಮತ್ತು ಹೆಸರು ದಾಖಲಿಸಿ).</p></div>`}
+function s9chk(){let n=0;T9.forEach((r,i)=>{if($('#p'+i).value==r[1])n++;if($('#y'+i).value==r[2])n++});$('#s9o').innerHTML=n==8?'<b style="color:#16a34a">✔ ಎಲ್ಲಾ ಸರಿ!</b>':`<b style="color:#dc2626">${n} / 8 ಸರಿ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</b>`;if(n==8)addStar(3)}
+function SWPDF(){return mkPdf(['1) ಅ) ಕಬ್ಬಿಣದ ತಗಡಿನ ಮೇಲೆ ......... ಲೋಹದ ಲೇಪ ಹಾಕುತ್ತಾರೆ. ಆ) ಫೆರಸ್ → ಫೆರಿಕ್ ಸಲ್ಫೇಟ್ ಇದು ......... ಅಭಿಕ್ರಿಯೆ. ಇ) ಆಮ್ಲೀಯ ನೀರಿನ ......... ಆಗುತ್ತದೆ. ಈ) BaCl₂ + ZnSO₄ ಬಿಳಿ ಅವಕ್ಷೇಪ ......... ಅಭಿಕ್ರಿಯೆಯ ಉದಾಹರಣೆ.','2) ಅ) ರೆಡಾಕ್ಸ್ ಅಭಿಕ್ರಿಯೆ ಉದಾಹರಣೆಯೊಂದಿಗೆ. ಆ) H₂O₂ ನ ವಿಘಟನೆಯ ದರ ಹೇಗೆ ಹೆಚ್ಚಿಸುವಿರಿ? ಇ) ಆಕ್ಸಿಜನ್ ಮತ್ತು ಹೈಡ್ರೋಜನ್ ಸಂದರ್ಭದ ಅಭಿಕ್ರಿಯೆ ಪ್ರಕಾರಗಳು. ಈ) ಅಭಿಕ್ರಿಯಾಕಾರಕ ಮತ್ತು ಉತ್ಪಾದಿತ. ಉ) NaOH ಮತ್ತು CaO ನೀರಿನಲ್ಲಿ ಬೆರೆಸುವುದು : ಸಾಮ್ಯ ಮತ್ತು ವ್ಯತ್ಯಾಸ.','3) ಉದಾಹರಣೆಯೊಂದಿಗೆ ವಿವರಿಸಿ : ಅ) ಉಷ್ಣತಾಗ್ರಾಹಕ ಅಭಿಕ್ರಿಯೆ ಆ) ಸಂಯೋಗ ಅಭಿಕ್ರಿಯೆ ಇ) ಸಮತೋಲಿತ ಸಮೀಕರಣ ಈ) ಸ್ಥಾನಪಲ್ಲಟ ಅಭಿಕ್ರಿಯೆ','4) ಕಾರಣ : ಅ) ಸುಣ್ಣದ ತಿಳಿನೀರು ಹಾಲಿನಂತಾಗುತ್ತದೆ. ಆ) ಕಲ್ಲಿನ ಪುಡಿ ಬೇಗ ಮಾಯವಾಗುತ್ತದೆ. ಇ) ಸಾಂದ್ರ H₂SO₄ ನ ತಿಳಿಗೊಳಿಸುವಿಕೆ ನಿಧಾನ ಧಾರೆಯಿಂದ. ಈ) ಎಣ್ಣೆಗೆ ಗಾಳಿಬಿಗಿ ಡಬ್ಬಿ.','5) ತುಕ್ಕಿನ ಚಿತ್ರ ನೋಡಿ ಅಭಿಕ್ರಿಯೆ ಬರೆಯಿರಿ.','6) ಉತ್ಕರ್ಷಣ/ಅಪಕರ್ಷಣ ಗುರುತಿಸಿ : ಅ) Fe + S → FeS ಆ) 2Ag₂O → 4Ag + O₂ ಇ) 2Mg + O₂ → 2MgO ಈ) NiO + H₂ → Ni + H₂O','7) ಸಮತೋಲನಗೊಳಿಸಿ : ಅ) H₂S₂O₇ + H₂O → H₂SO₄ ಆ) SO₂ + H₂S → S + H₂O ಇ) Ag + HCl → AgCl + H₂ ಈ) NaOH + H₂SO₄ → Na₂SO₄ + H₂O','8) ಉಷ್ಣತಾಗ್ರಾಹಕ/ಉಷ್ಣೋತ್ಸರ್ಜಕ : ಅ) HCl + NaOH → NaCl + H₂O + ಉಷ್ಣತೆ ಆ) 2KClO₃ → 2KCl + 3O₂ ಇ) CaO + H₂O → Ca(OH)₂ + ಉಷ್ಣತೆ ಈ) CaCO₃ → CaO + CO₂','9) ಜೋಡಿಸಿ : BaCl₂ + ZnSO₄ ; 2AgCl ; CuSO₄ + Fe ; H₂O + CO₂ (ಉತ್ಪಾದಿತಗಳು ಮತ್ತು ಪ್ರಕಾರ ಬರೆಯಿರಿ).'],['<b>1)</b> ಸತು; ಉತ್ಕರ್ಷಣ; ವಿದ್ಯುತ್ ವಿಭಜನೆ; ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ','<b>2)</b> ಅ-ರೆಡಾಕ್ಸ್ (CuO + H₂ → Cu + H₂O); ಆ-ವೇಗವರ್ಧಕ/ತಾಪ/ಸಾಂದ್ರತೆ; ಇ-ಉತ್ಕರ್ಷಣ ಮತ್ತು ಅಪಕರ್ಷಣ; ಈ-ಅಭಿಕ್ರಿಯಾಕಾರಕ ಎಡಕ್ಕೆ, ಉತ್ಪಾದಿತ ಬಲಕ್ಕೆ; ಉ-ಎರಡೂ ಉಷ್ಣೋತ್ಸರ್ಜಕ, NaOH ಭೌತಿಕ, CaO ರಾಸಾಯನಿಕ','<b>4)</b> ಅ-CO₂ + Ca(OH)₂ → CaCO₃; ಆ-ಮೇಲ್ಮೈ ಹೆಚ್ಚು; ಇ-ಉಷ್ಣತೆ ಅಪಘಾತ ತಪ್ಪಿಸುತ್ತದೆ; ಈ-ಆಕ್ಸಿಜನ್ ಸಂಪರ್ಕ ತಪ್ಪುತ್ತದೆ','<b>5)</b> 4Fe + 3O₂ → 2Fe₂O₃','<b>6)</b> ಅ-Fe ಉತ್ಕ., S ಅಪಕರ್ಷಣ; ಆ-Ag₂O ಅಪಕರ್ಷಣ; ಇ-Mg ಉತ್ಕ., O₂ ಅಪಕರ್ಷಣ; ಈ-NiO ಅಪಕರ್ಷಣ, H₂ ಉತ್ಕ.','<b>7)</b> ಅ-1,1,2; ಆ-1,2,3,2; ಇ-2,2,2,1; ಈ-2,1,1,2','<b>8)</b> ಅ-ಉಷ್ಣೋತ್ಸರ್ಜಕ; ಆ-ಉಷ್ಣತಾಗ್ರಾಹಕ; ಇ-ಉಷ್ಣೋತ್ಸರ್ಜಕ; ಈ-ಉಷ್ಣತಾಗ್ರಾಹಕ','<b>9)</b> BaCl₂ + ZnSO₄ → BaSO₄ + ZnCl₂ (ದ್ವಿಸ್ಥಾನಪಲ್ಲಟ); 2AgCl → 2Ag + Cl₂ (ವಿಘಟನೆ); CuSO₄ + Fe → FeSO₄ + Cu (ಸ್ಥಾನಪಲ್ಲಟ); H₂O + CO₂ → H₂CO₃ (ಸಂಯೋಗ)'])}
+const HO=[
+['ರಾಸಾಯನಿಕ ಸಮೀಕರಣದಲ್ಲಿ ಸೂತ್ರದ ಒಳಗಿನ ಚಿಕ್ಕ ಅಂಕೆಗಳನ್ನು ಏಕೆ ಬದಲಿಸುವುದಿಲ್ಲ?','ಚಿಕ್ಕ ಅಂಕೆ (ಉದಾ. H₂O ನಲ್ಲಿನ 2) ಅಣುವಿನಲ್ಲಿ ಎಷ್ಟು ಪರಮಾಣುಗಳಿವೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ಅದನ್ನು ಬದಲಿಸಿದರೆ ವಸ್ತುವೇ ಬದಲಾಗುತ್ತದೆ (H₂O ನ H₂O₂ ಆಗುತ್ತದೆ). ಆದ್ದರಿಂದ ಮುಂದಿನ ಗುಣಕಗಳನ್ನು ಮಾತ್ರ ಬದಲಿಸುತ್ತಾರೆ.'],
+['ಸುಣ್ಣದ ಕಲ್ಲು ಕಾಯಿಸಿದ ನಂತರ ತಿಳಿನೀರು ತಕ್ಷಣ ಹಾಲಿನಂತೆ ಏಕೆ ಆಗುವುದಿಲ್ಲ?','ಕಾಯಿಸುವ ಮೊದಲು ಅಭಿಕ್ರಿಯೆಯ ದರ ಶೂನ್ಯ. ಉಷ್ಣತೆ ಕೊಟ್ಟಾಗ ದರ ಹೆಚ್ಚಿ CO₂ ಉಂಟಾಗುತ್ತದೆ. ಆಗ ಮಾತ್ರ ತಿಳಿನೀರು ಹಾಲಿನಂತಾಗುತ್ತದೆ.'],
+['ನೀವು ಕೇಕ್ ಮಾಡುವಾಗ ಅಡುಗೆ ಸೋಡಾ ಹಾಕುತ್ತೀರಿ. ಕೇಕ್ ಉಬ್ಬಿ ಮೃದುವಾಗುವುದು ಏಕೆ?','ಉಷ್ಣತೆಯಿಂದ ಸೋಡಾ ವಿಘಟನೆಗೊಂಡು CO₂ ಅನಿಲ ಉಂಟಾಗುತ್ತದೆ. ಅನಿಲದ ಗುಳ್ಳೆಗಳು ಹಿಟ್ಟಿನಲ್ಲಿ ಸಿಕ್ಕಿ ಅದು ಉಬ್ಬುತ್ತದೆ.'],
+['ಕಬ್ಬಿಣದ ಮೊಳೆ CuSO₄ ನ ದ್ರಾವಣದಲ್ಲಿ ಇಟ್ಟರೆ ಅದು ಕೆಂಪಾಗುವುದು ಏಕೆ?','Fe ಹೆಚ್ಚು ಕ್ರಿಯಾಶೀಲವಾದ್ದರಿಂದ Cu ಅನ್ನು ದ್ರಾವಣದಿಂದ ಸ್ಥಾನಪಲ್ಲಟಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ಮೊಳೆಯ ಮೇಲೆ ತಾಮ್ರದ ಕೆಂಪು ಪದರ ಸಂಗ್ರಹವಾಗುತ್ತದೆ.'],
+['ಫ್ರಿಜ್‌ನಲ್ಲಿಟ್ಟ ಹಾಲು ಹೊರಗಿನ ಹಾಲಿಗಿಂತ ತಡವಾಗಿ ಒಡೆಯುತ್ತದೆ. ಏಕೆ?','ಕಡಿಮೆ ತಾಪದಲ್ಲಿ ಅಭಿಕ್ರಿಯೆಯ ದರ ಕಡಿಮೆ. ಸೂಕ್ಷ್ಮಜೀವಿಗಳ ಕ್ರಿಯೆ ನಿಧಾನವಾಗುತ್ತದೆ.'],
+['ಅನಿಲ ಹೊರಬರುವ ಪ್ರತಿ ಅಭಿಕ್ರಿಯೆ ಉಷ್ಣೋತ್ಸರ್ಜಕವೇ?','ಅಲ್ಲ. CaCO₃ ನ ವಿಘಟನೆಯಲ್ಲಿ ಅನಿಲ (CO₂) ಹೊರಬರುತ್ತದೆ ಆದರೆ ಅದು ಉಷ್ಣತಾಗ್ರಾಹಕ. ಉಷ್ಣತೆಯ ದಿಕ್ಕು ಅನಿಲ ಹೊರಬರುವುದರ ಮೇಲೆ ಅವಲಂಬಿತವಲ್ಲ.'],
+['ಸಕ್ಕರೆ ಕಾಯಿಸಿದಾಗ ಕಪ್ಪಾಗುವುದು ಏಕೆ? ಯಾವ ಅಭಿಕ್ರಿಯೆ ನಡೆಯಿತು?','ವಿಘಟನೆ : C₁₂H₂₂O₁₁ → 12C + 11H₂O. ಕಪ್ಪು ಕಾರ್ಬನ್ ಉಳಿಯುತ್ತದೆ ಮತ್ತು ಆವಿ ಹೊರಹೋಗುತ್ತದೆ.'],
+['ತುಕ್ಕು ತಡೆಯಲು ಸೇತುವೆಗಳಿಗೆ ಬಣ್ಣ ಏಕೆ ಹಚ್ಚುತ್ತಾರೆ?','ಬಣ್ಣದ ಪದರ ಕಬ್ಬಿಣವನ್ನು ಗಾಳಿ ಮತ್ತು ನೀರಿನಿಂದ ಬೇರ್ಪಡಿಸುತ್ತದೆ. ಎರಡೂ ಇಲ್ಲದೆ ತುಕ್ಕು ಹಿಡಿಯುವುದಿಲ್ಲ.'],
+['ವೇಗವರ್ಧಕ ತಾನೇ ಅಭಿಕ್ರಿಯೆಯಲ್ಲಿ ಬಳಕೆಯಾಗುತ್ತದೆಯೇ?','ಇಲ್ಲ. ಅದು ಅಭಿಕ್ರಿಯೆಯ ದರ ಹೆಚ್ಚಿಸುತ್ತದೆ ಆದರೆ ಕೊನೆಯಲ್ಲಿ ಹಾಗೇ ಉಳಿಯುತ್ತದೆ (ಉದಾ. KClO₃ ನ ವಿಘಟನೆಯಲ್ಲಿ MnO₂).'],
+['ಪೊಟ್ಯಾಸಿಯಂ ಕ್ಲೋರೇಟ್ ಕಾಯಿಸುವಾಗ ಕೇವಲ ಕಣ ಚಿಕ್ಕದಾಗಿಸಿದರೆ ದರ ಹೆಚ್ಚುವುದಿಲ್ಲವೇಕೆ?','ಈ ಅಭಿಕ್ರಿಯೆಗೆ ವೇಗವರ್ಧಕದ ಅಗತ್ಯವಿದೆ. MnO₂ ಬೆರೆಸಿದಾಗ ಮಾತ್ರ ದರ ಹೆಚ್ಚುತ್ತದೆ; ಮೇಲ್ಮೈ ಅಥವಾ ತಾಪ ಬದಲಿಸಿದರೆ ಹೆಚ್ಚಿನ ವ್ಯತ್ಯಾಸ ಆಗುವುದಿಲ್ಲ.']
+];
+
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){[q,a]=SWPDF()}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>${LT} · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head><script>(function(){try{var h=location.hostname,p=location.protocol;var ok=p==="file:"||h==="localhost"||h==="127.0.0.1"||h==="abhyasmanch.in"||h.slice(-14)===".abhyasmanch.in";if(!ok){document.documentElement.innerHTML="<body style=\"font-family:sans-serif;text-align:center;padding:60px\"><h2>This lesson opens only on abhyasmanch.in</h2><p><a href=\"https://abhyasmanch.in\">abhyasmanch.in</a></p></body>";throw 0}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. ಗುರುತ್ವಾಕರ್ಷಣ</title>
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--bg:#f1f5f9;--c1:#4f46e5;--c2:#0891b2;--c3:#ea580c;--c4:#16a34a;--c5:#db2777;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Kannada","Mukta","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5 0%,#0891b2 45%,#f59e0b 100%);color:#fff;padding:16px 14px 18px;text-align:center}
+header .cls{font-size:13px;letter-spacing:.5px;opacity:.95}
+header h1{margin:2px 0 2px;font-size:25px}
+header .sub{font-size:14px;opacity:.95}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.topbar{display:none;position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 8px #0002;padding:8px 12px;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--c1)}
+.btn.sm{padding:5px 10px;font-size:14px}.btn.ln{background:#e2e8f0;color:var(--ink)}.btn.gr{background:var(--c4)}.btn.or{background:var(--c3)}.btn.pk{background:var(--c5)}.btn.cy{background:var(--c2)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{margin-left:auto;font-weight:800;background:#fef9c3;border-radius:99px;padding:4px 12px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.hc{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;cursor:pointer;box-shadow:0 3px 10px #0002}
+.hc .hi{font-size:34px}.hc .ht{font-size:20px;font-weight:800}.hc .hs{font-size:13px;opacity:.95}
+.c1{background:linear-gradient(135deg,#6366f1,#4338ca)}.c2{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c3{background:linear-gradient(135deg,#fb923c,#c2410c)}.c4{background:linear-gradient(135deg,#4ade80,#15803d)}
+.hintro{background:#fff;border-left:6px solid var(--c1);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 6px #0001}
+.card h2{margin:0 0 6px;font-size:20px}.card h3{margin:10px 0 4px;font-size:17px}
+.step{font-size:13px;color:var(--mut);font-weight:700}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.key{background:#eef2ff;border-left:5px solid var(--c1);border-radius:10px;padding:8px 12px;margin:8px 0}
+.warn{background:#fff7ed;border-left:5px solid var(--c3);border-radius:10px;padding:8px 12px;margin:8px 0}
+.good{background:#f0fdf4;border-left:5px solid var(--c4);border-radius:10px;padding:8px 12px;margin:8px 0}
+.formula{background:#0f172a;color:#fde68a;border-radius:10px;padding:8px 12px;margin:8px 0;font-family:Georgia,"Cambria Math",serif;font-size:19px;text-align:center}
+canvas{width:100%;background:linear-gradient(#0f172a,#1e293b);border-radius:12px;display:block}
+canvas.lt{background:#f8fafc;border:1px solid #cbd5e1}
+.ctl{display:grid;grid-template-columns:130px 1fr 80px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.ctl input[type=range]{width:100%}.ctl b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin:14px 0 24px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 35%);padding:14px 0 6px}
+.chip{display:inline-block;background:#e0e7ff;border-radius:99px;padding:6px 12px;margin:3px;cursor:pointer;font-weight:600}
+.chip.on{background:#bbf7d0}
+.rev{display:none;margin-top:6px}.rev.show{display:block}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{background:#eef2ff}.opt.ok{background:#dcfce7;border-color:var(--ok)}.opt.bad{background:#fee2e2;border-color:var(--bad)}
+.q{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:10px}
+.qn{font-weight:800;color:var(--c1)}
+.ex{font-size:14px;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}table.t th,table.t td{border:1px solid #cbd5e1;padding:5px 7px;text-align:center}table.t th{background:#e0e7ff}
+table.t tr.sel td{background:#fef9c3}
+input[type=number],input[type=text],select,textarea{font:inherit;padding:7px 9px;border:2px solid #cbd5e1;border-radius:9px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.flip{background:#fff;border:2px solid #c7d2fe;border-radius:14px;padding:12px;min-height:92px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.flip.on{background:#fef9c3;border-color:#f59e0b}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mt{display:flex;flex-direction:column;gap:6px}.mt .it{background:#e0e7ff;border:2px solid #a5b4fc;border-radius:10px;padding:7px 9px;cursor:pointer;text-align:center;font-weight:600}
+.mt .it.sel{background:#fde68a;border-color:#f59e0b}.mt .it.done{background:#bbf7d0;border-color:var(--ok);cursor:default}
+.score{position:sticky;top:48px;z-index:10;background:#fffbeb;border:2px solid #fcd34d;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fin{display:none}
+footer.site{text-align:center;font-size:13px;color:var(--mut);padding:12px 8px 24px}
+#pa{display:none}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.ctl{grid-template-columns:100px 1fr 62px}header h1{font-size:21px}}
+/* ---- PDF / print ---- */
+.sheet{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+.sheet h3{text-align:center;margin:4px 0;font-size:14pt}
+.sh-head{border:1.5px solid #000;padding:4px 8px;margin-bottom:6px}.sh-head .r{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.ln2{display:inline-block;border-bottom:1px solid #000;min-width:40mm}
+.pq{margin:6px 0 2px;font-weight:700}.pl{border-bottom:1px dotted #555;height:7mm}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:0 10mm;margin:0 0 4px 6mm}
+.pk{border-top:2px dashed #000;margin-top:8mm;padding-top:3mm;page-break-before:always;break-before:page}
+.fp{font-size:8.5pt;color:#222;text-align:center;border-top:1px solid #777;padding-top:2px;margin-top:8mm}
+.avoid{page-break-inside:avoid;break-inside:avoid}
+@page{size:A4;margin:10mm 12mm 14mm}
+@media print{html,body{background:#fff!important}header,.topbar,#home,.wrap,footer.site{display:none!important}#pa{display:block!important}.fp{position:fixed;bottom:0;left:0;right:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><h1>1. ಗುರುತ್ವಾಕರ್ಷಣ</h1></header>
+<div class="topbar" id="topbar"><button class="btn ln sm" onclick="goHome()">🏠 ಮುಖಪುಟ</button><b id="secName"></b><button class="btn ln sm" id="audBtn" onclick="toggleAud()">🔊 ಆಡಿಯೋ: ಆನ್</button><button class="btn or sm" onclick="stopSay()">⏹ ನಿಲ್ಲಿಸಿ</button><span class="pill" id="starBox">⭐ 0</span></div>
+<div class="wrap">
+<div id="home">
+<div class="hintro">ಸೇಬು ಕೆಳಗೆ ಏಕೆ ಬೀಳುತ್ತದೆ, ಆದರೆ ಚಂದ್ರ ಭೂಮಿಯ ಮೇಲೆ ಏಕೆ ಬೀಳುವುದಿಲ್ಲ? ಈ ಪಾಠದಲ್ಲಿ ಪ್ರಯೋಗ, ಸಿಮ್ಯುಲೇಶನ್ ಮತ್ತು ಆಟಗಳ ಮೂಲಕ ಗುರುತ್ವಾಕರ್ಷಣ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ಮೊದಲು "ಕಲಿಯೋಣ" ಪೂರ್ಣಗೊಳಿಸಿ, ನಂತರ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS ಬಿಡಿಸಿ.</div>
+<div class="hgrid">
+<div class="hc c1" onclick="showTab('A')"><div class="hi">🔬</div><div class="ht">ಕಲಿಯೋಣ</div><div class="hs">ಸಿಮ್ಯುಲೇಶನ್ · ಆಟ · ಪ್ರಯೋಗ</div></div>
+<div class="hc c2" onclick="showTab('B')"><div class="hi">✅</div><div class="ht">MCQ</div><div class="hs">40 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c3" onclick="showTab('C')"><div class="hi">✍️</div><div class="ht">ಸ್ವಾಧ್ಯಾಯ</div><div class="hs">ಪಠ್ಯಪುಸ್ತಕದ ಪ್ರಶ್ನೆಗಳು</div></div>
+<div class="hc c4" onclick="showTab('D')"><div class="hi">🧠</div><div class="ht">HOTS</div><div class="hs">ಯೋಚಿಸುವಂತೆ ಮಾಡುವ ಪ್ರಶ್ನೆಗಳು</div></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn pk" onclick="report()">🏅 ನನ್ನ ಪ್ರಗತಿ</button></div>
+<div class="card" id="rep" style="display:none;margin-top:12px"></div>
+</div>
+<div id="vA" style="display:none"></div><div id="vB" style="display:none"></div><div id="vC" style="display:none"></div><div id="vD" style="display:none"></div>
+</div>
+<footer class="site">ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986<br>© ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ · ಸರ್ವ ಹಕ್ಕು ಕಾದಿರಿಸಲಾಗಿದೆ</footer>
+<div id="pa"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stars=0,audioOn=true,done={A:0,B:0,C:0,D:0},raf=0,st=0,mid=0;
+const G=6.67e-11;
+function addStar(n){stars+=n;$('#starBox').textContent='⭐ '+stars}
+/* ---------- audio ---------- */
+function pickVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^kn/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}catch(e){return null}}
+function say(t){if(!audioOn)return;try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=pickVoice();u.lang=v?v.lang:'kn-IN';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function toggleAud(){audioOn=!audioOn;if(!audioOn)stopSay();$('#audBtn').textContent=audioOn?'🔊 ಆಡಿಯೋ: ಆನ್':'🔇 ಆಡಿಯೋ: ಆಫ್'}
+function sayStep(){say(STEPS[st].s)}
+/* ---------- helpers ---------- */
+function loop(fn){stopAnim();let last=performance.now();const f=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function stopAnim(){if(raf)cancelAnimationFrame(raf);raf=0}
+function mk(id){const c=document.getElementById(id);const d=window.devicePixelRatio||1;const w=c.clientWidth||600,h=+c.dataset.h||280;c.width=w*d;c.height=h*d;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return{c,x,w,h}}
+function tg(id){$('#'+id).classList.toggle('show')}
+function chip(label,body){const id='c'+(mid++);return `<span class="chip" onclick="this.classList.toggle('on');tg('${id}')">${label}</span><div class="rev" id="${id}">${body}</div>`}
+function mini(q,o,a,e){const _c=o[a];o=shuf(o);a=o.indexOf(_c);const id='m'+(mid++);return `<div class="q" id="${id}"><div><b>${q}</b></div>`+o.map((t,i)=>`<button class="opt" onclick="pick('${id}',${i},${a})">${t}</button>`).join('')+`<div class="ex" id="${id}e" style="display:none">${e}</div></div>`}
+function pick(id,i,a){const b=$('#'+id);if(b.dataset.d)return;b.dataset.d=1;const bs=b.querySelectorAll('.opt');bs[a].classList.add('ok');if(i!=a)bs[i].classList.add('bad');else addStar(1);$('#'+id+'e').style.display='block'}
+function numq(id,ans,tol,unit){return `<input type="number" step="any" id="${id}" style="width:130px"> ${unit||''} <button class="btn sm gr" onclick="chk('${id}',${ans},${tol||.03})">ಪರಿಶೀಲಿಸಿ</button> <span id="${id}f"></span>`}
+function chk(id,ans,tol){const raw=String($('#'+id).value).replace(',','.');const v=parseFloat(raw),f=$('#'+id+'f');if(isNaN(v)){f.innerHTML='<span style="color:#b45309">ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ</span>';return}const ok=Math.abs(v-ans)<=tol*Math.abs(ans);if(ok){f.innerHTML='<b style="color:#16a34a">✔ ಸರಿ!</b>';if(!f.dataset.d){f.dataset.d=1;addStar(2)}}else f.innerHTML='<b style="color:#dc2626">✖ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</b>'}
+function sci(v,n){if(v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/Math.pow(10,e);return m.toFixed(n==null?2:n)+' × 10<sup>'+e+'</sup>'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function ctl(label,id,min,max,step,val,unit){return `<div class="ctl"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b><span id="${id}v">${val}</span> ${unit||''}</b></div>`}
+function bindCtl(ids,fn){ids.forEach(i=>{const e=$('#'+i);e.oninput=()=>{$('#'+i+'v').textContent=e.value;fn()}});fn()}
+/* ---------- navigation ---------- */
+const NAMES={A:'🔬 ಕಲಿಯೋಣ',B:'✅ MCQ',C:'✍️ ಸ್ವಾಧ್ಯಾಯ',D:'🧠 HOTS'};
+function showTab(k){stopAnim();stopSay();$('#home').style.display='none';['A','B','C','D'].forEach(x=>$('#v'+x).style.display=x==k?'block':'none');$('#topbar').style.display='flex';$('#secName').textContent=NAMES[k];({A:learn,B:mcq,C:swa,D:hots})[k]();window.scrollTo(0,0)}
+function goHome(){stopAnim();stopSay();['A','B','C','D'].forEach(x=>$('#v'+x).style.display='none');$('#topbar').style.display='none';$('#home').style.display='block';window.scrollTo(0,0)}
+function report(){const r=$('#rep');r.style.display='block';r.innerHTML=`<h2>🏅 ನನ್ನ ಪ್ರಗತಿ</h2>⭐ ಒಟ್ಟು ನಕ್ಷತ್ರಗಳು : <b>${stars}</b><br>🔬 ಕಲಿಯೋಣ : ${done.A?'✔ ಪೂರ್ಣ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>✅ MCQ : ${done.B?done.B+' / '+MQ.length:'ಇನ್ನೂ ಇಲ್ಲ'}<br>✍️ ಸ್ವಾಧ್ಯಾಯ : ${done.C?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}<br>🧠 HOTS : ${done.D?'✔ ಆರಂಭಿಸಿದೆ':'ಇನ್ನೂ ಇಲ್ಲ'}`}
+function learn(){st=0;lrender()}
+function prev(){if(st>0){st--;lrender()}}
+function next(){if(st<STEPS.length-1){st++;lrender()}else{done.A=1;addStar(5);goHome();report()}}
+function lrender(){stopAnim();stopSay();const S=STEPS[st],p=Math.round((st+1)/STEPS.length*100);
+$('#vA').innerHTML=`<div class="card"><div class="step">ಹಂತ ${st+1} / ${STEPS.length}</div><div class="bar"><i style="width:${p}%"></i></div><h2>${S.t} <button class="btn sm cy" onclick="sayStep()">🔊 ಆಲಿಸಿ</button></h2>${S.h()}</div><div class="nav"><button class="btn ln" onclick="prev()" ${st==0?'disabled':''}>⬅ ಹಿಂದೆ</button><button class="btn" onclick="next()">${st==STEPS.length-1?'ಪೂರ್ಣ ✔':'ಮುಂದೆ ➡'}</button></div>`;
+if(S.i)S.i();window.scrollTo(0,0)}
+/* ---------- planet data (book values for Earth, Moon) ---------- */
+const PL=[['ಭೂಮಿ',6e24,6.4e6],['ಚಂದ್ರ',7.34e22,1.74e6],['ಮಂಗಳ',6.42e23,3.39e6],['ಬುಧ',3.30e23,2.44e6],['ಶುಕ್ರ',4.87e24,6.05e6],['ಗುರು',1.898e27,6.99e7],['ಸೂರ್ಯ',1.989e30,6.96e8]];
+const gOf=p=>G*p[1]/(p[2]*p[2]),vescOf=p=>Math.sqrt(2*G*p[1]/p[2]);
+const KP=[['ಬುಧ',0.387,0.241],['ಶುಕ್ರ',0.723,0.615],['ಭೂಮಿ',1,1],['ಮಂಗಳ',1.524,1.881],['ಗುರು',5.203,11.862],['ಶನಿ',9.537,29.457]];
+
+/* ====================== STEPS ====================== */
+const STEPS=[];
+/* 0 : apple */
+STEPS.push({t:'ಸೇಬು ಕೆಳಗೆ ಏಕೆ ಬಿತ್ತು?',s:'ಸೇಬು ಮರದಿಂದ ಯಾವಾಗಲೂ ನೇರ ಕೆಳಗೆ ಬೀಳುತ್ತದೆ. ಅದು ಓರೆಯಾಗಿ ಅಥವಾ ಮೇಲೆ ಏಕೆ ಹೋಗುವುದಿಲ್ಲ? ಭೂಮಿ ಸೇಬನ್ನು ತನ್ನ ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯುತ್ತಿರಬಹುದು ಎಂದು ನ್ಯೂಟನ್ ಯೋಚಿಸಿದನು. ಇದೇ ಗುರುತ್ವಾಕರ್ಷಣ.',
+h:()=>`<p>ಮರದಿಂದ ಸೇಬು ಬೀಳುವುದನ್ನು ನೋಡಿ ನ್ಯೂಟನ್‌ಗೆ ಪ್ರಶ್ನೆ ಮೂಡಿತು: ಅದು ನೇರ ಕೆಳಗೇ ಏಕೆ ಬೀಳುತ್ತದೆ, ಓರೆಯಾಗಿ ಅಥವಾ ಪಕ್ಕಕ್ಕೆ ಏಕೆ ಅಲ್ಲ? ಬನ್ನಿ, ಮೊದಲು ಪ್ರಯೋಗ ಮಾಡಿ ನೋಡೋಣ.</p>
+<canvas id="cv0" data-h="250"></canvas>
+<div class="row"><button class="btn or" id="b0">🍎 ಸೇಬು ಬಿಡಿ</button><button class="btn ln" id="b0r">↺ ಮತ್ತೆ</button></div>
+<div class="key">ನ್ಯೂಟನ್‌ನ ತೀರ್ಮಾನ : ಭೂಮಿ ಸೇಬನ್ನು ತನ್ನ ಕಡೆಗೆ, ಅಂದರೆ ಭೂಮಿಯ <b>ಕೇಂದ್ರದ ಕಡೆಗೆ</b> ಎಳೆಯುತ್ತದೆ. ಆದ್ದರಿಂದ ಸೇಬು ಯಾವಾಗಲೂ ಮೇಲ್ಮೈಗೆ ಲಂಬ ದಿಕ್ಕಿನಲ್ಲಿ ಕೆಳಗೆ ಬರುತ್ತದೆ. ಇದೇ ಬಲ <b>ಗುರುತ್ವಾಕರ್ಷಣ ಬಲ</b> ಆಗಿದೆ.</div>
+${mini('ಸೇಬು ಮೇಲೆ ಹೋಗದಿರಲು ಕಾರಣವೇನು?',['ಭೂಮಿ ಅದನ್ನು ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯುತ್ತದೆ','ಗಾಳಿ ಅದನ್ನು ಕೆಳಗೆ ಒತ್ತುತ್ತದೆ','ಸೇಬು ಭಾರವಾಗಿರುವುದರಿಂದ ಮಾತ್ರ','ಸೂರ್ಯ ಅದನ್ನು ಕೆಳಗೆ ತಳ್ಳುತ್ತಾನೆ'],0,'ಭೂಮಿಯ ಗುರುತ್ವ ಬಲ ಭೂಮಿಯ ಕೇಂದ್ರದ ಕಡೆ ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ಸೇಬು ಕೆಳಗೇ ಬರುತ್ತದೆ.')}
+<h3>ಸ್ವಲ್ಪ ನೆನಪಿಸಿಕೊಳ್ಳಿ (ಟ್ಯಾಪ್ ಮಾಡಿ)</h3>
+${chip('ಬಲ ಪ್ರಯೋಗಿಸಿದರೆ ಏನಾಗುತ್ತದೆ?','ವಸ್ತುವಿನ ವೇಗ ಅಥವಾ ದಿಕ್ಕು ಬದಲಾಗುತ್ತದೆ; ವಸ್ತು ನಿಶ್ಚಲವಾಗಿದ್ದರೆ ಚಲನೆ ಪಡೆಯುತ್ತದೆ.')}${chip('ಬಲಗಳ ಪ್ರಕಾರಗಳು','ಸ್ನಾಯುಬಲ, ಘರ್ಷಣೆ, ಗುರುತ್ವಾಕರ್ಷಣ, ಕಾಂತೀಯ, ಸ್ಥಿರವಿದ್ಯುತ್ ಬಲ ಇತ್ಯಾದಿ.')}${chip('ನ್ಯೂಟನ್‌ನ 3 ಚಲನೆಯ ನಿಯಮಗಳು','1) ಜಡತ್ವದ ನಿಯಮ 2) F = ma 3) ಕ್ರಿಯೆ-ಪ್ರತಿಕ್ರಿಯೆ ಸಮ ಮತ್ತು ವಿರುದ್ಧ.')}
+<p class="ex">🧭 ಈ ಪ್ರಶ್ನೆಯನ್ನು ತಲೆಯಲ್ಲಿಡಿ : ಈ ಬಲ ಸೇಬಿನ ಮೇಲೆ ಕೆಲಸ ಮಾಡಿದರೆ, ಬಹಳ ದೂರದ ಚಂದ್ರನ ಮೇಲೂ ಕೆಲಸ ಮಾಡುತ್ತಿರಬಹುದೇ?</p>`,
+i:()=>{const{x,w,h}=mk('cv0');let y=70,v=0,fall=false,land=false;const gy=h-30;
+const draw=()=>{const sky=x.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#bae6fd');sky.addColorStop(1,'#e0f2fe');x.fillStyle=sky;x.fillRect(0,0,w,h);x.fillStyle='#65a30d';x.fillRect(0,gy,w,30);
+x.fillStyle='#78350f';x.fillRect(w/2-60-12,gy-120,24,120);x.fillStyle='#16a34a';x.beginPath();x.arc(w/2-60,gy-150,60,0,7);x.fill();
+x.fillStyle='#dc2626';x.beginPath();x.arc(w/2+5,y,11,0,7);x.fill();x.fillStyle='#15803d';x.fillRect(w/2+4,y-17,2,7);
+if(fall&&!land){x.strokeStyle='#dc2626';x.lineWidth=3;x.beginPath();x.moveTo(w/2+35,y-10);x.lineTo(w/2+35,y+30);x.stroke();x.fillStyle='#dc2626';x.beginPath();x.moveTo(w/2+28,y+28);x.lineTo(w/2+42,y+28);x.lineTo(w/2+35,y+40);x.fill();x.fillStyle='#7f1d1d';x.font='13px sans-serif';x.fillText('ಗುರುತ್ವ ಬಲ',w/2+45,y+14)}
+if(land){x.fillStyle='#0f172a';x.font='bold 15px sans-serif';x.fillText('ಭೂಮಿಯ ಕೇಂದ್ರದ ಕಡೆ ⬇ ಬಿತ್ತು!',w/2+20,gy-40)}};
+$('#b0').onclick=()=>{if(!fall){fall=true;v=0}};$('#b0r').onclick=()=>{y=70;v=0;fall=false;land=false;draw()};
+loop(dt=>{if(fall&&!land){v+=700*dt;y+=v*dt;if(y>=gy-11){y=gy-11;land=true;addStar(1)}}draw()})}});
+/* 1 : circular motion */
+STEPS.push({t:'ಕಲ್ಲನ್ನು ಸುತ್ತಿಸಿ — ದಾರ ಬಿಟ್ಟಾಗ ಏನಾಗುತ್ತದೆ?',s:'ದಾರಕ್ಕೆ ಕಟ್ಟಿದ ಕಲ್ಲನ್ನು ಸುತ್ತಿಸುವಾಗ ನಾವು ಕಲ್ಲನ್ನು ವೃತ್ತದ ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯುತ್ತಿರುತ್ತೇವೆ. ಈ ಬಲಕ್ಕೆ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎನ್ನುತ್ತಾರೆ. ದಾರ ಬಿಟ್ಟರೆ ಕಲ್ಲು ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ ನೇರ ಹಾರಿ ಹೋಗುತ್ತದೆ.',
+h:()=>`<p>ಒಂದು ದಾರಕ್ಕೆ ಕಲ್ಲು ಕಟ್ಟಿ ತಲೆಯ ಮೇಲೆ ಸುತ್ತಿಸುವಂತೆ ಈ ಪ್ರಯೋಗ. ಮೊದಲು ಕಲ್ಲು ಸುತ್ತಲಿ, ನಂತರ <b>ದಾರ ಬಿಡಿ</b> ಒತ್ತಿ.</p>
+<canvas id="cv1" data-h="300"></canvas>
+${ctl('ತ್ರಿಜ್ಯ (ದಾರದ ಉದ್ದ)','s1r',40,120,5,90,'px')}${ctl('ಸುತ್ತುವ ವೇಗ','s1w',1,6,.5,3,'')}
+<div class="row"><button class="btn or" id="b1">✂️ ದಾರ ಬಿಡಿ</button><button class="btn ln" id="b1r">↺ ಮತ್ತೆ ಸುತ್ತಿಸಿ</button></div>
+<div class="key"><b style="color:#dc2626">ಕೆಂಪು ಬಾಣ</b> = ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ (ಯಾವಾಗಲೂ ಕೇಂದ್ರದ ಕಡೆ). <b style="color:#38bdf8">ನೀಲಿ ಬಾಣ</b> = ವೇಗದ ದಿಕ್ಕು (ಯಾವಾಗಲೂ ಸ್ಪರ್ಶಕದ ಮೇಲೆ). ದಾರ ಬಿಟ್ಟರೆ ಬಲ ಇಲ್ಲವಾಗುತ್ತದೆ ಮತ್ತು ಕಲ್ಲು ವೇಗದ ದಿಕ್ಕಿನಲ್ಲಿ, ಅಂದರೆ <b>ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ</b>, ನೇರ ಹೋಗುತ್ತದೆ.</div>
+${mini('ವೃತ್ತೀಯ ಚಲನೆಯಲ್ಲಿ ಕಲ್ಲಿನ ಮೇಲಿನ ಬಲ ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿರುತ್ತದೆ?',['ವೃತ್ತದ ಕೇಂದ್ರದ ಕಡೆ','ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ','ಕೇಂದ್ರದಿಂದ ಹೊರಗೆ','ದಿಕ್ಕು ಸದಾ ಬದಲಾಗುವುದಿಲ್ಲ'],0,'ಈ ಬಲಕ್ಕೆ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎನ್ನುತ್ತಾರೆ. ಅದು ಯಾವಾಗಲೂ ಕೇಂದ್ರದ ಕಡೆ ಇರುತ್ತದೆ.')}
+${mini('ಚಂದ್ರ ಭೂಮಿಯ ಸುತ್ತ ಸುತ್ತುತ್ತದೆ. ಅದನ್ನು ಕಕ್ಷೆಯಲ್ಲಿ ಇಡುವ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲವನ್ನು ಯಾರು ಕೊಡುತ್ತಾರೆ?',['ಭೂಮಿಯ ಗುರುತ್ವ ಬಲ','ಸೂರ್ಯನ ಕಾಂತೀಯ ಬಲ','ಚಂದ್ರನ ಸ್ವಂತ ತೂಕ','ಗಾಳಿಯ ಒತ್ತಡ'],0,'ಭೂಮಿ ಚಂದ್ರನನ್ನು ತನ್ನ ಕಡೆ ಎಳೆಯುತ್ತದೆ. ಅದೇ ಬಲ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಕೆಲಸ ಮಾಡುತ್ತದೆ.')}`,
+i:()=>{const{x,w,h}=mk('cv1');const cx=w/2,cy=h/2;let ang=0,rel=false,px=0,py=0,vx=0,vy=0,trail=[];
+const R=()=>+$('#s1r').value,W=()=>+$('#s1w').value;
+const arrow=(x1,y1,x2,y2,c)=>{x.strokeStyle=c;x.fillStyle=c;x.lineWidth=3;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();const a=Math.atan2(y2-y1,x2-x1);x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-10*Math.cos(a-.4),y2-10*Math.sin(a-.4));x.lineTo(x2-10*Math.cos(a+.4),y2-10*Math.sin(a+.4));x.fill()};
+$('#b1').onclick=()=>{if(rel)return;const r=R(),om=W();px=cx+r*Math.cos(ang);py=cy+r*Math.sin(ang);vx=-r*om*Math.sin(ang);vy=r*om*Math.cos(ang);rel=true;trail=[];addStar(1)};
+$('#b1r').onclick=()=>{rel=false;trail=[]};
+loop(dt=>{x.clearRect(0,0,w,h);x.strokeStyle='#334155';x.setLineDash([4,5]);x.beginPath();x.arc(cx,cy,R(),0,7);x.stroke();x.setLineDash([]);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(cx,cy,7,0,7);x.fill();
+if(!rel){ang+=W()*dt;px=cx+R()*Math.cos(ang);py=cy+R()*Math.sin(ang);x.strokeStyle='#e2e8f0';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();
+const ux=(cx-px)/R(),uy=(cy-py)/R();arrow(px,py,px+ux*45,py+uy*45,'#ef4444');const tx=-Math.sin(ang),ty=Math.cos(ang);arrow(px,py,px+tx*55,py+ty*55,'#38bdf8')}
+else{px+=vx*dt;py+=vy*dt;trail.push([px,py]);if(trail.length>200)trail.shift();x.strokeStyle='#64748b';x.lineWidth=2;x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.fillStyle='#e2e8f0';x.font='14px sans-serif';x.fillText('ದಾರ ಬಿಟ್ಟಿತು → ಕಲ್ಲು ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ ನೇರ ಹೋಯಿತು',10,22)}
+x.fillStyle='#a8a29e';x.beginPath();x.arc(px,py,11,0,7);x.fill()})}});
+/* 2 : centripetal formula */
+STEPS.push({t:'ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎಷ್ಟು?',s:'ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ F ಸರಿ m v ವರ್ಗ ಭಾಗಿಸಿ r ಇರುತ್ತದೆ. ವೇಗ ದುಪ್ಪಟ್ಟು ಮಾಡಿದರೆ ಬಲ ನಾಲ್ಕು ಪಟ್ಟಾಗುತ್ತದೆ. ತ್ರಿಜ್ಯ ದುಪ್ಪಟ್ಟು ಮಾಡಿದರೆ ಬಲ ಅರ್ಧವಾಗುತ್ತದೆ.',
+h:()=>`<p>ದ್ರವ್ಯರಾಶಿ m, ಚಾಲ v ಮತ್ತು ವೃತ್ತದ ತ್ರಿಜ್ಯ r ಇವುಗಳ ಮೇಲೆ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಹೇಗೆ ಅವಲಂಬಿಸಿದೆ ಎಂಬುದನ್ನು ಸ್ಲೈಡರ್ ಚಲಿಸಿ ಕಂಡುಹಿಡಿಯಿರಿ.</p>
+<div class="formula">F = m v² / r</div>
+${ctl('ದ್ರವ್ಯರಾಶಿ m','s2m',.5,10,.5,2,'kg')}${ctl('ಚಾಲ v','s2v',1,20,1,5,'m/s')}${ctl('ತ್ರಿಜ್ಯ r','s2r',.5,10,.5,2,'m')}
+<div class="good" id="s2o" style="font-size:19px;text-align:center"></div>
+<div style="background:#e2e8f0;border-radius:99px;height:16px;overflow:hidden"><div id="s2b" style="height:100%;background:linear-gradient(90deg,#22c55e,#ef4444);width:10%"></div></div>
+<div class="row"><button class="btn sm cy" id="s2a">v ದುಪ್ಪಟ್ಟು ಮಾಡಿ</button><button class="btn sm cy" id="s2c">r ದುಪ್ಪಟ್ಟು ಮಾಡಿ</button><button class="btn sm ln" id="s2d">ಮತ್ತೆ</button></div>
+<div class="warn">ಶೋಧನೆ : v ದುಪ್ಪಟ್ಟು ಮಾಡಿದಾಗ ಬಲ <b>4 ಪಟ್ಟು</b> ಏಕೆ ಆಗುತ್ತದೆ? ಏಕೆಂದರೆ ಸೂತ್ರದಲ್ಲಿ v ನ <b>ವರ್ಗ</b> ಇದೆ. ಮತ್ತು r ದುಪ್ಪಟ್ಟು ಮಾಡಿದಾಗ ಬಲ <b>ಅರ್ಧ</b> ಆಗುತ್ತದೆ.</div>
+${mini('m = 2 kg, v = 10 m/s, r = 5 m ಇದ್ದರೆ F ಎಷ್ಟು?',['40 N','4 N','100 N','10 N'],0,'F = m v²/r = 2 × 100 / 5 = 40 N.')}`,
+i:()=>{const f=()=>{const m=+$('#s2m').value,v=+$('#s2v').value,r=+$('#s2r').value;const F=m*v*v/r;$('#s2o').innerHTML=`F = ${m} × ${v}² / ${r} = <b>${F.toFixed(1)} N</b>`;$('#s2b').style.width=Math.min(100,F/400*100)+'%'};bindCtl(['s2m','s2v','s2r'],f);
+$('#s2a').onclick=()=>{const e=$('#s2v');e.value=Math.min(20,e.value*2);$('#s2vv').textContent=e.value;f()};$('#s2c').onclick=()=>{const e=$('#s2r');e.value=Math.min(10,e.value*2);$('#s2rv').textContent=e.value;f()};
+$('#s2d').onclick=()=>{[['s2m',2],['s2v',5],['s2r',2]].forEach(a=>{$('#'+a[0]).value=a[1];$('#'+a[0]+'v').textContent=a[1]});f()}}});
+/* 3 : Kepler */
+STEPS.push({t:'ಕೆಪ್ಲರ್‌ನ ಮೂರು ನಿಯಮಗಳು — ಗ್ರಹಗಳ ಕಕ್ಷೆ',s:'ಕೆಪ್ಲರ್‌ನ ಮೊದಲ ನಿಯಮ: ಗ್ರಹದ ಕಕ್ಷೆ ಅಂಡಾಕಾರವಾಗಿದ್ದು ಸೂರ್ಯ ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿರುತ್ತಾನೆ. ಎರಡನೇ ನಿಯಮ: ಗ್ರಹ ಮತ್ತು ಸೂರ್ಯನನ್ನು ಜೋಡಿಸುವ ರೇಖೆ ಸಮಾನ ಕಾಲದಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ ಆವರಿಸುತ್ತದೆ. ಮೂರನೇ ನಿಯಮ: ಆವರ್ತಕಾಲದ ವರ್ಗ ಸರಾಸರಿ ದೂರದ ಘನಕ್ಕೆ ಅನುಪಾತೀಯ.',
+h:()=>`<p>ಗ್ರಹ ಸೂರ್ಯನ ಸುತ್ತ ಹೇಗೆ ಸುತ್ತುತ್ತದೆ ಎಂದು ನೋಡಿ. ಕೆಪ್ಲರ್ ಹಲವು ವರ್ಷಗಳ ವೀಕ್ಷಣೆಯಿಂದ ಮೂರು ನಿಯಮ ಕಂಡುಹಿಡಿದನು.</p>
+<div class="row"><button class="btn sm" id="k1">ನಿಯಮ 1 : ಕಕ್ಷೆ</button><button class="btn sm or" id="k2">ನಿಯಮ 2 : ವಿಸ್ತೀರ್ಣ</button><button class="btn sm gr" id="k3">ನಿಯಮ 3 : T² ಮತ್ತು r³</button></div>
+<canvas id="cv3" data-h="330"></canvas>
+<div class="good" id="k3o"></div>
+<div style="font-size:14px">ಚಾಲ : <span style="display:inline-block;width:60%;height:12px;background:#e2e8f0;border-radius:9px;vertical-align:middle;overflow:hidden"><i id="k3s" style="display:block;height:100%;background:#f97316;width:50%"></i></span> <span id="k3sv"></span></div>
+<div class="key" id="k3t"></div>
+<h3>ಮೂರನೇ ನಿಯಮದ ಪರಿಶೀಲನೆ</h3>
+<div class="row"><select id="k3p">${KP.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></div>
+<div class="good" id="k3c"></div>
+${mini('ಗ್ರಹ ಸೂರ್ಯನ ಹತ್ತಿರ ಇರುವಾಗ ಅದರ ಚಾಲ ಹೇಗಿರುತ್ತದೆ?',['ಹೆಚ್ಚು','ಕಡಿಮೆ','ಅಷ್ಟೇ','ಶೂನ್ಯ'],0,'ಸಮಾನ ಕಾಲದಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ ಆವರಿಸಲು ಸೂರ್ಯನ ಹತ್ತಿರ ಗ್ರಹ ಹೆಚ್ಚು ವೇಗದಲ್ಲಿ ಚಲಿಸಬೇಕು.')}
+${mini('ಕೆಪ್ಲರ್‌ನ ಮೊದಲ ನಿಯಮ ಏನು ಹೇಳುತ್ತದೆ?',['ಕಕ್ಷೆ ಅಂಡಾಕಾರ, ಸೂರ್ಯ ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿ','ಕಕ್ಷೆ ವೃತ್ತಾಕಾರ, ಸೂರ್ಯ ಮಧ್ಯದಲ್ಲಿ','ಕಕ್ಷೆ ನೇರ ರೇಖೆಯಲ್ಲಿ','ಸೂರ್ಯ ಕಕ್ಷೆಯ ಹೊರಗೆ ಎಲ್ಲಿಯಾದರೂ'],0,'ಗ್ರಹದ ಕಕ್ಷೆ ಅಂಡಾಕಾರವಾಗಿದ್ದು ಸೂರ್ಯ ಅದರ ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿರುತ್ತಾನೆ.')}`,
+i:()=>{const{x,w,h}=mk('cv3');const a=Math.min(w/2-20,230),b=a*.62,c=Math.sqrt(a*a-b*b),cx=w/2,cy=h/2;let mode=1,M=0;const n=1.0,sunX=cx+c;
+// use eccentricity e=c/a
+const e=c/a;const solve=M0=>{let E=M0;for(let i=0;i<14;i++)E=E-(E-e*Math.sin(E)-M0)/(1-e*Math.cos(E));return E};
+const pos=M0=>{const E=solve(M0);return[cx+a*Math.cos(E),cy+b*Math.sin(E)]};
+const sector=(m1,m2,col)=>{const pts=[[sunX,cy]];for(let i=0;i<=24;i++)pts.push(pos(m1+(m2-m1)*i/24));x.fillStyle=col;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();let A=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1]}return Math.abs(A/2)};
+const set=m=>{mode=m;$('#k3t').innerHTML=m==1?'<b>ಮೊದಲ ನಿಯಮ :</b> ಗ್ರಹದ ಕಕ್ಷೆ ಅಂಡಾಕಾರವಾಗಿರುತ್ತದೆ ಮತ್ತು ಸೂರ್ಯ ಆ ಕಕ್ಷೆಯ <b>ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿ</b> ಇರುತ್ತಾನೆ. ಅಂಡಾಕಾರದ ಮೇಲಿನ ಯಾವುದೇ ಬಿಂದುವಿನಿಂದ ಎರಡೂ ಕೇಂದ್ರಬಿಂದುಗಳ ದೂರ ಕೂಡಿಸಿದರೆ ಮೊತ್ತ ಯಾವಾಗಲೂ ಸಮ (=2a) ಬರುತ್ತದೆ.':m==2?'<b>ಎರಡನೇ ನಿಯಮ :</b> ಗ್ರಹವನ್ನು ಸೂರ್ಯನೊಂದಿಗೆ ಜೋಡಿಸುವ ರೇಖೆ <b>ಸಮಾನ ಅವಧಿಯಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ</b> ಆವರಿಸುತ್ತದೆ. ಎರಡೂ ಬಣ್ಣದ ಭಾಗಗಳು ಸಮಾನ ಕಾಲದವು. ಒಂದು ಸೂರ್ಯನ ಹತ್ತಿರ, ಒಂದು ದೂರ. ಆಕಾರ ಬೇರೆ ಕಂಡರೂ ವಿಸ್ತೀರ್ಣ ಸಮ.':'<b>ಮೂರನೇ ನಿಯಮ :</b> T² ∝ r³, ಅಂದರೆ T² / r³ = ಸ್ಥಿರ (K). ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಗ್ರಹ ಆರಿಸಿ ನೋಡಿ.'};
+set(1);$('#k1').onclick=()=>set(1);$('#k2').onclick=()=>{set(2);addStar(1)};$('#k3').onclick=()=>set(3);
+const calc=()=>{const p=KP[+$('#k3p').value];$('#k3c').innerHTML=`${p[0]} : r = ${p[1]} AU, T = ${p[2]} ವರ್ಷಗಳು<br>T² = ${(p[2]*p[2]).toFixed(3)}, r³ = ${(p[1]**3).toFixed(3)}<br>T² / r³ = <b>${(p[2]*p[2]/p[1]**3).toFixed(3)}</b> (ಎಲ್ಲ ಗ್ರಹಗಳಿಗೆ ≈ 1 ಬರುತ್ತದೆ ✔)`};$('#k3p').onchange=calc;calc();
+loop(dt=>{M+=n*dt;x.clearRect(0,0,w,h);x.strokeStyle='#475569';x.lineWidth=2;x.beginPath();x.ellipse(cx,cy,a,b,0,0,7);x.stroke();
+let A1=0,A2=0;if(mode==2){A1=sector(-.45,.45,'rgba(249,115,22,.55)');A2=sector(Math.PI-.45,Math.PI+.45,'rgba(34,197,94,.55)')}
+const p=pos(M);const d1=Math.hypot(p[0]-sunX,p[1]-cy);
+x.fillStyle='#fbbf24';x.beginPath();x.arc(sunX,cy,14,0,7);x.fill();x.fillStyle='#e2e8f0';x.font='12px sans-serif';x.fillText('ಸೂರ್ಯ (ಕೇಂದ್ರಬಿಂದು F₁)',sunX-30,cy+30);
+if(mode==1){const f2=cx-c;x.fillStyle='#94a3b8';x.beginPath();x.arc(f2,cy,4,0,7);x.fill();x.fillText('F₂',f2-6,cy+18);x.strokeStyle='#38bdf8';x.lineWidth=1.5;x.beginPath();x.moveTo(sunX,cy);x.lineTo(p[0],p[1]);x.lineTo(f2,cy);x.stroke();const d2=Math.hypot(p[0]-f2,p[1]-cy);$('#k3o').innerHTML=`F₁ ಗ್ರಹ = ${d1.toFixed(0)}, F₂ ಗ್ರಹ = ${d2.toFixed(0)}, ಮೊತ್ತ = <b>${(d1+d2).toFixed(0)}</b> (ಸದಾ ಸಮ)`}
+else if(mode==2){$('#k3o').innerHTML=`ಕಿತ್ತಳೆ ವಿಸ್ತೀರ್ಣ = ${A1.toFixed(0)} · ಹಸಿರು ವಿಸ್ತೀರ್ಣ = ${A2.toFixed(0)} → <b>ಸುಮಾರು ಸಮ</b>`}
+else $('#k3o').innerHTML='ಗ್ರಹ ಎಷ್ಟು ದೂರ ಇದೆಯೋ ಅಷ್ಟು ಅದರ ಆವರ್ತಕಾಲ ಹೆಚ್ಚು. ಕೆಳಗಿನ ಪಟ್ಟಿ ನೋಡಿ.';
+x.fillStyle='#38bdf8';x.beginPath();x.arc(p[0],p[1],8,0,7);x.fill();
+const v=Math.sqrt(Math.max(0,2*a/d1-1));$('#k3s').style.width=Math.min(100,v/2.4*100)+'%';$('#k3sv').textContent=(d1<a?'ಸೂರ್ಯನ ಹತ್ತಿರ — ಹೆಚ್ಚು':'ದೂರ — ಕಡಿಮೆ')})}});
+/* 4 : Newton law */
+STEPS.push({t:'ನ್ಯೂಟನ್‌ನ ವಿಶ್ವ ಗುರುತ್ವಾಕರ್ಷಣ ಸಿದ್ಧಾಂತ',s:'ವಿಶ್ವದ ಪ್ರತಿ ವಸ್ತು ಇತರ ಪ್ರತಿ ವಸ್ತುವನ್ನು ಆಕರ್ಷಿಸುತ್ತದೆ. ಈ ಬಲ ದ್ರವ್ಯರಾಶಿಗಳ ಗುಣಲಬ್ಧಕ್ಕೆ ಅನುಪಾತೀಯ ಮತ್ತು ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮಾನುಪಾತೀಯ. F ಸರಿ G m ಒಂದು m ಎರಡು ಭಾಗಿಸಿ d ವರ್ಗ.',
+h:()=>`<p>ವಿಶ್ವದ ಪ್ರತಿ ವಸ್ತು ಇತರ ಪ್ರತಿ ವಸ್ತುವನ್ನು ಆಕರ್ಷಿಸುತ್ತದೆ. ಈ ಬಲ ದ್ರವ್ಯರಾಶಿಗಳ ಗುಣಲಬ್ಧಕ್ಕೆ <b>ಅನುಪಾತೀಯ</b> ಮತ್ತು ದೂರದ ವರ್ಗಕ್ಕೆ <b>ವಿಲೋಮಾನುಪಾತೀಯ</b> ಇರುತ್ತದೆ.</p>
+<div class="formula">F = G m₁ m₂ / d²</div>
+<canvas id="cv4" data-h="190"></canvas>
+${ctl('ದ್ರವ್ಯರಾಶಿ m₁','n1',1,10,1,1,'')}${ctl('ದ್ರವ್ಯರಾಶಿ m₂','n2',1,10,1,1,'')}${ctl('ದೂರ d','nd',1,6,.5,2,'')}
+<div class="good" id="n4o" style="text-align:center;font-size:18px"></div>
+<div class="row"><button class="btn sm cy" id="n4a">m₁ ದುಪ್ಪಟ್ಟು</button><button class="btn sm cy" id="n4b">d ದುಪ್ಪಟ್ಟು</button><button class="btn sm cy" id="n4c">m₁ ಮತ್ತು m₂ ಎರಡೂ ದುಪ್ಪಟ್ಟು</button><button class="btn sm ln" id="n4d">ಆರಂಭಕ್ಕೆ ಮರಳಿ</button></div>
+<div class="key">ಆರಂಭದ ಸ್ಥಿತಿ (m₁ = m₂ = 1, d = 2) ನ ಬಲ = <b>1 ಪಟ್ಟು</b> ಎಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ. ಬಾಣದ ಉದ್ದಕ್ಕೆ ಮಿತಿ ಇದೆ. ಬಲ ಬಹಳ ಹೆಚ್ಚಿದರೂ ಬಾಣ ಒಂದು ಮಿತಿಯ ನಂತರ ಹೆಚ್ಚುವುದಿಲ್ಲ.</div>
+<div class="g2"><div class="card" style="margin:0">${chip('G ಎಂದರೇನು?','G = ವಿಶ್ವ ಗುರುತ್ವ ಸ್ಥಿರಾಂಕ = <b>6.67 × 10⁻¹¹ N·m²/kg²</b>. 1 kg ನ ಎರಡು ವಸ್ತುಗಳು 1 m ದೂರದಲ್ಲಿದ್ದರೆ ಅವುಗಳ ನಡುವಿನ ಬಲ G ಇಷ್ಟೇ ಇರುತ್ತದೆ. G ಮೊದಲು ಹೆನ್ರಿ ಕ್ಯಾವೆಂಡಿಶ್ ಪ್ರಯೋಗದಿಂದ ಅಳೆದನು.')}</div>
+<div class="card" style="margin:0">${chip('ದ್ರವ್ಯರಾಶಿ ಕೇಂದ್ರ','ವಸ್ತುವಿನ ಎಲ್ಲಾ ದ್ರವ್ಯರಾಶಿ ಒಂದು ಬಿಂದುವಿನಲ್ಲಿ ಕೇಂದ್ರೀಕೃತವಾಗಿದೆ ಎಂದು ಭಾವಿಸಬಹುದಾದ ಬಿಂದು. ಏಕರೂಪ ಗೋಲದ ದ್ರವ್ಯರಾಶಿ ಕೇಂದ್ರ ಅದರ ಕೇಂದ್ರವೇ, ಆದ್ದರಿಂದ ಗೋಲಗಳ ನಡುವಿನ ದೂರ = ಕೇಂದ್ರಗಳ ನಡುವಿನ ದೂರ.')}</div></div>
+${mini('ಎರಡು ವಸ್ತುಗಳ ನಡುವಿನ ದೂರ ದುಪ್ಪಟ್ಟಾದರೆ ಗುರುತ್ವ ಬಲ ಎಷ್ಟಾಗುತ್ತದೆ?',['ಅರ್ಧ','ಕಾಲು ಭಾಗ','ದುಪ್ಪಟ್ಟು','ನಾಲ್ಕು ಪಟ್ಟು'],1,'F ∝ 1/d². d ದುಪ್ಪಟ್ಟಾದರೆ 1/2² = 1/4.')}`,
+i:()=>{const{x,w,h}=mk('cv4');const base=.25;
+const draw=()=>{const m1=+$('#n1').value,m2=+$('#n2').value,d=+$('#nd').value;const F=m1*m2/(d*d),rel=F/base;$('#n4o').innerHTML=`F = ${rel>=100?rel.toFixed(0):rel.toFixed(2)} ಪಟ್ಟು`;
+x.clearRect(0,0,w,h);const sc=(w-140)/6,r1=8+5*Math.sqrt(m1),r2=8+5*Math.sqrt(m2),x1=55,x2=55+d*sc,y=h/2;
+x.fillStyle='#60a5fa';x.beginPath();x.arc(x1,y,r1,0,7);x.fill();x.fillStyle='#f472b6';x.beginPath();x.arc(x2,y,r2,0,7);x.fill();
+const gap=x2-x1-r1-r2-12,L=Math.max(5,Math.min(60,10*Math.pow(rel,.7),gap/2-2));const ar=(sx,dir)=>{x.strokeStyle='#fbbf24';x.fillStyle='#fbbf24';x.lineWidth=4;x.beginPath();x.moveTo(sx,y);x.lineTo(sx+dir*L,y);x.stroke();x.beginPath();x.moveTo(sx+dir*L,y);x.lineTo(sx+dir*(L-10),y-7);x.lineTo(sx+dir*(L-10),y+7);x.fill()};
+ar(x1+r1+4,1);ar(x2-r2-4,-1);x.fillStyle='#e2e8f0';x.font='13px sans-serif';x.fillText('m₁',x1-8,y-r1-8);x.fillText('m₂',x2-8,y-r2-8);x.fillText('d',(x1+x2)/2-3,y+50);x.strokeStyle='#94a3b8';x.lineWidth=1;x.beginPath();x.moveTo(x1,y+38);x.lineTo(x2,y+38);x.stroke()};
+bindCtl(['n1','n2','nd'],draw);const setv=(a,b,c)=>{[['n1',a],['n2',b],['nd',c]].forEach(q=>{const e=$('#'+q[0]);e.value=q[1];$('#'+q[0]+'v').textContent=q[1]});draw()};
+$('#n4a').onclick=()=>{setv(2,1,2);addStar(1)};$('#n4b').onclick=()=>setv(1,1,4);$('#n4c').onclick=()=>setv(2,2,2);$('#n4d').onclick=()=>setv(1,1,2)}});
+/* 5 : derivation */
+STEPS.push({t:'ಬಲ ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮ ಏಕೆ? (ನ್ಯೂಟನ್‌ನ ಉಪಾಯ)',s:'ನ್ಯೂಟನ್ ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮ ಮತ್ತು ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಸೂತ್ರ ಸೇರಿಸಿ ಬಲ ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮ ಪ್ರಮಾಣದಲ್ಲಿದೆ ಎಂದು ತೋರಿಸಿದನು. ಪ್ರತಿ ಸಾಲನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಮುಂದೆ ಹೋಗಿ.',
+h:()=>`<p>ಪ್ರತಿ ಸಾಲಿನ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ಸೂತ್ರ ತಾನೇ ರೂಪುಗೊಳ್ಳುವುದನ್ನು ನೋಡಿ. ಗ್ರಹದ ಕಕ್ಷೆ ವೃತ್ತಾಕಾರ ಎಂದು ಭಾವಿಸೋಣ.</p>
+<div id="dv"></div><div class="row"><button class="btn gr" id="dvn">ಮುಂದಿನ ಸಾಲು ➡</button><button class="btn ln" id="dvr">ಮತ್ತೆ</button></div>
+${mini('ಕೆಪ್ಲರ್‌ನ ಯಾವ ನಿಯಮ ಬಳಸಿ ನ್ಯೂಟನ್ F ∝ 1/r² ಪಡೆದನು?',['ಮೂರನೇ (T² ∝ r³)','ಮೊದಲ','ಎರಡನೇ','ಯಾವುದೂ ಅಲ್ಲ'],0,'T²/r³ = K ಇದು ಸ್ಥಿರ, ಇದನ್ನು ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಸೂತ್ರದಲ್ಲಿ ಹಾಕಿದಾಗ F ∝ 1/r² ಸಿಗುತ್ತದೆ.')}`,
+i:()=>{const L=[['ಗ್ರಹವನ್ನು ಕಕ್ಷೆಯಲ್ಲಿ ಇಡುವ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ','F = m v² / r'],['ಒಂದು ಪರಿಭ್ರಮಣೆಯಲ್ಲಿ ಗ್ರಹ ಕ್ರಮಿಸಿದ ದೂರ = ಕಕ್ಷೆಯ ಪರಿಧಿ, ತಗಲಿದ ಕಾಲ = T','v = 2πr / T'],['v ನ ಬೆಲೆ F ನಲ್ಲಿ ಹಾಕಿ','F = m (2πr/T)² / r = 4π² m r / T²'],['ಅಂಶ ಮತ್ತು ಛೇದ r² ಇದರಿಂದ ಗುಣಿಸಿ','F = 4π² m · (r³/T²) · (1/r²)'],['ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮ : T²/r³ = K, ಅಂದರೆ r³/T² = 1/K','F = (4π² m / K) · (1/r²)'],['4π² m / K ಇದು ಸ್ಥಿರ','<b>F ∝ 1/r²</b> ✔ (ಬಲ ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮ ಪ್ರಮಾಣದಲ್ಲಿದೆ)']];let k=0;
+const draw=()=>{$('#dv').innerHTML=L.slice(0,k).map((r,i)=>`<div class="key"><b>${i+1}.</b> ${r[0]}<div class="formula">${r[1]}</div></div>`).join('');$('#dvn').disabled=k>=L.length};
+$('#dvn').onclick=()=>{k++;draw();if(k==L.length)addStar(2)};$('#dvr').onclick=()=>{k=0;draw()};draw()}});
+/* 6 : game */
+STEPS.push({t:'ಆಟ : ಬಲ ಎಷ್ಟು ಪಟ್ಟಾಗುತ್ತದೆ?',s:'ಇದು ಒಂದು ಆಟ. ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ದೂರ ಬದಲಾದಾಗ ಗುರುತ್ವ ಬಲ ಎಷ್ಟು ಪಟ್ಟಾಗುತ್ತದೆ ಎಂದು ಗುರುತಿಸಿ. ಎಷ್ಟು ಹೆಚ್ಚು ಸರಿ, ಅಷ್ಟು ನಕ್ಷತ್ರಗಳು.',
+h:()=>`<p>ಸೂತ್ರ F ∝ m₁m₂ / d² ಬಳಸಿ ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ. ಪ್ರಶ್ನೆಗಳು ಅನಂತ. ಸತತವಾಗಿ ಸರಿ ಉತ್ತರ ಕೊಟ್ಟು ನಕ್ಷತ್ರ ಗಳಿಸಿ!</p>
+<div class="score"><span>🔥 ಸತತ ಸರಿ : <span id="gs">0</span></span><span>ಒಟ್ಟು : <span id="gt">0</span> / <span id="gq">0</span></span></div>
+<div id="gb" class="card" style="margin:10px 0"></div><div class="row"><button class="btn" id="gn">ಮುಂದಿನ ಪ್ರಶ್ನೆ ➡</button></div>`,
+i:()=>{let s=0,t=0,q=0,cur=null;const fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d==1?n+' ಪಟ್ಟು':n+'/'+d+' ಪಟ್ಟು'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const nw=()=>{let a,b,c;do{a=rnd([1,2,3,4]);b=rnd([1,2,3]);c=rnd([1,2,3])}while(a*b==c*c);const cor=fr(a*b,c*c);const wr=[fr(a*b,c),fr(a*b*c*c,1),fr(a+b,c*c),fr(a*b*c,1),fr(a*b,c*c*c),fr(c*c,a*b)];const o=[cor];wr.forEach(v=>{if(!o.includes(v)&&o.length<4)o.push(v)});for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}cur={cor,o,a,b,c,done:0};
+$('#gb').innerHTML=`<b>m₁ ಗೆ ${a} ರಿಂದ ಗುಣಿಸಲಾಗಿದೆ, m₂ ಗೆ ${b} ರಿಂದ ಗುಣಿಸಲಾಗಿದೆ, ದೂರ d ಗೆ ${c} ರಿಂದ ಗುಣಿಸಲಾಗಿದೆ. ಬಲ ಎಷ್ಟು ಪಟ್ಟಾಗುತ್ತದೆ?</b>`+o.map((v,i)=>`<button class="opt" data-i="${i}">${v}</button>`).join('')+'<div class="ex" id="gx"></div>';
+$$('#gb .opt').forEach(bt=>bt.onclick=()=>{if(cur.done)return;cur.done=1;q++;const ok=cur.o[+bt.dataset.i]==cur.cor;if(ok){s++;t++;bt.classList.add('ok');if(s%3==0)addStar(1)}else{s=0;bt.classList.add('bad');$$('#gb .opt').forEach(z=>{if(cur.o[+z.dataset.i]==cur.cor)z.classList.add('ok')})}
+$('#gx').innerHTML=`ವಿವರಣೆ : F ∝ (${cur.a} × ${cur.b}) / ${cur.c}² = ${cur.a*cur.b}/${cur.c*cur.c} = <b>${cur.cor}</b>`;$('#gs').textContent=s;$('#gt').textContent=t;$('#gq').textContent=q})};
+$('#gn').onclick=nw;nw()}});
+/* 7 : example Mahendra-Virat */
+STEPS.push({t:'ಮಹೇಂದ್ರ ಮತ್ತು ವಿರಾಟ್ ನಡುವೆ ಗುರುತ್ವಾಕರ್ಷಣ ಇರುತ್ತದೆಯೇ?',s:'ಬೆಂಚಿನ ಮೇಲೆ ಪಕ್ಕದಲ್ಲಿ ಕುಳಿತ ಇಬ್ಬರು ಗೆಳೆಯರ ನಡುವೆಯೂ ಗುರುತ್ವಾಕರ್ಷಣ ಇರುತ್ತದೆ, ಆದರೆ ಅದು ಎಷ್ಟು ಸೂಕ್ಷ್ಮವೆಂದರೆ ಅನುಭವಕ್ಕೆ ಬರುವುದಿಲ್ಲ. ಭೂಮಿಯ ಬಲ ಅದಕ್ಕಿಂತ ಸುಮಾರು ನೂರೆಂಬತ್ತು ಕೋಟಿ ಪಟ್ಟು ಹೆಚ್ಚು.',
+h:()=>`<p>ಮಹೇಂದ್ರ (75 kg) ಮತ್ತು ವಿರಾಟ್ (80 kg) ಒಬ್ಬರಿಂದೊಬ್ಬರು 1 m ದೂರದಲ್ಲಿ ಕುಳಿತಿದ್ದಾರೆ. G = 6.67 × 10<sup>-11</sup>.</p>
+<div class="formula">F = G m₁ m₂ / r²</div>
+<p><b>1)</b> ಅವರ ನಡುವಿನ ಗುರುತ್ವ ಬಲ ಎಷ್ಟು? (ಉತ್ತರ <b>× 10<sup>-7</sup> N</b> ನಲ್ಲಿ ಬರೆಯಿರಿ)</p><div>${numq('e1',4.002,.03,'× 10⁻⁷ N')}</div>
+<button class="btn sm ln" onclick="tg('e1s')" style="margin-top:6px">ಚಟುವಟಿಕೆ ನೋಡಿ</button><div class="rev key" id="e1s">F = 6.67×10⁻¹¹ × 75 × 80 / 1² = 6.67×10⁻¹¹ × 6000 = <b>4.002 × 10⁻⁷ N</b></div>
+<p style="margin-top:12px"><b>2)</b> ಘರ್ಷಣೆ ಇಲ್ಲದಿದ್ದರೆ ಮಹೇಂದ್ರನ ವೇಗೋತ್ಕರ್ಷ a = F/m ಎಷ್ಟು? (ಉತ್ತರ <b>× 10<sup>-9</sup> m/s²</b> ನಲ್ಲಿ)</p><div>${numq('e2',5.336,.03,'× 10⁻⁹ m/s²')}</div>
+<button class="btn sm ln" onclick="tg('e2s')" style="margin-top:6px">ಚಟುವಟಿಕೆ ನೋಡಿ</button><div class="rev key" id="e2s">a = 4.002×10⁻⁷ / 75 = <b>5.34 × 10⁻⁹ m/s²</b>. 1 ಸೆಕೆಂಡಿನ ನಂತರ ವೇಗ = 5.34×10⁻⁹ m/s, ಅಂದರೆ ಬಹುತೇಕ ಶೂನ್ಯ!</div>
+<div class="warn">ಮಹೇಂದ್ರನ ಮೇಲೆ <b>ಭೂಮಿಯ</b> ಗುರುತ್ವ ಬಲ = <b>733 N</b>. ಅಂದರೆ ವಿರಾಟ್‌ಗಿಂತ ಸುಮಾರು <b>1.83 × 10⁹ ಪಟ್ಟು</b> ಹೆಚ್ಚು. ಆದ್ದರಿಂದಲೇ ನಮಗೆ ಭೂಮಿಯ ಆಕರ್ಷಣೆ ಮಾತ್ರ ಅನುಭವವಾಗುತ್ತದೆ.</div>
+${mini('ನೀವು ಮತ್ತು ನಿಮ್ಮ ಗೆಳೆಯ ಪಕ್ಕ ಕುಳಿತಾಗ ಒಬ್ಬರ ಕಡೆ ಒಬ್ಬರು ಏಕೆ ಸರಿಯುವುದಿಲ್ಲ?',['ಬಲ ಅತ್ಯಂತ ಸೂಕ್ಷ್ಮ ಮತ್ತು ಘರ್ಷಣೆಯೂ ಇದೆ','ಅವರ ನಡುವೆ ಗುರುತ್ವಾಕರ್ಷಣ ಇಲ್ಲ','ಭೂಮಿ ಅವರನ್ನು ತಳ್ಳುತ್ತದೆ','ಗುರುತ್ವಾಕರ್ಷಣ ಗ್ರಹಗಳ ನಡುವೆ ಮಾತ್ರ ಇದೆ'],0,'ಗುರುತ್ವಾಕರ್ಷಣ ಎಲ್ಲಾ ವಸ್ತುಗಳ ನಡುವೆ ಇದೆ, ಆದರೆ ಸಾಮಾನ್ಯ ವಸ್ತುಗಳ ನಡುವೆ ಅದು ಬಹಳ ದುರ್ಬಲ. ಅದರ ಜೊತೆಗೆ ನೆಲದ ಘರ್ಷಣೆ ಅವುಗಳನ್ನು ಸರಿಯಲು ಬಿಡುವುದಿಲ್ಲ.')}`});
+/* 8 : g */
+STEPS.push({t:'ಭೂಮಿಯ ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ (g)',s:'ಭೂಮಿಯ ಹತ್ತಿರ ಎಲ್ಲಾ ವಸ್ತುಗಳ ವೇಗೋತ್ಕರ್ಷ g ಸರಿ G M ಭಾಗಿಸಿ R ವರ್ಗ ಇರುತ್ತದೆ. ಅದು ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ ಅವಲಂಬಿಸುವುದಿಲ್ಲ. ಧ್ರುವದಲ್ಲಿ g ಹೆಚ್ಚು, ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ ಕಡಿಮೆ. ಎತ್ತರದೊಂದಿಗೆ g ಕಡಿಮೆಯಾಗುತ್ತದೆ.',
+h:()=>`<p>ನ್ಯೂಟನ್‌ನ ಎರಡನೇ ನಿಯಮದಂತೆ ಭೂಮಿಯ ಗುರುತ್ವ ಬಲದಿಂದ ವಸ್ತುವಿಗೆ ವೇಗೋತ್ಕರ್ಷ ಉಂಟಾಗುತ್ತದೆ. ಅದಕ್ಕೆ <b>ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ g</b> ಎನ್ನುತ್ತಾರೆ.</p>
+<div class="formula">mg = G M m / R² ⟹ g = G M / R²</div>
+<div class="good" id="g8a"></div>
+<div class="key">g ನಲ್ಲಿ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿ <b>m ಇಲ್ಲ!</b> ಆದ್ದರಿಂದ ಎಲ್ಲಾ ವಸ್ತುಗಳಿಗೆ g ಸಮವಾಗಿರುತ್ತದೆ. ಅದು ಗ್ರಹದ ದ್ರವ್ಯರಾಶಿ M ಮತ್ತು ತ್ರಿಜ್ಯ R ಇವುಗಳ ಮೇಲೆ ಮಾತ್ರ ಅವಲಂಬಿಸಿರುತ್ತದೆ.</div>
+<h3>🪐 ವಿವಿಧ ಗ್ರಹಗಳ ಮೇಲೆ ನಿಮ್ಮ ತೂಕ</h3>
+<div class="row">ನನ್ನ ದ್ರವ್ಯರಾಶಿ : <input type="number" id="g8m" value="50" style="width:90px"> kg &nbsp; ಗ್ರಹ : <select id="g8p">${PL.filter(p=>p[0]!='ಸೂರ್ಯ').map((p,i)=>`<option value="${PL.indexOf(p)}">${p[0]}</option>`).join('')}<option value="6">ಸೂರ್ಯ (ಕಲ್ಪನೆ!)</option></select></div>
+<div class="good" id="g8w"></div>
+<div class="warn">ದ್ರವ್ಯರಾಶಿ ಎಲ್ಲೆಡೆ ಒಂದೇ (kg), ಆದರೆ <b>ತೂಕ</b> = mg ಬದಲಾಗುತ್ತದೆ (N). ಆದ್ದರಿಂದ ಚಂದ್ರನ ಮೇಲೆ ತೂಕ ಕಡಿಮೆ, ದ್ರವ್ಯರಾಶಿ ಅಲ್ಲ.</div>
+<h3>📈 ಎತ್ತರಕ್ಕೆ ಅನುಸಾರ g ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ?</h3>
+${ctl('ಮೇಲ್ಮೈಯಿಂದ ಎತ್ತರ h','g8h',0,40000,10,0,'km')}
+<div class="row"><button class="btn sm cy" data-h="8.8">ಮೌಂಟ್ ಎವರೆಸ್ಟ್</button><button class="btn sm cy" data-h="400">ಬಾಹ್ಯಾಕಾಶ ನಿಲ್ದಾಣ</button><button class="btn sm cy" data-h="35700">ಸಂಪರ್ಕ ಉಪಗ್ರಹ</button></div>
+<div class="good" id="g8h2"></div>
+<div style="background:#e2e8f0;border-radius:99px;height:16px;overflow:hidden"><div id="g8b" style="height:100%;background:linear-gradient(90deg,#22c55e,#ef4444);width:100%"></div></div>
+<div class="g2" style="margin-top:8px"><div class="key"><b>ಧ್ರುವಗಳಲ್ಲಿ</b> g ಅತಿ ಹೆಚ್ಚು (9.832 m/s²), ಏಕೆಂದರೆ ಅಲ್ಲಿ ಭೂಮಿಯ ತ್ರಿಜ್ಯ ಕಡಿಮೆ.</div><div class="key"><b>ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ</b> g ಅತಿ ಕಡಿಮೆ (9.78 m/s²), ಏಕೆಂದರೆ ಭೂಮಿ ಅಲ್ಲಿ ಉಬ್ಬಿದೆ.</div></div>
+${mini('ಭೂಮಿಯ ದ್ರವ್ಯರಾಶಿ ದುಪ್ಪಟ್ಟು ಮತ್ತು ತ್ರಿಜ್ಯ ಅರ್ಧವಾದರೆ g ಎಷ್ಟು ಪಟ್ಟಾಗುತ್ತದೆ?',['2 ಪಟ್ಟು','4 ಪಟ್ಟು','8 ಪಟ್ಟು','ಅರ್ಧ'],2,'g = GM/R². M × 2 ಮತ್ತು R² → ¼ ಆಯಿತು, ಆದ್ದರಿಂದ g = 2 ÷ (1/4) = 8 ಪಟ್ಟು.')}`,
+i:()=>{const E=PL[0];$('#g8a').innerHTML=`g = (6.67×10⁻¹¹ × 6×10²⁴) / (6.4×10⁶)² = <b>${gOf(E).toFixed(2)} m/s²</b>`;
+const f=()=>{const m=Math.max(0,+$('#g8m').value||0),p=PL[+$('#g8p').value],g=gOf(p),W=m*g;$('#g8w').innerHTML=`${p[0]}ಮೇಲೆ g = <b>${g.toFixed(2)} m/s²</b><br>ನಿಮ್ಮ ತೂಕ = ${m} × ${g.toFixed(2)} = <b>${W.toFixed(0)} N</b> (ಭೂಮಿಯ ಮೇಲೆ ${(m*gOf(E)).toFixed(0)} N). ನಿಮ್ಮ ದ್ರವ್ಯರಾಶಿ = <b>${m} kg</b> (ಅಷ್ಟೇ).`};$('#g8m').oninput=f;$('#g8p').onchange=()=>{f();addStar(1)};f();
+const hh=()=>{const h=+$('#g8h').value*1000,g=G*E[1]/((E[2]+h)**2);$('#g8h2').innerHTML=`h = ${(h/1000).toLocaleString('en-IN')} km → g = <b>${g.toFixed(3)} m/s²</b> (ಮೇಲ್ಮೈಯಲ್ಲಿನ ${(g/gOf(E)*100).toFixed(1)} %)`;$('#g8b').style.width=(g/gOf(E)*100)+'%'};
+$('#g8h').oninput=()=>{$('#g8hv').textContent=$('#g8h').value;hh()};hh();
+$$('button[data-h]').forEach(b=>b.onclick=()=>{const e=$('#g8h');e.value=b.dataset.h;$('#g8hv').textContent=b.dataset.h;hh()})}});
+/* 9 : free fall */
+STEPS.push({t:'ಮುಕ್ತ ಪತನ — ಕಲ್ಲು ಮತ್ತು ಗರಿ ಒಟ್ಟಿಗೆ ಬಿಡಿ',s:'ವಸ್ತು ಕೇವಲ ಗುರುತ್ವ ಬಲದಿಂದ ಕೆಳಗೆ ಬೀಳುವಾಗ ಅದನ್ನು ಮುಕ್ತ ಪತನ ಎನ್ನುತ್ತಾರೆ. ಗಾಳಿಯಲ್ಲಿ ಗರಿ ನಿಧಾನವಾಗಿ ಬೀಳುತ್ತದೆ ಏಕೆಂದರೆ ಗಾಳಿಯ ಪ್ರತಿರೋಧ ಇರುತ್ತದೆ. ನಿರ್ವಾತದಲ್ಲಿ ಕಲ್ಲು ಮತ್ತು ಗರಿ ಒಂದೇ ಸಮಯದಲ್ಲಿ ನೆಲ ತಲುಪುತ್ತವೆ.',
+h:()=>`<p>ಒಂದೇ ಎತ್ತರದಿಂದ ಕಲ್ಲು ಮತ್ತು ಗರಿ ಬಿಡಿ. ಮೊದಲು <b>ಗಾಳಿಯಲ್ಲಿ</b> ನೋಡಿ, ನಂತರ <b>ನಿರ್ವಾತ</b> ಆರಿಸಿ ನೋಡಿ. (g = 10 m/s² ಹಿಡಿಯಲಾಗಿದೆ.)</p>
+<canvas id="cv9" data-h="330"></canvas>
+${ctl('ಎತ್ತರ h','f9h',5,125,5,45,'m')}
+<div class="row"><button class="btn or" id="f9g">▶ ಬಿಡಿ</button><button class="btn ln" id="f9r">↺ ಮತ್ತೆ</button><label style="font-weight:700"><input type="checkbox" id="f9v"> ನಿರ್ವಾತ (ಗಾಳಿ ತೆಗೆಯಲಾಗಿದೆ)</label></div>
+<div class="good" id="f9o">ಫಲಿತಾಂಶ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.</div>
+<div class="g2"><div class="formula" style="font-size:17px">v = g t<br>s = ½ g t²<br>v² = 2 g s</div><div class="key">ಮುಕ್ತ ಪತನದಲ್ಲಿ <b>ಆರಂಭಿಕ ವೇಗ u = 0</b> ಮತ್ತು ವೇಗೋತ್ಕರ್ಷ = <b>g</b>. ಕಾಲ t = √(2h/g). ಇದರಲ್ಲಿ ದ್ರವ್ಯರಾಶಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಎಲ್ಲಾ ವಸ್ತುಗಳಿಗೆ ಒಂದೇ ಕಾಲ ಬೇಕಾಗುತ್ತದೆ.</div></div>
+<div class="warn">ಗೆಲಿಲಿಯೋ (ಸುಮಾರು ಕ್ರಿ.ಶ. 1590 ರಲ್ಲಿ) ಪೀಸಾದ ಗೋಪುರದಿಂದ ವಿವಿಧ ದ್ರವ್ಯರಾಶಿಯ ಗುಂಡುಗಳನ್ನು ಬಿಟ್ಟನು ಎಂದು ಹೇಳಲಾಗುತ್ತದೆ. ಎರಡೂ ಒಂದೇ ಸಮಯದಲ್ಲಿ ನೆಲಕ್ಕೆ ಬಿದ್ದವು.</div>
+${mini('ನಿರ್ವಾತದಲ್ಲಿ ಕಲ್ಲು ಮತ್ತು ಗರಿಯನ್ನು ಒಂದೇ ಎತ್ತರದಿಂದ ಬಿಟ್ಟರೆ?',['ಇಬ್ಬರೂ ಒಂದೇ ಸಮಯದಲ್ಲಿ ನೆಲ ತಲುಪುತ್ತಾರೆ','ಕಲ್ಲು ಮೊದಲು ತಲುಪುತ್ತದೆ','ಗರಿ ಮೊದಲು ತಲುಪುತ್ತದೆ','ಎರಡೂ ತೇಲುತ್ತವೆ'],0,'ನಿರ್ವಾತದಲ್ಲಿ ಗಾಳಿಯ ಪ್ರತಿರೋಧ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಎರಡರ ವೇಗೋತ್ಕರ್ಷ g ಸಮ ಇರುತ್ತದೆ.')}`,
+i:()=>{const{x,w,h}=mk('cv9');const g=10;let objs,T,run=false;
+const init=()=>{const vac=$('#f9v').checked;objs=[{n:'ಕಲ್ಲು',k:vac?0:.004,s:0,v:0,d:0,t:0,x:w*.3,c:'#a8a29e',r:13},{n:'ಗರಿ',k:vac?0:1.8,s:0,v:0,d:0,t:0,x:w*.7,c:'#fde68a',r:9}];T=0;run=false};
+const H=()=>+$('#f9h').value;const top=40,gy=h-30;
+const out=()=>{const t0=Math.sqrt(2*H()/g);$('#f9o').innerHTML=objs.map(o=>`${o.n} : ${o.d?`<b>${o.t.toFixed(2)} s</b>, ವೇಗ ${o.v.toFixed(1)} m/s`:(run?'ಬೀಳುತ್ತಿದೆ...':'ಸಿದ್ಧ')}`).join(' &nbsp;|&nbsp; ')+`<br>ನಿರ್ವಾತದಲ್ಲಿನ ಸೈದ್ಧಾಂತಿಕ ಕಾಲ t = √(2h/g) = <b>${t0.toFixed(2)} s</b>`};
+const draw=()=>{x.clearRect(0,0,w,h);x.fillStyle='#334155';x.fillRect(0,gy,w,30);x.fillStyle='#94a3b8';x.font='13px sans-serif';x.fillText($('#f9v').checked?'ನಿರ್ವಾತ':'ಗಾಳಿ',10,20);
+objs.forEach(o=>{const y=top+o.s/H()*(gy-top-o.r*2)+o.r;x.fillStyle=o.c;x.beginPath();if(o.n=='ಗರಿ')x.ellipse(o.x,y,o.r*1.6,o.r*.6,.4,0,7);else x.arc(o.x,y,o.r,0,7);x.fill();x.fillStyle='#e2e8f0';x.fillText(o.n,o.x-12,gy+20);if(o.d){x.fillStyle='#4ade80';x.fillText('✔ '+o.t.toFixed(2)+' s',o.x-26,y-o.r-6)}})};
+$('#f9g').onclick=()=>{if(!run&&!objs.every(o=>o.d)){run=true}};$('#f9r').onclick=()=>{init();out()};$('#f9v').onchange=()=>{init();out();addStar(1)};$('#f9h').oninput=()=>{$('#f9hv').textContent=$('#f9h').value;init();out()};
+init();out();
+loop(dt=>{if(run){for(let k=0;k<5;k++){const d=dt/5;T+=d;objs.forEach(o=>{if(o.d)return;o.v+=(g-o.k*o.v)*d;o.s+=o.v*d;if(o.s>=H()){o.s=H();o.d=1;o.t=T}})}if(objs.every(o=>o.d)){run=false}out()}draw()})}});
+/* 10 : throw up */
+STEPS.push({t:'ಮೇಲೆ ಎಸೆದ ವಸ್ತು — ಗರಿಷ್ಠ ಎತ್ತರ ಮತ್ತು ಕಾಲ',s:'ಮೇಲೆ ಎಸೆದ ವಸ್ತುವನ್ನು ಗುರುತ್ವ ಬಲ ಕೆಳಗೆ ಎಳೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರ ವೇಗ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಗರಿಷ್ಠ ಎತ್ತರದಲ್ಲಿ ವೇಗ ಶೂನ್ಯ. ಮೇಲೆ ಹೋಗಲು ಎಷ್ಟು ಕಾಲ ಬೇಕೋ ಅಷ್ಟೇ ಕೆಳಗೆ ಬರಲು ಬೇಕು.',
+h:()=>`<p>ಚೆಂಡನ್ನು ನೇರ ಮೇಲೆ ಎಸೆಯಿರಿ. ಆರಂಭಿಕ ವೇಗ <b>u</b> ಬದಲಿಸಿ ನೋಡಿ. ಮೇಲೆ ಹೋಗುವಾಗ ವೇಗೋತ್ಕರ್ಷ <b>−g</b> ತೆಗೆದುಕೊಳ್ಳಬೇಕು, ಏಕೆಂದರೆ ಅದು ವೇಗದ ವಿರುದ್ಧ ದಿಕ್ಕಿನಲ್ಲಿದೆ.</p>
+<canvas id="cv10" data-h="340"></canvas>
+${ctl('ಆರಂಭಿಕ ವೇಗ u','t10u',5,40,1,20,'m/s')}
+<div class="row"><button class="btn or" id="t10g">🏀 ಎಸೆಯಿರಿ</button></div>
+<div class="good" id="t10o"></div>
+<div class="formula" style="font-size:17px">ಗರಿಷ್ಠ ಎತ್ತರ H = u² / 2g &nbsp;|&nbsp; ಮೇಲೆ ಹೋಗುವ ಕಾಲ = u / g &nbsp;|&nbsp; ಒಟ್ಟು ಕಾಲ = 2u / g</div>
+<div class="key">ಮೇಲೆ ಹೋಗಲು ಬೇಕಾದ ಕಾಲ ಮತ್ತು ಕೆಳಗೆ ಬರಲು ಬೇಕಾದ ಕಾಲ <b>ಸಮ</b> ಇರುತ್ತದೆ. ಮೇಲಿನ ತುದಿಯಲ್ಲಿ <b>ವೇಗ ಶೂನ್ಯ</b> ಇರುತ್ತದೆ ಆದರೆ <b>ವೇಗೋತ್ಕರ್ಷ g ಹಾಗೇ ಇರುತ್ತದೆ</b>.</div>
+${mini('u = 30 m/s ವೇಗದಲ್ಲಿ ಮೇಲೆ ಎಸೆದ ಚೆಂಡು (g = 10) ಎಷ್ಟು ಎತ್ತರ ಹೋಗುತ್ತದೆ?',['45 m','30 m','90 m','15 m'],0,'H = u²/2g = 900/20 = 45 m.')}
+${mini('ಗರಿಷ್ಠ ಎತ್ತರದಲ್ಲಿ ಚೆಂಡಿನ ವೇಗೋತ್ಕರ್ಷ ಎಷ್ಟು?',['g (ಕೆಳಮುಖ)','ಶೂನ್ಯ','2g','ವೇಗದ ಮೇಲೆ ಅವಲಂಬಿತ'],0,'ವೇಗ ಕ್ಷಣ ಶೂನ್ಯವಾಗುತ್ತದೆ, ಆದರೆ ಗುರುತ್ವ ಬಲ ಕಾರ್ಯನಿರತವಾಗಿರುತ್ತದೆ. ಆದ್ದರಿಂದ ವೇಗೋತ್ಕರ್ಷ g ಅಷ್ಟೇ ಇರುತ್ತದೆ.')}`,
+i:()=>{const{x,w,h}=mk('cv10');const g=10;let t=-1,dots=[];const u=()=>+$('#t10u').value;const px=m=>h-30-m*((h-60)/80);
+const info=()=>{const U=u();$('#t10o').innerHTML=`H = ${(U*U/(2*g)).toFixed(1)} m · ಮೇಲೆ ಹೋಗುವ ಕಾಲ = ${(U/g).toFixed(1)} s · ಒಟ್ಟು ಕಾಲ = ${(2*U/g).toFixed(1)} s`};
+$('#t10u').oninput=()=>{$('#t10uv').textContent=u();info()};info();
+$('#t10g').onclick=()=>{t=0;dots=[];addStar(1)};
+loop(dt=>{x.clearRect(0,0,w,h);x.fillStyle='#334155';x.fillRect(0,h-30,w,30);x.strokeStyle='#475569';x.setLineDash([4,5]);const Hm=u()*u()/(2*g);x.beginPath();x.moveTo(0,px(Hm));x.lineTo(w,px(Hm));x.stroke();x.setLineDash([]);x.fillStyle='#fbbf24';x.font='13px sans-serif';x.fillText('ಗರಿಷ್ಠ ಎತ್ತರ '+Hm.toFixed(1)+' m',8,px(Hm)-5);
+let y=0,v=u();if(t>=0){t+=dt;y=u()*t-.5*g*t*t;v=u()-g*t;if(y<0){y=0;t=-1}else if(Math.floor(t*5)!=Math.floor((t-dt)*5))dots.push([t,y])}
+dots.forEach(d=>{x.fillStyle='#64748b';x.beginPath();x.arc(w/2+40,px(d[1]),3,0,7);x.fill()});
+x.fillStyle='#fb923c';x.beginPath();x.arc(w/2,px(y)-10,11,0,7);x.fill();
+if(t>=0){x.fillStyle='#e2e8f0';x.fillText('t = '+t.toFixed(1)+' s',w/2+60,40);x.fillText('ಎತ್ತರ = '+y.toFixed(1)+' m',w/2+60,60);x.fillText('ವೇಗ = '+v.toFixed(1)+' m/s '+(v>0.3?'⬆':v<-0.3?'⬇':'(ಶೂನ್ಯ)'),w/2+60,80)}})}});
+/* 11 : solved examples */
+STEPS.push({t:'ಉದಾಹರಣೆಗಳನ್ನು ನೀವೇ ಬಿಡಿಸಿ',s:'ಈಗ ಮುಕ್ತ ಪತನದ ಎರಡು ಉದಾಹರಣೆಗಳನ್ನು ನೀವೇ ಬಿಡಿಸಿ. ಉತ್ತರ ಬರೆದು ಪರಿಶೀಲಿಸಿ. ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡರೆ ಚಟುವಟಿಕೆ ನೋಡಿ.',
+h:()=>`<div class="key"><b>ಉದಾಹರಣೆ 1 :</b> 3 kg ದ್ರವ್ಯರಾಶಿಯ ಕಬ್ಬಿಣದ ಗುಂಡು 125 m ಎತ್ತರದಿಂದ ಬೀಳುತ್ತದೆ. (g = 10 m/s²)</div>
+<p>ಅ) ನೆಲ ತಲುಪಲು ಬೇಕಾದ ಕಾಲ : ${numq('x1',5,.03,'s')}</p><p>ಬ) ನೆಲ ತಲುಪುವಾಗಿನ ವೇಗ : ${numq('x2',50,.03,'m/s')}</p><p>ಕ) ಅರ್ಧ ಕಾಲಕ್ಕೆ (2.5 s) ಗುಂಡು ನೆಲದಿಂದ ಎಷ್ಟು ಎತ್ತರದಲ್ಲಿ? : ${numq('x3',93.75,.02,'m')}</p>
+<button class="btn sm ln" onclick="tg('x1s')">ಚಟುವಟಿಕೆ ನೋಡಿ</button><div class="rev key" id="x1s">ಅ) s = ½gt² ⟹ 125 = 5t² ⟹ t = 5 s<br>ಬ) v = gt = 10 × 5 = 50 m/s<br>ಕ) 2.5 s ನಲ್ಲಿ ಬಿದ್ದ ದೂರ = ½ × 10 × 2.5² = 31.25 m. ಆದ್ದರಿಂದ ಎತ್ತರ = 125 − 31.25 = <b>93.75 m</b></div>
+${mini('ಉದಾಹರಣೆ 1 ರಲ್ಲಿ ಗುಂಡಿನ ದ್ರವ್ಯರಾಶಿ 3 kg ಕೊಟ್ಟಿದೆ. ಆದರೆ ಅದನ್ನು ಲೆಕ್ಕದಲ್ಲಿ ಏಕೆ ಬಳಸಲಿಲ್ಲ?',['ಮುಕ್ತ ಪತನದಲ್ಲಿ g ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ ಅವಲಂಬಿಸುವುದಿಲ್ಲ','ಅದನ್ನು ತಪ್ಪಾಗಿ ಕೊಟ್ಟಿದೆ','ದ್ರವ್ಯರಾಶಿಯನ್ನು ಯಾವಾಗಲೂ ಬಿಡುತ್ತಾರೆ','3 kg ಬಹಳ ಕಡಿಮೆ ಇದೆ'],0,'F = mg ಮತ್ತು F = ma, ಆದ್ದರಿಂದ m ಎರಡೂ ಕಡೆ ಕಳೆದುಹೋಗುತ್ತದೆ. ವೇಗೋತ್ಕರ್ಷ g ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ ಅವಲಂಬಿಸುವುದಿಲ್ಲ.')}
+<div class="key" style="margin-top:14px"><b>ಉದಾಹರಣೆ 2 :</b> ಟೆನಿಸ್ ಚೆಂಡನ್ನು ಮೇಲೆ ಎಸೆದಾಗ 4.05 m ಎತ್ತರದವರೆಗೆ ಹೋಗಿ ಕೆಳಗೆ ಬಂದಿತು. (g = 10 m/s²)</div>
+<p>ಅ) ಆರಂಭಿಕ ವೇಗ u : ${numq('x4',9,.03,'m/s')}</p><p>ಬ) ಒಟ್ಟು ಕಾಲ (ಮೇಲೆ ಹೋಗುವುದು + ಕೆಳಗೆ ಬರುವುದು) : ${numq('x5',1.8,.03,'s')}</p>
+<button class="btn sm ln" onclick="tg('x2s')">ಚಟುವಟಿಕೆ ನೋಡಿ</button><div class="rev key" id="x2s">ಅ) ಮೇಲಿನ ತುದಿಯಲ್ಲಿ v = 0. v² = u² − 2gs ⟹ 0 = u² − 2×10×4.05 ⟹ u² = 81 ⟹ <b>u = 9 m/s</b><br>ಬ) ಕೆಳಗೆ ಬರುವಾಗ 4.05 = ½×10×t² ⟹ t² = 0.81 ⟹ t = 0.9 s. ಮೇಲೆ ಹೋಗಲೂ 0.9 s. ಒಟ್ಟು = <b>1.8 s</b></div>
+<div class="warn">🎯 ಸವಾಲು : 80 m ಎತ್ತರದ ಕಟ್ಟಡದಿಂದ ಕಲ್ಲು ಬಿದ್ದರೆ ಅದು ಎಷ್ಟು ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ ನೆಲ ತಲುಪುತ್ತದೆ? ${numq('x6',4,.03,'s')}</div>`});
+/* 12 : PE + escape velocity */
+STEPS.push({t:'ವಿಭವ ಶಕ್ತಿ ಮತ್ತು ಪಾರಾಗು ವೇಗ',s:'ಭೂಮಿಯ ಮೇಲ್ಮೈಯಿಂದ ಒಂದು ನಿರ್ದಿಷ್ಟ ವೇಗದಲ್ಲಿ ಮೇಲೆ ಎಸೆದ ವಸ್ತು ಭೂಮಿಯ ಗುರುತ್ವಾಕರ್ಷಣೆಯಿಂದ ಶಾಶ್ವತವಾಗಿ ಪಾರಾಗುತ್ತದೆ. ಆ ವೇಗವನ್ನು ಪಾರಾಗು ವೇಗ ಎನ್ನುತ್ತಾರೆ. ಭೂಮಿಗೆ ಅದು ಸುಮಾರು 11.2 ಕಿ.ಮೀ. ಪ್ರತಿ ಸೆಕೆಂಡ್.',
+h:()=>`<div class="key"><b>ಗುರುತ್ವ ವಿಭವ ಶಕ್ತಿ :</b> ಚಿಕ್ಕ ಎತ್ತರಕ್ಕೆ mgh. ಆದರೆ ದೊಡ್ಡ ದೂರಕ್ಕೆ g ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಅನಂತ ದೂರದಲ್ಲಿ ಶಕ್ತಿ ಶೂನ್ಯ ಎಂದು ಭಾವಿಸಿ <b>U = −GMm / (R + h)</b> ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. (ಋಣ ಚಿಹ್ನೆ = ವಸ್ತು ಭೂಮಿಗೆ ಬಂಧಿತವಾಗಿದೆ.)</div>
+<p>ರಾಕೆಟ್ಟನ್ನು ಮೇಲ್ಮೈಯಿಂದ ನೇರ ಮೇಲೆ ಹಾರಿಸಿ. ಆರಂಭಿಕ ವೇಗ ಹೆಚ್ಚಿಸುತ್ತಾ ಹೋಗಿ. ಯಾವ ವೇಗದಲ್ಲಿ ಅದು ಶಾಶ್ವತವಾಗಿ ಹೊರಟುಹೋಗುತ್ತದೆ?</p>
+<canvas id="cv12" data-h="330"></canvas>
+${ctl('ಆರಂಭಿಕ ವೇಗ u','e12u',1,13,.1,8,'km/s')}
+<div class="row"><button class="btn or" id="e12g">🚀 ಹಾರಿಸಿ</button></div>
+<div class="good" id="e12o"></div>
+<div class="warn" style="font-size:14px">ಚಿತ್ರ ಪ್ರಮಾಣಬದ್ಧವಲ್ಲ. ಪಾರಾಗು ವೇಗಕ್ಕಿಂತ ಕಡಿಮೆ ವೇಗದಲ್ಲಿ ಹೋದ ರಾಕೆಟ್ ಒಂದು ಎತ್ತರದವರೆಗೆ ಹೋಗಿ ಮತ್ತೆ ಬೀಳುತ್ತದೆ, ಏಕೆಂದರೆ ಗುರುತ್ವಾಕರ್ಷಣ ಅನಂತ ದೂರದಲ್ಲಿ ಮಾತ್ರ ಶೂನ್ಯವಾಗುತ್ತದೆ.</div>
+<h3>ಪಾರಾಗು ವೇಗದ ಸೂತ್ರ ಹೇಗೆ ಬರುತ್ತದೆ? (ಟ್ಯಾಪ್ ಮಾಡಿ)</h3><div id="e12d"></div><button class="btn sm gr" id="e12n">ಮುಂದಿನ ಸಾಲು ➡</button> <button class="btn sm ln" id="e12r">ಮತ್ತೆ</button>
+<h3>ಇತರ ಗ್ರಹಗಳ ಮೇಲಿನ ಪಾರಾಗು ವೇಗ</h3>
+<div class="row"><select id="e12p">${PL.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}</select></div><div class="good" id="e12c"></div>
+${mini('ಪಾರಾಗು ವೇಗ ಯಾವುದರ ಮೇಲೆ ಅವಲಂಬಿಸಿದೆ?',['ಗ್ರಹದ ದ್ರವ್ಯರಾಶಿ M ಮತ್ತು ತ್ರಿಜ್ಯ R ಮೇಲೆ','ಎಸೆದ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ','ಎಸೆಯುವ ಕೋನದ ಮೇಲೆ','ವಸ್ತುವಿನ ಬಣ್ಣದ ಮೇಲೆ'],0,'v = √(2GM/R). ಇದರಲ್ಲಿ ಎಸೆದ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿ m ಅಲ್ಲ.')}`,
+i:()=>{const{x,w,h}=mk('cv12');const R=6.4e6,g0=9.8,ve=Math.sqrt(2*g0*R);const bgs=Array.from({length:50},()=>[Math.random(),Math.random()*.85]);let ph=-1,esc=false,fm=0,t=0;
+const calc=()=>{const u=+$('#e12u').value*1000;if(u>=ve){esc=true;return null}esc=false;return R/(1-u*u/(2*g0*R))-R};
+const info=()=>{const u=+$('#e12u').value,H=calc();$('#e12o').innerHTML=esc?`u = ${u} km/s ≥ ${(ve/1000).toFixed(1)} km/s → ರಾಕೆಟ್ ಭೂಮಿಯ ಗುರುತ್ವಾಕರ್ಷಣೆಯಿಂದ <b>ಮುಕ್ತ</b> ಆಯಿತು ✔`:`u = ${u} km/s → ರಾಕೆಟ್ ಸುಮಾರು <b>${Math.round(H/1000).toLocaleString('en-IN')} km</b> ಎತ್ತರದವರೆಗೆ ಹೋಗಿ ಮರಳಿ ಬರುತ್ತದೆ`};
+$('#e12u').oninput=()=>{$('#e12uv').textContent=$('#e12u').value;info()};info();
+$('#e12g').onclick=()=>{const H=calc();fm=esc?1.1:H/(H+R);ph=0;t=0;addStar(1)};
+const D=[['ಆರಂಭದಲ್ಲಿ (ಮೇಲ್ಮೈಯಲ್ಲಿ), ವೇಗ = ಪಾರಾಗು ವೇಗ','ಚಲನ ಶಕ್ತಿ = ½ m v², ವಿಭವ ಶಕ್ತಿ = −GMm/R'],['ಅನಂತ ದೂರದಲ್ಲಿ ವಸ್ತು ನಿಶ್ಚಲವಾಗುತ್ತದೆ','ಚಲನ = 0, ವಿಭವ = 0, ಒಟ್ಟು E₂ = 0'],['ಶಕ್ತಿ ಸಂರಕ್ಷಣೆಯ ಪ್ರಕಾರ E₁ = E₂','½ m v² − GMm/R = 0'],['m ಕಡಿತಗೊಳಿಸಿ ಮತ್ತು v ತೆಗೆಯಿರಿ','v² = 2GM / R ⟹ <b>v = √(2GM/R) = √(2gR)</b>'],['ಬೆಲೆ ಹಾಕಿ (g = 9.8, R = 6.4×10⁶ m)','<b>v ≈ 11.2 km/s</b> ✔']];let k=0;
+const dd=()=>{$('#e12d').innerHTML=D.slice(0,k).map((r,i)=>`<div class="key"><b>${i+1}.</b> ${r[0]}<div class="formula" style="font-size:16px">${r[1]}</div></div>`).join('');$('#e12n').disabled=k>=D.length};$('#e12n').onclick=()=>{k++;dd();if(k==D.length)addStar(1)};$('#e12r').onclick=()=>{k=0;dd()};dd();
+const cc=()=>{const p=PL[+$('#e12p').value];$('#e12c').innerHTML=`${p[0]} : M = ${sci(p[1],2)} kg, R = ${sci(p[2],2)} m<br>ಪಾರಾಗು ವೇಗ = <b>${(vescOf(p)/1000).toFixed(2)} km/s</b>`};$('#e12p').onchange=cc;cc();
+loop(dt=>{x.fillStyle='#020617';x.fillRect(0,0,w,h);bgs.forEach(s=>{x.fillStyle='#cbd5e1';x.fillRect(s[0]*w,s[1]*h,1.5,1.5)});
+const eg=x.createRadialGradient(w/2,h+230,200,w/2,h+230,300);eg.addColorStop(0,'#16a34a');eg.addColorStop(.9,'#2563eb');eg.addColorStop(1,'#7dd3fc');x.fillStyle=eg;x.beginPath();x.arc(w/2,h-70+300,300,0,7);x.fill();
+const y0=h-70;let f=0;if(ph>=0){t+=dt;if(esc){f=Math.min(1.2,t/3*1.2)}else{const T=2.2;f=t<T?fm*(1-Math.pow(1-t/T,2)):t<2*T?fm*(1-Math.pow((t-T)/T,2)):0;if(t>=2*T)ph=-1}if(esc&&t>3.4)ph=-1}
+const y=y0-f*(y0-30)-14;
+if(ph>=0||f>0){x.fillStyle='#f97316';x.beginPath();x.moveTo(w/2,y);x.lineTo(w/2-6,y+20);x.lineTo(w/2+6,y+20);x.fill();x.fillStyle='#fde047';x.beginPath();x.moveTo(w/2-4,y+20);x.lineTo(w/2,y+34);x.lineTo(w/2+4,y+20);x.fill()}
+else{x.fillStyle='#e2e8f0';x.font='14px sans-serif';x.fillText('u ಆರಿಸಿ ಮತ್ತು "ಹಾರಿಸಿ" ಒತ್ತಿ',12,24);x.fillStyle='#f97316';x.fillRect(w/2-4,y0-22,8,18)}
+if(esc&&f>=1.19){x.fillStyle='#4ade80';x.font='bold 18px sans-serif';x.fillText('ಮುಕ್ತವಾಯಿತು! 🚀',w/2-60,60)}})}});
+/* 13 : weightlessness, tides, waves */
+STEPS.push({t:'ತೂಕರಹಿತತೆ, ಉಬ್ಬರವಿಳಿತ ಮತ್ತು ಗುರುತ್ವ ತರಂಗಗಳು',s:'ಬಾಹ್ಯಾಕಾಶ ನೌಕೆಯಲ್ಲಿ ಪ್ರಯಾಣಿಕರು ತೇಲುತ್ತಾರೆ ಏಕೆಂದರೆ ನೌಕೆ ಮತ್ತು ಪ್ರಯಾಣಿಕರು ಇಬ್ಬರೂ ಮುಕ್ತ ಪತನದಲ್ಲಿರುತ್ತಾರೆ. ಸಮುದ್ರದ ಉಬ್ಬರವಿಳಿತ ಚಂದ್ರನ ಗುರುತ್ವ ಆಕರ್ಷಣೆಯಿಂದ ಉಂಟಾಗುತ್ತದೆ. ಗುರುತ್ವ ತರಂಗಗಳು ಬಾಹ್ಯಾಕಾಶ ಮತ್ತು ಕಾಲದ ತರಂಗಗಳು.',
+h:()=>`<div class="row"><button class="btn sm" id="w1">🧑‍🚀 ತೂಕರಹಿತತೆ</button><button class="btn sm cy" id="w2">🌊 ಉಬ್ಬರವಿಳಿತ</button><button class="btn sm or" id="w3">〰️ ಗುರುತ್ವ ತರಂಗಗಳು</button></div><div id="w13"></div>`,
+i:()=>{const wt=()=>{$('#w13').innerHTML=`<div class="key">ಬಾಹ್ಯಾಕಾಶ ನಿಲ್ದಾಣದಲ್ಲಿ g ಕೇವಲ ಸುಮಾರು <b>11 %</b> ಅಷ್ಟು ಕಡಿಮೆ ಇರುತ್ತದೆ. ಆದರೂ ಪ್ರಯಾಣಿಕರು ತೇಲುತ್ತಾರೆ! ಏಕೆಂದರೆ ನೌಕೆ ಮತ್ತು ಪ್ರಯಾಣಿಕರು ಇಬ್ಬರೂ ಕೇವಲ ಗುರುತ್ವ ಬಲದಿಂದ <b>ಮುಕ್ತ ಪತನ</b> ಮಾಡುತ್ತಿರುತ್ತಾರೆ. ಅದನ್ನೇ ಲಿಫ್ಟ್‌ನಲ್ಲಿ ಮಾಡಿ ನೋಡಿ. (60 kg ನ ವ್ಯಕ್ತಿ ತೂಕದ ಯಂತ್ರದ ಮೇಲೆ ನಿಂತಿದ್ದಾನೆ.)</div>
+<div class="row"><button class="btn sm ln" data-l="0">ಲಿಫ್ಟ್ ನಿಶ್ಚಲ</button><button class="btn sm ln" data-l="1">ಲಿಫ್ಟ್ ಮೇಲೆ ಹೋಗುತ್ತದೆ (a = g/2)</button><button class="btn sm ln" data-l="2">ದಾರ ಕಡಿಯಿತು! (ಮುಕ್ತ ಪತನ)</button></div>
+<div class="good" id="lf" style="text-align:center;font-size:19px">ಆರಿಸಿ</div>`;
+$$('[data-l]').forEach(b=>b.onclick=()=>{const a=[0,.5,-1][+b.dataset.l];const N=60*9.8*(1+a);$('#lf').innerHTML=`ತೂಕದ ಯಂತ್ರದ ಓದು = m(g + a) = <b>${N.toFixed(0)} N</b><br>${a==-1?'ಓದು ಶೂನ್ಯ → <b>ತೂಕರಹಿತ</b> ಅವಸ್ಥೆ 🎈':a>0?'ಓದು ಹೆಚ್ಚಿತು → ಭಾರವೆನಿಸುತ್ತದೆ':'ಸಾಮಾನ್ಯ ತೂಕ'}`;if(a==-1)addStar(1)})};
+const tide=()=>{$('#w13').innerHTML=`<div class="key">ಚಂದ್ರನ ಗುರುತ್ವ ಆಕರ್ಷಣೆಯಿಂದ ಸಮುದ್ರ ಮಟ್ಟ ಬದಲಾಗುತ್ತದೆ. ಚಂದ್ರನ ದಿಕ್ಕಿನಲ್ಲಿರುವ ನೀರಿನಲ್ಲಿ ಉಬ್ಬು ಉಂಟಾಗಿ ಅಲ್ಲಿ <b>ಉಬ್ಬರ</b> ಬರುತ್ತದೆ. ಅಲ್ಲಿಂದ <b>90°</b> ಕೋನದಲ್ಲಿರುವ ಸ್ಥಳಗಳಲ್ಲಿ ನೀರಿನ ಮಟ್ಟ ಕಡಿಮೆಯಾಗುತ್ತದೆ, ಅಲ್ಲಿ <b>ಇಳಿತ</b>.</div>
+<canvas id="cv13" data-h="260"></canvas>${ctl('ಸ್ಥಳದ ಕೋನ θ (ಚಂದ್ರನ ದಿಕ್ಕಿನಿಂದ)','tdq',0,90,5,0,'°')}<div class="good" id="tdo"></div>
+<div class="ex">ಹೆಚ್ಚಿನ ಮಾಹಿತಿ (ಪುಸ್ತಕದ ಹೊರಗಿನದು) : ಭೂಮಿಯ ವಿರುದ್ಧ ಬದಿಯಲ್ಲೂ ಉಬ್ಬು ಉಂಟಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಉಬ್ಬರ ಬರುತ್ತದೆ.</div>`;
+const{x,w,h}=mk('cv13');const draw=()=>{const th=+$('#tdq').value;$('#tdqv').textContent=th;x.clearRect(0,0,w,h);const cx=w/2-40,cy=h/2,R0=65;x.fillStyle='#cbd5e1';x.beginPath();x.arc(w-50,cy,22,0,7);x.fill();x.fillStyle='#e2e8f0';x.font='13px sans-serif';x.fillText('ಚಂದ್ರ',w-62,cy+42);
+x.fillStyle='#38bdf8';x.beginPath();for(let a=0;a<=360;a+=4){const r=R0+22+14*Math.cos(2*a*Math.PI/180),px=cx+r*Math.cos(a*Math.PI/180),py=cy-r*Math.sin(a*Math.PI/180);a?x.lineTo(px,py):x.moveTo(px,py)}x.fill();x.fillStyle='#16a34a';x.beginPath();x.arc(cx,cy,R0,0,7);x.fill();
+const lv=R0+22+14*Math.cos(2*th*Math.PI/180);x.fillStyle='#f43f5e';x.beginPath();x.arc(cx+lv*Math.cos(th*Math.PI/180),cy-lv*Math.sin(th*Math.PI/180),6,0,7);x.fill();
+$('#tdo').innerHTML=th==0?'ಚಂದ್ರನ ದಿಕ್ಕಿನಲ್ಲಿ → <b>ಉಬ್ಬರ</b> (ಮಟ್ಟ ಅತಿ ಹೆಚ್ಚು)':th==90?'90° ಕೋನ → <b>ಇಳಿತ</b> (ಮಟ್ಟ ಅತಿ ಕಡಿಮೆ)':`ಮಟ್ಟ ${th<45?'ಹೆಚ್ಚು':'ಕಡಿಮೆ'} ಆಗುತ್ತಿದೆ`};$('#tdq').oninput=draw;draw()};
+const gw=()=>{$('#w13').innerHTML=`<div class="key">ನೀರಿನಲ್ಲಿ ಕಲ್ಲು ಹಾಕಿದಾಗ ತರಂಗಗಳು ಉಂಟಾಗುತ್ತವೆ. ಅದೇ ರೀತಿ ಬಾಹ್ಯಾಕಾಶ-ಕಾಲದಲ್ಲೂ ತರಂಗಗಳು ಉಂಟಾಗಬಹುದು, ಅವುಗಳನ್ನು <b>ಗುರುತ್ವ ತರಂಗಗಳು</b> ಎನ್ನುತ್ತಾರೆ.</div>
+${chip('ಯಾರು ಭವಿಷ್ಯ ನುಡಿದರು?','ಐನ್‌ಸ್ಟೈನ್ <b>1916</b> ರಲ್ಲಿ ಗುರುತ್ವ ತರಂಗಗಳನ್ನು ಭವಿಷ್ಯ ನುಡಿದನು.')}${chip('ಯಾವಾಗ ಸಿಕ್ಕವು?','<b>2016</b> ರಲ್ಲಿ, ಅಂದರೆ ಭವಿಷ್ಯ ನುಡಿದ ಸರಿಯಾಗಿ 100 ವರ್ಷಗಳ ನಂತರ, ವಿಜ್ಞಾನಿಗಳು ಅವನ್ನು ಕಂಡುಹಿಡಿದರು.')}${chip('ಯಾವುದರಿಂದ ಕಂಡುಹಿಡಿದರು?','<b>LIGO</b> (Laser Interferometric Gravitational-wave Observatory) ಈ ಅತಿಸಂವೇದನಶೀಲ ಉಪಕರಣದಿಂದ.')}${chip('ಭಾರತದ ಕೊಡುಗೆ','ಈ ಸಂಶೋಧನೆಯಲ್ಲಿ ಭಾರತೀಯ ವಿಜ್ಞಾನಿಗಳ ಮಹತ್ವದ ಕೊಡುಗೆ ಇದೆ.')}
+<div class="warn">ಗುರುತ್ವ ತರಂಗಗಳು ಬಹಳ ದುರ್ಬಲ, ಆದ್ದರಿಂದ ಅವನ್ನು ಪತ್ತೆಹಚ್ಚುವುದು ಬಹಳ ಕಷ್ಟ. ಬೆಳಕು (ವಿದ್ಯುತ್ಕಾಂತೀಯ ತರಂಗ) ಬೇರೆ, ಗುರುತ್ವ ತರಂಗಗಳು ಬೇರೆ.</div>`};
+const set=f=>()=>{f();addStar(1)};$('#w1').onclick=set(wt);$('#w2').onclick=set(tide);$('#w3').onclick=set(gw);wt()}});
+/* 14 : scientists */
+STEPS.push({t:'ವಿಜ್ಞಾನಿಗಳನ್ನು ಭೇಟಿಯಾಗಿ (ಕಾರ್ಡ್ ತಿರುಗಿಸಿ)',s:'ಈ ಪಾಠಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ವಿಜ್ಞಾನಿಗಳ ಮಾಹಿತಿ ಕಾರ್ಡ್‌ಗಳನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಓದಿ.',
+h:()=>{const D=[['ನ್ಯೂಟನ್','ಇಂಗ್ಲೆಂಡ್‌ನ ವಿಜ್ಞಾನಿ (1642-1727). ಚಲನೆಯ ನಿಯಮಗಳು ಮತ್ತು ಗುರುತ್ವಾಕರ್ಷಣ ಸಿದ್ಧಾಂತವನ್ನು ‘Principia’ ರಲ್ಲಿ ಮಂಡಿಸಿದನು. ಕಲನಶಾಸ್ತ್ರದ ಸಂಶೋಧನೆ. ಪ್ರತಿಫಲಕ ದೂರದರ್ಶಕ ತಯಾರಿಸಿದ ಮೊದಲಿಗ.'],['ಕೆಪ್ಲರ್','ಜರ್ಮನ್ ಖಗೋಳ ವಿಜ್ಞಾನಿ (1571-1630). ಟೈಕೋ ಬ್ರಾಹೆಯ ವೀಕ್ಷಣೆಗಳನ್ನು ಅಧ್ಯಯನ ಮಾಡಿ ಗ್ರಹಗತಿಯ ಮೂರು ನಿಯಮಗಳನ್ನು ಕಂಡುಹಿಡಿದನು.'],['ಕ್ಯಾವೆಂಡಿಶ್','ಪ್ರಯೋಗ ಮಾಡಿ ಮೊದಲು G ನ ಬೆಲೆ ಅಳೆದನು : 6.673 × 10⁻¹¹ N·m²/kg².'],['ಗೆಲಿಲಿಯೋ','ಮುಕ್ತ ಪತನದಲ್ಲಿ ಎಲ್ಲಾ ವಸ್ತುಗಳು ಒಂದೇ ವೇಗದಲ್ಲಿ ಬೀಳುತ್ತವೆ ಎಂದು ಪೀಸಾ ಗೋಪುರದಿಂದ ತೋರಿಸಿದನು ಎನ್ನಲಾಗುತ್ತದೆ.'],['ಐನ್‌ಸ್ಟೈನ್','1916 ರಲ್ಲಿ ಗುರುತ್ವ ತರಂಗಗಳು ಇರುತ್ತವೆ ಎಂದು ಭವಿಷ್ಯ ನುಡಿದನು.'],['LIGO','2016 ರಲ್ಲಿ ಗುರುತ್ವ ತರಂಗಗಳನ್ನು ನೇರವಾಗಿ ಪತ್ತೆಹಚ್ಚಿದ ವೀಕ್ಷಣಾಲಯ. ಭಾರತೀಯ ವಿಜ್ಞಾನಿಗಳ ಭಾಗವಹಿಸುವಿಕೆ.']];
+return `<div class="g3">${D.map((d,i)=>`<div class="flip" onclick="this.classList.toggle('on');this.innerHTML=this.classList.contains('on')?'${d[1].replace(/'/g,"\\'")}':'<b>${d[0]}</b>'"><b>${d[0]}</b></div>`).join('')}</div>
+${mini('ಗ್ರಹಗತಿಯ ಮೂರು ನಿಯಮಗಳನ್ನು ಯಾರು ಕಂಡುಹಿಡಿದರು?',['ಕೆಪ್ಲರ್','ನ್ಯೂಟನ್','ಕ್ಯಾವೆಂಡಿಶ್','ಐನ್‌ಸ್ಟೈನ್'],0,'ಕೆಪ್ಲರ್ ಬ್ರಾಹೆಯ ವೀಕ್ಷಣೆಗಳಿಂದ ಮೂರು ನಿಯಮ ಕಂಡುಹಿಡಿದನು. ನ್ಯೂಟನ್ ನಂತರ ಅವುಗಳ ಕಾರಣ ಕೊಟ್ಟನು.')}${mini('G ನ ಬೆಲೆಯನ್ನು ಮೊದಲು ಯಾರು ಅಳೆದರು?',['ಕ್ಯಾವೆಂಡಿಶ್','ಕೆಪ್ಲರ್','ಗೆಲಿಲಿಯೋ','LIGO'],0,'ಹೆನ್ರಿ ಕ್ಯಾವೆಂಡಿಶ್ ಪ್ರಯೋಗದಿಂದ G ಅಳೆದನು.')}`}});
+/* 15 : formula match */
+STEPS.push({t:'ಸೂತ್ರ ಜೋಡಿ ಹೊಂದಿಸಿ',s:'ಎಡಭಾಗದ ಕಲ್ಪನೆ ಮತ್ತು ಬಲಭಾಗದ ಸೂತ್ರ ಜೋಡಿಸಿ. ಮೊದಲು ಒಂದು ಕಲ್ಪನೆಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಸೂತ್ರ ಆರಿಸಿ.',
+h:()=>`<p>ಮೊದಲು ಎಡಭಾಗದ ಕಲ್ಪನೆ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಅದರ ಸೂತ್ರವನ್ನು ಬಲಭಾಗದಿಂದ ಆರಿಸಿ. ಸರಿಯಾದ ಜೋಡಿ ಹಸಿರಾಗುತ್ತದೆ.</p><div class="g2"><div class="mt" id="mL"></div><div class="mt" id="mR"></div></div><div class="good" id="mo">0 / 8 ಜೋಡಿಗಳು</div>
+<h3>📋 ಸೂತ್ರ ಪತ್ರ</h3><table class="t"><tr><th>ಕಲ್ಪನೆ</th><th>ಸೂತ್ರ</th></tr><tr><td>ಗುರುತ್ವ ಬಲ</td><td>F = G m₁m₂ / d²</td></tr><tr><td>ಭೂಮಿಯ g</td><td>g = GM / R²</td></tr><tr><td>ಮುಕ್ತ ಪತನ</td><td>v = gt, s = ½gt², v² = 2gs</td></tr><tr><td>ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ</td><td>F = mv² / r</td></tr><tr><td>ಪಾರಾಗು ವೇಗ</td><td>v = √(2GM/R) = √(2gR)</td></tr><tr><td>ಕೆಪ್ಲರ್ 3</td><td>T² / r³ = K</td></tr><tr><td>ತೂಕ</td><td>W = mg (ದ್ರವ್ಯರಾಶಿ kg, ತೂಕ N)</td></tr></table>`,
+i:()=>{const P=[['ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ','mv²/r'],['ಗುರುತ್ವಾಕರ್ಷಣ ಬಲ','G m₁m₂/d²'],['ಭೂಮಿಯ g','GM/R²'],['ಪಾರಾಗು ವೇಗ','√(2GM/R)'],['ಮುಕ್ತ ಪತನದಲ್ಲಿ ವೇಗ','v = gt'],['ಮುಕ್ತ ಪತನದಲ್ಲಿ ದೂರ','s = ½gt²'],['ವಿಭವ ಶಕ್ತಿ (h ≪ R)','mgh'],['ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮ','T²/r³ = K']];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let sel=null,n=0;
+$('#mL').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][0]}</div>`).join('');$('#mR').innerHTML=sh(P.map((p,i)=>i)).map(i=>`<div class="it" data-i="${i}">${P[i][1]}</div>`).join('');
+$$('#mL .it').forEach(e=>e.onclick=()=>{if(e.classList.contains('done'))return;$$('#mL .it').forEach(z=>z.classList.remove('sel'));e.classList.add('sel');sel=e});
+$$('#mR .it').forEach(e=>e.onclick=()=>{if(!sel||e.classList.contains('done'))return;if(sel.dataset.i==e.dataset.i){sel.classList.remove('sel');sel.classList.add('done');e.classList.add('done');n++;sel=null;$('#mo').textContent=n+' / 8 ಜೋಡಿಗಳು';if(n==8){addStar(3);$('#mo').innerHTML='🎉 ಎಲ್ಲಾ ಜೋಡಿಗಳು ಸರಿ!'}}else{e.style.background='#fee2e2';setTimeout(()=>e.style.background='',500)}})}});
+/* 16 : checklist */
+STEPS.push({t:'ನಾನು ಏನು ಕಲಿತೆ? (ಸ್ವಯಂ ಪರಿಶೀಲನೆ)',s:'ಕೆಳಗಿನ ಪ್ರತಿ ಅಂಶ ನಿಮಗೆ ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ. ಅರ್ಥವಾಗದ ಅಂಶವನ್ನು ಹಿಂದೆ ಹೋಗಿ ಮತ್ತೆ ನೋಡಿ.',
+h:()=>{const C=['ಸೇಬು ಭೂಮಿಯ ಕೇಂದ್ರದ ಕಡೆ ಏಕೆ ಬೀಳುತ್ತದೆ ಎಂದು ಹೇಳಬಲ್ಲೆ','ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎಂದರೇನು ಮತ್ತು F = mv²/r ಬಳಸಬಲ್ಲೆ','ಕೆಪ್ಲರ್‌ನ ಮೂರು ನಿಯಮಗಳನ್ನು ಹೇಳಬಲ್ಲೆ','F = Gm₁m₂/d² ನಲ್ಲಿ ದೂರ ಅಥವಾ ದ್ರವ್ಯರಾಶಿ ಬದಲಾದರೆ ಬಲ ಎಷ್ಟು ಬದಲಾಗುತ್ತದೆ ಎಂದು ಲೆಕ್ಕ ಹಾಕಬಲ್ಲೆ','g = GM/R² ಮತ್ತು g ಯಾವುದರ ಮೇಲೆ ಅವಲಂಬಿಸಿದೆ ಎಂದು ಹೇಳಬಲ್ಲೆ','ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ತೂಕದ ವ್ಯತ್ಯಾಸ ಹೇಳಬಲ್ಲೆ','ಮುಕ್ತ ಪತನದ ಸೂತ್ರ ಬಳಸಿ ಉದಾಹರಣೆ ಬಿಡಿಸಬಲ್ಲೆ','ಪಾರಾಗು ವೇಗ ಎಂದರೇನು ಮತ್ತು ಅದರ ಸೂತ್ರ ಹೇಳಬಲ್ಲೆ'];
+return `<p>ನಿಜ ಹೇಳಿ! ಅರ್ಥವಾಗಿದ್ದರೆ ಮಾತ್ರ ಟಿಕ್ ಮಾಡಿ.</p>${C.map((c,i)=>`<label style="display:block;padding:6px 0"><input type="checkbox" class="ck" onchange="ckc()"> ${c}</label>`).join('')}<div class="good" id="cko">0 / ${C.length}</div><div class="key">ಈಗ <b>ಮುಖಪುಟದಿಂದ MCQ, ಸ್ವಾಧ್ಯಾಯ ಮತ್ತು HOTS</b> ಬಿಡಿಸಿ. "ಪೂರ್ಣ ✔" ಒತ್ತಿದರೆ ಬಹುಮಾನ ನಕ್ಷತ್ರಗಳು ಸಿಗುತ್ತವೆ.</div>`}});
+function ckc(){const n=$$('.ck:checked').length;$('#cko').innerHTML=n+' / '+$$('.ck').length+(n==$$('.ck').length?' 🎉 ಉತ್ತಮ! ಈಗ MCQ ಕಡೆ ಹೋಗಿ.':'')}
+/* ====================== MCQ ====================== */
+const MR=[
+['ಗುರುತ್ವಾಕರ್ಷಣ ಸಿದ್ಧಾಂತವನ್ನು ಯಾರು ಮಂಡಿಸಿದರು?','ನ್ಯೂಟನ್','ಕೆಪ್ಲರ್','ಗೆಲಿಲಿಯೋ','ಕ್ಯಾವೆಂಡಿಶ್','ಸರ್ ಐಸಾಕ್ ನ್ಯೂಟನ್ ವಿಶ್ವ ಗುರುತ್ವಾಕರ್ಷಣ ಸಿದ್ಧಾಂತ ಮಂಡಿಸಿದನು.'],
+['ಕೆಪ್ಲರ್‌ನ ಮೊದಲ ನಿಯಮದಂತೆ ಗ್ರಹದ ಕಕ್ಷೆ ಹೇಗಿರುತ್ತದೆ?','ಅಂಡಾಕಾರ','ವೃತ್ತಾಕಾರ','ನೇರ ರೇಖೆ','ಚೌಕಾಕಾರ','ಗ್ರಹದ ಕಕ್ಷೆ ಅಂಡಾಕಾರ ಮತ್ತು ಸೂರ್ಯ ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿ ಇರುತ್ತಾನೆ.'],
+['ಕೆಪ್ಲರ್‌ನ ಎರಡನೇ ನಿಯಮ ಯಾವುದಕ್ಕೆ ಸಂಬಂಧಿಸಿದೆ?','ಸಮಾನ ಅವಧಿಯಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ','T² ∝ r³','ಕಕ್ಷೆಯ ಆಕಾರ','ಗ್ರಹದ ದ್ರವ್ಯರಾಶಿ','ಸೂರ್ಯ-ಗ್ರಹ ಜೋಡಿಸುವ ರೇಖೆ ಸಮಾನ ಕಾಲದಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ ಆವರಿಸುತ್ತದೆ.'],
+['ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮದಂತೆ ಯಾವುದು ಸ್ಥಿರ?','T² / r³','T / r','T × r','r² / T','ಆವರ್ತಕಾಲದ ವರ್ಗ ಭಾಗಿಸಿ ಸರಾಸರಿ ದೂರದ ಘನ (T²/r³ = K) ಸ್ಥಿರ.'],
+['ಗ್ರಹ ಸೂರ್ಯನ ಹತ್ತಿರ ಬಂದಾಗ ಅದರ ಚಾಲ ಹೇಗಾಗುತ್ತದೆ?','ಹೆಚ್ಚುತ್ತದೆ','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಅಷ್ಟೇ ಇರುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ಎರಡನೇ ನಿಯಮದಂತೆ ಸೂರ್ಯನ ಹತ್ತಿರ ಹೆಚ್ಚು ವೇಗದಲ್ಲಿ ಹೋಗಬೇಕು.'],
+['ಗುರುತ್ವ ಬಲದ ಸೂತ್ರದಲ್ಲಿ ದೂರ ದುಪ್ಪಟ್ಟಾದರೆ ಬಲ ಎಷ್ಟಾಗುತ್ತದೆ?','ಕಾಲು ಭಾಗ','ಅರ್ಧ','ದುಪ್ಪಟ್ಟು','ನಾಲ್ಕು ಪಟ್ಟು','F ∝ 1/d², ಆದ್ದರಿಂದ ದೂರ ದುಪ್ಪಟ್ಟು → ಬಲ 1/4.'],
+['ಒಂದು ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿ ದುಪ್ಪಟ್ಟಾದರೆ (ದೂರ ಅದೇ) ಬಲ ಎಷ್ಟಾಗುತ್ತದೆ?','ದುಪ್ಪಟ್ಟು','ಅರ್ಧ','ನಾಲ್ಕು ಪಟ್ಟು','ಅಷ್ಟೇ','F ∝ m₁m₂, ಆದ್ದರಿಂದ ಒಂದು ದ್ರವ್ಯರಾಶಿ ದುಪ್ಪಟ್ಟು → ಬಲ ದುಪ್ಪಟ್ಟು.'],
+['ಎರಡೂ ದ್ರವ್ಯರಾಶಿಗಳು ದುಪ್ಪಟ್ಟಾಗಿ ದೂರವೂ ದುಪ್ಪಟ್ಟಾದರೆ ಬಲ ಎಷ್ಟಾಗುತ್ತದೆ?','ಅಷ್ಟೇ','ದುಪ್ಪಟ್ಟು','ಅರ್ಧ','ನಾಲ್ಕು ಪಟ್ಟು','4 ಪಟ್ಟು ದ್ರವ್ಯರಾಶಿ ಗುಣಲಬ್ಧ ÷ 4 ಪಟ್ಟು ದೂರದ ವರ್ಗ = 1 ಪಟ್ಟು.'],
+['ವಿಶ್ವ ಗುರುತ್ವ ಸ್ಥಿರಾಂಕ G ನ SI ಏಕಮಾನ ಯಾವುದು?','N·m²/kg²','N·kg/m²','m/s²','kg·m/s','G = F d² / (m₁m₂), ಆದ್ದರಿಂದ ಏಕಮಾನ N·m²/kg².'],
+['G ನ ಬೆಲೆ ಸುಮಾರು ಎಷ್ಟು?','6.67 × 10⁻¹¹','9.8','6.67 × 10¹¹','3 × 10⁸','G ≈ 6.67 × 10⁻¹¹ N·m²/kg².'],
+['G ನ ಬೆಲೆಯನ್ನು ಮೊದಲು ಯಾವ ವಿಜ್ಞಾನಿ ಅಳೆದನು?','ಕ್ಯಾವೆಂಡಿಶ್','ಕೆಪ್ಲರ್','ಐನ್‌ಸ್ಟೈನ್','ಬ್ರಾಹೆ','ಹೆನ್ರಿ ಕ್ಯಾವೆಂಡಿಶ್ ಪ್ರಯೋಗದಿಂದ G ಅಳೆದನು.'],
+['ಎರಡು ಏಕರೂಪ ಗೋಲಾಕಾರದ ವಸ್ತುಗಳ ನಡುವಿನ ದೂರ ಎಂದು ಯಾವುದನ್ನು ಪರಿಗಣಿಸುತ್ತಾರೆ?','ಅವುಗಳ ಕೇಂದ್ರಗಳ ನಡುವಿನ ದೂರ','ಮೇಲ್ಮೈಗಳ ನಡುವಿನ ದೂರ','ತ್ರಿಜ್ಯಗಳ ಮೊತ್ತ','ತ್ರಿಜ್ಯಗಳ ವ್ಯತ್ಯಾಸ','ಗೋಲದ ದ್ರವ್ಯರಾಶಿ ಕೇಂದ್ರ ಅದರ ಕೇಂದ್ರವೇ.'],
+['ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿರುತ್ತದೆ?','ವೃತ್ತದ ಕೇಂದ್ರದ ಕಡೆ','ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ','ಕೇಂದ್ರದಿಂದ ಹೊರಗೆ','ವೇಗದ ದಿಕ್ಕಿನಲ್ಲಿ','ಅದು ಯಾವಾಗಲೂ ಕೇಂದ್ರದ ಕಡೆ ಇರುತ್ತದೆ.'],
+['ವೃತ್ತಾಕಾರವಾಗಿ ಸುತ್ತುವ ಕಲ್ಲಿನ ದಾರ ಬಿಟ್ಟರೆ ಕಲ್ಲು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಹೋಗುತ್ತದೆ?','ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ','ಕೇಂದ್ರದ ಕಡೆಗೆ','ಕೇಂದ್ರದಿಂದ ದೂರ ತ್ರಿಜ್ಯದ ಮೇಲೆ','ಕೆಳಗೆ ಲಂಬ','ವೇಗದ ದಿಕ್ಕು ಯಾವಾಗಲೂ ಸ್ಪರ್ಶಕದ ಮೇಲೆ ಇರುತ್ತದೆ.'],
+['ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಸೂತ್ರ ಯಾವುದು?','mv²/r','mv/r²','mr/v²','m v r','F = mv²/r.'],
+['ಚಾಲ ದುಪ್ಪಟ್ಟಾದರೆ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎಷ್ಟು ಪಟ್ಟಾಗುತ್ತದೆ?','4 ಪಟ್ಟು','2 ಪಟ್ಟು','ಅರ್ಧ','ಅಷ್ಟೇ','F ∝ v², ಆದ್ದರಿಂದ 2² = 4 ಪಟ್ಟು.'],
+['ಭೂಮಿಯ ಮೇಲ್ಮೈಯಲ್ಲಿ g ನ ಬೆಲೆ ಸುಮಾರು ಎಷ್ಟು?','9.8 m/s²','98 m/s²','0.98 m/s²','6.67 m/s²','ಸರಾಸರಿ g ≈ 9.8 m/s².'],
+['ಭೂಮಿಯ ಮೇಲೆ g ನ ಬೆಲೆ ಅತಿ ಹೆಚ್ಚು ಎಲ್ಲಿ ಇರುತ್ತದೆ?','ಧ್ರುವಗಳಲ್ಲಿ','ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ','ಭೂಮಿಯ ಕೇಂದ್ರದಲ್ಲಿ','ಎವರೆಸ್ಟ್ ಮೇಲೆ','ಧ್ರುವಗಳಲ್ಲಿ ತ್ರಿಜ್ಯ ಕಡಿಮೆ ಇರುವುದರಿಂದ g ಹೆಚ್ಚು (9.832).'],
+['ಭೂಮಿಯ ಮೇಲೆ g ನ ಬೆಲೆ ಅತಿ ಕಡಿಮೆ ಎಲ್ಲಿ ಇರುತ್ತದೆ?','ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ','ಧ್ರುವಗಳಲ್ಲಿ','ಉತ್ತರ ಧ್ರುವದಲ್ಲಿ','ದಕ್ಷಿಣ ಧ್ರುವದಲ್ಲಿ','ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ ತ್ರಿಜ್ಯ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ g ಕಡಿಮೆ (9.78).'],
+['ಭೂಮಿಯ ಮೇಲ್ಮೈಯಿಂದ ಮೇಲೆ ಹೋದಂತೆ g ನ ಬೆಲೆ –','ಕಡಿಮೆಯಾಗುತ್ತದೆ','ಹೆಚ್ಚುತ್ತದೆ','ಅಷ್ಟೇ ಇರುತ್ತದೆ','ತಕ್ಷಣ ಶೂನ್ಯವಾಗುತ್ತದೆ','g = GM/(R+h)², h ಹೆಚ್ಚಿದಂತೆ g ಕಡಿಮೆ.'],
+['g ನ ಬೆಲೆ ಯಾವುದರ ಮೇಲೆ ಅವಲಂಬಿಸಿಲ್ಲ?','ಬೀಳುವ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ','ಭೂಮಿಯ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ','ಭೂಮಿಯ ತ್ರಿಜ್ಯದ ಮೇಲೆ','ಸ್ಥಳದ ಮೇಲೆ','g = GM/R² ನಲ್ಲಿ ಎಸೆದ ವಸ್ತುವಿನ m ಅಲ್ಲ.'],
+['ಭೂಮಿಯ ದ್ರವ್ಯರಾಶಿ ದುಪ್ಪಟ್ಟು ಮತ್ತು ತ್ರಿಜ್ಯ ಅರ್ಧವಾದರೆ g ಎಷ್ಟು ಪಟ್ಟು?','8 ಪಟ್ಟು','2 ಪಟ್ಟು','4 ಪಟ್ಟು','ಅರ್ಧ','g ∝ M/R² = 2 / (1/4) = 8.'],
+['ಭೂಮಿಯ ಕೇಂದ್ರದಲ್ಲಿ g ನ ಬೆಲೆ ಎಷ್ಟಿರುತ್ತದೆ?','ಶೂನ್ಯ','9.8 m/s²','ಅನಂತ','9.832 m/s²','ನಾಲ್ಕೂ ಕಡೆಯ ಆಕರ್ಷಣೆ ಪರಸ್ಪರ ರದ್ದಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಶೂನ್ಯ.'],
+['ಚಂದ್ರನ ಮೇಲೆ g ಇದು ಭೂಮಿಯ ಮೇಲಿನ g ನ ಸುಮಾರು ಎಷ್ಟು?','ಆರನೇ ಒಂದು ಭಾಗ','ಅರ್ಧ','ದುಪ್ಪಟ್ಟು','ಆರು ಪಟ್ಟು','ಚಂದ್ರನ g ≈ ಭೂಮಿಯ 1/6.'],
+['ಭೂಮಿಯ ಮೇಲೆ 750 N ತೂಕದ ವ್ಯಕ್ತಿಯ ಚಂದ್ರನ ಮೇಲಿನ ತೂಕ ಸುಮಾರು ಎಷ್ಟು?','125 N','750 N','4500 N','1500 N','ಚಂದ್ರನ ಮೇಲೆ ತೂಕ ≈ 1/6 → ಸುಮಾರು 125-127 N.'],
+['ಭೂಮಿಯಿಂದ ಚಂದ್ರನಿಗೆ ಹೋದಾಗ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿ –','ಬದಲಾಗುವುದಿಲ್ಲ','ಆರನೇ ಒಂದು ಭಾಗವಾಗುತ್ತದೆ','ಆರು ಪಟ್ಟಾಗುತ್ತದೆ','ಶೂನ್ಯವಾಗುತ್ತದೆ','ದ್ರವ್ಯರಾಶಿ ಎಲ್ಲೆಡೆ ಅಷ್ಟೇ ಇರುತ್ತದೆ.'],
+['ಮುಕ್ತ ಪತನದಲ್ಲಿ ಆರಂಭಿಕ ವೇಗ ಎಷ್ಟು?','ಶೂನ್ಯ','g','9.8 m/s','ಅನಂತ','ಮುಕ್ತ ಪತನ ವಿರಾಮ ಸ್ಥಿತಿಯಿಂದ ಆರಂಭವಾಗುತ್ತದೆ.'],
+['ನಿಜವಾದ ಅರ್ಥದಲ್ಲಿ ಮುಕ್ತ ಪತನ ಎಲ್ಲಿ ಸಾಧ್ಯ?','ನಿರ್ವಾತದಲ್ಲಿ','ಗಾಳಿಯಲ್ಲಿ','ನೀರಿನಲ್ಲಿ','ಎಣ್ಣೆಯಲ್ಲಿ','ಗಾಳಿಯ ಪ್ರತಿರೋಧ ಮತ್ತು ಪ್ಲವನ ಬಲ ಇರುವುದರಿಂದ ಅದು ನಿರ್ವಾತದಲ್ಲಿ ಮಾತ್ರ ಸಾಧ್ಯ.'],
+['ಪೀಸಾ ಗೋಪುರದಿಂದ ವಿವಿಧ ಗುಂಡುಗಳನ್ನು ಬಿಟ್ಟು ಮುಕ್ತ ಪತನದ ಪ್ರಯೋಗ ಯಾರು ಮಾಡಿದರು ಎಂದು ನಂಬಲಾಗಿದೆ?','ಗೆಲಿಲಿಯೋ','ನ್ಯೂಟನ್','ಕೆಪ್ಲರ್','ಆರ್ಕಿಮಿಡೀಸ್','ಗೆಲಿಲಿಯೋ ಸುಮಾರು ಕ್ರಿ.ಶ. 1590 ರಲ್ಲಿ ಇಂತಹ ಪ್ರಯೋಗ ಮಾಡಿದನು ಎನ್ನಲಾಗುತ್ತದೆ.'],
+['ಮುಕ್ತ ಪತನದಲ್ಲಿ s = ?','½ g t²','g t²','g t','½ g t','ಆರಂಭಿಕ ವೇಗ ಶೂನ್ಯವಾಗಿರುವಾಗ s = ½ g t².'],
+['80 m ಎತ್ತರದಿಂದ ಬೀಳುವ ಕಲ್ಲು (g = 10) ಎಷ್ಟು ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ ನೆಲ ತಲುಪುತ್ತದೆ?','4 s','8 s','2 s','16 s','80 = 5t² → t² = 16 → t = 4 s.'],
+['ನೇರ ಮೇಲೆ ಎಸೆದ 20 m/s ವೇಗದ ಚೆಂಡಿನ (g = 10) ಗರಿಷ್ಠ ಎತ್ತರ ಎಷ್ಟು?','20 m','40 m','10 m','200 m','H = u²/2g = 400/20 = 20 m.'],
+['ಮೇಲೆ ಎಸೆದ ವಸ್ತುವಿನ ಮೇಲೆ ಹೋಗುವ ಕಾಲ ಮತ್ತು ಕೆಳಗೆ ಬರುವ ಕಾಲ –','ಸಮ','ಮೇಲೆ ಹೋಗುವ ಕಾಲ ಹೆಚ್ಚು','ಕೆಳಗೆ ಬರುವ ಕಾಲ ಹೆಚ್ಚು','ಸಂಬಂಧವಿಲ್ಲ','ಎರಡೂ ಕಾಲ u/g ಇಷ್ಟಿರುತ್ತವೆ.'],
+['ಭೂಮಿಯ ಪಾರಾಗು ವೇಗ ಸುಮಾರು ಎಷ್ಟು?','11.2 km/s','9.8 km/s','7.9 m/s','3 × 10⁵ km/s','v = √(2gR) ≈ 11.2 km/s.'],
+['ಪಾರಾಗು ವೇಗದ ಸೂತ್ರ ಯಾವುದು?','√(2GM/R)','√(GM/R²)','2GM/R','GM/R','ಶಕ್ತಿ ಸಂರಕ್ಷಣೆಯಿಂದ v = √(2GM/R).'],
+['ಪಾರಾಗು ವೇಗ ಯಾವುದರ ಮೇಲೆ ಅವಲಂಬಿಸಿಲ್ಲ?','ಎಸೆದ ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ','ಗ್ರಹದ ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ','ಗ್ರಹದ ತ್ರಿಜ್ಯದ ಮೇಲೆ','G ಮೇಲೆ','ಸೂತ್ರದಲ್ಲಿ m ಅಲ್ಲ.'],
+['ಅನಂತ ದೂರದಲ್ಲಿ ಗುರುತ್ವ ವಿಭವ ಶಕ್ತಿ ಎಷ್ಟು ಎಂದು ಭಾವಿಸುತ್ತಾರೆ?','ಶೂನ್ಯ','ಋಣ ಅನಂತ','mgh','GMm/R','ಅನಂತ ದೂರದಲ್ಲಿ ಅದು ಶೂನ್ಯ ಎಂದು ಭಾವಿಸಲಾಗುತ್ತದೆ.'],
+['ಉಬ್ಬರವಿಳಿತದ ಮುಖ್ಯ ಕಾರಣ ಯಾವುದು?','ಚಂದ್ರನ ಗುರುತ್ವ ಆಕರ್ಷಣೆ','ಗಾಳಿಯ ವೇಗ','ಸೂರ್ಯನ ಉಷ್ಣತೆ','ಭೂಮಿಯ ಭ್ರಮಣೆ ಮಾತ್ರ','ಚಂದ್ರನ ಆಕರ್ಷಣೆಯಿಂದ ಸಮುದ್ರ ಮಟ್ಟ ಬದಲಾಗುತ್ತದೆ.'],
+['ಗುರುತ್ವ ತರಂಗಗಳನ್ನು ಯಾರು ಭವಿಷ್ಯ ನುಡಿದರು?','ಐನ್‌ಸ್ಟೈನ್','ನ್ಯೂಟನ್','ಕೆಪ್ಲರ್','ಗೆಲಿಲಿಯೋ','ಐನ್‌ಸ್ಟೈನ್ 1916 ರಲ್ಲಿ ಭವಿಷ್ಯ ನುಡಿದನು, 2016 ರಲ್ಲಿ ಅವು ಪತ್ತೆಯಾದವು.'],
+['ಬಾಹ್ಯಾಕಾಶ ನೌಕೆಯಲ್ಲಿನ ಪ್ರಯಾಣಿಕರು ತೇಲುತ್ತಾರೆ, ಇದಕ್ಕೆ ಕಾರಣವೇನು?','ನೌಕೆ ಮತ್ತು ಪ್ರಯಾಣಿಕರು ಮುಕ್ತ ಪತನದಲ್ಲಿರುತ್ತಾರೆ','ಅಲ್ಲಿ g ಶೂನ್ಯವಿರುತ್ತದೆ','ಅಲ್ಲಿ ಗಾಳಿ ಇರುವುದಿಲ್ಲ','ಭೂಮಿಯ ಆಕರ್ಷಣೆ ಮುಗಿಯುತ್ತದೆ','ಬಾಹ್ಯಾಕಾಶ ನಿಲ್ದಾಣದಲ್ಲಿ g ಕೇವಲ ಸುಮಾರು 11% ಕಡಿಮೆ ಇರುತ್ತದೆ. ತೂಕರಹಿತತೆ ಮುಕ್ತ ಪತನದಿಂದ.']
+];
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const MQ=MR.filter(r=>r.length>=4).map(r=>{const k=r.length>=6?[r[1],r[2],r[3],r[4]]:[r[1],r[2]];const o=shuf(k);return{q:r[0],o,a:o.indexOf(r[1]),e:r[r.length-1]}});
+let mAns=[];
+function mcq(){mAns=new Array(MQ.length).fill(-1);
+$('#vB').innerHTML=`<div class="score"><span>✅ ಸರಿ : <span id="ms">0</span> / ${MQ.length}</span><span>ಉತ್ತರಿಸಿದೆ : <span id="mn">0</span></span><button class="btn sm pk" onclick="pdf('B')">📄 PDF</button><button class="btn sm ln" onclick="mcq()">↺ ಮತ್ತೆ</button></div><div class="card">${MQ.map((m,i)=>`<div class="q" id="mq${i}"><div><span class="qn">${i+1}.</span> <b>${m.q}</b></div>${m.o.map((t,j)=>`<button class="opt" onclick="mp(${i},${j})">${'ಅಆಇಈ'[j]||j} ) ${t}</button>`).join('')}<div class="ex" id="mx${i}" style="display:none"></div></div>`).join('')}</div><div class="card fin" id="mf"></div>`}
+function mp(i,j){if(mAns[i]>=0)return;mAns[i]=j;const m=MQ[i],bs=$$('#mq'+i+' .opt');bs[m.a].classList.add('ok');if(j!=m.a)bs[j].classList.add('bad');const x=$('#mx'+i);x.style.display='block';x.innerHTML=(j==m.a?'✔ ಸರಿ! ':'✖ ಸರಿ ಉತ್ತರ : '+m.o[m.a]+'. ')+m.e;
+const ok=mAns.filter((v,k)=>v==MQ[k].a).length,n=mAns.filter(v=>v>=0).length;$('#ms').textContent=ok;$('#mn').textContent=n;if(j==m.a)addStar(1);
+if(n==MQ.length){done.B=ok;const f=$('#mf');f.style.display='block';f.innerHTML=`<h2>🏁 ಫಲಿತಾಂಶ : ${ok} / ${MQ.length}</h2>${ok>=MQ.length*.9?'ಅತ್ಯುತ್ತಮ! 🏆':ok>=MQ.length*.7?'ಚೆನ್ನಾಗಿದೆ! ಇನ್ನೂ ಸ್ವಲ್ಪ ಅಭ್ಯಾಸ ಮಾಡಿ.':ok>=MQ.length*.5?'ಒಳ್ಳೆಯ ಆರಂಭ. "ಕಲಿಯೋಣ" ಮತ್ತೆ ನೋಡಿ.':'ಚಿಂತೆ ಬೇಡ. "ಕಲಿಯೋಣ" ನಲ್ಲಿನ ಪ್ರಯೋಗ ಮತ್ತೆ ಮಾಡಿ ನೋಡಿ.'}`;f.scrollIntoView({behavior:'smooth'})}}
+/* ====================== ಸ್ವಾಧ್ಯಾಯ ====================== */
+const SWQ=[
+['ಅ','ತೂಕ ಮತ್ತು ದ್ರವ್ಯರಾಶಿಯ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು? ಒಂದು ವಸ್ತುವಿನ ಭೂಮಿಯ ಮೇಲಿನ ದ್ರವ್ಯರಾಶಿ ಮತ್ತು ತೂಕ ಮಂಗಳನ ಮೇಲೂ ಅಷ್ಟೇ ಇರುತ್ತದೆಯೇ? ಏಕೆ?','<b>ದ್ರವ್ಯರಾಶಿ</b> ಎಂದರೆ ವಸ್ತುವಿನಲ್ಲಿರುವ ದ್ರವ್ಯದ ಪ್ರಮಾಣ (ಜಡತ್ವದ ಮಾಪನ), ಏಕಮಾನ kg, ಅದು ಎಲ್ಲೆಡೆ ಒಂದೇ ಇರುತ್ತದೆ. <b>ತೂಕ</b> ಎಂದರೆ ವಸ್ತುವಿನ ಮೇಲಿನ ಗುರುತ್ವ ಬಲ, W = mg, ಏಕಮಾನ N, ಅದು g ಅನುಸಾರ ಬದಲಾಗುತ್ತದೆ.<br>ಮಂಗಳನ ಮೇಲೆ <b>ದ್ರವ್ಯರಾಶಿ ಅಷ್ಟೇ</b> ಇರುತ್ತದೆ, ಆದರೆ <b>ತೂಕ ಬದಲಾಗುತ್ತದೆ</b>, ಏಕೆಂದರೆ ಮಂಗಳನ g (ಸುಮಾರು 3.7 m/s²) ಭೂಮಿಯ g ಗಿಂತ ಕಡಿಮೆ ಇದೆ.'],
+['ಆ','ಮುಕ್ತ ಪತನ, ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ, ಪಾರಾಗು ವೇಗ ಮತ್ತು ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ ಎಂದರೇನು?','<b>ಮುಕ್ತ ಪತನ :</b> ಕೇವಲ ಗುರುತ್ವ ಬಲದ ಪ್ರಭಾವದಿಂದ ಆಗುವ ಚಲನೆ (ಆರಂಭದಲ್ಲಿ ವೇಗ ಶೂನ್ಯ, ವೇಗೋತ್ಕರ್ಷ g).<br><b>ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ :</b> ಭೂಮಿಯ ಗುರುತ್ವ ಬಲದಿಂದ ವಸ್ತುವಿಗೆ ಸಿಗುವ ವೇಗೋತ್ಕರ್ಷ, g = GM/R².<br><b>ಪಾರಾಗು ವೇಗ :</b> ಭೂಮಿಯ ಆಕರ್ಷಣೆಯಿಂದ ಶಾಶ್ವತವಾಗಿ ಪಾರಾಗಲು ಬೇಕಾದ ಕನಿಷ್ಠ ಆರಂಭಿಕ ವೇಗ, v = √(2GM/R) ≈ 11.2 km/s.<br><b>ಕೇಂದ್ರಾಭಿಮುಖ ಬಲ :</b> ವೃತ್ತೀಯ ಚಲನೆಯಲ್ಲಿ ವಸ್ತುವನ್ನು ಕೇಂದ್ರದ ಕಡೆ ಎಳೆಯುವ ಬಲ, F = mv²/r.'],
+['ಇ','ಕೆಪ್ಲರ್‌ನ ಮೂರು ನಿಯಮ ಬರೆಯಿರಿ. ಅದರಿಂದ ನ್ಯೂಟನ್‌ಗೆ ತನ್ನ ಗುರುತ್ವ ಸಿದ್ಧಾಂತ ಮಂಡಿಸಲು ಹೇಗೆ ಸಹಾಯವಾಯಿತು?','<b>1)</b> ಗ್ರಹದ ಕಕ್ಷೆ ಅಂಡಾಕಾರವಾಗಿದ್ದು ಸೂರ್ಯ ಒಂದು ಕೇಂದ್ರಬಿಂದುವಿನಲ್ಲಿರುತ್ತಾನೆ.<br><b>2)</b> ಗ್ರಹ-ಸೂರ್ಯ ಜೋಡಿಸುವ ರೇಖೆ ಸಮಾನ ಅವಧಿಯಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ ಆವರಿಸುತ್ತದೆ.<br><b>3)</b> ಆವರ್ತಕಾಲದ ವರ್ಗ ∝ ಸರಾಸರಿ ದೂರದ ಘನ (T²/r³ = K).<br><b>ಸಹಾಯ :</b> ಮೂರನೇ ನಿಯಮವನ್ನು ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಸೂತ್ರದೊಂದಿಗೆ (F = mv²/r) ಸೇರಿಸಿ ನ್ಯೂಟನ್ ಬಲ ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮ ಪ್ರಮಾಣದಲ್ಲಿದೆ ಎಂದು ತೋರಿಸಿದನು (F ∝ 1/r²). ಮುಂದೆ ಗುರುತ್ವಾಕರ್ಷಣ ಸಿದ್ಧಾಂತದಿಂದ ಕೆಪ್ಲರ್‌ನ ನಿಯಮಗಳೂ ಗಣಿತದಿಂದ ಸಾಬೀತಾದವು.'],
+['ಈ','ಒಂದು ಕಲ್ಲು u ವೇಗದಲ್ಲಿ ಮೇಲೆ ಎಸೆದಾಗ h ಎತ್ತರದವರೆಗೆ ತಲುಪಿ ನಂತರ ಕೆಳಗೆ ಬರುತ್ತದೆ. ಅದು ಮೇಲೆ ಹೋಗಲು ಎಷ್ಟು ಕಾಲ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೋ ಅಷ್ಟೇ ಕಾಲ ಕೆಳಗೆ ಬರಲು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ ಎಂದು ಸಾಧಿಸಿ.','<b>ಮೇಲೆ ಹೋಗುವಾಗ :</b> ಅಂತಿಮ ವೇಗ 0, a = −g. v = u + at ⟹ 0 = u − g t₁ ⟹ t₁ = u/g. ಗರಿಷ್ಠ ಎತ್ತರ h = u²/2g.<br><b>ಕೆಳಗೆ ಬರುವಾಗ :</b> ಆರಂಭಿಕ ವೇಗ 0, a = g. h = ½ g t₂² ⟹ t₂ = √(2h/g) = √(2 × u²/2g / g) = u/g.<br>ಆದ್ದರಿಂದ <b>t₁ = t₂ = u/g</b> ✔'],
+['ಉ','ಭಾವಿಸಿ g ನ ಬೆಲೆ ಥಟ್ಟನೆ ದುಪ್ಪಟ್ಟಾದರೆ, ಭಾರವಾದ ವಸ್ತುವನ್ನು ನೆಲದ ಮೇಲೆ ಎಳೆಯುವುದು ದುಪ್ಪಟ್ಟು ಕಷ್ಟವಾಗುತ್ತದೆಯೇ? ಏಕೆ?','ಹೌದು. ತೂಕ W = mg ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ. ವಸ್ತುವನ್ನು ನೆಲದ ಮೇಲೆ ಎಳೆಯುವಾಗ ಮೀರಬೇಕಾದ ಘರ್ಷಣೆ ಬಲ ವಸ್ತು ನೆಲದ ಮೇಲೆ ಎಷ್ಟು ಒತ್ತುತ್ತದೆ (ಅಂದರೆ ತೂಕ) ಎಂಬುದರ ಮೇಲೆ ಅವಲಂಬಿಸಿದೆ, ಅದು ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ಎಳೆಯಲು ದುಪ್ಪಟ್ಟು ಬಲ ಬೇಕು.']
+];
+const SWN=[
+['ಅ','ಒಂದು ಗ್ರಹದ ಮೇಲೆ ವಸ್ತು 5 m ಎತ್ತರದಿಂದ ಕೆಳಗೆ ಬರಲು 5 s ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ಆ ಗ್ರಹದ g ಎಷ್ಟು?',.4,'m/s²','s = ½gt² ⟹ 5 = ½ × g × 25 ⟹ g = 10/25 = <b>0.4 m/s²</b>'],
+['ಆ','ಗ್ರಹ ‘ಕ’ ನ ತ್ರಿಜ್ಯ ‘ಖ’ ನ ಅರ್ಧ. ‘ಕ’ ನ ದ್ರವ್ಯರಾಶಿ M<sub>A</sub>. ‘ಖ’ ಮೇಲಿನ g ಇದು ‘ಕ’ ಮೇಲಿನ g ನ ಅರ್ಧವಿದ್ದರೆ ‘ಖ’ ನ ದ್ರವ್ಯರಾಶಿ M<sub>A</sub> ನ ಎಷ್ಟು ಪಟ್ಟು? (ಅಂಕೆ ಬರೆಯಿರಿ)',2,'ಪಟ್ಟು','g<sub>ಕ</sub> = G M<sub>A</sub> / (R/2)² = 4 G M<sub>A</sub>/R². g<sub>ಖ</sub> = G M / R² = ½ g<sub>ಕ</sub> = 2 G M<sub>A</sub>/R² ⟹ M = <b>2 M<sub>A</sub></b>'],
+['ಇ','ವಸ್ತುವಿನ ದ್ರವ್ಯರಾಶಿ 5 kg, ಭೂಮಿಯ ಮೇಲಿನ ತೂಕ 49 N. ಚಂದ್ರನ ಮೇಲೆ g = ಭೂಮಿಯ 1/6. ಚಂದ್ರನ ಮೇಲಿನ ತೂಕ ಎಷ್ಟು?',8.17,'N','ದ್ರವ್ಯರಾಶಿ ಚಂದ್ರನ ಮೇಲೂ <b>5 kg</b>. ತೂಕ = 49/6 = <b>8.17 N</b>'],
+['ಈ','ಮೇಲೆ ಎಸೆದ ವಸ್ತು 500 m ಎತ್ತರದವರೆಗೆ ಹೋಗುತ್ತದೆ (g = 10). ಆರಂಭಿಕ ವೇಗ ಎಷ್ಟು?',100,'m/s','v² = u² − 2gs ⟹ 0 = u² − 2 × 10 × 500 ⟹ u² = 10000 ⟹ <b>u = 100 m/s</b>. ಒಟ್ಟು ಕಾಲ = 2u/g = <b>20 s</b>'],
+['ಉ','ಚೆಂಡು ಮೇಜಿನಿಂದ ಬಿದ್ದು 1 s ನಲ್ಲಿ ನೆಲ ತಲುಪುತ್ತದೆ (g = 10). ಮೇಜಿನ ಎತ್ತರ ಎಷ್ಟು?',5,'m','h = ½gt² = ½ × 10 × 1 = <b>5 m</b>. ನೆಲ ತಲುಪುವಾಗಿನ ವೇಗ = gt = <b>10 m/s</b>'],
+['ಊ','ಭೂಮಿ (6×10²⁴ kg) ಮತ್ತು ಚಂದ್ರ (7.4×10²² kg) ನಡುವಿನ ದೂರ 3.84×10⁵ km. ಅವುಗಳ ನಡುವಿನ ಬಲ ಎಷ್ಟು? (ಉತ್ತರ ×10²⁰ N ನಲ್ಲಿ, G = 6.7×10⁻¹¹)',2.02,'× 10²⁰ N','F = G m₁m₂/d² = 6.7×10⁻¹¹ × 6×10²⁴ × 7.4×10²² / (3.84×10⁸)² ≈ <b>2 × 10²⁰ N</b> (ದೂರ km ಇಂದ m ಗೆ ಬದಲಿಸಲು ಮರೆಯಬೇಡಿ)'],
+['ಎ','ಭೂಮಿ (6×10²⁴ kg) ನ ಸೂರ್ಯನಿಂದ ದೂರ 1.5×10¹¹ m. ಬಲ 3.5×10²² N ಇದ್ದರೆ ಸೂರ್ಯನ ದ್ರವ್ಯರಾಶಿ ಎಷ್ಟು? (ಉತ್ತರ ×10³⁰ kg ನಲ್ಲಿ)',1.96,'× 10³⁰ kg','M = F d² / (G m) = 3.5×10²² × (1.5×10¹¹)² / (6.7×10⁻¹¹ × 6×10²⁴) ≈ <b>1.96 × 10³⁰ kg</b>']
+];
+const MT=[['ದ್ರವ್ಯರಾಶಿ','kg','ಜಡತ್ವದ ಮಾಪನ'],['ತೂಕ','N','ಎತ್ತರದ ಮೇಲೆ ಅವಲಂಬಿತ'],['ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ','m/s²','ಕೇಂದ್ರದ ಬಳಿ ಶೂನ್ಯ'],['ಗುರುತ್ವ ಸ್ಥಿರಾಂಕ','N·m²/kg²','ಇಡೀ ವಿಶ್ವದಲ್ಲಿ ಒಂದೇ']];
+function swa(){done.C=1;const u2=shuf(MT.map(r=>r[1])),u3=shuf(MT.map(r=>r[2]));
+$('#vC').innerHTML=`<div class="score"><span>✍️ ಸ್ವಾಧ್ಯಾಯ · ಇ. 10ನೇ ವಿಜ್ಞಾನ-1 ಪಾಠ 1</span><button class="btn sm pk" onclick="pdf('C')">📄 PDF</button></div>
+<div class="card"><h2>ಪ್ರ. 1) ಕೋಷ್ಟಕ ಪೂರ್ಣಗೊಳಿಸಿ</h2><p>ಪ್ರತಿ ಕಲ್ಪನೆಯ ಎದುರು ಸರಿಯಾದ ಏಕಮಾನ ಮತ್ತು ಗುಣಧರ್ಮ ಆರಿಸಿ.</p><table class="t"><tr><th>ಕಲ್ಪನೆ</th><th>ಏಕಮಾನ</th><th>ಗುಣಧರ್ಮ</th></tr>${MT.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td><select id="s1a${i}"><option value="">—</option>${u2.map(v=>`<option>${v}</option>`).join('')}</select></td><td><select id="s1b${i}"><option value="">—</option>${u3.map(v=>`<option>${v}</option>`).join('')}</select></td></tr>`).join('')}</table><button class="btn gr" onclick="s1chk()">ಪರಿಶೀಲಿಸಿ</button> <span id="s1o"></span></div>
+<div class="card"><h2>ಪ್ರ. 2) ಉತ್ತರ ಬರೆಯಿರಿ</h2>${SWQ.map((q,i)=>`<div class="q"><div><span class="qn">${q[0]})</span> ${q[1]}</div><textarea placeholder="ಇಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('sa${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="sa${i}">${q[2]}</div></div>`).join('')}</div>
+<div class="card"><h2>ಪ್ರ. 3) ವಿವರಣೆ ಬರೆಯಿರಿ</h2><div><b>ಭೂಮಿಯ ಕೇಂದ್ರದಲ್ಲಿ ‘g’ ನ ಬೆಲೆ ಶೂನ್ಯವಾಗುವ ಬಗ್ಗೆ.</b></div><textarea placeholder="ನಿಮ್ಮ ಉತ್ತರ..."></textarea><button class="btn sm ln" onclick="tg('sa3')">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="sa3">ಭೂಮಿಯ ಕೇಂದ್ರದಲ್ಲಿರುವ ವಸ್ತುವಿಗೆ ಎಲ್ಲಾ ಬದಿಗಳ ಭೂಮಿಯ ದ್ರವ್ಯದ ಆಕರ್ಷಣೆ ಸಮ ಪ್ರಮಾಣದಲ್ಲಿ ಎಲ್ಲಾ ದಿಕ್ಕುಗಳಲ್ಲಿ ಬೀರುತ್ತದೆ. ಈ ಬಲಗಳು ಪರಸ್ಪರ ರದ್ದಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಫಲಿತ ಗುರುತ್ವ ಬಲ ಶೂನ್ಯ ಮತ್ತು ಅದರಿಂದಾಗಿ <b>g = 0</b>. (ಭೂಮಿಯ ಒಳಗೆ g ಕೇಂದ್ರದಿಂದ ದೂರದ ಪ್ರಮಾಣದಲ್ಲಿ ಕಡಿಮೆಯಾಗುತ್ತಾ ಕೇಂದ್ರದಲ್ಲಿ ಶೂನ್ಯವಾಗುತ್ತದೆ.)</div></div>
+<div class="card"><h2>ಪ್ರ. 4) ಸಾಧಿಸಿ</h2><div><b>ನಕ್ಷತ್ರದ ಜೊತೆಗಿನ ಗ್ರಹದ R ದೂರದಲ್ಲಿ ಪರಿಭ್ರಮಣ ಕಾಲ T ಇದೆ. ಅದೇ ಗ್ರಹ 2R ದೂರದಲ್ಲಿದ್ದರೆ ಅದರ ಪರಿಭ್ರಮಣ ಕಾಲ √8 T ಇರುತ್ತದೆ.</b></div><textarea placeholder="ನಿಮ್ಮ ಸಾಧನೆ..."></textarea><button class="btn sm ln" onclick="tg('sa4')">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="sa4">ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮ : T² = K r³.<br>R ಮೇಲೆ : T² = K R³ ... (1)<br>2R ಮೇಲೆ : T′² = K (2R)³ = 8 K R³ = 8 T² (ಸಮೀಕರಣ 1 ರಿಂದ)<br>⟹ T′ = √8 T = <b>2√2 T ≈ 2.83 T</b> ✔</div></div>
+<div class="card"><h2>ಪ್ರ. 5) ಉದಾಹರಣೆಗಳನ್ನು ಬಿಡಿಸಿ</h2>${SWN.map((q,i)=>`<div class="q"><div><span class="qn">${q[0]})</span> ${q[1]}</div><div style="margin-top:6px">${numq('sn'+i,q[2],.03,q[3])}</div><button class="btn sm ln" style="margin-top:6px" onclick="tg('sn${i}s')">ಚಟುವಟಿಕೆ ನೋಡಿ</button><div class="rev key" id="sn${i}s">${q[4]}</div></div>`).join('')}</div>
+<div class="card"><h2>ಚಟುವಟಿಕೆ</h2><p>ನಿಮ್ಮ ಗೆಳೆಯರ ತೂಕಗಳನ್ನು (ದ್ರವ್ಯರಾಶಿಗಳನ್ನು) ತೆಗೆದುಕೊಳ್ಳಿ. ಅವರ ಚಂದ್ರ ಮತ್ತು ಮಂಗಳನ ಮೇಲಿನ ತೂಕ ಕಂಡುಹಿಡಿಯಿರಿ. ಇಲ್ಲಿ ಒಬ್ಬರದನ್ನು ಲೆಕ್ಕ ಹಾಕಿ ನೋಡಿ.</p><div class="row">ದ್ರವ್ಯರಾಶಿ : <input type="number" id="up" value="45" style="width:90px"> kg</div><div class="good" id="upo"></div></div>`;
+const f=()=>{const m=Math.max(0,+$('#up').value||0),gm=G*PL[1][1]/(PL[1][2]**2),gk=G*PL[2][1]/(PL[2][2]**2);$('#upo').innerHTML=`ಭೂಮಿಯ ಮೇಲೆ : ${(m*9.8).toFixed(0)} N · ಚಂದ್ರನ ಮೇಲೆ (g = ${gm.toFixed(2)}) : <b>${(m*gm).toFixed(0)} N</b> · ಮಂಗಳನ ಮೇಲೆ (g = ${gk.toFixed(2)}) : <b>${(m*gk).toFixed(0)} N</b>`};$('#up').oninput=f;f()}
+function s1chk(){let n=0;MT.forEach((r,i)=>{if($('#s1a'+i).value==r[1])n++;if($('#s1b'+i).value==r[2])n++;});$('#s1o').innerHTML=n==8?'<b style="color:#16a34a">✔ ಎಲ್ಲಾ ಸರಿ!</b>':`<b style="color:#dc2626">${n} / 8 ಸರಿ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</b>`;if(n==8)addStar(3)}
+/* ====================== HOTS ====================== */
+const HO=[
+['ಭೂಮಿ ಸೇಬನ್ನು ಎಷ್ಟು ಬಲದಿಂದ ಎಳೆಯುತ್ತದೋ ಸೇಬೂ ಭೂಮಿಯನ್ನು ಅಷ್ಟೇ ಬಲದಿಂದ ಎಳೆಯುತ್ತದೆ. ಹಾಗಾದರೆ ಭೂಮಿ ಸೇಬಿನ ಕಡೆ ಏಕೆ ಸರಿಯುವುದಿಲ್ಲ?','ಬಲ ಸಮ, ಆದರೆ ವೇಗೋತ್ಕರ್ಷ a = F/m. ಭೂಮಿಯ ದ್ರವ್ಯರಾಶಿ ಅಪಾರವಾಗಿರುವುದರಿಂದ ಅದರ ವೇಗೋತ್ಕರ್ಷ ಅತ್ಯಲ್ಪ. ಸೇಬಿನ ದ್ರವ್ಯರಾಶಿ ಕಡಿಮೆ, ಆದ್ದರಿಂದ ಅದರ ವೇಗೋತ್ಕರ್ಷ ಹೆಚ್ಚು ಮತ್ತು ಅದು ಬೀಳುವುದು ಕಾಣುತ್ತದೆ.'],
+['ಭೂಮಿ ಚಂದ್ರನನ್ನು ಎಳೆಯುತ್ತಿದ್ದರೂ ಚಂದ್ರ ಭೂಮಿಯ ಮೇಲೆ ಏಕೆ ಬೀಳುವುದಿಲ್ಲ?','ಚಂದ್ರ ಭೂಮಿಯ ಸುತ್ತ ವೇಗವಾಗಿ ಸ್ಪರ್ಶಕದ ದಿಕ್ಕಿನಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಭೂಮಿಯ ಗುರುತ್ವ ಬಲ ಕೇಂದ್ರಾಭಿಮುಖ ಬಲದ ಕೆಲಸ ಮಾಡಿ ಅದರ ಪಥವನ್ನು ವಕ್ರವಾಗಿಡುತ್ತದೆ. ಆ ವೇಗ ಇಲ್ಲದಿದ್ದರೆ ಚಂದ್ರ ಭೂಮಿಯ ಮೇಲೆ ಬೀಳುತ್ತಿತ್ತು. ಅಂದರೆ ಚಂದ್ರ ನಿರಂತರ ಮುಕ್ತ ಪತನ ಮಾಡುತ್ತಿದೆ, ಆದರೆ ಮುಂದಕ್ಕೂ ಸರಿಯುತ್ತಿದೆ.'],
+['ಗುರುತ್ವ ಬಲ ಅತ್ಯಂತ ದುರ್ಬಲವಾಗಿದ್ದರೂ ವಿಶ್ವವನ್ನು ಹೇಗೆ ನಿಯಂತ್ರಿಸುತ್ತದೆ?','ಗ್ರಹ, ನಕ್ಷತ್ರ ಮತ್ತು ಗೆಲಕ್ಸಿಗಳ ದ್ರವ್ಯರಾಶಿ ಅಪಾರ. ಬಲ m₁m₂ ಅನುಪಾತದಲ್ಲಿರುವುದರಿಂದ ಅಲ್ಲಿ ಅದು ದೊಡ್ಡದಾಗುತ್ತದೆ. ಜೊತೆಗೆ ಅದು ಯಾವಾಗಲೂ ಆಕರ್ಷಣೆಯೇ (ವಿದ್ಯುತ್ ಬಲದಂತೆ ರದ್ದಾಗುವುದಿಲ್ಲ) ಮತ್ತು ದೂರದೊಂದಿಗೆ ನಿಧಾನವಾಗಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ.'],
+['G ಮತ್ತು g ನಡುವಿನ ವ್ಯತ್ಯಾಸ ಹೇಳಿ.','G ಇದು ವಿಶ್ವ ಸ್ಥಿರಾಂಕ (6.67×10⁻¹¹), ಅದು ಎಲ್ಲೆಡೆ ಮತ್ತು ಸದಾ ಒಂದೇ ಇರುತ್ತದೆ. g ಇದು ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ; ಅದು ಗ್ರಹದ M ಮತ್ತು R ಹಾಗೆಯೇ ದೂರದ ಮೇಲೆ ಅವಲಂಬಿಸಿರುತ್ತದೆ (g = GM/R²). G ನ ಏಕಮಾನ N·m²/kg², g ನ m/s².'],
+['ಚಂದ್ರನ ಮೇಲೆ ಸುತ್ತಿಗೆ ಮತ್ತು ಗರಿಯನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಬಿಟ್ಟರೆ ಏನಾಗುತ್ತದೆ? ಏಕೆ?','ಎರಡೂ ಒಂದೇ ಸಮಯದಲ್ಲಿ ಚಂದ್ರನ ಮೇಲ್ಮೈ ಮೇಲೆ ಬೀಳುತ್ತವೆ. ಚಂದ್ರನ ಮೇಲೆ ಗಾಳಿ ಇಲ್ಲದ್ದರಿಂದ ಗಾಳಿಯ ಪ್ರತಿರೋಧ ಇಲ್ಲ ಮತ್ತು g ದ್ರವ್ಯರಾಶಿಯ ಮೇಲೆ ಅವಲಂಬಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಎರಡರ ವೇಗೋತ್ಕರ್ಷ ಸಮ (≈1.6 m/s²).'],
+['ಗ್ರಹ ಸೂರ್ಯನ ಹತ್ತಿರ ಬಂದಾಗ ವೇಗವಾಗಿ ಏಕೆ ಸುತ್ತುತ್ತದೆ?','ಕೆಪ್ಲರ್‌ನ ಎರಡನೇ ನಿಯಮದಂತೆ ಗ್ರಹ-ಸೂರ್ಯ ರೇಖೆ ಸಮಾನ ಕಾಲದಲ್ಲಿ ಸಮಾನ ವಿಸ್ತೀರ್ಣ ಆವರಿಸುತ್ತದೆ. ಸೂರ್ಯನ ಹತ್ತಿರ ತ್ರಿಜ್ಯ ಚಿಕ್ಕದಾದ್ದರಿಂದ ಸಮಾನ ವಿಸ್ತೀರ್ಣಕ್ಕೆ ಹೆಚ್ಚು ಚಾಪ ಕ್ರಮಿಸಬೇಕು, ಅಂದರೆ ಚಾಲ ಹೆಚ್ಚು. (ಗುರುತ್ವ ವಿಭವ ಶಕ್ತಿ ಕಡಿಮೆಯಾಗಿ ಚಲನ ಶಕ್ತಿ ಹೆಚ್ಚುತ್ತದೆ.)'],
+['ರಾಕೆಟ್ ಭೂಮಿಯಿಂದ ಪಾರಾಗಲು 11.2 km/s ವೇಗವನ್ನು ಒಮ್ಮೆಗೇ ಏಕೆ ಕೊಡಬೇಕಾಗಿಲ್ಲ?','ಪಾರಾಗು ವೇಗ ಎಸೆದ ವಸ್ತುವಿಗೆ (ಒಮ್ಮೆ ಕೊಟ್ಟ) ಆರಂಭಿಕ ವೇಗಕ್ಕಾಗಿ. ರಾಕೆಟ್‌ನ ಎಂಜಿನ್ ನಿರಂತರ ಬಲ ಒದಗಿಸುತ್ತಿರುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದು ಕಡಿಮೆ ವೇಗದಲ್ಲೂ ನಿಧಾನವಾಗಿ ಮೇಲೇರಿ ಗುರುತ್ವಾಕರ್ಷಣೆಯಿಂದ ಮುಕ್ತವಾಗಬಹುದು. ಆದರೆ ಉಪಗ್ರಹ ಕಕ್ಷೆ ತಲುಪಲು ನಿರ್ದಿಷ್ಟ ವೇಗ ಬೇಕಾಗುತ್ತದೆ.'],
+['ಭೂಮಿಯ ದ್ರವ್ಯರಾಶಿ ದುಪ್ಪಟ್ಟಾಗಿ ತ್ರಿಜ್ಯ ಅದೇ ಉಳಿದರೆ g ಮತ್ತು ಪಾರಾಗು ವೇಗಕ್ಕೆ ಏನಾಗುತ್ತದೆ?','g = GM/R², ಆದ್ದರಿಂದ g ದುಪ್ಪಟ್ಟಾಗುತ್ತದೆ. ಪಾರಾಗು ವೇಗ = √(2GM/R), ಆದ್ದರಿಂದ √2 ಪಟ್ಟು (ಸುಮಾರು 1.41 ಪಟ್ಟು) ಹೆಚ್ಚುತ್ತದೆ, ಅಂದರೆ ≈ 15.8 km/s.'],
+['ತೂಕದ ಯಂತ್ರದಲ್ಲಿ ನಿಮ್ಮ ತೂಕ ಧ್ರುವದಲ್ಲಿ ಹೆಚ್ಚು, ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ ಕಡಿಮೆ ಏಕೆ ತೋರುತ್ತದೆ?','ಧ್ರುವಗಳಲ್ಲಿ ಭೂಮಿಯ ತ್ರಿಜ್ಯ ಕಡಿಮೆ ಇರುವುದರಿಂದ g ಹೆಚ್ಚು (9.832), ಸಮಭಾಜಕ ವೃತ್ತದಲ್ಲಿ ತ್ರಿಜ್ಯ ಹೆಚ್ಚು ಇರುವುದರಿಂದ g ಕಡಿಮೆ (9.78). W = mg, ಆದ್ದರಿಂದ ತೂಕ ಧ್ರುವದಲ್ಲಿ ಹೆಚ್ಚು. ದ್ರವ್ಯರಾಶಿ ಅಷ್ಟೇ ಇರುತ್ತದೆ.'],
+['ಲಿಫ್ಟ್‌ನ ದಾರ ಕಡಿದು ಅದು ಮುಕ್ತವಾಗಿ ಕೆಳಗೆ ಬಿದ್ದರೆ, ಒಳಗಿನ ವ್ಯಕ್ತಿಗೆ ತೂಕದ ಯಂತ್ರದಲ್ಲಿ ಏನು ಕಾಣುತ್ತದೆ?','ಲಿಫ್ಟ್ ಮತ್ತು ವ್ಯಕ್ತಿ ಇಬ್ಬರ ವೇಗೋತ್ಕರ್ಷ g ಇರುತ್ತದೆ, ಆದ್ದರಿಂದ ವ್ಯಕ್ತಿ ಯಂತ್ರದ ಮೇಲೆ ಒತ್ತುವುದಿಲ್ಲ. ಓದು ಶೂನ್ಯ ತೋರುತ್ತದೆ, ಅಂದರೆ ವ್ಯಕ್ತಿಗೆ ತೂಕರಹಿತ ಅನಿಸುತ್ತದೆ. ಬಾಹ್ಯಾಕಾಶ ನೌಕೆಯ ತೂಕರಹಿತತೆಯೂ ಇದೇ ಕಾರಣದಿಂದ.'],
+['ಭೂಮಿಯ ಮೇಲೆ 10 m ಎತ್ತರದಿಂದ ಬೀಳುವ ಕಲ್ಲಿಗೆ ಎಷ್ಟು ಕಾಲ ಬೇಕೋ, ಅಷ್ಟೇ ಕಾಲ ಚಂದ್ರನ ಮೇಲೆ 10 m ಇಂದ ಬೇಕಾಗುತ್ತದೆಯೇ?','ಇಲ್ಲ. ಚಂದ್ರನ ಮೇಲೆ g ಸುಮಾರು 1/6 ಇರುವುದರಿಂದ ಕಾಲ t = √(2h/g) ಸುಮಾರು √6 ≈ 2.45 ಪಟ್ಟು ಹೆಚ್ಚು ಬೇಕಾಗುತ್ತದೆ.'],
+['ಗುರುತ್ವ ಬಲ ದೂರದ ವರ್ಗಕ್ಕೆ ವಿಲೋಮವಾಗಿರದೆ ಘನಕ್ಕೆ ವಿಲೋಮವಾಗಿದ್ದರೆ ಎಂದು ಭಾವಿಸಿದರೆ ಕೆಪ್ಲರ್‌ನ ಮೂರನೇ ನಿಯಮ ಹೇಗೆ ಬದಲಾಗುತ್ತಿತ್ತು?','F ∝ 1/r³ ಇದ್ದರೆ F = mv²/r ಇಂದ v ∝ 1/r, T = 2πr/v ∝ r², ಅಂದರೆ T² ∝ r⁴ ಎಂಬ ನಿಯಮ ಬರುತ್ತಿತ್ತು. ನಿಜವಾದ ವೀಕ್ಷಣೆಗಳಲ್ಲಿ T² ∝ r³ ಕಾಣುತ್ತದೆ, ಆದ್ದರಿಂದ F ∝ 1/r² ಇದೆ. ಇದರಿಂದ ಸೂತ್ರ ವೀಕ್ಷಣೆಗಳೊಂದಿಗೆ ಹೊಂದುವುದು ಏಕೆ ಮುಖ್ಯ ಎಂದು ತಿಳಿಯುತ್ತದೆ.']
+];
+function hots(){done.D=1;$('#vD').innerHTML=`<div class="score"><span>🧠 HOTS · ${HO.length} ಪ್ರಶ್ನೆ</span><button class="btn sm pk" onclick="pdf('D')">📄 PDF</button></div><div class="card">${HO.map((h,i)=>`<div class="q"><div><span class="qn">${i+1}.</span> <b>${h[0]}</b></div><textarea placeholder="ಮೊದಲು ನೀವೇ ಯೋಚಿಸಿ ಬರೆಯಿರಿ..."></textarea><button class="btn sm ln" onclick="tg('ho${i}');addStar(1)">ಮಾದರಿ ಉತ್ತರ ನೋಡಿ</button><div class="rev key" id="ho${i}">${h[1]}</div></div>`).join('')}</div>`}
+/* ====================== PDF ====================== */
+const FP='ರಚನೆ : ಜಿ.ಎಂ. ನದಾಫ್, ಕೇಂದ್ರ ಪ್ರಮುಖ, ಗಿರಗಾಂವ್, ತಾ. ಜತ್ · ಮೊ. 7972568986 · © ಡಿಜಿಟಲ್ ಶಿಕ್ಷಣ ಮಂಚ';
+const strip=s=>s.replace(/<[^>]+>/g,'');
+function pdf(k){const T={B:'MCQ',C:'ಸ್ವಾಧ್ಯಾಯ',D:'HOTS'}[k];let q='',a='';
+if(k=='B'){q=MQ.map((m,i)=>`<div class="avoid"><div class="pq">${i+1}. ${m.q}</div><div class="po">${m.o.map((t,j)=>`<div>${'ಅಆಇಈ'[j]} ) ${t}</div>`).join('')}</div></div>`).join('');a=MQ.map((m,i)=>`${i+1}-${'ಅಆಇಈ'[m.a]}`).join(' &nbsp; ')}
+else if(k=='C'){q=`<div class="avoid"><div class="pq">1) ಕೋಷ್ಟಕ ಪೂರ್ಣಗೊಳಿಸಿ : ದ್ರವ್ಯರಾಶಿ, ತೂಕ, ಗುರುತ್ವ ವೇಗೋತ್ಕರ್ಷ, ಗುರುತ್ವ ಸ್ಥಿರಾಂಕ ಇವುಗಳ ಏಕಮಾನಗಳು (kg, N, m/s², N·m²/kg²) ಮತ್ತು ಗುಣಧರ್ಮ (ಜಡತ್ವದ ಮಾಪನ, ಎತ್ತರದ ಮೇಲೆ ಅವಲಂಬಿತ, ಕೇಂದ್ರದ ಬಳಿ ಶೂನ್ಯ, ಇಡೀ ವಿಶ್ವದಲ್ಲಿ ಒಂದೇ) ಹೊಂದಿಸಿ.</div><div class="pl"></div><div class="pl"></div></div>`+SWQ.map(s=>`<div class="avoid"><div class="pq">2 ${s[0]}) ${s[1]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('')+`<div class="avoid"><div class="pq">3) ಭೂಮಿಯ ಕೇಂದ್ರದಲ್ಲಿ ‘g’ ನ ಬೆಲೆ ಶೂನ್ಯವಾಗುವ ಬಗ್ಗೆ ವಿವರಣೆ ಬರೆಯಿರಿ.</div><div class="pl"></div><div class="pl"></div></div><div class="avoid"><div class="pq">4) ಸಾಧಿಸಿ : R ದೂರದ ಗ್ರಹದ ಪರಿಭ್ರಮಣ ಕಾಲ T ಇದ್ದರೆ 2R ದೂರದಲ್ಲಿ ಅದು √8 T ಇರುತ್ತದೆ.</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`+SWN.map(s=>`<div class="avoid"><div class="pq">5 ${s[0]}) ${strip(s[1])}</div><div class="pl"></div><div class="pl"></div></div>`).join('');
+a='<b>1)</b> '+MT.map(r=>`${r[0]} – ${r[1]} – ${r[2]}`).join('; ')+'<br>'+SWQ.map(s=>`<b>2 ${s[0]})</b> ${s[2]}`).join('<br>')+'<br><b>3)</b> ಎಲ್ಲಾ ಬದಿಗಳ ಆಕರ್ಷಣೆಗಳು ರದ್ದಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ g = 0.<br><b>4)</b> T′² = K(2R)³ = 8T² ⟹ T′ = √8 T<br>'+SWN.map(s=>`<b>5 ${s[0]})</b> ${s[4]}`).join('<br>')}
+else{q=HO.map((h,i)=>`<div class="avoid"><div class="pq">${i+1}. ${h[0]}</div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>`).join('');a=HO.map((h,i)=>`<div class="avoid"><b>${i+1}.</b> ${h[1]}</div>`).join('')}
+$('#pa').innerHTML=`<div class="sheet"><div class="sh-head"><div class="r"><span>ಹೆಸರು : <span class="ln2"></span></span><span>ತರಗತಿ : 10ನೇ &nbsp; ತುಕಡಿ : <span class="ln2" style="min-width:15mm"></span></span></div><div class="r"><span>ಶಾಲೆ : <span class="ln2" style="min-width:70mm"></span></span><span>ದಿನಾಂಕ : <span class="ln2" style="min-width:30mm"></span></span></div></div><h3>ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಭಾಗ-1 · ಪಾಠ 1 : ಗುರುತ್ವಾಕರ್ಷಣ · ${T}</h3>${q}<div class="pk"><h3>ಉತ್ತರ ಸೂಚಿ · ${T}</h3><div>${a}</div></div><div class="fp">${FP}</div></div>`;
+setTimeout(()=>window.print(),150)}
+window.addEventListener('afterprint',()=>{const p=$('#pa');if(p)p.innerHTML=''});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{}}
+</script>
+</body>
+</html>
