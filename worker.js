@@ -1497,10 +1497,51 @@ async function stuCall(p,r){
   if(p==='/api/s/login')return !!b.pen&&!b.udise;
   return /^Bearer \S+/.test(r.headers.get('authorization')||'')&&!b.token;
 }
+/* पट पडताळणी (pv.html): लॉगिनशिवाय, अधिकाऱ्यांना दिलेल्या ४ अंकी कोडने. शाळा/पट data/pv_schools.json (PDF "शाळा पट पडताळणी नियोजन जत १-१२-२०२६") मधून पहिल्यांदा D1 मध्ये भरले जातात. */
+let PVOK=0;
+async function pvEns(env,r){if(PVOK)return;
+  await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_school(udise TEXT PRIMARY KEY, name TEXT, med TEXT, kendra TEXT, mgmt TEXT, cls TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_rec(udise TEXT, dt TEXT, officer TEXT, pres TEXT, remark TEXT, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE INDEX IF NOT EXISTS pv_rec_d ON pv_rec(dt)")]);
+  const n=await env.DB.prepare('SELECT COUNT(*) c FROM pv_school').first();
+  if(!n||!n.c){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
+    for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT OR IGNORE INTO pv_school(udise,name,med,kendra,mgmt,cls) VALUES(?,?,?,?,?,?)').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]))))}
+  PVOK=1}
+const pvIst=(o=0)=>new Date(Date.now()+19800000+o*864e5).toISOString().slice(0,10);
+async function pvCode(env,r,b){const ip=r.headers.get('cf-connecting-ip')||'x',fk='pvf:'+ip,f=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(fk).first(),[fn,ft]=String(f&&f.v||'0|0').split('|').map(Number);
+  if(fn>=10&&Date.now()-ft<900000)return J({e:'locked'},429);
+  const q=await env.DB.prepare("SELECT v FROM cfg WHERE k='pv_code'").first();if(!q)return J({e:'nocode'},503);
+  const [salt,hh]=q.v.split('|');
+  if(!/^\d{4}$/.test(String(b.code||''))||(await hashPin(String(b.code),salt))!==hh){await env.DB.prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(fk,(fn+1)+'|'+Date.now()).run();return J({e:'bad'},401)}
+  if(fn)await env.DB.prepare('DELETE FROM cfg WHERE k=?').bind(fk).run();return null}
+function pvArr(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(x=>Number(x)||0):[]}catch(e){return[]}}
+async function pvApi(p,r,env){
+  if(p!=='/api/admin/pv/code'&&!p.startsWith('/api/pub/pv/'))return null;
+  const b=await body(r);await pvEns(env,r);
+  if(p==='/api/admin/pv/code'){const bad=await adminKey(env,b);if(bad)return bad;const c=String(b.code||'');if(!/^\d{4}$/.test(c))return J({e:'fmt'},400);const salt=rnd(8);await env.DB.prepare('INSERT INTO cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind('pv_code',salt+'|'+(await hashPin(c,salt))).run();return J({ok:1})}
+  const bad=await pvCode(env,r,b);if(bad)return bad;
+  if(p==='/api/pub/pv/ping')return J({ok:1,today:pvIst()});
+  const today=pvIst();let dt=cl(b.dt,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(dt))dt=today;
+  if(p==='/api/pub/pv/info'||p==='/api/pub/pv/save'){
+    const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);
+    const s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
+    const cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
+    if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
+      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls},prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||''}:null})}
+    if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
+    const off=cl(b.officer,80);if(!off)return J({e:'off'},400);
+    const pr=Array.isArray(b.pres)?b.pres:[];if(pr.length!==12)return J({e:'fmt'},400);
+    const pres=[];for(let i=0;i<12;i++){const x=cls[i]>0?Number(pr[i]):0;if(!Number.isInteger(x)||x<0)return J({e:'num',i:i+1},400);if(x>cls[i])return J({e:'max',i:i+1,max:cls[i]},400);pres.push(x)}
+    const tp=cls.reduce((a,x)=>a+x,0),tu=pres.reduce((a,x)=>a+x,0),ex=await env.DB.prepare('SELECT 1 x FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
+    await env.DB.prepare('INSERT INTO pv_rec(udise,dt,officer,pres,remark,upd) VALUES(?,?,?,?,?,?) ON CONFLICT(udise,dt) DO UPDATE SET officer=excluded.officer,pres=excluded.pres,remark=excluded.remark,upd=excluded.upd').bind(u,dt,off,JSON.stringify(pres),cl(b.remark,300),new Date().toISOString()).run();
+    return J({ok:1,upd:ex?1:0,tp,tu,ab:tp-tu,pct:tp?Math.round(tu*1000/tp)/10:0})}
+  if(p==='/api/pub/pv/rep'){
+    const all=!b.dt,rs=(await env.DB.prepare(all?'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=(SELECT MAX(dt) FROM pv_rec WHERE udise=s.udise) ORDER BY s.kendra,s.name':'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=? ORDER BY s.kendra,s.name').bind(...(all?[]:[dt])).all()).results||[];
+    return J({ok:1,today,dt:all?'':dt,rows:rs.map(x=>{const c=pvArr(x.cls),pr=x.pres?pvArr(x.pres):null;return [x.udise,x.name,x.med,x.kendra,c.reduce((a,v)=>a+v,0),pr?pr.reduce((a,v)=>a+v,0):null,x.officer||'',x.dt||'']})})}
+  return J({e:'na'},404)}
 async function ext(p,r,env){
   // /api/s/login, /api/s/chpw and /api/s/result are shared by the school portal and PEN students:
   // student calls (PEN in body / Bearer token) must skip schoolApi, which would reject them.
   {const pk=await pubSk(p,r,env);if(pk)return pk}
+  {const pv=await pvApi(p,r,env);if(pv)return pv}
   if(!(await stuCall(p,r))){const sr=await schoolApi(p,r,env);if(sr)return sr}
   {const orr=await offApi(p,r,env);if(orr)return orr}
   {const pr=await pmApi(p,r,env);if(pr)return pr}
