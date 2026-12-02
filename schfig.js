@@ -50,9 +50,34 @@ var GL={
 'P':['####.','#...#','#...#','####.','#....','#....','#....'],
 'Q':['.###.','#...#','#...#','#...#','#.#.#','#..#.','.##.#'],
 'R':['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],
-'S':['.####','#....','#....','.###.','....#','....#','####.']};
+'S':['.####','#....','#....','.###.','....#','....#','####.'],
+'0':['.###.','#...#','#..##','#.#.#','##..#','#...#','.###.'],
+'1':['..#..','.##..','..#..','..#..','..#..','..#..','.###.'],
+'8':['.###.','#...#','#...#','.###.','#...#','#...#','.###.'],
+'A':['.###.','#...#','#...#','#####','#...#','#...#','#...#'],
+'B':['####.','#...#','#...#','####.','#...#','#...#','####.'],
+'C':['.###.','#...#','#....','#....','#....','#...#','.###.'],
+'D':['####.','#...#','#...#','#...#','#...#','#...#','####.'],
+'E':['#####','#....','#....','####.','#....','#....','#####'],
+'H':['#...#','#...#','#...#','#####','#...#','#...#','#...#'],
+'M':['#...#','##.##','#.#.#','#.#.#','#...#','#...#','#...#'],
+'N':['#...#','##..#','#.#.#','#..##','#...#','#...#','#...#'],
+'T':['#####','..#..','..#..','..#..','..#..','..#..','..#..'],
+'U':['#...#','#...#','#...#','#...#','#...#','#...#','.###.'],
+'V':['#...#','#...#','#...#','#...#','#...#','.#.#.','..#..'],
+'W':['#...#','#...#','#...#','#.#.#','#.#.#','##.##','#...#'],
+'X':['#...#','#...#','.#.#.','..#..','.#.#.','#...#','#...#'],
+'Y':['#...#','#...#','.#.#.','..#..','..#..','..#..','..#..'],
+'Z':['#####','....#','...#.','..#..','.#...','#....','#####']};
 function bmp(rows){var P=[];rows.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==='#')P.push({t:'r',x:20+x*12,y:8+y*12,w:12,h:12,f:INK})});return P}
-function figGlyph(set){var ks=Object.keys(GL).filter(function(k){return set.indexOf(k)>=0&&distinct4(bmp(GL[k]))});return bmp(GL[pick(ks)])}
+function bmpS(str){var n=str.length,cs=n===1?12:n===2?9:5.5,gap=n===1?0:cs,w=n*5*cs+(n-1)*gap,ox=(100-w)/2,oy=(100-7*cs)/2,P=[];
+ str.split('').forEach(function(ch,i){GL[ch].forEach(function(r,y){for(var x=0;x<5;x++)if(r[x]==='#')P.push({t:'r',x:rd(ox+i*(5*cs+gap)+x*cs),y:rd(oy+y*cs),w:cs,h:cs,f:INK})})});P.s=str;return P}
+var LET='ABCDEFGHJKLMNPQRSTUVWXYZ'.split(''),DIG='0123456789'.split('');
+function figGlyph(kind){for(var t=0;t<600;t++){var n=pick([1,2,2,2,3,3]),pool=kind==='digit'?DIG:LET,st='',mixed=kind==='letter'&&R(4)===0;
+  for(var i=0;i<n;i++){var ch=mixed&&i%2===1?pick(DIG):pick(pool);if(st&&st.charAt(st.length-1)===ch)ch=pick(pool);st+=ch}
+  if(kind==='digit'&&st.charAt(0)==='0'&&n>1)continue;
+  var P=bmpS(st);if(distinct4(P)){P.mixed=mixed&&/\d/.test(st);return P}}
+ return bmpS(kind==='digit'?'25':'FR')}
 function figCells(){for(var t=0;t<400;t++){var n=5+R(3),cs=[[R(4),R(4)]],k;
   while(cs.length<n){var c=pick(cs),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=c[0]+d[0],y=c[1]+d[1];if(x<0||y<0||x>3||y>3)continue;if(cs.some(function(q){return q[0]===x&&q[1]===y}))continue;cs.push([x,y])}
   var P=cs.map(function(q){return {t:'r',x:6+q[0]*22,y:6+q[1]*22,w:22,h:22,f:INK}});if(distinct4(P))return P}
@@ -62,7 +87,7 @@ function figPoly(){var X=[14,38,62,86];for(var t=0;t<400;t++){var cx=R(4),cy=R(4
    if(!opts.length){ok=false;break}var o=pick(opts);P.push({t:'l',x1:X[x],y1:X[y],x2:X[o[0]],y2:X[o[1]]});vis.push(o[0]+','+o[1]);x=o[0];y=o[1]}
   if(!ok)continue;P.push({t:'c',x:X[cx],y:X[cy],r:7,f:FILL});if(distinct4(P))return P}
  return bmp(GL['F'])}
-function genFig(kind){return kind==='digit'?figGlyph('2345679'.split('')):kind==='letter'?figGlyph('FGJKLPQRS'.split('')):(R(2)?figCells():figPoly())}
+function genFig(kind){return kind==='digit'||kind==='letter'?figGlyph(kind):(R(2)?figCells():figPoly())}
 
 /* ---------- आकार काढणे ---------- */
 var SN={circle:'वर्तुळ',square:'चौरस',tri:'त्रिकोण',pent:'पंचकोन',hex:'षटकोन',star:'तारा'};
@@ -88,7 +113,7 @@ function numOpts(ans,extra){var set=[ans],c=(extra||[]).concat([ans-1,ans+1,ans+
 function mk(c,q,f,opts,a,e){return {i:'GEN',c:c,q:q,f:f||'',o:opts,a:a,e:e||'',g:1}}
 
 /* ---------- १) जलप्रतिबिंब / आरशातील प्रतिमा ---------- */
-function reflQ(mode,kind){var c=mode==='v'?'जलप्रतिबिंब':'आरशातील प्रतिमा',P=genFig(kind),what=kind==='digit'?'अंकाची':kind==='letter'?'अक्षराची':'आकृतीची',f;
+function reflQ(mode,kind){var c=mode==='v'?'जलप्रतिबिंब':'आरशातील प्रतिमा',P=genFig(kind),what=kind==='digit'?'अंकांची':kind==='letter'?(P.mixed?'अक्षर-अंकांची':'अक्षरांची'):'आकृतीची',f;
  if(mode==='h'){var left=R(2);
   f=svgQ(250,130,left?'<rect x="92" y="6" width="8" height="118" fill="#cbd5e1"/><line x1="100" y1="6" x2="100" y2="124" stroke="#475569" stroke-width="3"/>'+T(96,128,10,'आरसा','#475569','end')+grp(P,125,15,1):grp(P,25,15,1)+'<rect x="150" y="6" width="8" height="118" fill="#cbd5e1"/><line x1="150" y1="6" x2="150" y2="124" stroke="#475569" stroke-width="3"/>'+T(158,128,10,'आरसा','#475569','start'),260);
   var qt='खालील '+what+' आरशातील प्रतिमा कोणती? (आरसा आकृतीच्या '+(left?'डाव्या':'उजव्या')+' बाजूला उभा आहे.)'}
