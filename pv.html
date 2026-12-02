@@ -33,8 +33,8 @@ td input[type=number]{width:74px;text-align:center;padding:8px}.cb{width:44px;he
 
   <div id="p1">
     <div class="card">
-      <label for="ud">शाळेचा UDISE कोड (११ अंक)</label>
-      <input id="ud" inputmode="numeric" maxlength="11" placeholder="उदा. 27350210707">
+      <label for="ud">शाळेचा UDISE कोड (शेवटचे ५ अंक टाका)</label>
+      <div style="display:flex;align-items:center;gap:6px"><b style="font-size:20px;letter-spacing:1px;color:#1d4f91">273502</b><input id="ud" inputmode="numeric" maxlength="11" placeholder="उदा. 10707" style="font-size:20px;letter-spacing:2px"></div>
       <button id="find">शाळा शोधा</button><div id="m1"></div>
     </div>
     <div id="fm" class="hide">
@@ -91,7 +91,7 @@ if(CODE)api('ping').then(function(j){if(j.ok)enter();else{CODE='';try{sessionSto
 $('t1').onclick=function(){$('p1').className='';$('p2').className='hide';$('t1').className='on';$('t2').className=''};
 $('t2').onclick=function(){$('p2').className='';$('p1').className='hide';$('t2').className='on';$('t1').className=''};
 
-function find(){var u=$('ud').value.replace(/\D/g,'');msg('m1','','');msg('m2','','');if(u.length!==11){msg('m1','er','UDISE कोड ११ अंकी असावा.');return}
+function find(){var t=$('ud').value.replace(/\D/g,''),u=t.length===11?t:'273502'+t;msg('m1','','');msg('m2','','');if(t.length!==5&&t.length!==11){msg('m1','er','UDISE चे शेवटचे ५ अंक टाका.');return}
   $('find').disabled=true;api('info',{udise:u,dt:$('dt').value}).then(function(j){$('find').disabled=false;if(!j.ok){$('fm').className='hide';if(j.e==='bad'){logout();return}msg('m1','er',ERR(j));return}draw(j)}).catch(function(){$('find').disabled=false;msg('m1','er','नेटवर्क त्रुटी.')})}
 function logout(){CODE='';try{sessionStorage.removeItem('pvc')}catch(e){}$('app').className='hide';$('gate').className='card';msg('gm','er','कोड चुकीचा आहे. पुन्हा टाका.')}
 function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+' • '+S.m+' • केंद्र: '+S.k+' • '+S.g;$('dt').value=j.dt;
@@ -128,7 +128,7 @@ function save(){msg('m2','','');var pr=[];
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
     msg('m2','ok',(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).')}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
 $('find').onclick=find;$('ud').onkeydown=function(e){if(e.key==='Enter')find()};$('sv').onclick=save;
-$('dt').onchange=function(){if(S){$('ud').value=S.u;find()}};
+$('dt').onchange=function(){if(S){$('ud').value=S.u.slice(6);find()}};
 
 $('rs').onchange=function(){$('rd').className=$('rs').value==='d'?'':'hide'};
 function loadRep(cb){msg('m3','','');var b={};if($('rs').value==='d')b.dt=$('rd').value;
