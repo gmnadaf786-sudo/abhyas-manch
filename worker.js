@@ -1539,6 +1539,10 @@ async function pvApi(p,r,env){
     const tp=cls.reduce((a,x)=>a+x,0),tu=pres.reduce((a,x)=>a+x,0),ex=await env.DB.prepare('SELECT 1 x FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
     await env.DB.prepare('INSERT INTO pv_rec(udise,dt,officer,pres,remark,upd,hm,hmm) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(udise,dt) DO UPDATE SET officer=excluded.officer,pres=excluded.pres,remark=excluded.remark,upd=excluded.upd,hm=excluded.hm,hmm=excluded.hmm').bind(u,dt,off,JSON.stringify(pres),cl(b.remark,300),new Date().toISOString(),hm,hmm).run();
     return J({ok:1,upd:ex?1:0,tp,tu,ab:tp-tu,pct:tp?Math.round(tu*1000/tp)/10:0})}
+  if(p==='/api/pub/pv/sheet'){
+    const u=cl(b.udise,11).replace(/\D/g,''),s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
+    const x=await env.DB.prepare('SELECT officer,pres,hm,hmm FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
+    return J({ok:1,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls},rec:x?{o:x.officer,p:pvArr(x.pres),h:x.hm||'',m:x.hmm||''}:null})}
   if(p==='/api/pub/pv/photo'||p==='/api/pub/pv/pics'){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11||!(await env.DB.prepare('SELECT 1 x FROM pv_school WHERE udise=?').bind(u).first()))return J({e:'nf'},404);
     if(p==='/api/pub/pv/pics'){const cs=(await env.DB.prepare('SELECT cls,lat,lng,acc FROM pv_photo WHERE udise=? AND dt=? ORDER BY cls').bind(u,dt).all()).results||[],out=[];
