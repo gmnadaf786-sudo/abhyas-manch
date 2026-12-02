@@ -1502,6 +1502,7 @@ let PVOK=0;
 async function pvEns(env,r){if(PVOK)return;
   await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_school(udise TEXT PRIMARY KEY, name TEXT, med TEXT, kendra TEXT, mgmt TEXT, cls TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_rec(udise TEXT, dt TEXT, officer TEXT, pres TEXT, remark TEXT, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE INDEX IF NOT EXISTS pv_rec_d ON pv_rec(dt)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_photo(udise TEXT, dt TEXT, cls INTEGER, upd TEXT, PRIMARY KEY(udise,dt,cls))")]);
   try{await env.DB.prepare('ALTER TABLE pv_school ADD COLUMN off TEXT').run()}catch(e){}
+  for(const c of['lat REAL','lng REAL','acc REAL'])try{await env.DB.prepare('ALTER TABLE pv_photo ADD COLUMN '+c).run()}catch(e){}
   const n=await env.DB.prepare('SELECT COUNT(*) c, SUM(CASE WHEN off IS NULL THEN 1 ELSE 0 END) z FROM pv_school').first();
   if(!n||!n.c||n.z){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
     for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT INTO pv_school(udise,name,med,kendra,mgmt,cls,off) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise) DO UPDATE SET off=excluded.off').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]),JSON.stringify(s[6]||[]))))}
@@ -1538,8 +1539,8 @@ async function pvApi(p,r,env){
     return J({ok:1,upd:ex?1:0,tp,tu,ab:tp-tu,pct:tp?Math.round(tu*1000/tp)/10:0})}
   if(p==='/api/pub/pv/photo'||p==='/api/pub/pv/pics'){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11||!(await env.DB.prepare('SELECT 1 x FROM pv_school WHERE udise=?').bind(u).first()))return J({e:'nf'},404);
-    if(p==='/api/pub/pv/pics'){const cs=((await env.DB.prepare('SELECT cls FROM pv_photo WHERE udise=? AND dt=? ORDER BY cls').bind(u,dt).all()).results||[]).map(y=>y.cls),out=[];
-      for(const c of cs){const o=env.BOOKS?await env.BOOKS.get('pv/'+u+'/'+dt+'/'+c+'.jpg'):null;if(!o)continue;const a=new Uint8Array(await o.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));out.push({c,d:'data:image/jpeg;base64,'+btoa(s)})}
+    if(p==='/api/pub/pv/pics'){const cs=(await env.DB.prepare('SELECT cls,lat,lng,acc FROM pv_photo WHERE udise=? AND dt=? ORDER BY cls').bind(u,dt).all()).results||[],out=[];
+      for(const y of cs){const c=y.cls;const o=env.BOOKS?await env.BOOKS.get('pv/'+u+'/'+dt+'/'+c+'.jpg'):null;if(!o)continue;const a=new Uint8Array(await o.arrayBuffer());let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));out.push({c,lat:y.lat,lng:y.lng,acc:y.acc,d:'data:image/jpeg;base64,'+btoa(s)})}
       return J({ok:1,dt,pics:out})}
     if(!env.BOOKS)return J({e:'nostore'},503);
     if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
@@ -1548,7 +1549,8 @@ async function pvApi(p,r,env){
     const bin=atob(m[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
     if(a.length<500||a[0]!==0xFF||a[1]!==0xD8)return J({e:'img'},400);
     await env.BOOKS.put('pv/'+u+'/'+dt+'/'+c+'.jpg',a,{httpMetadata:{contentType:'image/jpeg'}});
-    await env.DB.prepare('INSERT INTO pv_photo(udise,dt,cls,upd) VALUES(?,?,?,?) ON CONFLICT(udise,dt,cls) DO UPDATE SET upd=excluded.upd').bind(u,dt,c,new Date().toISOString()).run();
+    const la=Number(b.lat),lo=Number(b.lng),ac=Number(b.acc),gp=b.lat!=null&&b.lng!=null&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180;
+    await env.DB.prepare('INSERT INTO pv_photo(udise,dt,cls,upd,lat,lng,acc) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise,dt,cls) DO UPDATE SET upd=excluded.upd,lat=excluded.lat,lng=excluded.lng,acc=excluded.acc').bind(u,dt,c,new Date().toISOString(),gp?la:null,gp?lo:null,gp&&isFinite(ac)?Math.round(ac):null).run();
     return J({ok:1})}
   if(p==='/api/pub/pv/rep'){
     const all=!b.dt,rs=(await env.DB.prepare(all?'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=(SELECT MAX(dt) FROM pv_rec WHERE udise=s.udise) ORDER BY s.kendra,s.name':'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=? ORDER BY s.kendra,s.name').bind(...(all?[]:[dt])).all()).results||[];
