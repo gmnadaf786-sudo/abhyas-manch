@@ -1503,6 +1503,7 @@ async function pvEns(env,r){if(PVOK)return;
   await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS cfg(k TEXT PRIMARY KEY, v TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_school(udise TEXT PRIMARY KEY, name TEXT, med TEXT, kendra TEXT, mgmt TEXT, cls TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_rec(udise TEXT, dt TEXT, officer TEXT, pres TEXT, remark TEXT, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE INDEX IF NOT EXISTS pv_rec_d ON pv_rec(dt)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pv_photo(udise TEXT, dt TEXT, cls INTEGER, upd TEXT, PRIMARY KEY(udise,dt,cls))")]);
   try{await env.DB.prepare('ALTER TABLE pv_school ADD COLUMN off TEXT').run()}catch(e){}
   for(const c of['lat REAL','lng REAL','acc REAL'])try{await env.DB.prepare('ALTER TABLE pv_photo ADD COLUMN '+c).run()}catch(e){}
+  for(const c of['hm TEXT','hmm TEXT'])try{await env.DB.prepare('ALTER TABLE pv_rec ADD COLUMN '+c).run()}catch(e){}
   const n=await env.DB.prepare('SELECT COUNT(*) c, SUM(CASE WHEN off IS NULL THEN 1 ELSE 0 END) z FROM pv_school').first();
   if(!n||!n.c||n.z){const rs=await env.ASSETS.fetch(new Request(new URL('/data/pv_schools.json',r.url)));if(!rs.ok)throw new Error('pv data');const L=await rs.json();
     for(let i=0;i<L.length;i+=40)await env.DB.batch(L.slice(i,i+40).map(s=>env.DB.prepare('INSERT INTO pv_school(udise,name,med,kendra,mgmt,cls,off) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise) DO UPDATE SET off=excluded.off').bind(s[0],s[1],s[2],s[3],s[4],JSON.stringify(s[5]),JSON.stringify(s[6]||[]))))}
@@ -1527,15 +1528,16 @@ async function pvApi(p,r,env){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);
     const s=await env.DB.prepare('SELECT * FROM pv_school WHERE udise=?').bind(u).first();if(!s)return J({e:'nf'},404);
     const cls=pvArr(s.cls);while(cls.length<12)cls.push(0);
-    if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
+    if(p==='/api/pub/pv/info'){const x=await env.DB.prepare('SELECT officer,pres,remark,hm,hmm FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first(),lt=x&&x.hm?null:await env.DB.prepare('SELECT hm,hmm FROM pv_rec WHERE udise=? AND hm IS NOT NULL ORDER BY dt DESC LIMIT 1').bind(u).first();
       const ph=((await env.DB.prepare('SELECT cls FROM pv_photo WHERE udise=? AND dt=?').bind(u,dt).all()).results||[]).map(y=>y.cls);
-      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls,o:pvArr2(s.off)},ph,prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||''}:null})}
+      return J({ok:1,today,dt,s:{u:s.udise,n:s.name,m:s.med,k:s.kendra,g:s.mgmt,c:cls,o:pvArr2(s.off)},ph,prev:x?{o:x.officer,p:pvArr(x.pres),r:x.remark||'',h:x.hm||'',m:x.hmm||''}:null,last:lt?{h:lt.hm,m:lt.hmm}:null})}
     if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
     const off=cl(b.officer,80);if(!off)return J({e:'off'},400);
+    const hm=cl(b.hm,80),hmm=String(b.hmm||'').replace(/\D/g,'');if(!hm)return J({e:'hm'},400);if(!/^[6-9]\d{9}$/.test(hmm))return J({e:'hmm'},400);
     const pr=Array.isArray(b.pres)?b.pres:[];if(pr.length!==12)return J({e:'fmt'},400);
     const pres=[];for(let i=0;i<12;i++){const x=cls[i]>0?Number(pr[i]):0;if(!Number.isInteger(x)||x<0)return J({e:'num',i:i+1},400);if(x>cls[i])return J({e:'max',i:i+1,max:cls[i]},400);pres.push(x)}
     const tp=cls.reduce((a,x)=>a+x,0),tu=pres.reduce((a,x)=>a+x,0),ex=await env.DB.prepare('SELECT 1 x FROM pv_rec WHERE udise=? AND dt=?').bind(u,dt).first();
-    await env.DB.prepare('INSERT INTO pv_rec(udise,dt,officer,pres,remark,upd) VALUES(?,?,?,?,?,?) ON CONFLICT(udise,dt) DO UPDATE SET officer=excluded.officer,pres=excluded.pres,remark=excluded.remark,upd=excluded.upd').bind(u,dt,off,JSON.stringify(pres),cl(b.remark,300),new Date().toISOString()).run();
+    await env.DB.prepare('INSERT INTO pv_rec(udise,dt,officer,pres,remark,upd,hm,hmm) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(udise,dt) DO UPDATE SET officer=excluded.officer,pres=excluded.pres,remark=excluded.remark,upd=excluded.upd,hm=excluded.hm,hmm=excluded.hmm').bind(u,dt,off,JSON.stringify(pres),cl(b.remark,300),new Date().toISOString(),hm,hmm).run();
     return J({ok:1,upd:ex?1:0,tp,tu,ab:tp-tu,pct:tp?Math.round(tu*1000/tp)/10:0})}
   if(p==='/api/pub/pv/photo'||p==='/api/pub/pv/pics'){
     const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11||!(await env.DB.prepare('SELECT 1 x FROM pv_school WHERE udise=?').bind(u).first()))return J({e:'nf'},404);
@@ -1553,8 +1555,8 @@ async function pvApi(p,r,env){
     await env.DB.prepare('INSERT INTO pv_photo(udise,dt,cls,upd,lat,lng,acc) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise,dt,cls) DO UPDATE SET upd=excluded.upd,lat=excluded.lat,lng=excluded.lng,acc=excluded.acc').bind(u,dt,c,new Date().toISOString(),gp?la:null,gp?lo:null,gp&&isFinite(ac)?Math.round(ac):null).run();
     return J({ok:1})}
   if(p==='/api/pub/pv/rep'){
-    const all=!b.dt,rs=(await env.DB.prepare(all?'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=(SELECT MAX(dt) FROM pv_rec WHERE udise=s.udise) ORDER BY s.kendra,s.name':'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=? ORDER BY s.kendra,s.name').bind(...(all?[]:[dt])).all()).results||[];
-    return J({ok:1,today,dt:all?'':dt,rows:rs.map(x=>{const c=pvArr(x.cls),pr=x.pres?pvArr(x.pres):null;return [x.udise,x.name,x.med,x.kendra,c.reduce((a,v)=>a+v,0),pr?pr.reduce((a,v)=>a+v,0):null,x.officer||'',x.dt||'',x.pc||0]})})}
+    const all=!b.dt,rs=(await env.DB.prepare(all?'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,r.hm,r.hmm,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=(SELECT MAX(dt) FROM pv_rec WHERE udise=s.udise) ORDER BY s.kendra,s.name':'SELECT s.udise,s.name,s.med,s.kendra,s.cls,r.dt,r.officer,r.pres,r.hm,r.hmm,(SELECT COUNT(*) FROM pv_photo f WHERE f.udise=s.udise AND f.dt=r.dt) pc FROM pv_school s LEFT JOIN pv_rec r ON r.udise=s.udise AND r.dt=? ORDER BY s.kendra,s.name').bind(...(all?[]:[dt])).all()).results||[];
+    return J({ok:1,today,dt:all?'':dt,rows:rs.map(x=>{const c=pvArr(x.cls),pr=x.pres?pvArr(x.pres):null;return [x.udise,x.name,x.med,x.kendra,c.reduce((a,v)=>a+v,0),pr?pr.reduce((a,v)=>a+v,0):null,x.officer||'',x.dt||'',x.pc||0,x.hm||'',x.hmm||'']})})}
   return J({e:'na'},404)}
 async function ext(p,r,env){
   // /api/s/login, /api/s/chpw and /api/s/result are shared by the school portal and PEN students:
