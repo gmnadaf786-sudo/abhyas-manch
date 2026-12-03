@@ -10,13 +10,20 @@ function schPaperOpen(i){var p=SCHPI['SCH'+schCls()][i];toolHead('📝 '+p.t,'',
   +'<button class="les" style="justify-content:flex-start;background:#ede9fe" onclick="schPaperRun('+i+',-1)"><div class="n" style="--c:#7c3aed">▶</div><span class="t">संपूर्ण पेपर<br><small>'+tot+' प्रश्न · सर्व विषय एकापाठोपाठ</small></span></button>'
   +d.subs.map(function(s,k){return '<button class="les" style="justify-content:flex-start" onclick="schPaperRun('+i+','+k+')"><div class="n" style="--c:#4f46e5">'+(k+1)+'</div><span class="t">'+sx(s.n)+'<br><small>'+s.q.length+' प्रश्न</small></span></button>'}).join('')})}
 function schPaperQs(d,si){var out=[];d.subs.forEach(function(s,k){if(si>=0&&k!==si)return;s.q.forEach(function(q){if(q.fg){var gq=null;try{if(window.SCHFIG)gq=SCHFIG.make(4,s.n,q.fg[0],q.fg[1],1)[0]}catch(e){}if(!gq)return;out.push({c:(q.g||''),q:gq.q,f:gq.f,o:gq.o,a:gq.a,e:gq.e,g:q.g,u:q.u,sub:s.n,pn:q.n,ps:''});return}out.push({c:(q.g||''),q:q.q,o:q.o,a:q.a,g:q.g,u:q.u,sub:s.n,pn:q.n,ps:q.p&&s.ps?s.ps[q.p]:''})})});return out}
-function schPaperRun(i,si){schPaperGet(i,function(d){schFigLoad(function(){var p=SCHPI['SCH'+schCls()][i];SQ={l:schPaperQs(d,si),i:0,s:0,nm:si>=0?d.subs[si].n:'संपूर्ण पेपर',i0:'',pp:1,pi:i,ps:si,res:[],pt:p.t,bk:SCHBK};schQ()})})}
+function schMins(n){return Math.ceil(n*1.2)}
+function schPaperRun(i,si){schPaperGet(i,function(d){var p=SCHPI['SCH'+schCls()][i],n=0;d.subs.forEach(function(x,k){if(si<0||k===si)n+=x.q.length});var mn=schMins(n),nm=si>=0?d.subs[si].n:'संपूर्ण पेपर';
+ toolHead('📝 '+nm,'',SCHBK||'schPaperOpen('+i+')');
+ m.innerHTML='<div class="card" style="background:var(--card);border-radius:14px;padding:14px;margin:8px 0"><b>'+sx(p.t)+'</b><br>'+sx(nm)+' · '+SD(n)+' प्रश्न · वेळ '+SD(mn)+' मिनिटे</div>'
+  +'<button class="les" style="justify-content:flex-start;background:#fee2e2" onclick="schPaperGo('+i+','+si+',1)"><div class="n">⏱</div><span class="t">परीक्षा मोड<br><small>वेळेसह · उत्तर शेवटी कळेल · प्रश्न सोडता येतो</small></span></button>'
+  +'<button class="les" style="justify-content:flex-start;background:#ecfeff" onclick="schPaperGo('+i+','+si+',0)"><div class="n">🎯</div><span class="t">सराव मोड<br><small>वेळ नाही · प्रत्येक उत्तराचे लगेच स्पष्टीकरण</small></span></button>'})}
+function schPaperGo(i,si,ex){schPaperGet(i,function(d){schFigLoad(function(){var p=SCHPI['SCH'+schCls()][i];SQ={l:schPaperQs(d,si),i:0,s:0,nm:si>=0?d.subs[si].n:'संपूर्ण पेपर',i0:'',pp:1,pi:i,ps:si,res:[],pt:p.t,bk:SCHBK};
+ clearInterval(window.SCHTID);if(ex){SQ.ex=1;SQ.an=[];SQ.sk=[];SQ.t0=Date.now();SQ.dur=schMins(SQ.l.length)*60000;SCHTID=setInterval(schExTick,1000)}schQ()})})}
 function schPaperRetry(){var w=[];SQ.res.forEach(function(r,k){if(!r.ok)w.push(SQ.l[k])});if(!w.length)return;SQ={l:w,i:0,s:0,nm:'चुकलेले प्रश्न',i0:'',pp:1,pi:SQ.pi,ps:SQ.ps,res:[],pt:SQ.pt,rt:1,bk:SQ.bk};schQ()}
 function schPaperResult(){var t=SQ.l.length,p=Math.round(SQ.s*100/t),by={};
  SQ.res.forEach(function(r,k){var q=SQ.l[k],key=(q.sub||'')+'|'+(q.u||q.g||'');by[key]=by[key]||{sub:q.sub,g:q.g,u:q.u,ok:0,n:0};by[key].n++;if(r.ok)by[key].ok++});
  var rows=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return a.ok/a.n-b.ok/b.n}),wrong=SQ.res.length-SQ.s,dg=function(n){return String(n).replace(/\d/g,function(x){return '०१२३४५६७८९'.charAt(x)})};
  schResSave();toolHead('📝 निकाल',SQ.nm,SQ.bk||'schPaperOpen('+SQ.pi+')');
- m.innerHTML='<div class="card" style="text-align:center;background:var(--card);border-radius:14px;padding:18px;margin:8px 0"><div style="font-size:42px">'+(p>=75?'🏆':p>=50?'👍':'💪')+'</div><h2 style="margin:4px 0">'+dg(SQ.s)+' / '+dg(t)+'</h2><p style="margin:0">'+dg(p)+'%</p></div>'
+ m.innerHTML='<div class="card" style="text-align:center;background:var(--card);border-radius:14px;padding:18px;margin:8px 0"><div style="font-size:42px">'+(p>=75?'🏆':p>=50?'👍':'💪')+'</div><h2 style="margin:4px 0">'+dg(SQ.s)+' / '+dg(t)+'</h2><p style="margin:0">'+dg(p)+'%</p>'+(SQ.tk?'<p style="margin:6px 0 0;color:var(--mut)">⏱ '+dg(Math.floor(SQ.tk/60000))+' मि. '+dg(Math.floor(SQ.tk/1000)%60)+' से. · सोडलेले '+dg(SQ.sc)+(SQ.auto?' · वेळ संपली':'')+'</p>':'')+'</div>'
   +'<div class="card" style="background:var(--card);border-radius:14px;padding:12px;margin:8px 0"><b>उपघटकनिहाय निकाल</b> <small style="color:var(--mut)">(कमजोर आधी)</small>'
   +rows.map(function(r){var f=r.ok/r.n,col=f>=.75?'#16a34a':f>=.5?'#ca8a04':'#dc2626';return '<div style="border-top:1px solid var(--l,#e2e8f0);padding:8px 0;margin-top:6px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>'+sx(r.u||r.g)+'</span><b style="color:'+col+';white-space:nowrap">'+dg(r.ok)+'/'+dg(r.n)+'</b></div><div style="height:6px;background:#e2e8f0;border-radius:3px;margin-top:4px"><div style="height:6px;width:'+Math.round(f*100)+'%;background:'+col+';border-radius:3px"></div></div></div>'}).join('')+'</div>'
   +(wrong?'<button onclick="schPaperRetry()" style="width:100%;padding:12px;margin:4px 0;background:#dc2626;color:#fff">🔁 चुकलेले '+dg(wrong)+' प्रश्न पुन्हा सोडवा</button>':'')
@@ -74,3 +81,19 @@ function schWrongRun(ki){var c=schCls(),k=schKs()[ki],L=schLS('sch_wr'+c,[]).fil
 function schWrongNote(q,ok){var sj=q.sub||SQ.sj;if(!sj||q.f||q.m||!q.q||/<svg/.test((q.o||[]).join('')))return;var k='sch_wr'+schCls(),L=schLS(k,[]),ix=-1;L.forEach(function(x,j){if(x.q.q===q.q)ix=j});
  if(ok){if(ix>=0)L.splice(ix,1)}else if(ix<0){L.push({s:sj,q:{q:q.q,o:q.o,a:q.a,c:q.c,u:q.u,e:q.e||'',ps:q.ps||'',sub:sj}});if(L.length>150)L.shift()}schLSet(k,L)}
 function schResSave(){try{if(SQ.rt||SQ.ps<0)return;var c=schCls(),p=SCHPI['SCH'+c][SQ.pi],r=schLS('sch_res'+c,{});r[p.id+'|'+SQ.nm]={s:SQ.s,t:SQ.l.length};schLSet('sch_res'+c,r)}catch(e){}}
+
+/* ===== परीक्षा मोड: वेळ + प्रश्न सोडणे ===== */
+function schExTick(){var el=document.getElementById('schtm');if(!el||!SQ||!SQ.ex||SQ.fin){clearInterval(window.SCHTID);return}var l=SQ.t0+SQ.dur-Date.now();if(l<=0){schExSubmit(1);return}var t=Math.floor(l/1000);el.textContent=SD(('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2));el.style.color=l<300000?'#fca5a5':'#fff'}
+function schExUI(){var n=SQ.l.length,done=0,j,pal='';for(j=0;j<n;j++){if(SQ.an[j]>=0)done++;pal+='<button onclick="schExGo('+j+')" style="padding:8px 0;border:'+(j===SQ.i?'3px solid #4f46e5':'0')+';border-radius:8px;font:inherit;font-weight:700;background:'+(SQ.an[j]>=0?'#bbf7d0':SQ.sk[j]?'#fef08a':'#e2e8f0')+';color:#1e293b">'+SD(j+1)+'</button>'}
+ m.insertAdjacentHTML('afterbegin','<div style="position:sticky;top:0;z-index:5;background:#1e293b;color:#fff;border-radius:12px;padding:8px 12px;margin:0 0 6px;display:flex;justify-content:space-between;font-weight:700"><span>⏱ <span id="schtm">'+'</span></span><span>✍️ '+SD(done)+' / '+SD(n)+'</span></div>');
+ m.insertAdjacentHTML('beforeend','<div style="display:flex;gap:8px;margin:10px 0"><button '+(SQ.i?'':'disabled ')+'onclick="schExGo(SQ.i-1)" style="flex:1;padding:12px">← मागील</button><button onclick="schExSkip()" style="flex:1;padding:12px;background:#fef08a;color:#713f12">⏭ नंतर</button><button '+(SQ.i<n-1?'':'disabled ')+'onclick="schExGo(SQ.i+1)" style="flex:1;padding:12px">पुढील →</button></div>'
+  +'<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0"><small style="grid-column:1/-1;color:var(--mut)">🟩 उत्तर दिले · 🟨 सोडलेले · ⬜ पाहिले नाही</small>'+pal+'</div>'
+  +'<button onclick="schExSubmit(0)" style="width:100%;padding:14px;margin:8px 0;background:#16a34a;color:#fff;font-weight:800">✅ पेपर सबमिट करा</button>');
+ var a=SQ.an[SQ.i],b=document.getElementById('so'+a);if(a>=0&&b){b.style.outline='3px solid #4f46e5';b.style.background='#e0e7ff'}schExTick()}
+function schExGo(j){if(j<0||j>=SQ.l.length)return;SQ.i=j;schQ();window.scrollTo(0,0)}
+function schExAns(k){SQ.an[SQ.i]=k;SQ.sk[SQ.i]=0;var y=window.scrollY;schQ();window.scrollTo(0,y)}
+function schExSkip(){var n=SQ.l.length,i=SQ.i,k,j;if(!(SQ.an[i]>=0))SQ.sk[i]=1;for(k=1;k<n;k++){j=(i+k)%n;if(!(SQ.an[j]>=0)){schExGo(j);return}}schExGo(i)}
+function schExSubmit(auto){var left=0;SQ.l.forEach(function(q,j){if(!(SQ.an[j]>=0))left++});if(!auto&&left&&!confirm(SD(left)+' प्रश्न राहिले आहेत. तरीही सबमिट करायचे?'))return;
+ clearInterval(window.SCHTID);SQ.fin=1;SQ.res=[];SQ.s=0;SQ.sc=left;SQ.tk=Math.min(Date.now()-SQ.t0,SQ.dur);SQ.auto=auto;
+ SQ.l.forEach(function(q,j){var a=SQ.an[j],ok=a===q.a?1:0;SQ.res.push({ok:ok});if(a>=0){try{schWrongNote(q,ok)}catch(e){}}if(ok)SQ.s++});
+ schPaperResult()}
