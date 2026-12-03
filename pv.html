@@ -82,7 +82,7 @@ canvas#sg,canvas#sg2,canvas#sg3{width:100%;height:150px;border:1px dashed #64748
   <label for="nc">नवीन ४ अंकी कोड</label><input id="nc" inputmode="numeric" maxlength="4">
   <button id="ac" class="g">कोड सेट करा</button><div id="am"></div>
 </details>
-<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 13 (दोन अधिकारी)</div>
+<div style="text-align:center;font-size:13px;color:#475569;margin:18px 0 6px">विकसक: <b>जी. एम. नदाफ</b> • आवृत्ती 14 (फक्त पट)</div>
 </div>
 
 <script>
@@ -109,7 +109,7 @@ function draw(j){S=j.s;$('sn').textContent=S.n;$('sm').textContent='UDISE '+S.u+
   var prev=j.prev;setOff(S.o||[],prev&&prev.o);var hh=(prev&&prev.h)?prev:(j.last?{h:j.last.h,m:j.last.m}:null);$('hm').value=hh?hh.h:'';$('hmm').value=hh?hh.m:'';
   PH={};(j.ph||[]).forEach(function(k){PH[k]=1});ST=[];
   S.c.forEach(function(n,i){var K=i+1,g=prev&&prev.g&&prev.g[K],dl=prev&&prev.d&&prev.d[K],us;
-    if(n>0&&g&&g.length)us=g.map(function(d){return{t:d.t||'',ub:String(d.ub),ug:String(d.ug),ab:String(d.ab),ag:String(d.ag),pb:String(d.pb),pg:String(d.pg)}});
+    if(n>0&&g&&g.length)us=g.map(function(d){return{t:d.t||'',ub:String(d.ub),ug:String(d.ug),ab:/A/.test(prev.fl||'')?'':String(d.ab),ag:/A/.test(prev.fl||'')?'':String(d.ag),pb:/P/.test(prev.fl||'')?'':String(d.pb),pg:/P/.test(prev.fl||'')?'':String(d.pg)}});
     else if(n>0&&dl&&dl.length)us=dl.map(function(d){var u=blank();u.t=d.t;return u});else us=[blank()];
     ST.push({us:us})});
   render();
@@ -209,14 +209,17 @@ function tot(){var tp=0,pb=0,pg=0,N=function(v){return Number(v||0)};
       u.T.ub.textContent=ub+ug;u.T.ab.textContent=N(u.ab)+N(u.ag);u.T.pb.textContent=N(u.pb)+N(u.pg);
       [['ab','ub'],['pb','ub'],['ag','ug'],['pg','ug']].forEach(function(p){u.E[p[0]].className=N(u[p[0]])>N(u[p[1]])?'bad':''})});
     var e=document.getElementById('sd'+i);if(e){var ok=sp===n;e.textContent=(s.us.length>1?'तुकड्यांचा ':'')+'यु-डायस पट बेरीज: '+sp+' / '+n+(ok?' ✓':' — शाळा यादीतील पटाशी जुळवा');e.style.color=ok?'#1b6b33':'#a12a1f'}});
-  var tu=pb+pg;$('sum').innerHTML='एकूण पट '+tp+' • उपस्थित '+tu+' (मुले '+pb+', मुली '+pg+')<br>गैरहजर '+(tp-tu)+' • उपस्थिती '+(tp?(tu*100/tp).toFixed(1):0)+'%'}
-function save(){msg('m2','','');var pr=[],gd={},F={ub:'यु-डायस पट मुले',ug:'यु-डायस पट मुली',ab:'Adhar Valid मुले',ag:'Adhar Valid मुली',pb:'उपस्थित मुले',pg:'उपस्थित मुली'};
+  if(emptyState(['pb','pg'])===1){$('sum').innerHTML='एकूण पट '+tp+' • उपस्थिती अजून भरलेली नाही';return}var tu=pb+pg;$('sum').innerHTML='एकूण पट '+tp+' • उपस्थित '+tu+' (मुले '+pb+', मुली '+pg+')<br>गैरहजर '+(tp-tu)+' • उपस्थिती '+(tp?(tu*100/tp).toFixed(1):0)+'%'}
+function emptyState(a){var e=0,t=0;S.c.forEach(function(n,i){if(n<=0)return;ST[i].us.forEach(function(d){a.forEach(function(f){t++;if(d[f]==='')e++})})});return e===t?1:(e===0?0:-1)}
+function save(){msg('m2','','');var pr=[],gd={},eA=emptyState(['ab','ag']),eP=emptyState(['pb','pg']);
+  if(eA<0){msg('m2','er','Adhar Valid: सर्व इयत्तांसाठी भरा किंवा सर्व रिकामे ठेवा.');return}if(eP<0){msg('m2','er','उपस्थित: सर्व इयत्तांसाठी भरा किंवा सर्व रिकामे ठेवा (फक्त पट भरत असाल तर उपस्थित रिकामे ठेवा).');return}
+  var fl=(eA===1?'A':'')+(eP===1?'P':''),F={ub:'यु-डायस पट मुले',ug:'यु-डायस पट मुली',ab:'Adhar Valid मुले',ag:'Adhar Valid मुली',pb:'उपस्थित मुले',pg:'उपस्थित मुली'};
   for(var i=0;i<12;i++){var n=S.c[i],s=ST[i];if(n<=0){pr.push(0);continue}
     var sp=0,su=0,o2=[],multi=s.us.length>1;
     for(var k=0;k<s.us.length;k++){var d=s.us[k],t=String(d.t||'').trim(),nm='इयत्ता '+(i+1)+(multi?' ('+t+')':'');
       if(multi&&!t){msg('m2','er','इयत्ता '+(i+1)+': तुकडीचे नाव टाका.');return}
       var o={};if(multi)o.t=t;
-      for(var f in F){if(d[f]===''){msg('m2','er',nm+': '+F[f]+' टाका (० असल्यास ० टाका).');d.E[f].focus();return}
+      for(var f in F){if((eA===1&&(f==='ab'||f==='ag'))||(eP===1&&(f==='pb'||f==='pg'))){o[f]=0;continue}if(d[f]===''){msg('m2','er',nm+': '+F[f]+' टाका (० असल्यास ० टाका).');d.E[f].focus();return}
         var v=Number(d[f]);if(!(v>=0)||Math.floor(v)!==v){msg('m2','er',nm+': '+F[f]+' संख्या चुकीची आहे.');d.E[f].focus();return}o[f]=v}
       if(o.pb>o.ub||o.pg>o.ug){msg('m2','er',nm+': उपस्थित संख्या यु-डायस पटापेक्षा जास्त आहे.');return}
       if(o.ab>o.ub||o.ag>o.ug){msg('m2','er',nm+': Adhar Valid संख्या यु-डायस पटापेक्षा जास्त आहे.');return}
@@ -226,9 +229,9 @@ function save(){msg('m2','','');var pr=[],gd={},F={ub:'यु-डायस प�
   var ol=offList(),o=ol.join(' | ');if(!ol.length){msg('m2','er','किमान एक अधिकारी निवडा / नाव टाका.');return}if(ol.length>2||o.length>200){msg('m2','er','जास्तीत जास्त दोन अधिकारी चालतात.');return}
   var hm=$('hm').value.trim(),hmm=$('hmm').value.replace(/\D/g,'');if(!hm){msg('m2','er','मुख्याध्यापकाचे नाव टाका.');$('hm').focus();return}if(!/^[6-9]\d{9}$/.test(hmm)){msg('m2','er','मुख्याध्यापकाचा १० अंकी मोबाईल नंबर बरोबर टाका.');$('hmm').focus();return}
   $('sv').disabled=true;$('sv').textContent='सेव्ह होत आहे…';
-  api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,gd:gd,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
+  api('save',{udise:S.u,dt:$('dt').value,officer:o,hm:hm,hmm:hmm,pres:pr,gd:gd,fl:fl,remark:$('rm').value}).then(function(j){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';
     if(!j.ok){if(j.e==='bad'){logout();return}msg('m2','er',ERR(j));return}
-    $('pb').className='g';var okt=(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).';msg('m2','ok',okt);
+    $('pb').className='g';var okt=(j.upd?'नोंद अद्ययावत झाली. ':'नोंद सेव्ह झाली. ')+(j.tu===null?'पट '+j.tp+' (उपस्थिती नंतर भरता येईल).':'पट '+j.tp+', उपस्थित '+j.tu+', गैरहजर '+j.ab+' ('+j.pct+'%).');msg('m2','ok',okt);
     if(SG3)api('sign',{udise:S.u,dt:$('dt').value,w:'o2',img:$('sg3').toDataURL('image/png')}).then(function(r){$('sgn3').textContent=r.ok?'स्वाक्षरी जतन झाली.':'दुसऱ्या अधिकाऱ्याची स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+') — पुन्हा सेव्ह करा.'}).catch(function(){$('sgn3').textContent='दुसऱ्या अधिकाऱ्याची स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.'});
     if(SG2)api('sign',{udise:S.u,dt:$('dt').value,w:'o',img:$('sg2').toDataURL('image/png')}).then(function(r){$('sgn2').textContent=r.ok?'स्वाक्षरी जतन झाली.':'अधिकाऱ्याची स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+') — पुन्हा सेव्ह करा.'}).catch(function(){$('sgn2').textContent='अधिकाऱ्याची स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.'});
     if(SG)api('sign',{udise:S.u,dt:$('dt').value,img:$('sg').toDataURL('image/png')}).then(function(r){msg('m2',r.ok?'ok':'er',r.ok?okt+' स्वाक्षरी जतन झाली.':okt+' पण स्वाक्षरी जतन झाली नाही ('+(r.e||r._s)+').');if(r.ok)$('sgn').textContent='स्वाक्षरी जतन झाली.'}).catch(function(){msg('m2','er',okt+' पण स्वाक्षरी पाठवता आली नाही — पुन्हा सेव्ह करा.')})}).catch(function(){$('sv').disabled=false;$('sv').textContent='सेव्ह करा';msg('m2','er','नेटवर्क त्रुटी — पुन्हा सेव्ह करा.')})}
@@ -241,10 +244,10 @@ function loadRep(cb){msg('m3','','');var b={};if($('rs').value==='d')b.dt=$('rd'
 function showRep(){var K={},ord=[];RR.forEach(function(r){if(!K[r[3]]){K[r[3]]=[];ord.push(r[3])}K[r[3]].push(r)});
   var box=$('rep');box.innerHTML='';var D=0;RR.forEach(function(r){if(r[5]!==null)D++});
   var h=document.createElement('div');h.className='card';h.innerHTML='<b></b>';h.firstChild.textContent='एकूण '+RR.length+' शाळांपैकी '+D+' शाळांची नोंद झाली, '+(RR.length-D)+' बाकी.';box.appendChild(h);
-  ord.forEach(function(k){var L=K[k],d=0,tp=0,tu=0;L.forEach(function(r){if(r[5]!==null){d++;tp+=r[4];tu+=r[5]}});
+  ord.forEach(function(k){var L=K[k],d=0,tp=0,tu=0;L.forEach(function(r){if(r[5]!==null){d++;tp+=r[4];tu+=Math.max(0,r[5])}});
     var dv=document.createElement('details');dv.className='kd';var sm=document.createElement('summary');sm.textContent=k+' — '+d+'/'+L.length+' शाळा';var bar=document.createElement('div');bar.className='bar';var bi=document.createElement('i');bi.style.width=Math.round(d*100/L.length)+'%';bar.appendChild(bi);sm.appendChild(bar);dv.appendChild(sm);
     L.forEach(function(r){var it=document.createElement('div');it.className='it';var a=document.createElement('span'),b=document.createElement('span');a.textContent=r[1]+' ('+r[0]+')';
-      if(r[5]!==null){b.className='dn';b.textContent=r[5]+'/'+r[4]+' ✓';var pr=document.createElement('a');pr.href='#';pr.textContent=' 🖨';pr.onclick=function(e){e.preventDefault();sheet(r[0],r[7])};b.appendChild(pr);if(r[8]>0){var pb=document.createElement('a');pb.href='#';pb.textContent=' 📷'+r[8];pb.onclick=function(e){e.preventDefault();togglePics(it,r)};b.appendChild(pb)}}else{b.className='pd';b.textContent='बाकी'}it.appendChild(a);it.appendChild(b);dv.appendChild(it)});box.appendChild(dv)})}
+      if(r[5]!==null){b.className='dn';b.textContent=(r[5]<0?'पट '+r[4]+' ✓ (उपस्थिती बाकी)':r[5]+'/'+r[4]+' ✓');var pr=document.createElement('a');pr.href='#';pr.textContent=' 🖨';pr.onclick=function(e){e.preventDefault();sheet(r[0],r[7])};b.appendChild(pr);if(r[8]>0){var pb=document.createElement('a');pb.href='#';pb.textContent=' 📷'+r[8];pb.onclick=function(e){e.preventDefault();togglePics(it,r)};b.appendChild(pb)}}else{b.className='pd';b.textContent='बाकी'}it.appendChild(a);it.appendChild(b);dv.appendChild(it)});box.appendChild(dv)})}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function mg(g){g=String(g||'');var m=/^\d+/.exec(g),c=m?+m[0]:0,t='',a='';
   if(c===16)t='जि.प.';else if(c===10)t='शासकीय';else t='खाजगी';
@@ -258,8 +261,8 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
   var g=j.rec.g||{},val=function(K,f){if(c[K-1]<=0)return 0;var a=g[K];if(!a||!a.length)return null;var t=0;a.forEach(function(u){t+=Number(u[f]||0)});return t},
     grp=function(idx,f){var t=0;for(var q=0;q<idx.length;q++){var v=val(idx[q],f);if(v===null)return'';t+=v}return t},
     add=function(x,y){return x===''||y===''?'':x+y};
-  var tr=rows.map(function(r){var I=r[1],ub=grp(I,'ub'),ug=grp(I,'ug'),ab=grp(I,'ab'),ag=grp(I,'ag'),pb=grp(I,'pb'),pg=grp(I,'pg');
-    return'<tr'+(r[2]?' class="b"':'')+'><td class="l">'+r[0]+'</td><td>'+ub+'</td><td>'+ug+'</td><td>'+sm(c,I)+'</td><td>'+ab+'</td><td>'+ag+'</td><td>'+add(ab,ag)+'</td><td>'+pb+'</td><td>'+pg+'</td><td>'+sm(p,I)+'</td></tr>'}).join('');
+  var FL=j.rec.fl||'',tr=rows.map(function(r){var I=r[1],ub=grp(I,'ub'),ug=grp(I,'ug'),ab=grp(I,'ab'),ag=grp(I,'ag'),pb=grp(I,'pb'),pg=grp(I,'pg');if(/A/.test(FL)){ab='';ag=''}if(/P/.test(FL)){pb='';pg=''}
+    return'<tr'+(r[2]?' class="b"':'')+'><td class="l">'+r[0]+'</td><td>'+ub+'</td><td>'+ug+'</td><td>'+sm(c,I)+'</td><td>'+ab+'</td><td>'+ag+'</td><td>'+add(ab,ag)+'</td><td>'+pb+'</td><td>'+pg+'</td><td>'+(/P/.test(FL)?'':sm(p,I))+'</td></tr>'}).join('');
   var d=String(j.dt).split('-').reverse().join('/');
   var H='<div class="ps"><h2>शिक्षण विभाग - पंचायत समिती, जत</h2><h3>पट पडताळणी तक्ता</h3><div class="ref">संदर्भ - मा. शिक्षण संचालक प्राथमिक व माध्यमिक पुणे यांच्याकडील जाक्र.शिसंमा./दि.8 ब 2025-26/1820129 दि. - ३१/०३/२०२६.</div>'
    +'<table><tr><td class="l" style="width:30%"><b>केंद्राचे नाव</b></td><td class="l" colspan="2">'+esc(s.k)+'</td></tr>'
@@ -283,7 +286,7 @@ function picGrid(box,j){box.textContent='';if(!j.ok||!j.pics.length){box.textCon
 function togglePics(it,r){var nx=it.nextSibling;if(nx&&nx.className==='pw ipw'){nx.remove();return}var box=document.createElement('div');box.className='pw ipw';box.textContent='फोटो लोड होत आहेत…';it.parentNode.insertBefore(box,it.nextSibling);
   api('pics',{udise:r[0],dt:r[7]}).then(function(j){picGrid(box,j)}).catch(function(){box.textContent='त्रुटी.'})}
 function csv(){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},L=[['अ.क्र.','UDISE','शाळा','माध्यम','केंद्र','एकूण पट','उपस्थित','गैरहजर','उपस्थिती %','तारीख','अधिकारी','मुख्याध्यापक','मुख्याध्यापक मोबाईल']];
-  RR.forEach(function(r,i){var p=r[5];L.push([i+1,r[0],r[1],r[2],r[3],r[4],p===null?'':p,p===null?'':r[4]-p,p===null||!r[4]?'':Math.round(p*1000/r[4])/10,r[7],r[6],r[9],r[10]])});
+  RR.forEach(function(r,i){var p=r[5]<0?null:r[5];L.push([i+1,r[0],r[1],r[2],r[3],r[4],p===null?'':p,p===null?'':r[4]-p,p===null||!r[4]?'':Math.round(p*1000/r[4])/10,r[7],r[6],r[9],r[10]])});
   var b=new Blob(['﻿'+L.map(function(x){return x.map(q).join(',')}).join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pat_padtalni.csv';document.body.appendChild(a);a.click();a.remove()}
 $('rl').onclick=function(){loadRep(showRep)};$('rx').onclick=function(){loadRep(csv)};
 
