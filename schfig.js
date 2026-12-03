@@ -439,11 +439,37 @@ function dirQ(){var ty=R(3),f,qt,e,o;
   else{qt='नकाशावर "'+t[0]+'" हे ठिकाण "'+cc+'" च्या कोणत्या दिशेला आहे? (वर "उ" हे उत्तर दर्शवते)';var cands=['उत्तर','दक्षिण','पूर्व','पश्चिम'],ob=shuf(cands);o={o:ob,a:ob.indexOf(dn)};e=t[0]+' हे '+cc+' च्या '+dn+' दिशेला आहे.'}}
  return mk('दिशा',qt,f,o.o,o.a,e)}
 
+
+/* ---------- English: preposition चित्र, map reading ---------- */
+function engPrepQ(){var ty=pick(['on','under','in','between','near','behind']),ob=pick(['ball','cat','book','bag']),g='',ans=ty,bx=pick(['box','table','chair']),qt;
+ var ball=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#f97316" stroke="'+INK+'" stroke-width="2.5"/>'};
+ function table(x){return '<rect x="'+x+'" y="70" width="90" height="10" fill="#a16207" stroke="'+INK+'" stroke-width="2.5"/><line x1="'+(x+10)+'" y1="80" x2="'+(x+10)+'" y2="120" stroke="'+INK+'" stroke-width="5"/><line x1="'+(x+80)+'" y1="80" x2="'+(x+80)+'" y2="120" stroke="'+INK+'" stroke-width="5"/>'}
+ function box(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fde68a" stroke="'+INK+'" stroke-width="2.5"/>'}
+ var prep={on:['on'],under:['under'],in:['in'],between:['between'],near:['near'],behind:['behind']};
+ if(ty==='on'){g=table(40)+ball(85,59);qt='The ball is ......... the table.';ans='on'}
+ else if(ty==='under'){g=table(40)+ball(85,108);qt='The ball is ......... the table.';ans='under'}
+ else if(ty==='in'){g='<path d="M50 60 L50 115 L140 115 L140 60" fill="#fde68a" stroke="'+INK+'" stroke-width="3"/>'+ball(95,102);qt='The ball is ......... the box.';ans='in'}
+ else if(ty==='between'){g=box(20,70,50,50)+box(130,70,50,50)+ball(100,108);qt='The ball is ......... the two boxes.';ans='between'}
+ else if(ty==='near'){g=box(30,70,60,50)+ball(125,108);qt='The ball is ......... the box.';ans='near'}
+ else{g=ball(95,92)+box(60,75,70,45);qt='The ball is ......... the box.';ans='behind'}
+ if(ty==='behind')g='<circle cx="100" cy="66" r="11" fill="#f97316" stroke="'+INK+'" stroke-width="2.5"/>'+box(60,75,80,45);
+ var f=svgQ(200,130,g+'<line x1="6" y1="120" x2="194" y2="120" stroke="'+GR+'" stroke-width="3"/>',240),o=shuf(['on','under','in','between','near','behind'].filter(function(x){return x!==ans}).slice(0,6));o=shuf([ans].concat(o.slice(0,3)));
+ return mk('Grammar','Look at the picture and fill in the blank with the correct word :  '+qt,f,o,o.indexOf(ans),'The ball is '+ans+' the '+(/table/.test(qt)?'table':/two boxes/.test(qt)?'boxes':'box')+'.')}
+var ENDN={'0,-1':'north','0,1':'south','1,0':'east','-1,0':'west'},ENO={north:'south',south:'north',east:'west',west:'east'};
+function engMapQ(){var P=shuf(['school','park','temple','hospital','library','market']),cc=P[0],pl=[[P[1],0,-1],[P[2],1,0],[P[3],0,1],[P[4],-1,0]],g3='';
+ pl.forEach(function(p){var x=125+p[1]*90,y=90+p[2]*60;g3+='<line x1="125" y1="90" x2="'+x+'" y2="'+y+'" stroke="'+GR+'" stroke-width="2"/><rect x="'+(x-34)+'" y="'+(y-12)+'" width="68" height="24" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="2"/>'+T(x,y+5,13,p[0],INK,'middle',700)});
+ g3+='<rect x="85" y="76" width="80" height="28" rx="12" fill="#e0e7ff" stroke="'+INK+'" stroke-width="2.5"/>'+T(125,95,14,cc,INK,'middle',800);
+ g3+='<defs><marker id="ar3" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+INK+'"/></marker></defs><line x1="238" y1="165" x2="238" y2="135" stroke="'+INK+'" stroke-width="3" marker-end="url(#ar3)"/>'+T(238,130,13,'N',INK,'middle',800);
+ var f=svgQ(270,176,g3,300),t=pick(pl),dn=ENDN[t[1]+','+t[2]],qt,o,e,ty=R(2);
+ if(ty===0){qt='Look at the map ( N = north ). The '+t[0]+' is to the ......... of the '+cc+'.';var c=shuf(['north','south','east','west']);o=c;e='The '+t[0]+' is to the '+dn+' of the '+cc+'.'}
+ else{var op=ENO[dn],pp=pl.filter(function(p){return ENDN[p[1]+','+p[2]]===op})[0][0];qt='Look at the map ( N = north ). Which place is to the '+op+' of the '+cc+'?';var oo=shuf(P.filter(function(x){return x!==cc&&x!==pp}).slice(0,3).concat([pp]));o=oo;dn=null;e='The '+pp+' is to the '+op+' of the '+cc+'.';return mk('Numerical Information',qt,f,oo,oo.indexOf(pp),e)}
+ return mk('Numerical Information',qt,f,o,o.indexOf(dn),e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
  if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;if(g==='संख्याज्ञान'&&/^पाच अंकांपर्यंतच्या/.test(x))return abacusQ;if(g==='भूमिती'&&/^इष्टिकाचिती/.test(x))return solidQ;return null}
- if(/इंग्रजी/.test(k)){if(g==='Stock Expressions'&&/^Correlation/.test(x))return engClockQ;return null}
+ if(/इंग्रजी/.test(k)){if(g==='Stock Expressions'&&/^Correlation/.test(x))return engClockQ;if(g==='Grammar'&&x==='Prepositions')return engPrepQ;if(g==='Numerical Information'&&/^Showing the directions/.test(x))return engMapQ;return null}
  if(!/बुद्धिमत्ता/.test(k))return null;
  if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
  if(g==='आरशातील प्रतिमा'&&FIGK[x])return function(){return reflQ('h',FIGK[x])};
@@ -479,13 +505,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[dirQ,abacusQ,cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[engPrepQ,engMapQ,dirQ,abacusQ,cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{dir:dirQ,abacus:abacusQ,cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{engprep:engPrepQ,engmap:engMapQ,dir:dirQ,abacus:abacusQ,cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
