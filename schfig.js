@@ -351,6 +351,16 @@ function pictoQ(){var cats=shuf(['आंबे','केळी','संत्र�
  else{var mx=Math.max.apply(null,cnt),mn=Math.min.apply(null,cnt);if(mx===mn)return pictoQ();ans=(mx+mn)*sc;qt='सर्वात जास्त व सर्वात कमी नग असलेल्या फळांची मिळून एकूण संख्या किती?';ex=[mx*sc,(mx-mn)*sc];e='('+md(mx)+' + '+md(mn)+') × '+md(sc)+' = '+md(ans)+'.'}
  var o=numOpts(ans,ex);return mk('चित्रालेख',qt,f,o.o,o.a,e)}
 
+
+/* ---------- घनाचे जाळे: समोरासमोरचा अंक ---------- */
+function diceQ(){var nums=shuf([1,2,3,4,5,6]),cs=34,ox=10,oy=10,pos=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],nm={U:nums[0],L:nums[1],F:nums[2],R:nums[3],B:nums[4],D:nums[5]},key=['U','L','F','R','B','D'],opp={U:'D',D:'U',L:'R',R:'L',F:'B',B:'F'},g='';
+ key.forEach(function(k,i){g+='<rect x="'+(ox+pos[i][0]*cs)+'" y="'+(oy+pos[i][1]*cs)+'" width="'+cs+'" height="'+cs+'" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+T(ox+pos[i][0]*cs+cs/2,oy+pos[i][1]*cs+cs/2+7,20,md(nm[k]),INK,'middle',700)});
+ var f=svgQ(20+4*cs,20+3*cs,g,20+4*cs+60),pk=pick(key),ans=nm[opp[pk]],q=nm[pk],ty=R(2),qt,e,ex,o,ai;
+ var rest=shuf([1,2,3,4,5,6].filter(function(x){return x!==ans&&x!==q}));
+ if(ty===0){qt='आकृतीतील जाळे दुमडून घन तयार केला. '+md(q)+' च्या समोरच्या पृष्ठावर कोणता अंक येईल?';e='जाळ्यात एका ओळीत असलेली एकआड एक पृष्ठे समोरासमोर येतात; '+md(q)+' च्या समोर '+md(ans)+' येतो.';o=[ans].concat(rest.slice(0,3))}
+ else{qt='घन तयार केल्यावर '+md(q)+' च्या शेजारी कोणता अंक येणार नाही?';e='समोरासमोरचे पृष्ठ शेजारी येत नाही; '+md(q)+' च्या समोर '+md(ans)+' येतो.';o=[ans].concat(rest.slice(0,3))}
+ o=shuf(o);ai=o.indexOf(ans);return mk('आकृत्या मोजणे',qt,f,o.map(md),ai,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
@@ -364,7 +374,7 @@ function gens(c,k,g,x){if(+c!==4)return null;
  if(g==='क्रम ओळखणे'&&x==='आकृत्यांची मालिका')return seqQ;
  if(g==='गटाशी जुळणारे पद'&&x==='आकृत्या')return groupQ;
  if(g==='समान पद ओळखणे')return sameQ;
- if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return countQ;
+ if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return function(){return R(3)===0?diceQ():countQ()};
  if(g==='कूटप्रश्न'&&x==='वेन आकृती')return vennQ;
  if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
  if(g==='कूटप्रश्न'&&x==='रांगेतील स्थान')return rowQ;
@@ -391,13 +401,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
