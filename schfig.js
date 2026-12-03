@@ -390,10 +390,26 @@ function cubesQ(){var r=2+R(2),c=2+R(2),H=[],cs=40,g='',tot=0,i,j,mx=0;
  else{var fr=0;for(j=0;j<c;j++){var m2=0;for(i=0;i<r;i++)if(H[i][j]>m2)m2=H[i][j];fr+=m2}ans=fr;qt='आकृतीच्या खालच्या बाजूकडून रचनेकडे पाहिल्यास एकूण किती चौरस दिसतील? (प्रत्येक स्तंभातील सर्वांत उंच ढीग मोजा)';x=[tot,fr+1,fr-1];e='प्रत्येक स्तंभातील सर्वांत मोठे आकडे मिळून '+md(fr)+'.'}
  var o=numOpts(ans,x);return mk('आकृत्या मोजणे','ठोकळे एकावर एक रचले आहेत; आकृती वरून पाहिलेली असून आकडा = त्या जागेवरील ठोकळ्यांची संख्या. '+qt,f,o.o,o.a,e)}
 
+
+/* ---------- मण्यांचा गणक (अबॅकस) ---------- */
+function abacusQ(){var nd=3+R(2),dg=[],i,j,n=0,labs=['एकक','दशक','शतक','सहस्र'],W=40+nd*64,H=150,g='<rect x="6" y="128" width="'+(W-12)+'" height="8" rx="3" fill="#cbd5e1"/>';
+ for(i=0;i<nd;i++){var d=(i===0?1:0)+R(i===0?9:10);if(i===nd-1&&d===0)d=1+R(9);dg.push(d)}
+ dg.reverse();
+ for(i=0;i<nd;i++){var cx=36+i*64,rod=nd-1-i;g+='<line x1="'+cx+'" y1="8" x2="'+cx+'" y2="128" stroke="'+INK+'" stroke-width="3"/>';
+  for(j=0;j<dg[i];j++)g+='<ellipse cx="'+cx+'" cy="'+(120-j*11)+'" rx="14" ry="5.5" fill="'+FILL+'" stroke="#fff" stroke-width="1"/>';
+  g+=T(cx,148,11,labs[rod],'#475569','middle',700)}
+ for(i=0;i<nd;i++)n=n*10+dg[i];
+ var f=svgQ(W,H+8,g,W+60),ty=R(4),qt,ans,e,x,k=R(nd),rod2=nd-1-k;
+ if(ty===0){ans=n;qt='मण्यांच्या गणकावर दर्शवलेली संख्या कोणती?';x=[parseInt(dg.slice().reverse().join('')),n+10,n-10,n+100];e='प्रत्येक दांडीवरील मणी = त्या स्थानाचा अंक. संख्या '+md(n)+'.'}
+ else if(ty===1){ans=dg[k]*Math.pow(10,rod2);qt=md(labs[rod2]?dg[k]:dg[k])+' मणी असलेल्या दांडीची किंमत किती?';qt='"'+labs[rod2]+'" लिहिलेल्या दांडीवरील मण्यांची एकूण किंमत किती?';x=[dg[k],dg[k]*Math.pow(10,Math.min(rod2+1,4)),dg[k]*Math.pow(10,Math.max(rod2-1,0))];e=md(dg[k])+' मणी × '+md(Math.pow(10,rod2))+' = '+md(ans)+'.'}
+ else if(ty===2){ans=dg.reduce(function(a,b){return a+b},0);qt='गणकावरील सर्व मण्यांची संख्या (अंकांची बेरीज) किती?';x=[ans+1,ans-1,n%100];e='सर्व दांड्यांवरील मणी मिळून '+md(ans)+'.'}
+ else{ans=n+Math.pow(10,nd-1-0>3?3:0);var add=pick([1,10,100]);ans=n+add;qt='या गणकावरील संख्येत '+md(add)+' मिळवल्यास संख्या किती होईल?';x=[n-add,n+add*10,n+add+1];e=md(n)+' + '+md(add)+' = '+md(ans)+'.'}
+ var o=numOpts(ans,x);return mk(ty===1?'संख्याज्ञान':'संख्याज्ञान',qt,f,o.o,o.a,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
- if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;if(g==='भूमिती'&&/^इष्टिकाचिती/.test(x))return solidQ;return null}
+ if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;if(g==='संख्याज्ञान'&&/^पाच अंकांपर्यंतच्या/.test(x))return abacusQ;if(g==='भूमिती'&&/^इष्टिकाचिती/.test(x))return solidQ;return null}
  if(/इंग्रजी/.test(k)){if(g==='Stock Expressions'&&/^Correlation/.test(x))return engClockQ;return null}
  if(!/बुद्धिमत्ता/.test(k))return null;
  if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
@@ -430,13 +446,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[abacusQ,cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{abacus:abacusQ,cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
