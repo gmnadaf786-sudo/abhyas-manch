@@ -406,6 +406,39 @@ function abacusQ(){var nd=3+R(2),dg=[],i,j,n=0,labs=['एकक','दशक','�
  else{ans=n+Math.pow(10,nd-1-0>3?3:0);var add=pick([1,10,100]);ans=n+add;qt='या गणकावरील संख्येत '+md(add)+' मिळवल्यास संख्या किती होईल?';x=[n-add,n+add*10,n+add+1];e=md(n)+' + '+md(add)+' = '+md(ans)+'.'}
  var o=numOpts(ans,x);return mk(ty===1?'संख्याज्ञान':'संख्याज्ञान',qt,f,o.o,o.a,e)}
 
+
+/* ---------- दिशा : मार्ग, होकायंत्र, नकाशा ---------- */
+var DN={'0,-1':'उत्तर','0,1':'दक्षिण','1,0':'पूर्व','-1,0':'पश्चिम','1,-1':'ईशान्य','1,1':'आग्नेय','-1,1':'नैऋत्य','-1,-1':'वायव्य'};
+var DOPP={'उत्तर':'दक्षिण','दक्षिण':'उत्तर','पूर्व':'पश्चिम','पश्चिम':'पूर्व','ईशान्य':'नैऋत्य','नैऋत्य':'ईशान्य','आग्नेय':'वायव्य','वायव्य':'आग्नेय'};
+var DALL=['उत्तर','ईशान्य','पूर्व','आग्नेय','दक्षिण','नैऋत्य','पश्चिम','वायव्य'];
+function dirOpts(ans){var c=shuf(DALL.filter(function(x){return x!==ans})).slice(0,3),o=shuf([ans].concat(c));return {o:o,a:o.indexOf(ans)}}
+function dirQ(){var ty=R(3),f,qt,e,o;
+ if(ty===0){var V=[[0,-1],[0,1],[1,0],[-1,0]],v1=pick(V),v2=pick(V.filter(function(v){return v[0]*v1[0]+v[1]*v1[1]===0})),a=1+R(3),b=1+R(3),u=30,px=[0,0],p1=[v1[0]*a,v1[1]*a],p2=[p1[0]+v2[0]*b,p1[1]+v2[1]*b];
+  var xs=[0,p1[0],p2[0]],ys=[0,p1[1],p2[1]],mnx=Math.min.apply(null,xs),mxx=Math.max.apply(null,xs),mny=Math.min.apply(null,ys),mxy=Math.max.apply(null,ys);
+  function X(x){return 30+(x-mnx)*u}function Y(y){return 30+(y-mny)*u}
+  var W=60+(mxx-mnx)*u+50,H=60+(mxy-mny)*u,nm=['सुरुवात','','शेवट'],g='<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+FILL+'"/></marker></defs>';
+  g+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(p1[0])+'" y2="'+Y(p1[1])+'" stroke="'+FILL+'" stroke-width="3" marker-end="url(#ar)"/><line x1="'+X(p1[0])+'" y1="'+Y(p1[1])+'" x2="'+X(p2[0])+'" y2="'+Y(p2[1])+'" stroke="'+FILL+'" stroke-width="3" marker-end="url(#ar)"/>';
+  g+='<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="5" fill="#16a34a"/>'+T(X(0)+12,Y(0)+4,13,'अ','#16a34a','start',800)+'<circle cx="'+X(p2[0])+'" cy="'+Y(p2[1])+'" r="5" fill="#dc2626"/>'+T(X(p2[0])+(v2[0]>0?-12:12),Y(p2[1])+(v2[1]!==0?(v2[1]>0?16:-8):-10),13,'ब','#dc2626','middle',800);
+  var cx=W-26;g+='<line x1="'+cx+'" y1="'+(H-8)+'" x2="'+cx+'" y2="'+(H-38)+'" stroke="'+INK+'" stroke-width="3" marker-end="url(#ar)"/>'+T(cx,H-42,13,'उ',INK,'middle',800);
+  f=svgQ(W,H+8,g,W+40);
+  var dx=Math.sign(p2[0]),dy=Math.sign(p2[1]),ans=DN[dx+','+dy];
+  if(!ans||(dx===0&&dy===0))return dirQ();
+  qt='आकृतीत "अ" या ठिकाणाहून निघालेला मुलगा आकृतीत दाखवल्याप्रमाणे आधी '+md(a)+' एकक व नंतर '+md(b)+' एकक चालून "ब" ला पोहोचला. वर "उ" हे उत्तर दर्शवते. तर "ब" हे ठिकाण "अ" पासून कोणत्या दिशेला आहे?';
+  e='"अ" पासून "ब" हे '+ans+' दिशेला आहे.';o=dirOpts(ans)}
+ else if(ty===1){var k=R(8),W2=230,cxx=115,cyy=100,g2='',i;
+  for(i=0;i<8;i++){var an=i*Math.PI/4,x2=cxx+Math.sin(an)*72,y2=cyy-Math.cos(an)*72;g2+='<line x1="'+cxx+'" y1="'+cyy+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(i===k?'#dc2626':GR)+'" stroke-width="'+(i===k?5:2)+'"/>'+(i%2===0?T(cxx+Math.sin(an)*90,cyy-Math.cos(an)*90+4,13,DALL[i],INK,'middle',800):'')}
+  g2+='<circle cx="'+cxx+'" cy="'+cyy+'" r="5" fill="'+INK+'"/>';f=svgQ(230,206,g2,250);
+  var oppQ=R(2);var ans2=oppQ?DOPP[DALL[k]]:DALL[k];qt=oppQ?'होकायंत्राच्या आकृतीत लाल रेषा दाखवत असलेल्या दिशेच्या विरुद्ध दिशा कोणती?':'होकायंत्राच्या आकृतीत लाल रेषा कोणती दिशा दर्शवते? (वर उत्तर आहे; आडव्या/उभ्या दिशा तर नावे दिली आहेत)';
+  e=oppQ?DALL[k]+' या दिशेची विरुद्ध दिशा '+ans2+'.':'लाल रेषा '+ans2+' दिशा दर्शवते.';o=dirOpts(ans2)}
+ else{var P=shuf(['शाळा','बाग','मंदिर','दवाखाना','वाचनालय']),cc=P[0],pl=[[P[1],0,-1],[P[2],1,0],[P[3],0,1],[P[4],-1,0]],g3='';
+  pl.forEach(function(p){var x=125+p[1]*90,y=90+p[2]*60;g3+='<line x1="125" y1="90" x2="'+x+'" y2="'+y+'" stroke="'+GR+'" stroke-width="2"/><rect x="'+(x-30)+'" y="'+(y-12)+'" width="60" height="24" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="2"/>'+T(x,y+5,13,p[0],INK,'middle',700)});
+  g3+='<rect x="72" y="76" width="106" height="28" rx="12" fill="#e0e7ff" stroke="'+INK+'" stroke-width="2.5"/>'+T(125,95,14,cc,INK,'middle',800);
+  g3+='<line x1="228" y1="165" x2="228" y2="135" stroke="'+INK+'" stroke-width="3" marker-end="url(#ar2)"/><defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="'+INK+'"/></marker></defs>'+T(228,130,13,'उ',INK,'middle',800);
+  f=svgQ(260,176,g3,290);var t=pick(pl),dn=DN[t[1]+','+t[2]],ty3=R(2),opts;
+  if(ty3===0){qt='नकाशावर "'+cc+'" च्या '+dn+' दिशेला काय आहे? (वर "उ" हे उत्तर दर्शवते)';var pp=pl.filter(function(p){return DN[p[1]+','+p[2]]===dn})[0][0];o={o:[],a:0};var oo=shuf(P.filter(function(x){return x!==cc&&x!==pp}).slice(0,3).concat([pp]));o={o:oo,a:oo.indexOf(pp)};e=cc+' च्या '+dn+' दिशेला '+pp+' आहे.'}
+  else{qt='नकाशावर "'+t[0]+'" हे ठिकाण "'+cc+'" च्या कोणत्या दिशेला आहे? (वर "उ" हे उत्तर दर्शवते)';var cands=['उत्तर','दक्षिण','पूर्व','पश्चिम'],ob=shuf(cands);o={o:ob,a:ob.indexOf(dn)};e=t[0]+' हे '+cc+' च्या '+dn+' दिशेला आहे.'}}
+ return mk('दिशा',qt,f,o.o,o.a,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
@@ -421,7 +454,7 @@ function gens(c,k,g,x){if(+c!==4)return null;
  if(g==='समान पद ओळखणे')return sameQ;
  if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return function(){var z=R(6);return z===0?diceQ():z===1?cubesQ():countQ()};
  if(g==='कूटप्रश्न'&&x==='वेन आकृती')return vennQ;
- if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
+ if(g==='कूटप्रश्न'&&x==='दिशा')return dirQ; if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
  if(g==='कूटप्रश्न'&&x==='रांगेतील स्थान')return rowQ;
  if(g==='कूटप्रश्न'&&/^चौरस, वर्तुळ/.test(x))return gridQ;
  if(g==='क्रम ओळखणे'&&x==='चिन्हांची मालिका')return symQ;
@@ -446,13 +479,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[abacusQ,cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[dirQ,abacusQ,cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{abacus:abacusQ,cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{dir:dirQ,abacus:abacusQ,cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
