@@ -378,6 +378,18 @@ function solidQ(){var cube=R(2)===0,dx=cube?34:pick([48,56,64]),dy=cube?34:pick(
  else{ans=cube?12:4;qt=cube?'आकृतीतील घनाच्या एकूण किती कडा समान लांबीच्या असतात?':'आकृतीतील इष्टिकाचितीचे किती कडा एकाच लांबीचे असतात (एका लांबीचा एक गट)?';x=cube?[6,8,4]:[2,6,8];e=cube?'घनाच्या १२ च्या १२ कडा समान असतात.':'इष्टिकाचितीत ४-४ कडांचे ३ गट समान लांबीचे असतात.'}
  var o=numOpts(ans,x).o?null:null;var r=numOpts(ans,x);return mk('भूमिती',qt,f,r.o.map(function(v){return v}),r.a,e)}
 
+
+/* ---------- ठोकळ्यांचे थर: वरून पाहिलेली आकृती ---------- */
+function cubesQ(){var r=2+R(2),c=2+R(2),H=[],cs=40,g='',tot=0,i,j,mx=0;
+ for(i=0;i<r;i++){H.push([]);for(j=0;j<c;j++){var h=1+R(4);H[i].push(h);tot+=h;if(h>mx)mx=h}}
+ for(i=0;i<r;i++)for(j=0;j<c;j++)g+='<rect x="'+(10+j*cs)+'" y="'+(10+i*cs)+'" width="'+cs+'" height="'+cs+'" fill="#e0e7ff" stroke="'+INK+'" stroke-width="3"/>'+T(10+j*cs+cs/2,10+i*cs+cs/2+7,20,md(H[i][j]),INK,'middle',700);
+ var f=svgQ(20+c*cs,20+r*cs,g,20+c*cs+60),ty=R(4),qt,ans,e,x;
+ if(ty===0){ans=tot;qt='एकूण किती ठोकळे आहेत?';x=[tot-1,tot+1,r*c];e='सर्व आकडे मिळून '+md(tot)+' ठोकळे.'}
+ else if(ty===1){ans=mx;qt='सर्वांत उंच ढिगात किती ठोकळे आहेत?';x=[mx+1,mx-1,tot];e='सर्वांत मोठा आकडा '+md(mx)+'.'}
+ else if(ty===2){var cnt=0;for(i=0;i<r;i++)for(j=0;j<c;j++)if(H[i][j]>=2)cnt++;if(cnt===0)return cubesQ();ans=cnt;qt='किती ठिकाणी दोन किंवा त्याहून जास्त ठोकळे एकावर एक ठेवले आहेत?';x=[cnt+1,r*c,cnt-1];e='२ किंवा जास्त आकडे असलेले चौकोन '+md(cnt)+'.'}
+ else{var fr=0;for(j=0;j<c;j++){var m2=0;for(i=0;i<r;i++)if(H[i][j]>m2)m2=H[i][j];fr+=m2}ans=fr;qt='आकृतीच्या खालच्या बाजूकडून रचनेकडे पाहिल्यास एकूण किती चौरस दिसतील? (प्रत्येक स्तंभातील सर्वांत उंच ढीग मोजा)';x=[tot,fr+1,fr-1];e='प्रत्येक स्तंभातील सर्वांत मोठे आकडे मिळून '+md(fr)+'.'}
+ var o=numOpts(ans,x);return mk('आकृत्या मोजणे','ठोकळे एकावर एक रचले आहेत; आकृती वरून पाहिलेली असून आकडा = त्या जागेवरील ठोकळ्यांची संख्या. '+qt,f,o.o,o.a,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
@@ -391,7 +403,7 @@ function gens(c,k,g,x){if(+c!==4)return null;
  if(g==='क्रम ओळखणे'&&x==='आकृत्यांची मालिका')return seqQ;
  if(g==='गटाशी जुळणारे पद'&&x==='आकृत्या')return groupQ;
  if(g==='समान पद ओळखणे')return sameQ;
- if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return function(){return R(3)===0?diceQ():countQ()};
+ if(g==='तर्कसंगती व अनुमान'&&/^अभाषिक/.test(x))return function(){var z=R(6);return z===0?diceQ():z===1?cubesQ():countQ()};
  if(g==='कूटप्रश्न'&&x==='वेन आकृती')return vennQ;
  if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
  if(g==='कूटप्रश्न'&&x==='रांगेतील स्थान')return rowQ;
@@ -418,13 +430,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[cubesQ,solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{cubes:cubesQ,solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
