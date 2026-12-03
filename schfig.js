@@ -273,9 +273,70 @@ function symQ(){var n=4,syms=shuf(SY).slice(0,n),k=1+R(2),dir=R(2)?1:-1,mode=0,r
  var e=mode===0?'प्रत्येक ओळीत चिन्हे '+md(k)+' जागा '+(dir>0?'उजवीकडे':'डावीकडे')+' सरकतात (शेवटचे चिन्ह दुसऱ्या टोकाला येते).':'प्रत्येक ओळीत ठराविक चिन्हांची अदलाबदल होते; तोच नियम पुढच्या ओळीला लावा.';
  return mk('चिन्हांची मालिका','खालील चिन्हांच्या ओळींमध्ये ठराविक क्रम आहे. प्रश्नचिन्हाच्या जागी कोणती ओळ येईल?',f,opts.map(function(a){return svgQ(120,48,symRow(a,20,32,18),90)}),ai,e)}
 
+/* ---------- १२) घड्याळ (वेळ वाचणे) ---------- */
+var HN=['','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','दहा','अकरा','बारा'];
+function tmTxt(h,m){var n=function(x){return HN[((x-1)%12+12)%12+1]};
+ if(m===0)return n(h)+' वाजले';
+ if(m===15)return 'सव्वा '+n(h);
+ if(m===30)return h%12===1?'दीड':h%12===2?'अडीच':'साडे'+n(h);
+ if(m===45)return 'पावणे '+n(h+1);
+ return md(h)+' वाजून '+md(m)+' मिनिटे'}
+function clockSvg(h,m,small){var cx=60,cy=60,s='<circle cx="60" cy="60" r="56" fill="#fff" stroke="'+INK+'" stroke-width="3"/>',i;
+ for(i=0;i<60;i++){var a=i*6*Math.PI/180,r1=i%5?52:48;s+='<line x1="'+rd(cx+r1*Math.sin(a))+'" y1="'+rd(cy-r1*Math.cos(a))+'" x2="'+rd(cx+54*Math.sin(a))+'" y2="'+rd(cy-54*Math.cos(a))+'" stroke="'+INK+'" stroke-width="'+(i%5?1:2)+'"/>'}
+ for(i=1;i<=12;i++){var b=i*30*Math.PI/180;if(!small||i%3===0)s+=T(rd(cx+39*Math.sin(b)),rd(cy-39*Math.cos(b)+5),small?14:13,md(i),INK,'middle',700)}
+ var ha=((h%12)*30+m*.5)*Math.PI/180,ma=m*6*Math.PI/180;
+ s+='<line x1="60" y1="60" x2="'+rd(cx+28*Math.sin(ha))+'" y2="'+rd(cy-28*Math.cos(ha))+'" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="'+rd(cx+43*Math.sin(ma))+'" y2="'+rd(cy-43*Math.cos(ma))+'" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="'+INK+'"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="'+(small?'100%':'130')+'" height="'+(small?'100%':'130')+'" style="'+(small?'max-width:84px':'')+'">'+s+'</svg>'}
+function clockQ(){var h=1+R(12),m=pick([0,0,15,30,45,5,10,20,25,35,40,50,55]),ty=R(3),opts,ai,qt,f='',e,seen={},list=[],t;
+ function add(hh,mm){hh=((hh-1)%12+12)%12+1;mm=((mm%60)+60)%60;var k=hh+':'+mm;if(!seen[k]){seen[k]=1;list.push([hh,mm])}}
+ if(ty===0){add(h,m);add(m%12?m/5|0||12:12,h*5%60);add(h,(m+30)%60);add(h%12+1,m);add(h-1,m);add(h,m+15);add(h+2,m);
+  var cs=list.slice(1),sel=shuf(cs).slice(0,3),all=shuf([list[0]].concat(sel));ai=-1;all.forEach(function(x,i){if(x[0]===h&&x[1]===m)ai=i});
+  f='<div style="text-align:center">'+clockSvg(h,m)+'</div>';qt='घड्याळात किती वाजले आहेत? (लहान काटा तासांचा, लाल मोठा काटा मिनिटांचा)';opts=all.map(function(x){return tmTxt(x[0],x[1])});e='लहान काटा '+md(h)+' जवळ व मोठा काटा '+md(m/5||12)+' वर आहे, म्हणजे '+tmTxt(h,m)+'.'}
+ else if(ty===1){add(h,m);add(m%12?(m/5|0):12,(h*5)%60);add(h,(m+30)%60);add(h%12+1,m);add(h-1,m);add(h,(m+15)%60);add(h+2,m);
+  var cs2=list.slice(1),sel2=shuf(cs2).slice(0,3),all2=shuf([list[0]].concat(sel2));ai=-1;all2.forEach(function(x,i){if(x[0]===h&&x[1]===m)ai=i});
+  qt='खालीलपैकी कोणत्या घड्याळात '+tmTxt(h,m)+' ('+md(h)+':'+(m<10?'०':'')+md(m)+') ही वेळ दाखवली आहे?';opts=all2.map(function(x){return clockSvg(x[0],x[1],1)});e=tmTxt(h,m)+' म्हणजे लहान काटा '+md(h)+' जवळ आणि मोठा काटा '+md(m/5||12)+' वर.'}
+ else{var dm=pick([15,30,45,60,90,120]),tot=h*60+m+dm,rh=((Math.floor(tot/60)-1)%12+12)%12+1,rm=tot%60;add(rh,rm);add(rh,(rm+15)%60);add(rh+1,rm);add(rh-1,rm);add(h,(m+dm)%60);add(rh,(rm+30)%60);add(rh+2,rm);
+  var cs3=list.slice(1),sel3=shuf(cs3).slice(0,3),all3=shuf([list[0]].concat(sel3));ai=-1;all3.forEach(function(x,i){if(x[0]===rh&&x[1]===rm)ai=i});
+  f='<div style="text-align:center">'+clockSvg(h,m)+'</div>';qt='घड्याळात दाखवलेल्या वेळेनंतर '+(dm%60===0?md(dm/60)+' तासांनी':md(dm)+' मिनिटांनी')+' किती वाजतील?';opts=all3.map(function(x){return tmTxt(x[0],x[1])});e='आता '+tmTxt(h,m)+' झाले आहेत. '+(dm%60===0?md(dm/60)+' तास':md(dm)+' मिनिटे')+' मिळवल्यास '+tmTxt(rh,rm)+'.'}
+ return mk('घड्याळ',qt,f,opts,ai,e)}
+
+/* ---------- १३) अपूर्णांक — वर्तुळाचे भाग ---------- */
+function pieSvg(d,n,small){var s='',r=44,cx=50,cy=50,i,sh=shuf(Array.apply(null,{length:d}).map(function(_,j){return j})).slice(0,n);sh=Array.apply(null,{length:n}).map(function(_,j){return j});
+ for(i=0;i<d;i++){var a0=(-90+i*360/d)*Math.PI/180,a1=(-90+(i+1)*360/d)*Math.PI/180,x0=rd(cx+r*Math.cos(a0)),y0=rd(cy+r*Math.sin(a0)),x1=rd(cx+r*Math.cos(a1)),y1=rd(cy+r*Math.sin(a1));
+  s+='<path d="M50 50 L'+x0+' '+y0+' A'+r+' '+r+' 0 '+(d===2?1:0)+' 1 '+x1+' '+y1+' Z" fill="'+(i<n?'#818cf8':'#fff')+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="'+(small?'100%':'120')+'" height="'+(small?'100%':'120')+'" style="'+(small?'max-width:84px':'')+'">'+s+'</svg>'}
+function fracQ(){var d=pick([2,3,4,5,6,8,10]),n=1+R(d-1),ty=R(3),f='',qt,opts,ai,e,seen={},list=[];
+ function add(a,b){var k=a+'/'+b;if(a>=1&&b>=2&&!seen[k]){seen[k]=1;list.push([a,b])}}
+ function fr(x){return md(x[0])+'/'+md(x[1])}
+ if(ty===0){add(n,d);add(d-n,d);add(n,n+d);add(d,n);add(n+1,d);add(n-1,d);add(1,d);
+  var all=shuf([list[0]].concat(shuf(list.slice(1)).slice(0,3)));ai=-1;all.forEach(function(x,i){if(x[0]===n&&x[1]===d)ai=i});
+  f='<div style="text-align:center">'+pieSvg(d,n)+'</div>';qt='आकृतीत वर्तुळाचे '+md(d)+' समान भाग केले आहेत. रंगवलेला भाग कोणत्या अपूर्णांकाने दाखवता येईल?';opts=all.map(fr);e='एकूण '+md(d)+' समान भागांपैकी '+md(n)+' भाग रंगवले आहेत, म्हणून अपूर्णांक '+md(n)+'/'+md(d)+'.'}
+ else if(ty===1){add(n,d);add(d-n,d);add(n,d+1);add(n+1,d);add(n,d-1);add(d,n);
+  var cand=list.filter(function(x,i){return i>0&&x[1]>=2&&x[0]<x[1]}),all2=shuf([list[0]].concat(shuf(cand).slice(0,3)));ai=-1;all2.forEach(function(x,i){if(x[0]===n&&x[1]===d)ai=i});
+  qt=md(n)+'/'+md(d)+' हा अपूर्णांक दाखवणारे वर्तुळ कोणते? (रंगवलेला भाग पाहा)';opts=all2.map(function(x){return pieSvg(x[1],x[0],1)});e=md(n)+'/'+md(d)+' म्हणजे वर्तुळाचे '+md(d)+' समान भाग करून '+md(n)+' भाग रंगवलेले.'}
+ else{var d2=pick([4,6,8,10]),n2=1+R(d2-1);qt='आकृतीतील रंगवलेला भाग आणि न रंगवलेला भाग मिळून एकूण किती अपूर्णांक होतो?';
+  add(1,1);add(n2,d2);add(d2-n2,d2);add(d2,n2);var all3=shuf([[1,1],[n2,d2],[d2-n2,d2],[d2+1,d2]].filter(function(x,i,a){return a.findIndex(function(y){return y[0]===x[0]&&y[1]===x[1]})===i}));
+  while(all3.length<4)all3.push([d2+all3.length,d2]);ai=-1;all3.forEach(function(x,i){if(x[0]===1&&x[1]===1)ai=i});
+  f='<div style="text-align:center">'+pieSvg(d2,n2)+'</div>';opts=all3.map(function(x){return x[0]===1&&x[1]===1?'१ (पूर्ण वर्तुळ)':fr(x)});
+  e=md(n2)+'/'+md(d2)+' + '+md(d2-n2)+'/'+md(d2)+' = '+md(d2)+'/'+md(d2)+' = १, म्हणजे संपूर्ण वर्तुळ.'}
+ return mk('अपूर्णांक',qt,f,opts,ai,e)}
+
+/* ---------- १४) चित्रालेख ---------- */
+function pictoQ(){var cats=shuf(['आंबे','केळी','संत्री','सफरचंद','पेरू','चिकू']).slice(0,4),cnt=cats.map(function(){return 1+R(6)}),sc=pick([2,5,10,20]),rows='',i,j;
+ var iw=26,W=130+6*iw+10,H=20+cats.length*34;
+ for(i=0;i<cats.length;i++){rows+='<rect x="4" y="'+(8+i*34)+'" width="'+(W-8)+'" height="32" fill="'+(i%2?'#f8fafc':'#eef2ff')+'" stroke="'+GR+'"/>'+T(10,30+i*34,14,cats[i],INK,'start',700);for(j=0;j<cnt[i];j++)rows+='<circle cx="'+(142+j*iw)+'" cy="'+(24+i*34)+'" r="10" fill="#fb923c" stroke="'+INK+'" stroke-width="2"/>'}
+ var f=svgQ(W,H+20,rows+T(W/2,H+14,12,'प्रमाण : १ चित्र = '+md(sc)+' नग','#475569','middle'),W+60),ty=R(4),qt,ans,ex,e,a=R(cats.length),b=(a+1+R(cats.length-1))%cats.length;
+ if(ty===0){ans=cnt[a]*sc;qt=cats[a]+' किती नग आहेत?';ex=[cnt[a],cnt[a]*sc+sc];e=md(cnt[a])+' चित्रे × '+md(sc)+' = '+md(ans)+'.'}
+ else if(ty===1){ans=cnt.reduce(function(x,y){return x+y},0)*sc;qt='एकूण किती नग आहेत?';ex=[ans-sc,ans+sc];e='एकूण चित्रे '+md(ans/sc)+' × '+md(sc)+' = '+md(ans)+'.'}
+ else if(ty===2){var df=Math.abs(cnt[a]-cnt[b])*sc;if(!df)return pictoQ();ans=df;qt=cats[a]+' व '+cats[b]+' यांच्या संख्येतील फरक किती?';ex=[(cnt[a]+cnt[b])*sc,df+sc];e='चित्रांतील फरक '+md(df/sc)+' × '+md(sc)+' = '+md(ans)+'.'}
+ else{var mx=Math.max.apply(null,cnt),mn=Math.min.apply(null,cnt);if(mx===mn)return pictoQ();ans=(mx+mn)*sc;qt='सर्वात जास्त व सर्वात कमी नग असलेल्या फळांची मिळून एकूण संख्या किती?';ex=[mx*sc,(mx-mn)*sc];e='('+md(mx)+' + '+md(mn)+') × '+md(sc)+' = '+md(ans)+'.'}
+ var o=numOpts(ans,ex);return mk('चित्रालेख',qt,f,o.o,o.a,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
-function gens(c,k,g,x){if(+c!==4||!/बुद्धिमत्ता/.test(k))return null;
+function gens(c,k,g,x){if(+c!==4)return null;
+ if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;return null}
+ if(!/बुद्धिमत्ता/.test(k))return null;
  if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
  if(g==='आरशातील प्रतिमा'&&FIGK[x])return function(){return reflQ('h',FIGK[x])};
  if(g==='वर्गीकरण'&&x==='आकृत्या')return oddQ;
@@ -310,13 +371,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
