@@ -237,6 +237,42 @@ function rowQ(){var N=5+R(5),p=1+R(N),ty=R(2),f,qt,ans,e;
  else{var L=2+R(8),Rr=2+R(8);f='';qt='एका रांगेत सुरेश डावीकडून '+md(L)+' वा आणि उजवीकडून '+md(Rr)+' वा आहे. तर रांगेत एकूण किती मुले आहेत?';ans=L+Rr-1;e='एकूण = '+md(L)+' + '+md(Rr)+' − १ = '+md(ans)+'. (सुरेश दोन्ही वेळा मोजला जातो म्हणून १ कमी.)'}
  var o=numOpts(ans,ty?[L+Rr,L+Rr-2]:[N-p,N-p+2]);return mk('रांगेतील स्थान',qt,f,o.o,o.a,e)}
 
+/* ---------- १०) चौकटीतील संख्यांचे जाळे (नियम ओळखा) ---------- */
+function gridSvg(rows,qr,qc){var cw=50,ch=38,g='',i,j;
+ for(i=0;i<rows.length;i++)for(j=0;j<rows[i].length;j++){var isq=i===qr&&j===qc;g+='<rect x="'+(6+j*cw)+'" y="'+(6+i*ch)+'" width="'+cw+'" height="'+ch+'" fill="'+(isq?'#fef3c7':'#fff')+'" stroke="'+INK+'" stroke-width="2.5"/>'+T(6+j*cw+cw/2,6+i*ch+26,20,isq?'?':md(rows[i][j]),isq?'#b45309':INK,'middle',700)}
+ return svgQ(12+rows[0].length*cw,12+rows.length*ch,g,12+rows[0].length*cw+40)}
+function gridQ(){var ty=R(9),rows=[],ans,qr=2,qc=2,rule,i,a,b,c,tr=0;
+ function ri(l,h){return l+R(h-l+1)}
+ if(ty===0){for(i=0;i<3;i++){a=ri(2,15);b=ri(2,15);rows.push([a,b,a+b])}rule='प्रत्येक ओळीत तिसरी संख्या पहिल्या दोन संख्यांच्या बेरजेइतकी आहे.'}
+ else if(ty===1){for(i=0;i<3;i++){a=ri(2,9);b=ri(2,9);rows.push([a,b,a*b])}rule='प्रत्येक ओळीत तिसरी संख्या पहिल्या दोन संख्यांच्या गुणाकाराइतकी आहे.'}
+ else if(ty===2){for(i=0;i<3;i++){b=ri(2,9);a=b+ri(1,12);rows.push([a,b,a-b])}rule='प्रत्येक ओळीत तिसरी संख्या पहिल्या दोन संख्यांच्या वजाबाकीइतकी (मोठी − लहान) आहे.'}
+ else if(ty===3){for(i=0;i<3;i++){a=ri(2,15);c=ri(2,15);rows.push([a,a+c,c])}rule='प्रत्येक ओळीत मधली संख्या पहिल्या व तिसऱ्या संख्येच्या बेरजेइतकी आहे.';qc=1}
+ else if(ty===4){var cols=[];for(j=0;j<3;j++){a=ri(2,15);b=ri(2,15);cols.push([a,b,a+b])}for(i=0;i<3;i++)rows.push([cols[0][i],cols[1][i],cols[2][i]]);rule='प्रत्येक स्तंभात (उभ्या ओळीत) खालची संख्या वरच्या दोन संख्यांच्या बेरजेइतकी आहे.'}
+ else if(ty===5){var S=ri(15,45);for(i=0;i<3;i++){a=ri(2,Math.floor(S/2)-1);b=ri(2,S-a-2);rows.push([a,b,S-a-b])}rule='प्रत्येक ओळीतील तिन्ही संख्यांची बेरीज सारखीच आहे.'}
+ else if(ty===6){for(i=0;i<3;i++){a=ri(2,9);rows.push([a,a*a,a*a*a])}rule='प्रत्येक ओळीत दुसरी संख्या पहिल्या संख्येचा वर्ग आहे, तिसरी संख्या पहिल्या संख्येचा घन आहे.';ty=6;rows=rows.map(function(r){return [r[0],r[1],r[2]]});
+  var ks=shuf([2,3,4,5]).slice(0,3);rows=ks.map(function(k){return [k,k*k,k*k*k]});rule='प्रत्येक ओळीत दुसरी संख्या पहिल्या संख्येचा वर्ग आणि तिसरी संख्या पहिल्या संख्येचा घन आहे.'}
+ else if(ty===7){for(i=0;i<3;i++){a=ri(2,12);rows.push([a,a*2,a*3])}rule='प्रत्येक ओळीत दुसरी संख्या पहिल्या संख्येची दुप्पट आणि तिसरी संख्या पहिल्या संख्येची तिप्पट आहे.'}
+ else{for(i=0;i<3;i++){a=ri(2,9);b=ri(2,9);rows.push([a,b,a*2+b])}rule='प्रत्येक ओळीत तिसरी संख्या = (पहिली संख्या × २) + दुसरी संख्या.'}
+ ans=rows[qr][qc];var o=numOpts(ans,[ans+10,ans-10,ans+5]);
+ var shown=rows.map(function(r){return r.slice()});
+ return mk('चौकटीतील संख्या','खालील चौकटीतील संख्यांमध्ये ठराविक नियम आहे. तो ओळखून प्रश्नचिन्हाच्या जागी येणारी संख्या निवडा.',gridSvg(shown,qr,qc),o.o,o.a,rule+' म्हणून उत्तर '+md(ans)+'.')}
+
+/* ---------- ११) चिन्हांची मालिका ---------- */
+var SY=['□','⊕','△','★','○','◇','▽','♥','✚','✕'];
+function symRow(a,x,y,fs){return a.map(function(s,i){return T(x+i*fs*1.3,y,fs,s,INK,'middle',700)}).join('')}
+function symQ(){var n=4,syms=shuf(SY).slice(0,n),k=1+R(2),dir=R(2)?1:-1,mode=0,rows=[],i;
+ function rot(a,t){var m=a.length,o=[];for(var q=0;q<m;q++)o.push(a[((q-t)%m+m)%m]);return o}
+ var base=syms.slice();
+ if(mode===0){for(i=0;i<4;i++)rows.push(rot(base,dir*k*i))}
+ else{var cur=base.slice();rows.push(cur);for(i=1;i<4;i++){cur=cur.slice();var t=cur[0];cur[0]=cur[cur.length-1];cur[cur.length-1]=t;if(i%2===0){var u=cur[1];cur[1]=cur[2];cur[2]=u}rows.push(cur)}}
+ var ans=rows[3],show=rows.slice(0,3),f=svgQ(240,150,show.map(function(r,i){return symRow(r,40,34+i*38,26)}).join('')+T(120,142,24,'?','#4f46e5','middle',700),280);
+ var seen={},opts=[ans];seen[ans.join('')]=1;
+ var cand=[rot(ans,1),rot(ans,-1),ans.slice().reverse(),rows[2],rot(ans,2),[ans[1],ans[0],ans[2],ans[3]],[ans[0],ans[1],ans[3],ans[2]]];
+ shuf(cand).forEach(function(c){if(opts.length<4&&!seen[c.join('')]){seen[c.join('')]=1;opts.push(c)}});
+ opts=shuf(opts);var ai=-1;opts.forEach(function(o,ix){if(o.join('')===ans.join(''))ai=ix});
+ var e=mode===0?'प्रत्येक ओळीत चिन्हे '+md(k)+' जागा '+(dir>0?'उजवीकडे':'डावीकडे')+' सरकतात (शेवटचे चिन्ह दुसऱ्या टोकाला येते).':'प्रत्येक ओळीत ठराविक चिन्हांची अदलाबदल होते; तोच नियम पुढच्या ओळीला लावा.';
+ return mk('चिन्हांची मालिका','खालील चिन्हांच्या ओळींमध्ये ठराविक क्रम आहे. प्रश्नचिन्हाच्या जागी कोणती ओळ येईल?',f,opts.map(function(a){return svgQ(120,48,symRow(a,20,32,18),90)}),ai,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4||!/बुद्धिमत्ता/.test(k))return null;
@@ -251,6 +287,8 @@ function gens(c,k,g,x){if(+c!==4||!/बुद्धिमत्ता/.test(k))r
  if(g==='कूटप्रश्न'&&x==='वेन आकृती')return vennQ;
  if(g==='कूटप्रश्न'&&x==='दिनदर्शिका')return calQ;
  if(g==='कूटप्रश्न'&&x==='रांगेतील स्थान')return rowQ;
+ if(g==='कूटप्रश्न'&&/^चौरस, वर्तुळ/.test(x))return gridQ;
+ if(g==='क्रम ओळखणे'&&x==='चिन्हांची मालिका')return symQ;
  return null}
 function many(fn,n){var out=[],seen={},tr=0;while(out.length<n&&tr<n*8){tr++;var q=fn(),key=q.q+'|'+q.f+'|'+q.o.join('|');if(seen[key])continue;seen[key]=1;out.push(q)}return out}
 
@@ -272,13 +310,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
