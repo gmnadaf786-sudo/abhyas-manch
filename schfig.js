@@ -337,6 +337,7 @@ function fracQ(){var d=pick([2,3,4,5,6,8,10]),n=1+R(d-1),ty=R(3),f='',qt,opts,ai
   while(all3.length<4)all3.push([d2+all3.length,d2]);ai=-1;all3.forEach(function(x,i){if(x[0]===1&&x[1]===1)ai=i});
   f='<div style="text-align:center">'+pieSvg(d2,n2)+'</div>';opts=all3.map(function(x){return x[0]===1&&x[1]===1?'१ (पूर्ण वर्तुळ)':fr(x)});
   e=md(n2)+'/'+md(d2)+' + '+md(d2-n2)+'/'+md(d2)+' = '+md(d2)+'/'+md(d2)+' = १, म्हणजे संपूर्ण वर्तुळ.'}
+ if(!opts||opts.length<4||ai<0)return fracQ();
  return mk('अपूर्णांक',qt,f,opts,ai,e)}
 
 /* ---------- १४) चित्रालेख ---------- */
