@@ -281,9 +281,9 @@ function tmTxt(h,m){var n=function(x){return HN[((x-1)%12+12)%12+1]};
  if(m===30)return h%12===1?'दीड':h%12===2?'अडीच':'साडे'+n(h);
  if(m===45)return 'पावणे '+n(h+1);
  return md(h)+' वाजून '+md(m)+' मिनिटे'}
-function clockSvg(h,m,small){var cx=60,cy=60,s='<circle cx="60" cy="60" r="56" fill="#fff" stroke="'+INK+'" stroke-width="3"/>',i;
+function clockSvg(h,m,small,lat){var cx=60,cy=60,s='<circle cx="60" cy="60" r="56" fill="#fff" stroke="'+INK+'" stroke-width="3"/>',i;
  for(i=0;i<60;i++){var a=i*6*Math.PI/180,r1=i%5?52:48;s+='<line x1="'+rd(cx+r1*Math.sin(a))+'" y1="'+rd(cy-r1*Math.cos(a))+'" x2="'+rd(cx+54*Math.sin(a))+'" y2="'+rd(cy-54*Math.cos(a))+'" stroke="'+INK+'" stroke-width="'+(i%5?1:2)+'"/>'}
- for(i=1;i<=12;i++){var b=i*30*Math.PI/180;if(!small||i%3===0)s+=T(rd(cx+39*Math.sin(b)),rd(cy-39*Math.cos(b)+5),small?14:13,md(i),INK,'middle',700)}
+ for(i=1;i<=12;i++){var b=i*30*Math.PI/180;if(!small||i%3===0)s+=T(rd(cx+39*Math.sin(b)),rd(cy-39*Math.cos(b)+5),small?14:13,lat?String(i):md(i),INK,'middle',700)}
  var ha=((h%12)*30+m*.5)*Math.PI/180,ma=m*6*Math.PI/180;
  s+='<line x1="60" y1="60" x2="'+rd(cx+28*Math.sin(ha))+'" y2="'+rd(cy-28*Math.cos(ha))+'" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="'+rd(cx+43*Math.sin(ma))+'" y2="'+rd(cy-43*Math.cos(ma))+'" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="'+INK+'"/>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="'+(small?'100%':'130')+'" height="'+(small?'100%':'130')+'" style="'+(small?'max-width:84px':'')+'">'+s+'</svg>'}
@@ -299,6 +299,24 @@ function clockQ(){var h=1+R(12),m=pick([0,0,15,30,45,5,10,20,25,35,40,50,55]),ty
   var cs3=list.slice(1),sel3=shuf(cs3).slice(0,3),all3=shuf([list[0]].concat(sel3));ai=-1;all3.forEach(function(x,i){if(x[0]===rh&&x[1]===rm)ai=i});
   f='<div style="text-align:center">'+clockSvg(h,m)+'</div>';qt='घड्याळात दाखवलेल्या वेळेनंतर '+(dm%60===0?md(dm/60)+' तासांनी':md(dm)+' मिनिटांनी')+' किती वाजतील?';opts=all3.map(function(x){return tmTxt(x[0],x[1])});e='आता '+tmTxt(h,m)+' झाले आहेत. '+(dm%60===0?md(dm/60)+' तास':md(dm)+' मिनिटे')+' मिळवल्यास '+tmTxt(rh,rm)+'.'}
  return mk('घड्याळ',qt,f,opts,ai,e)}
+
+
+/* ---------- English: What's the time? (घड्याळ चित्र) ---------- */
+var EN_N=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+function enTm(h,m){h=((h-1)%12+12)%12+1;var n=h%12+1;
+ if(m===0)return EN_N[h]+" o'clock";if(m===15)return 'quarter past '+EN_N[h];if(m===30)return 'half past '+EN_N[h];if(m===45)return 'quarter to '+EN_N[n];
+ var w={5:'five',10:'ten',20:'twenty',25:'twenty-five',35:'twenty-five',40:'twenty',50:'ten',55:'five'}[m];return m<30?w+' past '+EN_N[h]:w+' to '+EN_N[n]}
+function enDig(h,m){h=((h-1)%12+12)%12+1;return h+':'+(m<10?'0':'')+m}
+function engClockQ(){var h=1+R(12),m=pick([0,15,30,45,5,10,20,25,35,40,50,55]),ty=R(3),seen={},list=[],f='',qt,opts,e,i,ai=-1,t0,t1;
+ function add(hh,mm){hh=((hh-1)%12+12)%12+1;mm=((mm%60)+60)%60;var k=hh+':'+mm;if(!seen[k]){seen[k]=1;list.push([hh,mm])}}
+ if(ty<2){add(h,m);add(h,(m+30)%60);add(h%12+1,m);add(h-1,m);add(h,(m+15)%60);add(h+2,m);add(m%12?(m/5|0):12,(h*5)%60);
+  var all=shuf([list[0]].concat(shuf(list.slice(1)).slice(0,3)));all.forEach(function(x,j){if(x[0]===h&&x[1]===m)ai=j});
+  if(ty===0){f='<div style="text-align:center">'+clockSvg(h,m,0,1)+'</div>';qt="Look at the clock. What's the time?";opts=all.map(function(x){return enTm(x[0],x[1])});e='The short hand is near '+h+' and the long hand shows '+m+' minutes: '+enTm(h,m)+'.'}
+  else{qt='Which clock shows '+enTm(h,m)+' ('+enDig(h,m)+')?';opts=all.map(function(x){return clockSvg(x[0],x[1],1,1)});e=enTm(h,m)+' means '+enDig(h,m)+'.'}}
+ else{var dm=pick([15,30,60]),tot=h*60+m+dm,rh=((Math.floor(tot/60)-1)%12+12)%12+1,rm=tot%60;add(rh,rm);add(rh,(rm+15)%60);add(rh+1,rm);add(rh-1,rm);add(h,m);add(rh,(rm+30)%60);add(rh+2,rm);
+  var a3=shuf([list[0]].concat(shuf(list.slice(1)).slice(0,3)));a3.forEach(function(x,j){if(x[0]===rh&&x[1]===rm)ai=j});
+  f='<div style="text-align:center">'+clockSvg(h,m,0,1)+'</div>';qt='The clock shows the time now. What will be the time after '+(dm===60?'one hour':dm===30?'half an hour':'a quarter of an hour')+'?';opts=a3.map(function(x){return enTm(x[0],x[1])});e='Now it is '+enTm(h,m)+'. After '+(dm===60?'1 hour':dm+' minutes')+' it will be '+enTm(rh,rm)+'.'}
+ return mk('Clock',qt,f,opts,ai,e)}
 
 /* ---------- १३) अपूर्णांक — वर्तुळाचे भाग ---------- */
 function pieSvg(d,n,small){var s='',r=44,cx=50,cy=50,i,sh=shuf(Array.apply(null,{length:d}).map(function(_,j){return j})).slice(0,n);sh=Array.apply(null,{length:n}).map(function(_,j){return j});
@@ -336,6 +354,7 @@ function pictoQ(){var cats=shuf(['आंबे','केळी','संत्र�
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
  if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;return null}
+ if(/इंग्रजी/.test(k)){if(g==='Stock Expressions'&&/^Correlation/.test(x))return engClockQ;return null}
  if(!/बुद्धिमत्ता/.test(k))return null;
  if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
  if(g==='आरशातील प्रतिमा'&&FIGK[x])return function(){return reflQ('h',FIGK[x])};
@@ -371,13 +390,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
