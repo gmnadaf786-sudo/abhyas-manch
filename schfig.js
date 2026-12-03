@@ -361,10 +361,27 @@ function diceQ(){var nums=shuf([1,2,3,4,5,6]),cs=34,ox=10,oy=10,pos=[[1,0],[0,1]
  else{qt='घन तयार केल्यावर '+md(q)+' च्या शेजारी कोणता अंक येणार नाही?';e='समोरासमोरचे पृष्ठ शेजारी येत नाही; '+md(q)+' च्या समोर '+md(ans)+' येतो.';o=[ans].concat(rest.slice(0,3))}
  o=shuf(o);ai=o.indexOf(ans);return mk('आकृत्या मोजणे',qt,f,o.map(md),ai,e)}
 
+
+/* ---------- इष्टिकाचिती / घन : कडा, शिरोबिंदू, पृष्ठे ---------- */
+function solidQ(){var cube=R(2)===0,dx=cube?34:pick([48,56,64]),dy=cube?34:pick([30,38]),ox=24,oy=36,ex=18,ey=-14,W=ox+dx+ex+16,H=oy+dy+10;
+ function P(x,y,z){return [ox+x*dx+z*ex*1.0,oy+dy-y*dy+z*ey*(-1)*-1]}
+ var fx=ox,fy=oy,pts=function(a){return a.map(function(p){return p[0]+','+p[1]}).join(' ')};
+ var F=[[fx,fy+0],[fx+dx,fy],[fx+dx,fy+dy],[fx,fy+dy]],K=F.map(function(p){return [p[0]+ex,p[1]+ey]});
+ var g='<polygon points="'+pts([F[0],F[1],K[1],K[0]])+'" fill="#e0e7ff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+'<polygon points="'+pts([F[1],F[2],K[2],K[1]])+'" fill="#c7d2fe" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+'<polygon points="'+pts(F)+'" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'
+ +'<polyline points="'+pts([F[3],K[3],K[2]])+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5 4"/><line x1="'+K[3][0]+'" y1="'+K[3][1]+'" x2="'+K[0][0]+'" y2="'+K[0][1]+'" stroke="'+INK+'" stroke-width="2" stroke-dasharray="5 4"/>';
+ var f=svgQ(W+10,H+ -ey,g.replace(/points="/g,'points="'),W+60);
+ var nm=cube?'घन':'इष्टिकाचिती',ty=R(5),qt,ans,e,x;
+ if(ty===0){ans=6;qt='आकृतीतील '+nm+' याला एकूण किती पृष्ठे असतात?';x=[4,8,12];e=nm+(cube?'ाला ':'ला ')+'६ पृष्ठे असतात.'}
+ else if(ty===1){ans=12;qt='आकृतीतील '+nm+' याला एकूण किती कडा असतात?';x=[6,8,10];e=nm+(cube?'ाला ':'ला ')+'१२ कडा असतात.'}
+ else if(ty===2){ans=8;qt='आकृतीतील '+nm+' याला एकूण किती शिरोबिंदू असतात?';x=[4,6,12];e=nm+(cube?'ाला ':'ला ')+'८ शिरोबिंदू असतात.'}
+ else if(ty===3){ans=cube?6:6;qt='आकृतीतील '+nm+' याची सर्व पृष्ठे कोणत्या आकाराची असतात?';var o2=cube?['चौरस','आयत','त्रिकोण','वर्तुळ']:['आयत','त्रिकोण','वर्तुळ','पंचकोन'];if(true){var oo=shuf(o2),ai2=oo.indexOf(o2[0]);return mk('भूमिती',cube?qt:'आकृतीतील इष्टिकाचितीची पृष्ठे सामान्यतः कोणत्या आकाराची असतात?',f,oo,ai2,cube?'घनाची सर्व पृष्ठे चौरस असतात.':'इष्टिकाचितीची पृष्ठे आयताकार असतात.')}}
+ else{ans=cube?12:4;qt=cube?'आकृतीतील घनाच्या एकूण किती कडा समान लांबीच्या असतात?':'आकृतीतील इष्टिकाचितीचे किती कडा एकाच लांबीचे असतात (एका लांबीचा एक गट)?';x=cube?[6,8,4]:[2,6,8];e=cube?'घनाच्या १२ च्या १२ कडा समान असतात.':'इष्टिकाचितीत ४-४ कडांचे ३ गट समान लांबीचे असतात.'}
+ var o=numOpts(ans,x).o?null:null;var r=numOpts(ans,x);return mk('भूमिती',qt,f,r.o.map(function(v){return v}),r.a,e)}
+
 /* ---------- नकाशा: घटक/उपघटक → जनरेटर ---------- */
 var FIGK={'आकृत्या':'fig','अंक':'digit','अक्षरे':'letter'};
 function gens(c,k,g,x){if(+c!==4)return null;
- if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;return null}
+ if(/गणित/.test(k)){if(g==='मापन / महत्त्वमापन'&&/^कालमापन/.test(x))return clockQ;if(g==='अपूर्णांक'&&/^अपूर्णांकाचे अर्थ/.test(x))return fracQ;if(g==='चित्रालेख')return pictoQ;if(g==='भूमिती'&&/^इष्टिकाचिती/.test(x))return solidQ;return null}
  if(/इंग्रजी/.test(k)){if(g==='Stock Expressions'&&/^Correlation/.test(x))return engClockQ;return null}
  if(!/बुद्धिमत्ता/.test(k))return null;
  if(g==='जलप्रतिबिंब'&&FIGK[x])return function(){return reflQ('v',FIGK[x])};
@@ -401,13 +418,13 @@ function demo(key,ctx){var a=key.split(':'),k=a[0];
  if(k==='try')return tryHtml(ctx);
  if(k==='solved'){var fn=gens(4,ctx.k,ctx.g,ctx.x);if(!fn)return '';var q=fn();return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe"><b>📝 सोडवलेले उदाहरण</b><div style="margin:6px 0">'+q.q+'</div>'+(q.f?'<div style="text-align:center">'+q.f+'</div>':'')+optGrid(q,1)+'<p style="margin:4px 0;font-weight:800;color:#15803d">✅ उत्तर: '+'ABCD'[q.a]+'</p><p style="margin:0;font-size:14px">💡 '+q.e+'</p></div>'}
  return ''}
-var ALL=[diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
+var ALL=[solidQ,diceQ,engClockQ,clockQ,fracQ,pictoQ,gridQ,symQ,reflQ.bind(null,'v','fig'),reflQ.bind(null,'h','letter'),reflQ.bind(null,'v','digit'),reflQ.bind(null,'h','fig'),oddQ,groupQ,analQ,seqQ,sameQ,countQ,vennQ,calQ,rowQ];
 window.SCHFIG={
  has:function(c,k,g,x){return !!gens(c,k,g,x)},
  make:function(c,k,g,x,n){var fn=gens(c,k,g,x);return fn?many(fn,n):[]},
  any:function(n){return many(function(){return pick(ALL)()},n)},
  demo:demo,tryAns:tryAns,
- _all:{dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
+ _all:{solid:solidQ,dice:diceQ,engclock:engClockQ,clock:clockQ,frac:fracQ,picto:pictoQ,grid:gridQ,sym:symQ,refl:reflQ,odd:oddQ,group:groupQ,anal:analQ,seq:seqQ,same:sameQ,count:countQ,venn:vennQ,cal:calQ,row:rowQ},
  _u:{svgQ:svgQ,svgO:svgO,grp:grp,tf:tf,genFig:genFig,shp:shp,tile:tile,arrowAt:arrowAt,dotsIn:dotsIn,T:T,md:md,reg:reg}
 };
 })();
