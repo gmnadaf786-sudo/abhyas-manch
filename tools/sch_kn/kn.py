@@ -28,6 +28,16 @@ def expand(SK):
                     for m2,kk2 in g:
                         if m2!=m:
                             new.setdefault(k.replace(m,m2),v.replace(kk,kk2))
+    import string
+    pat=re.compile(r'(?<![A-Za-z])([A-Z])(?= (?:च्या|पासून))')
+    for k,v in list(SK.items()):
+        m=pat.search(k)
+        if not m or k.count(m.group(1))!=1:continue
+        L=m.group(1);vm=re.search(r'(?<![A-Za-z])'+L+r'(?![A-Za-z])',v)
+        if not vm or len(re.findall(r'(?<![A-Za-z])[A-Z](?![A-Za-z])',v))!=1:continue
+        for L2 in string.ascii_uppercase:
+            if L2!=L:
+                new.setdefault(re.sub(r'(?<![A-Za-z])'+L+r'(?![A-Za-z])',L2,k),re.sub(r'(?<![A-Za-z])'+L+r'(?![A-Za-z])',L2,v))
     for k,v in new.items():SK.setdefault(k,v)
     return SK
 def tables():
