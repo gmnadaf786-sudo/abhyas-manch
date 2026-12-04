@@ -48,7 +48,7 @@ def fix(s):
     s=re.sub(r'ಸವ್ವಾ\s*([೦-೯]+)',lambda m:_w(_n(m.group(1)))+' ಕಾಲು',s)
     s=re.sub(r'ಸಾಡೆ\s*([೦-೯]+)',lambda m:_half(_n(m.group(1))),s)
     s=re.sub(r'ಪಾವಣೆ\s*([೦-೯]+)',lambda m:_w(max(_n(m.group(1))-1,0))+' ಮುಕ್ಕಾಲು',s)
-    return s
+    return s.replace('ಮೀ..','ಮೀ.')
 def tq(q,T):
     return fix(_tq(q,T))
 def _tq(q,T):
