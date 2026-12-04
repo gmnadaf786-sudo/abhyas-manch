@@ -14,8 +14,24 @@ def _load(pattern,name):
         sp=importlib.util.spec_from_file_location('m',f);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
         d.update(getattr(m,name,{}))
     return d
+GROUPS=[
+ [('सोमवार','ಸೋಮವಾರ'),('मंगळवार','ಮಂಗಳವಾರ'),('बुधवार','ಬುಧವಾರ'),('गुरुवार','ಗುರುವಾರ'),('शुक्रवार','ಶುಕ್ರವಾರ'),('शनिवार','ಶನಿವಾರ'),('रविवार','ಭಾನುವಾರ')],
+ [('जानेवारी','ಜನವರಿ'),('फेब्रुवारी','ಫೆಬ್ರವರಿ'),('मार्च','ಮಾರ್ಚ್'),('एप्रिल','ಏಪ್ರಿಲ್'),('जून','ಜೂನ್'),('जुलै','ಜುಲೈ'),('ऑगस्ट','ಆಗಸ್ಟ್'),('सप्टेंबर','ಸೆಪ್ಟೆಂಬರ್'),('ऑक्टोबर','ಅಕ್ಟೋಬರ್'),('नोव्हेंबर','ನವೆಂಬರ್'),('डिसेंबर','ಡಿಸೆಂಬರ್')],
+]
+def expand(SK):
+    # वार/महिना बदललेले प्रकार आपोआप तयार करतो (मराठी व कन्नड दोन्हीत एकाच वेळी बदल)
+    new={}
+    for k,v in list(SK.items()):
+        for g in GROUPS:
+            for m,kk in g:
+                if m in k and kk in v and k.count(m)>=1:
+                    for m2,kk2 in g:
+                        if m2!=m:
+                            new.setdefault(k.replace(m,m2),v.replace(kk,kk2))
+    for k,v in new.items():SK.setdefault(k,v)
+    return SK
 def tables():
-    return dict(SK=_load('sk_*.py','SK'),WORDS=_load('words*.py','WORDS'),OPT=_load('opt*.py','OPT'))
+    return dict(SK=expand(_load('sk_*.py','SK')),WORDS=_load('words*.py','WORDS'),OPT=_load('opt*.py','OPT'))
 class Miss(Exception):pass
 def has_lang(t):return bool(LET.search(SVG.sub('',t)))
 _D2={c:str(i) for i,c in enumerate('೦೧೨೩೪೫೬೭೮೯')}
