@@ -5,9 +5,13 @@ DIG=re.compile(r'[०-९0-9]+(?:[,.][०-९0-9]+)*')
 SVG=re.compile(r'<svg.*?</svg>',re.S)
 LET=re.compile(r'[ऀ-॥॰-ॿ]+')   # देवनागरी शब्द (अंक वगळून)
 KD=str.maketrans('0123456789०१२३४५६७८९','೦೧೨೩೪೫೬೭೮೯೦೧೨೩೪೫೬೭೮೯')
+KEEP=[False]   # आंतरराष्ट्रीय अंक घटक: ASCII अंक (0-9) तसेच ठेवा, देवनागरी अंक → कन्नड अंक
+KD2=str.maketrans('०१२३४५६७८९','೦೧೨೩೪೫೬೭೮೯')
 def kd(s):
+    tr=KD2 if KEEP[0] else KD
     parts=re.split(r'(<svg.*?</svg>)',s,flags=re.S)
-    return ''.join(p if p.startswith('<svg') else p.translate(KD) for p in parts)
+    r=''.join(p if p.startswith('<svg') else p.translate(tr) for p in parts)
+    return '\u2060'+r if KEEP[0] and re.search('[0-9]',r) else r
 def _load(pattern,name):
     d={}
     for f in sorted(glob.glob(os.path.join(HERE,pattern))):
@@ -86,6 +90,10 @@ def _to(o,T):
         raise Miss('O:'+o)
     return kd(LET.sub(w,o))
 def tqo(q,T):
+    KEEP[0]='आंतरराष्ट्रीय संख्याचिन्हे' in q.get('u','')
+    try:return _tqo(q,T)
+    finally:KEEP[0]=False
+def _tqo(q,T):
     return dict(q,q=tq(q['q'],T),o=[to(o,T) for o in q['o']])
 def run(sub,T=None,show=8):
     T=T or tables();b=json.load(open('/home/claude/abhyas-manch/data/sch.json',encoding='utf-8'))['SCH4'][sub]

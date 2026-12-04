@@ -27,6 +27,8 @@ for s in SUBS:
         if 'f' in q:n['f']=q['f']
         L.append(n)
     out[s]=L;stat[s]=(len(L),tot)
+import native_iq
+out['बुद्धिमत्ता चाचणी']+=native_iq.OUT;stat['बुद्धिमत्ता चाचणी']=(len(out['बुद्धिमत्ता चाचणी']),stat['बुद्धिमत्ता चाचणी'][1])
 json.dump({'SCH4':out},open(R+'data/sch_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 # syllabus
 sy=json.load(open(R+'data/sch_syl.json',encoding='utf-8'))['SCH4']
