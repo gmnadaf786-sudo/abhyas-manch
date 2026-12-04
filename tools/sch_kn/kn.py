@@ -18,7 +18,18 @@ def tables():
     return dict(SK=_load('sk_*.py','SK'),WORDS=_load('words*.py','WORDS'),OPT=_load('opt*.py','OPT'))
 class Miss(Exception):pass
 def has_lang(t):return bool(LET.search(SVG.sub('',t)))
+_D2={c:str(i) for i,c in enumerate('೦೧೨೩೪೫೬೭೮೯')}
+def _n(x):return int(''.join(_D2[c] for c in x))
+def _kn(x):return ''.join('೦೧೨೩೪೫೬೭೮೯'[int(c)] for c in str(x))
+def fix(s):
+    # ಸವ್ವಾ N → N ಕಾಲು ; ಸಾಡೆ N → N ವರೆ ; ಪಾವಣೆ N → (N-1) ಮುಕ್ಕಾಲು
+    s=re.sub(r'ಸವ್ವಾ\s*([೦-೯]+)',lambda m:m.group(1)+' ಕಾಲು',s)
+    s=re.sub(r'ಸಾಡೆ\s*([೦-೯]+)',lambda m:m.group(1)+' ವರೆ',s)
+    s=re.sub(r'ಪಾವಣೆ\s*([೦-೯]+)',lambda m:_kn(max(_n(m.group(1))-1,0))+' ಮುಕ್ಕಾಲು',s)
+    return s
 def tq(q,T):
+    return fix(_tq(q,T))
+def _tq(q,T):
     t=q
     if not has_lang(t):return kd(t)
     s=DIG.sub('#',SVG.sub('',t)) if '<svg' not in t else None
@@ -32,6 +43,8 @@ def tq(q,T):
     it=iter(nums)
     return re.sub('#',lambda m:next(it),k)
 def to(o,T):
+    return fix(_to(o,T))
+def _to(o,T):
     if '<svg' in o:return o
     if not has_lang(o):return kd(o)
     if o in T['OPT']:return T['OPT'][o]
