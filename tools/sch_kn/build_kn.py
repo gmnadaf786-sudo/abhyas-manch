@@ -53,7 +53,7 @@ for e in idx['SCH4']:
         used=set();ql=[]
         for q in sb['q']:
             g=nm(q['g']);u=nm(q.get('u',''))
-            if sb['n']=='बुद्धिमत्ता चाचणी' and 'fg' in q:
+            if sb['n'] in('बुद्धिमत्ता चाचणी','गणित') and 'fg' in q:
                 n=dict(q);n['g']=g;n['u']=u;ql.append(n);continue
             if sb['n']=='तृतीय भाषा (इंग्रजी)' and 'fg' in q:  # इंग्रजी आकृती-प्रश्न (इंग्रजी मजकूर) तसेच
                 n=dict(q);n['g']=g;n['u']=u;n['fg']=[nm(x) for x in q['fg']];ql.append(n);continue
