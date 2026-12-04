@@ -1,0 +1,54 @@
+# -*- coding: utf-8 -*-
+import re,json,glob,os,collections,importlib.util
+HERE=os.path.dirname(os.path.abspath(__file__))
+DIG=re.compile(r'[०-९0-9]+(?:[,.][०-९0-9]+)*')
+SVG=re.compile(r'<svg.*?</svg>',re.S)
+LET=re.compile(r'[ऀ-॥॰-ॿ]+')   # देवनागरी शब्द (अंक वगळून)
+KD=str.maketrans('0123456789०१२३४५६७८९','೦೧೨೩೪೫೬೭೮೯೦೧೨೩೪೫೬೭೮೯')
+def kd(s):
+    parts=re.split(r'(<svg.*?</svg>)',s,flags=re.S)
+    return ''.join(p if p.startswith('<svg') else p.translate(KD) for p in parts)
+def _load(pattern,name):
+    d={}
+    for f in sorted(glob.glob(os.path.join(HERE,pattern))):
+        sp=importlib.util.spec_from_file_location('m',f);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
+        d.update(getattr(m,name,{}))
+    return d
+def tables():
+    return dict(SK=_load('sk_*.py','SK'),WORDS=_load('words*.py','WORDS'),OPT=_load('opt*.py','OPT'))
+class Miss(Exception):pass
+def has_lang(t):return bool(LET.search(SVG.sub('',t)))
+def tq(q,T):
+    t=q
+    if not has_lang(t):return kd(t)
+    s=DIG.sub('#',SVG.sub('',t)) if '<svg' not in t else None
+    if s is None:raise Miss('svg')
+    k=T['SK'].get(s)
+    if not k:raise Miss('Q:'+s)
+    nums=[kd(x) for x in DIG.findall(t)]
+    it=iter(nums)
+    return re.sub('#',lambda m:next(it),k)
+def to(o,T):
+    if '<svg' in o:return o
+    if not has_lang(o):return kd(o)
+    if o in T['OPT']:return T['OPT'][o]
+    def w(m):
+        x=m.group(0)
+        if x in T['WORDS']:return T['WORDS'][x]
+        raise Miss('O:'+o)
+    return kd(LET.sub(w,o))
+def tqo(q,T):
+    return dict(q,q=tq(q['q'],T),o=[to(o,T) for o in q['o']])
+def run(sub,T=None,show=8):
+    T=T or tables();b=json.load(open('/home/claude/abhyas-manch/data/sch.json',encoding='utf-8'))['SCH4'][sub]
+    ok=[];miss=collections.Counter()
+    for q in b:
+        if not q['q'].strip():continue
+        try:ok.append(tqo(q,T))
+        except Miss as e:miss[str(e)]+=1
+    return ok,miss,len(b)
+if __name__=='__main__':
+    import sys
+    ok,miss,n=run(sys.argv[1])
+    print(sys.argv[1],'अनुवादित',len(ok),'/',n)
+    for k,c in miss.most_common(int(sys.argv[2]) if len(sys.argv)>2 else 5):print(c,k[:140])

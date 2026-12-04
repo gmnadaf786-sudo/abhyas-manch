@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+# कन्नड शिष्यवृत्ती डेटा बनवतो: data/sch_kn.json, data/sch_syl_kn.json, data/papers_kn/*.json
+import sys,os,json,random,collections,re
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import kn
+from names import NAMES
+R='/home/claude/abhyas-manch/'
+MR='प्रथम भाषा (मराठी)'
+SUBS=['गणित','तृतीय भाषा (इंग्रजी)','बुद्धिमत्ता चाचणी']
+T=kn.tables()
+def nm(s):return NAMES.get(s,s) if s else s
+bank=json.load(open(R+'data/sch.json',encoding='utf-8'))['SCH4']
+out={};stat={}
+for s in SUBS:
+    L=[];tot=0
+    for q in bank[s]:
+        tot+=1
+        if not q['q'].strip():continue
+        if 'f' in q and kn.has_lang(kn.SVG.sub('',q['f'])) and False:continue
+        try:t=kn.tqo(q,T)
+        except kn.Miss:continue
+        if any(kn.has_lang(kn.SVG.sub('',x)) for x in [t['q']]+t['o']) and s!=MR:
+            # देवनागरी उरली तर वगळा
+            continue
+        n={'i':q['i'],'c':nm(q['c']),'u':nm(q.get('u','')),'q':t['q'],'o':t['o'],'a':q['a']}
+        if 'm' in q:n['m']=q['m']
+        if 'f' in q:n['f']=q['f']
+        L.append(n)
+    out[s]=L;stat[s]=(len(L),tot)
+json.dump({'SCH4':out},open(R+'data/sch_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+# syllabus
+sy=json.load(open(R+'data/sch_syl.json',encoding='utf-8'))['SCH4']
+def mapsy(v):
+    if isinstance(v,list):return [mapsy(x) for x in v]
+    if isinstance(v,str):return nm(v)
+    return v
+sk={}
+for k,v in sy.items():
+    if k!=MR:sk[k]=mapsy(v)
+json.dump({'SCH4':sk},open(R+'data/sch_syl_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+# पेपर
+os.makedirs(R+'data/papers_kn',exist_ok=True)
+pool=collections.defaultdict(list)
+for s in SUBS:
+    for q in out[s]:pool[(s,q['c'])].append({'q':q['q'],'o':q['o'],'a':q['a'],'g':q['c'],'u':q['u'],**({'m':q['m']} if 'm' in q else {})})
+use=collections.Counter();fb=collections.Counter();reuse=0;idx=json.load(open(R+'data/papers/index.json',encoding='utf-8'));ni=[];random.seed(11)
+for e in idx['SCH4']:
+    p=json.load(open(R+e['f'],encoding='utf-8'));subs=[]
+    for sb in p['subs']:
+        if sb['n']==MR:continue
+        used=set();ql=[]
+        for q in sb['q']:
+            g=nm(q['g']);u=nm(q.get('u',''))
+            if sb['n']=='तृतीय भाषा (इंग्रजी)' and 'fg' in q:  # इंग्रजी आकृती-प्रश्न (इंग्रजी मजकूर) तसेच
+                n=dict(q);n['g']=g;n['u']=u;n['fg']=[nm(x) for x in q['fg']];ql.append(n);continue
+            nq=None
+            if 'fg' not in q and q.get('q','').strip():
+                try:
+                    t=kn.tqo(q,T)
+                    if not any(kn.has_lang(kn.SVG.sub('',x)) for x in [t['q']]+t['o']):nq=dict(q,q=t['q'],o=t['o'],g=g,u=u)
+                except kn.Miss:pass
+            if nq is None:
+                c=[x for x in pool[(sb['n'],g)] if x['q'] not in used]
+                if not c:
+                    c=[x for (ss,gg),L in pool.items() if ss==sb['n'] and gg!=g for x in L if x['q'] not in used]
+                    fb[g]+=1
+                if not c:nq=None
+                else:
+                    c.sort(key=lambda x:(use[x['q']],random.random()));x=c[0];use[x['q']]+=1;reuse+=1
+                    nq=dict(x,n=q['n'])
+            if nq is None:raise SystemExit('no substitute %s %s'%(sb['n'],g))
+            used.add(nq['q']);ql.append(nq)
+        subs.append({'n':sb['n'],'q':ql,**({'ps':sb['ps']} if 'ps' in sb else {})})
+    p['subs']=subs;p['t']=p['t'].replace('सराव प्रश्नपत्रिका','ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ').replace('नमुना प्रश्नपत्रिका','ಮಾದರಿ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ').replace(' · मराठी व गणित',' · ಗಣಿತ').replace(' · इंग्रजी व बुद्धिमत्ता',' · ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಬುದ್ಧಿಮತ್ತೆ')
+    p['t']=re.sub(r'(\d+)',lambda m:kn.kd(m.group(1)),p['t'])
+    p['src']='ಅಭ್ಯಾಸ ಮಂಚ · ಪಠ್ಯಕ್ರಮ ಆಧಾರಿತ ಸ್ವತಃ ರಚಿಸಿದ ಪ್ರಶ್ನೆಗಳು'
+    fn='data/papers_kn/%s.json'%e['id'];json.dump(p,open(R+fn,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    ne=dict(e);ne['f']=fn;ne['t']=p['t'];ne['s']=[x['n'] for x in subs];ne['n']=sum(len(x['q']) for x in subs);ni.append(ne)
+json.dump({'SCH4':ni},open(R+'data/papers_kn/index.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print('fallback other-ghatak',dict(fb));print('bank',stat);print('substituted',reuse,'distinct',len(use),'reused>1',sum(1 for v in use.values() if v>1))

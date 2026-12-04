@@ -1,7 +1,7 @@
 /* schpaper.js — शिष्यवृत्ती: "प्रश्नपत्रिका" विभाग (पूर्ण पेपर सोडवा → उपघटकनिहाय निकाल). schQ/schAns/schNext (index.html) वापरतो. नावे schPaper* ने सुरू. */
 var SCHPI=null,SCHPP={};
 function schPapers(){SCHBK='';var c=schCls();toolHead('📝 प्रश्नपत्रिका','इयत्ता '+c,'schOpen()');m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड होत आहे…</p>';
- (SCHPI?Promise.resolve(SCHPI):fetch('data/papers/index.json',{cache:'no-cache'}).then(function(r){return r.json()})).then(function(d){SCHPI=d;var L=d['SCH'+c]||[];
+ (SCHPI?Promise.resolve(SCHPI):fetch(schPD()+'index.json',{cache:'no-cache'}).then(function(r){return r.json()})).then(function(d){SCHPI=d;var L=d['SCH'+c]||[];
   if(!L.length){m.innerHTML='<div class="card" style="background:var(--card);border-radius:14px;padding:16px;margin:8px 0;text-align:center"><div style="font-size:40px">📝</div><p>या इयत्तेच्या प्रश्नपत्रिका लवकरच येतील.</p></div>';return}
   m.innerHTML='<small style="color:var(--mut)">पूर्ण पेपर सोडवा. शेवटी उपघटकनिहाय निकाल दिसेल — कुठे चुकले ते कळेल.</small>'+L.map(function(p,i){return '<button class="les" style="justify-content:flex-start;background:#ecfeff" onclick="schPaperOpen('+i+')"><div class="n" style="--c:#0891b2">'+(i+1)+'</div><span class="t">'+sx(p.t)+'<br><small>'+p.n+' प्रश्न</small></span></button>'}).join('')}).catch(function(){m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड झाले नाही. इंटरनेट तपासा.</p>'})}
 function schPaperGet(i,cb){var c=schCls(),p=SCHPI['SCH'+c][i];if(SCHPP[p.id])return cb(SCHPP[p.id]);m.innerHTML='<p style="text-align:center;color:var(--mut)">पेपर लोड होत आहे…</p>';fetch(p.f,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){SCHPP[p.id]=d;cb(d)}).catch(function(){m.innerHTML='<p style="text-align:center;color:var(--mut)">पेपर लोड झाला नाही. इंटरनेट तपासा.</p>'})}
@@ -37,8 +37,9 @@ function schLS(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){r
 function schLSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function schTag(q,k){var o={};for(var z in q)o[z]=q[z];o.sub=k;return o}
 function schKs(){return Object.keys(SCHD['SCH'+schCls()]||{})}
-function schIdx(cb){if(SCHPI)return cb();fetch('data/papers/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){SCHPI=d;cb()}).catch(function(){m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड झाले नाही. इंटरनेट तपासा.</p>'})}
-function schHub(){SCHFS='';var c=schCls(),e=SCHD['SCH'+c]||{},ks=Object.keys(e),res=schLS('sch_res'+c,{}),wr=schLS('sch_wr'+c,[]);toolHead('🎓 शिष्यवृत्ती सराव','इयत्ता '+c);
+function schPD(){return schKn()?'data/papers_kn/':'data/papers/'}
+function schIdx(cb){if(SCHPI)return cb();fetch(schPD()+'index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){SCHPI=d;cb()}).catch(function(){m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड झाले नाही. इंटरनेट तपासा.</p>'})}
+function schHub(){SCHFS='';var c=schCls(),e=SCHD['SCH'+c]||{},ks=Object.keys(e),res=schLS('sch_res'+c+schKc(),{}),wr=schLS('sch_wr'+c+schKc(),[]);toolHead('🎓 शिष्यवृत्ती सराव','इयत्ता '+c);
  var card=function(k,i){var I=SCHI[k]||['📚',k,'#eee'],done=0,key;for(key in res)if(key.split('|')[1]===k)done++;var w=wr.filter(function(x){return x.s===k}).length;
   return '<button onclick="schSub('+i+')" style="background:'+I[2]+';color:#1e293b;border:0;border-radius:18px;padding:18px 8px;font:inherit;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)"><div style="font-size:40px">'+I[0]+'</div><div style="font-weight:800;font-size:19px;margin:4px 0">'+I[1]+'</div><small>'+SD(e[k].length)+' प्रश्न'+(done?'<br>✅ '+SD(done)+' पेपर सोडवले':'')+(w?'<br>🔁 '+SD(w)+' चुकलेले':'')+'</small></button>'};
  m.innerHTML='<button onclick="schDaily()" style="width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font:inherit;font-weight:800;font-size:18px;margin:4px 0 12px">⚡ आजचे १० प्रश्न<br><small style="font-weight:400">रोज ५ मिनिटे · चारही विषय</small></button>'
@@ -49,17 +50,17 @@ function schDaily(){var c=schCls(),e=SCHD['SCH'+c]||{},ks=Object.keys(e),d=new D
  ks.forEach(function(k,ki){var a=e[k].filter(function(q){return q.q&&q.q.trim()&&!q.m}),n=ki<2?3:2,used={},t=0;while(t<n&&a.length>n){var j=Math.floor(rnd()*a.length);if(used[j])continue;used[j]=1;t++;out.push(schTag(a[j],k))}});
  for(var j=out.length-1;j>0;j--){var r=Math.floor(rnd()*(j+1)),x=out[j];out[j]=out[r];out[r]=x}
  SQ={l:out,i:0,s:0,nm:'आजचे १० प्रश्न',i0:'',bk:'schOpen()',re:'schDaily()'};schQ()}
-function schSub(ki){SCHFS='';var c=schCls(),ks=schKs(),k=ks[ki],I=SCHI[k]||['📚',k,'#eee'],wr=schLS('sch_wr'+c,[]).filter(function(x){return x.s===k}).length;toolHead(I[0]+' '+I[1],'इयत्ता '+c,'schOpen()');
+function schSub(ki){SCHFS='';var c=schCls(),ks=schKs(),k=ks[ki],I=SCHI[k]||['📚',k,'#eee'],wr=schLS('sch_wr'+c+schKc(),[]).filter(function(x){return x.s===k}).length;toolHead(I[0]+' '+I[1],'इयत्ता '+c,'schOpen()');
  var b=function(bg,ic,t,s,fn,dis){return '<button class="les" style="justify-content:flex-start;background:'+bg+(dis?';opacity:.5':'')+'" onclick="'+fn+'"><div class="n">'+ic+'</div><span class="t">'+t+'<br><small>'+s+'</small></span></button>'};
  m.innerHTML=b('#ecfeff','📝','पूर्ण पेपर सोडवा','३५ सराव प्रश्नपत्रिका · शेवटी निकाल','schSubPapers('+ki+')')+b('#ede9fe','🎯','घटकानुसार सराव','आवडता किंवा कमजोर घटक निवडा','schSubG('+ki+')')+b('#fee2e2','🔁','माझे चुकलेले प्रश्न',wr?SD(wr)+' प्रश्न पुन्हा सोडवा':'अजून चुकलेले प्रश्न नाहीत','schWrongRun('+ki+')',!wr)+b('#f1f5f9','🎲','यादृच्छिक २० प्रश्न','सर्व घटकांतून मिश्र','schStart('+ki+')')}
 function schSubPapers(ki){var c=schCls(),k=schKs()[ki],I=SCHI[k]||['📚',k];toolHead('📝 '+I[1]+' · पेपर','',SCHFS?'schSetMenu(\''+SCHFS+'\')':'schSub('+ki+')');m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड होत आहे…</p>';
- schIdx(function(){var L=SCHPI['SCH'+c]||[],res=schLS('sch_res'+c,{}),cells='',samp='';SCHBK='schSubPapers('+ki+')';
+ schIdx(function(){var L=SCHPI['SCH'+c]||[],res=schLS('sch_res'+c+schKc(),{}),cells='',samp='';SCHBK='schSubPapers('+ki+')';
   L.forEach(function(p,i){var si=(p.s||[]).indexOf(k);if(si<0)return;var r=res[p.id+'|'+k],pct=r?Math.round(r.s*100/r.t):-1,col=pct<0?'#e2e8f0':pct>=75?'#bbf7d0':pct>=50?'#fef08a':'#fecaca',num=(p.id.match(/\d+$/)||[''])[0];
    if(!/^p[me]\d+$/.test(p.id)){samp='<button class="les" style="justify-content:flex-start;background:'+col+'" onclick="schPaperRun('+i+','+si+')"><div class="n">📄</div><span class="t">नमुना प्रश्नपत्रिका (MSCE)<br><small>'+(r?'✅ '+SD(r.s)+'/'+SD(r.t):'सोडवला नाही')+'</small></span></button>';return}
    cells+='<button onclick="schPaperRun('+i+','+si+')" style="background:'+col+';color:#1e293b;border:0;border-radius:14px;padding:12px 0;font:inherit;text-align:center"><b style="font-size:22px">'+SD(parseInt(num,10))+'</b><br><small>'+(r?SD(r.s)+'/'+SD(r.t):'—')+'</small></button>'});
   m.innerHTML='<small style="color:var(--mut)">⬜ सोडवला नाही · 🟩 ७५%+ · 🟨 ५०%+ · 🟥 ५०% पेक्षा कमी</small>'+samp+'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0">'+cells+'</div>'})}
 var SCHG={};
-function schSylGet(cb){if(window.SYLD)return cb(SYLD);fetch('data/sch_syl.json').then(function(r){return r.json()}).then(function(d){window.SYLD=d;cb(d)}).catch(function(){cb({})})}
+function schSylGet(cb){if(window.SYLD)return cb(SYLD);fetch(schKn()?'data/sch_syl_kn.json':'data/sch_syl.json').then(function(r){return r.json()}).then(function(d){window.SYLD=d;cb(d)}).catch(function(){cb({})})}
 function schGBuild(ki,cb){var c=schCls(),e=SCHD['SCH'+c]||{},k=schKs()[ki];schFigLoad(function(){schSylGet(function(sy){var by={},cs=[],G=((sy['SCH'+c]||{})[k])||[];
  var add=function(g,u,st){if(!by[g]){by[g]={n:0,us:[],u:{}};cs.push(g)}var B=by[g];if(!B.u[u]){B.u[u]={n:0,gen:0};B.us.push(u)}if(st){B.u[u].n++;B.n++}};
  G.forEach(function(x){add(x[0],'',0);by[x[0]].us=[];by[x[0]].u={};x[2].forEach(function(u){add(x[0],u,0)})});
@@ -76,11 +77,11 @@ function schGRun(ki,ci,ui){var c=schCls(),e=SCHD['SCH'+c]||{},k=schKs()[ki],D=SC
  gu.forEach(function(x){try{SCHFIG.make(c,k,g,x,per).forEach(function(q){q.c=g;q.u=x;gen.push(schTag(q,k))})}catch(z){}});
  pool=schShuf(pool);var mix=gen.length?schShuf(gen.concat(pool.slice(0,Math.max(0,gen.length>=10?Math.floor(pool.length?3:0):10-gen.length)))):pool;
  SQ={l:mix.slice(0,10),i:0,s:0,nm:u||g,i0:'',sj:k,bk:'schSubG('+ki+')',re:'schGRun('+ki+','+ci+','+ui+')'};schQ()}
-function schWrongRun(ki){var c=schCls(),k=schKs()[ki],L=schLS('sch_wr'+c,[]).filter(function(x){return x.s===k}).map(function(x){return x.q});if(!L.length)return;
+function schWrongRun(ki){var c=schCls(),k=schKs()[ki],L=schLS('sch_wr'+c+schKc(),[]).filter(function(x){return x.s===k}).map(function(x){return x.q});if(!L.length)return;
  SQ={l:schShuf(L).slice(0,20),i:0,s:0,nm:'चुकलेले प्रश्न',i0:'',sj:k,bk:'schSub('+ki+')',re:'schWrongRun('+ki+')'};schQ()}
-function schWrongNote(q,ok){var sj=q.sub||SQ.sj;if(!sj||q.f||q.m||!q.q||/<svg/.test((q.o||[]).join('')))return;var k='sch_wr'+schCls(),L=schLS(k,[]),ix=-1;L.forEach(function(x,j){if(x.q.q===q.q)ix=j});
+function schWrongNote(q,ok){var sj=q.sub||SQ.sj;if(!sj||q.f||q.m||!q.q||/<svg/.test((q.o||[]).join('')))return;var k='sch_wr'+schCls()+schKc(),L=schLS(k,[]),ix=-1;L.forEach(function(x,j){if(x.q.q===q.q)ix=j});
  if(ok){if(ix>=0)L.splice(ix,1)}else if(ix<0){L.push({s:sj,q:{q:q.q,o:q.o,a:q.a,c:q.c,u:q.u,e:q.e||'',ps:q.ps||'',sub:sj}});if(L.length>150)L.shift()}schLSet(k,L)}
-function schResSave(){try{if(SQ.rt)return;var c=schCls(),p=SCHPI['SCH'+c][SQ.pi],r=schLS('sch_res'+c,{});r[p.id+'|'+SQ.nm]={s:SQ.s,t:SQ.l.length};schLSet('sch_res'+c,r)}catch(e){}}
+function schResSave(){try{if(SQ.rt)return;var c=schCls(),p=SCHPI['SCH'+c][SQ.pi],r=schLS('sch_res'+c+schKc(),{});r[p.id+'|'+SQ.nm]={s:SQ.s,t:SQ.l.length};schLSet('sch_res'+c+schKc(),r)}catch(e){}}
 
 /* ===== परीक्षा मोड: वेळ + प्रश्न सोडणे ===== */
 function schExTick(){var el=document.getElementById('schtm');if(!el||!SQ||!SQ.ex||SQ.fin){clearInterval(window.SCHTID);return}var l=SQ.t0+SQ.dur-Date.now();if(l<=0){schExSubmit(1);return}var t=Math.floor(l/1000);el.textContent=SD(('0'+Math.floor(t/60)).slice(-2)+':'+('0'+t%60).slice(-2));el.style.color=l<300000?'#fca5a5':'#fff'}
@@ -137,7 +138,7 @@ function schPrOpen(body){var old=document.getElementById('schprt');if(old)old.re
 function schSubSum(){var by={},o=[],dg=SD;SQ.l.forEach(function(q,k){var x=q.sub||'';if(!by[x]){by[x]={n:0,ok:0};o.push(x)}by[x].n++;if(SQ.res[k]&&SQ.res[k].ok)by[x].ok++});
  return '<div class="card" style="background:var(--card);border-radius:14px;padding:12px;margin:8px 0"><b>विषयनिहाय गुण</b>'+o.map(function(x){var B=by[x],f=B.ok/B.n,col=f>=.75?'#16a34a':f>=.5?'#ca8a04':'#dc2626';return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #e2e8f0;margin-top:6px"><span>'+sx(x)+'</span><b style="color:'+col+'">'+dg(B.ok)+' / '+dg(B.n)+'</b></div>'}).join('')+'</div>'}
 function schSetPapers(pre){var c=schCls(),nm=pre==='pm'?'मराठी + गणित':'इंग्रजी + बुद्धिमत्ता';toolHead('📝 '+nm,'संपूर्ण पेपर','schSetMenu(\''+pre+'\')');m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड होत आहे…</p>';
- schIdx(function(){var L=SCHPI['SCH'+c]||[],res=schLS('sch_res'+c,{}),cells='',samp='';SCHBK='schSetPapers(\''+pre+'\')';
+ schIdx(function(){var L=SCHPI['SCH'+c]||[],res=schLS('sch_res'+c+schKc(),{}),cells='',samp='';SCHBK='schSetPapers(\''+pre+'\')';
   L.forEach(function(p,i){if(!(p.s&&p.s.length>1))return;var isP=new RegExp('^'+pre+'\\d+$').test(p.id),isS=pre==='pm'&&p.id==='p1_mg';if(!isP&&!isS)return;
    var r=res[p.id+'|संपूर्ण पेपर'],pct=r?Math.round(r.s*100/r.t):-1,col=pct<0?'#e2e8f0':pct>=75?'#bbf7d0':pct>=50?'#fef08a':'#fecaca';
    if(isS){samp='<button class="les" style="justify-content:flex-start;background:'+col+'" onclick="schPaperRun('+i+',-1)"><div class="n">📄</div><span class="t">नमुना प्रश्नपत्रिका (MSCE)<br><small>'+(r?'✅ '+SD(r.s)+'/'+SD(r.t):'सोडवला नाही')+'</small></span></button>';return}
@@ -157,7 +158,7 @@ function schPrOmr(o,n,subj,hasB){var C=n>50?3:n>25?2:1,per=25,cols='',j,k,bub=fu
   +'<div style="display:flex">'+cols+'<div style="flex:1;border:1px solid #444;min-width:0;flex:.9;padding:2mm 3mm;line-height:1.6"><b style="font-size:10px">पर्यवेक्षकांनी स्वतः भरावे</b><div style="margin:2mm 0">उपस्थित '+bub('P')+'</div><div style="margin:2mm 0">अनुपस्थित '+bub('A')+'</div><div style="margin-top:4mm">सोडवलेल्या प्रश्नांची संख्या</div><div style="border:1px solid #444;height:9mm;width:22mm;margin:1mm 0"></div><div>न सोडवलेल्या प्रश्नांची संख्या</div><div style="border:1px solid #444;height:9mm;width:22mm;margin:1mm 0"></div><div>एकूण प्रश्न संख्या</div><div style="border:1px solid #444;height:9mm;width:22mm;margin:1mm 0;text-align:center;line-height:9mm;font-size:14px">'+SD(n)+'</div></div></div>'
   +'<div style="display:flex;border:1px solid #444;margin-top:2mm;height:15mm"><div style="flex:1;border-right:1px solid #444;padding:2mm 3mm;display:flex;align-items:flex-end;justify-content:center">विद्यार्थ्याची स्वाक्षरी</div><div style="flex:1;padding:2mm 3mm;line-height:2">पर्यवेक्षकाचे नाव : ........................<br>स्वाक्षरी : ........................</div></div></div>'}
 
-function schSetMenu(pre){var c=schCls(),ks=schKs(),A=pre==='pm'?['प्रथम भाषा (मराठी)','गणित']:['तृतीय भाषा (इंग्रजी)','बुद्धिमत्ता चाचणी'],res=schLS('sch_res'+c,{}),e=SCHD['SCH'+c]||{},nm=pre==='pm'?'पेपर १ · मराठी + गणित':'पेपर २ · इंग्रजी + बुद्धिमत्ता';
+function schSetMenu(pre){var c=schCls(),ks=schKs(),A=pre==='pm'?['प्रथम भाषा (मराठी)','गणित']:['तृतीय भाषा (इंग्रजी)','बुद्धिमत्ता चाचणी'],res=schLS('sch_res'+c+schKc(),{}),e=SCHD['SCH'+c]||{},nm=pre==='pm'?'पेपर १ · मराठी + गणित':'पेपर २ · इंग्रजी + बुद्धिमत्ता';
  SCHFS=pre;toolHead('📝 '+nm,'इयत्ता '+c,'schOpen()');
  var done=function(sub){var n=0,k;for(k in res)if(k.split('|')[1]===sub&&new RegExp('^p'+(pre==='pm'?'m':'e')+'\\d+\\|').test(k))n++;return n};
  var b=function(bg,ic,t,sm,fn){return '<button class="les" style="justify-content:flex-start;background:'+bg+'" onclick="'+fn+'"><div class="n">'+ic+'</div><span class="t">'+t+'<br><small>'+sm+'</small></span></button>'};
