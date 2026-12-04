@@ -40,6 +40,10 @@ for _n,_q in enumerate(MA,1):
 for _n,_q in enumerate(EN,1):_q['i']='KN-ENX%04d'%_n;_q['c']=nm(_q['c']);_q['u']=nm(_q['u'])
 out['गणित']+=MA;out['तृतीय भाषा (इंग्रजी)']+=EN;stat['गणित']=(len(out['गणित']),stat['गणित'][1]);stat['तृतीय भाषा (इंग्रजी)']=(len(out['तृतीय भाषा (इंग्रजी)']),stat['तृतीय भाषा (इंग्रजी)'][1])
 out['बुद्धिमत्ता चाचणी']+=native_iq.OUT+NEW;stat['बुद्धिमत्ता चाचणी']=(len(out['बुद्धिमत्ता चाचणी']),stat['बुद्धिमत्ता चाचणी'][1])
+import native_fl
+FL=native_fl.OUT
+for _n,_q in enumerate(FL,1):_q['i']='KN-FL%04d'%_n
+out={MR:FL,**out};stat[MR]=(len(FL),len(FL))
 json.dump({'SCH4':out},open(R+'data/sch_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 # syllabus
 sy=json.load(open(R+'data/sch_syl.json',encoding='utf-8'))['SCH4']
@@ -50,6 +54,8 @@ def mapsy(v):
 sk={}
 for k,v in sy.items():
     if k!=MR:sk[k]=mapsy(v)
+_U=native_fl.UN
+sk[MR]=[[native_fl.G1,24,[_U[x] for x in ('gadya','kavite','samvada','susangata','jahirat')]],[native_fl.G2,40,[_U[x] for x in ('samanartha','viruddha','samuha','ondu','alankara','jodi','padabandha','bhinna','akshara','padenudi','gade')]],[native_fl.G3,32,[_U[x] for x in ('varna','kosha','prabheda','linga','vachana','kala','virama','vakya','shuddha')]],[native_fl.G4,4,[_U['gk']]]]
 json.dump({'SCH4':sk},open(R+'data/sch_syl_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 # पेपर
 os.makedirs(R+'data/papers_kn',exist_ok=True)
@@ -60,7 +66,14 @@ use=collections.Counter();fb=collections.Counter();reuse=0;idx=json.load(open(R+
 for e in idx['SCH4']:
     p=json.load(open(R+e['f'],encoding='utf-8'));subs=[]
     for sb in p['subs']:
-        if sb['n']==MR:continue
+        if sb['n']==MR:
+            used=set();ql=[];uc=collections.Counter()
+            G_={'कार्यात्मक व्याकरण':native_fl.G3,'शब्दसंपत्तीवरील प्रभुत्व':native_fl.G2,'आकलन':native_fl.G1,'भाषाविषयक सामान्यज्ञान':native_fl.G4}
+            for q in sb['q']:
+                g=G_[q['g']];c=[x for x in out[MR] if x['c']==g and x['q'] not in used]
+                c.sort(key=lambda x:(uc[x['u']],use[x['q']],random.random()));x=c[0];use[x['q']]+=1;uc[x['u']]+=1;used.add(x['q']);reuse+=1
+                ql.append({'q':x['q'],'o':x['o'],'a':x['a'],'g':g,'u':x['u'],'n':q['n']})
+            subs.append({'n':sb['n'],'q':ql});continue
         used=set();ql=[]
         for q in sb['q']:
             g=nm(q['g']);u=nm(q.get('u',''))
