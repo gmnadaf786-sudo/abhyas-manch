@@ -32,6 +32,13 @@ import native_iq
 import new_iq
 NEW=new_iq.build('kn')
 for _n,_q in enumerate(NEW,1):_q['i']='KN-IQX%04d'%_n
+import new_me
+MA=new_me.build_math('kn');EN=new_me.build_en()
+_UM={'ಗುಣಾಕಾರ':'गुणाकार (तीन अंकी गुणिले दोन अंकी संख्येपर्यंत) शाब्दिक उदाहरणे','ಭಾಗಾಕಾರ':'भागाकार (तीन अंकी भागिले दोन अंकी संख्येपर्यंत) शाब्दिक उदाहरणे','ನಾಣ್ಯ':'नाणी - नोटा (रुपये-पैसे) परस्पर रुपांतर, मूलभूत क्रियांवर आधारित शाब्दिक उदाहरणे'}
+for _n,_q in enumerate(MA,1):
+    _q['i']='KN-MAX%04d'%_n;_q['c']=nm('मापन / महत्त्वमापन' if _q['u'].startswith('ನಾಣ್ಯ') else 'संख्यांवरील क्रिया');_q['u']=nm([v for k,v in _UM.items() if _q['u'].startswith(k)][0])
+for _n,_q in enumerate(EN,1):_q['i']='KN-ENX%04d'%_n;_q['c']=nm(_q['c']);_q['u']=nm(_q['u'])
+out['गणित']+=MA;out['तृतीय भाषा (इंग्रजी)']+=EN;stat['गणित']=(len(out['गणित']),stat['गणित'][1]);stat['तृतीय भाषा (इंग्रजी)']=(len(out['तृतीय भाषा (इंग्रजी)']),stat['तृतीय भाषा (इंग्रजी)'][1])
 out['बुद्धिमत्ता चाचणी']+=native_iq.OUT+NEW;stat['बुद्धिमत्ता चाचणी']=(len(out['बुद्धिमत्ता चाचणी']),stat['बुद्धिमत्ता चाचणी'][1])
 json.dump({'SCH4':out},open(R+'data/sch_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 # syllabus
