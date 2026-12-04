@@ -21,11 +21,17 @@ def has_lang(t):return bool(LET.search(SVG.sub('',t)))
 _D2={c:str(i) for i,c in enumerate('೦೧೨೩೪೫೬೭೮೯')}
 def _n(x):return int(''.join(_D2[c] for c in x))
 def _kn(x):return ''.join('೦೧೨೩೪೫೬೭೮೯'[int(c)] for c in str(x))
+NW=['ಸೊನ್ನೆ','ಒಂದು','ಎರಡು','ಮೂರು','ನಾಲ್ಕು','ಐದು','ಆರು','ಏಳು','ಎಂಟು','ಒಂಬತ್ತು','ಹತ್ತು','ಹನ್ನೊಂದು','ಹನ್ನೆರಡು','ಹದಿಮೂರು','ಹದಿನಾಲ್ಕು','ಹದಿನೈದು','ಹದಿನಾರು','ಹದಿನೇಳು','ಹದಿನೆಂಟು','ಹತ್ತೊಂಬತ್ತು','ಇಪ್ಪತ್ತು']
+def _w(n):return NW[n] if n<len(NW) else _kn(n)
+def _half(n):
+    if n==1:return 'ಒಂದೂವರೆ'
+    if n==2:return 'ಎರಡೂವರೆ'
+    return _w(n)+'ವರೆ' if n<len(NW) else _kn(n)+' ವರೆ'
 def fix(s):
-    # ಸವ್ವಾ N → N ಕಾಲು ; ಸಾಡೆ N → N ವರೆ ; ಪಾವಣೆ N → (N-1) ಮುಕ್ಕಾಲು
-    s=re.sub(r'ಸವ್ವಾ\s*([೦-೯]+)',lambda m:m.group(1)+' ಕಾಲು',s)
-    s=re.sub(r'ಸಾಡೆ\s*([೦-೯]+)',lambda m:m.group(1)+' ವರೆ',s)
-    s=re.sub(r'ಪಾವಣೆ\s*([೦-೯]+)',lambda m:_kn(max(_n(m.group(1))-1,0))+' ಮುಕ್ಕಾಲು',s)
+    # ಸವ್ವಾ N → N ಕಾಲು ; ಸಾಡೆ N → N ವರೆ ; ಪಾವಣೆ N → (N-1) ಮುಕ್ಕಾಲು (ಅಕ್ಷರಗಳಲ್ಲಿ)
+    s=re.sub(r'ಸವ್ವಾ\s*([೦-೯]+)',lambda m:_w(_n(m.group(1)))+' ಕಾಲು',s)
+    s=re.sub(r'ಸಾಡೆ\s*([೦-೯]+)',lambda m:_half(_n(m.group(1))),s)
+    s=re.sub(r'ಪಾವಣೆ\s*([೦-೯]+)',lambda m:_w(max(_n(m.group(1))-1,0))+' ಮುಕ್ಕಾಲು',s)
     return s
 def tq(q,T):
     return fix(_tq(q,T))
