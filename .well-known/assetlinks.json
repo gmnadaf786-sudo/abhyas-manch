@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "in.abhyasmanch.student",
+    "sha256_cert_fingerprints": ["20:7B:15:AA:F9:8B:FC:98:9D:C6:25:F3:92:0A:1B:BE:82:17:CB:4E:A2:CC:7B:6E:F7:5B:AA:B4:BB:67:E9:AA"]
+  }
+}]
