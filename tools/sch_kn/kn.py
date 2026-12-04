@@ -24,6 +24,9 @@ def tq(q,T):
     s=DIG.sub('#',SVG.sub('',t)) if '<svg' not in t else None
     if s is None:raise Miss('svg')
     k=T['SK'].get(s)
+    if not k:
+        s2=re.sub(r'\s*\?$',' ?',s) if not s.endswith(' ?') else s[:-2]+'?'
+        k=T['SK'].get(s2)
     if not k:raise Miss('Q:'+s)
     nums=[kd(x) for x in DIG.findall(t)]
     it=iter(nums)
