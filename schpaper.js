@@ -139,7 +139,7 @@ function schSubSum(){var by={},o=[],dg=SD;SQ.l.forEach(function(q,k){var x=q.sub
  return '<div class="card" style="background:var(--card);border-radius:14px;padding:12px;margin:8px 0"><b>विषयनिहाय गुण</b>'+o.map(function(x){var B=by[x],f=B.ok/B.n,col=f>=.75?'#16a34a':f>=.5?'#ca8a04':'#dc2626';return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #e2e8f0;margin-top:6px"><span>'+sx(x)+'</span><b style="color:'+col+'">'+dg(B.ok)+' / '+dg(B.n)+'</b></div>'}).join('')+'</div>'}
 function schSetPapers(pre){var c=schCls(),nm=pre==='pm'?'मराठी + गणित':'इंग्रजी + बुद्धिमत्ता';toolHead('📝 '+nm,'संपूर्ण पेपर','schSetMenu(\''+pre+'\')');m.innerHTML='<p style="text-align:center;color:var(--mut)">लोड होत आहे…</p>';
  schIdx(function(){var L=SCHPI['SCH'+c]||[],res=schLS('sch_res'+c+schKc(),{}),cells='',samp='';SCHBK='schSetPapers(\''+pre+'\')';
-  L.forEach(function(p,i){if(!(p.s&&p.s.length>1))return;var isP=new RegExp('^'+pre+'\\d+$').test(p.id),isS=pre==='pm'&&p.id==='p1_mg';if(!isP&&!isS)return;
+  L.forEach(function(p,i){if(!(p.s&&p.s.length>1))return;var isP=new RegExp('^['+pre.charAt(0)+'q]'+pre.charAt(1)+'\\d+$').test(p.id),isS=pre==='pm'&&p.id==='p1_mg';if(!isP&&!isS)return;
    var r=res[p.id+'|संपूर्ण पेपर'],pct=r?Math.round(r.s*100/r.t):-1,col=pct<0?'#e2e8f0':pct>=75?'#bbf7d0':pct>=50?'#fef08a':'#fecaca';
    if(isS){samp='<button class="les" style="justify-content:flex-start;background:'+col+'" onclick="schPaperRun('+i+',-1)"><div class="n">📄</div><span class="t">नमुना प्रश्नपत्रिका (MSCE)<br><small>'+(r?'✅ '+SD(r.s)+'/'+SD(r.t):'सोडवला नाही')+'</small></span></button>';return}
    cells+='<button onclick="schPaperRun('+i+',-1)" style="background:'+col+';color:#1e293b;border:0;border-radius:14px;padding:12px 0;font:inherit;text-align:center"><b style="font-size:22px">'+SD(parseInt(p.id.match(/\d+$/)[0],10))+'</b><br><small>'+(r?SD(r.s)+'/'+SD(r.t):'—')+'</small></button>'});
@@ -160,9 +160,9 @@ function schPrOmr(o,n,subj,hasB){var C=n>50?3:n>25?2:1,per=25,cols='',j,k,bub=fu
 
 function schSetMenu(pre){var c=schCls(),ks=schKs(),A=pre==='pm'?['प्रथम भाषा (मराठी)','गणित']:['तृतीय भाषा (इंग्रजी)','बुद्धिमत्ता चाचणी'],res=schLS('sch_res'+c+schKc(),{}),e=SCHD['SCH'+c]||{},nm=pre==='pm'?'पेपर १ · मराठी + गणित':'पेपर २ · इंग्रजी + बुद्धिमत्ता';
  SCHFS=pre;toolHead('📝 '+nm,'इयत्ता '+c,'schOpen()');
- var done=function(sub){var n=0,k;for(k in res)if(k.split('|')[1]===sub&&new RegExp('^p'+(pre==='pm'?'m':'e')+'\\d+\\|').test(k))n++;return n};
+ var done=function(sub){var n=0,k;for(k in res)if(k.split('|')[1]===sub&&new RegExp('^[pq]'+(pre==='pm'?'m':'e')+'\\d+\\|').test(k))n++;return n};
  var b=function(bg,ic,t,sm,fn){return '<button class="les" style="justify-content:flex-start;background:'+bg+'" onclick="'+fn+'"><div class="n">'+ic+'</div><span class="t">'+t+'<br><small>'+sm+'</small></span></button>'};
- var full=0,k;for(k in res)if(k.split('|')[1]==='संपूर्ण पेपर'&&new RegExp('^p'+(pre==='pm'?'m':'e')+'\\d+\\|').test(k))full++;
+ var full=0,k;for(k in res)if(k.split('|')[1]==='संपूर्ण पेपर'&&new RegExp('^[pq]'+(pre==='pm'?'m':'e')+'\\d+\\|').test(k))full++;
  m.innerHTML='<small style="color:var(--mut)">एकाच विषयाचा किंवा पूर्ण परीक्षेचा सराव निवडा</small>'
   +b('#e0e7ff','📝','१. पूर्ण पेपर','७५ प्रश्न · ९० मिनिटे · दोन्ही विषय एकत्र'+(full?' · ✅ '+SD(full)+' सोडवले':''),'schSetPapers(\''+pre+'\')')
   +A.map(function(sub,j){var I=SCHI[sub]||['📚',sub],n=sub==='गणित'||sub==='बुद्धिमत्ता चाचणी'?50:25;return b(I[2],I[0],SD(j+2)+'. '+I[1]+' पेपर',SD(n)+' प्रश्न · '+SD(n===50?60:30)+' मिनिटे · फक्त हा विषय'+(done(sub)?' · ✅ '+SD(done(sub))+' सोडवले':''),'schSubPapers('+ks.indexOf(sub)+')')}).join('')}
