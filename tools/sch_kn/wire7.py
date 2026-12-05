@@ -2,7 +2,7 @@
 # build_kn.py नंतर चालवा: ७वी कन्नड (SCH7) जोडतो
 import sys,json,collections
 sys.path.insert(0,'tools/sch_kn')
-import native_fl7, native_ma7, native_iq7
+import native_fl7, native_ma7, native_iq7, native_en7
 MR='प्रथम भाषा (मराठी)'
 b=json.load(open('data/sch_kn.json',encoding='utf-8'))
 s=json.load(open('data/sch_syl_kn.json',encoding='utf-8'))
@@ -29,7 +29,13 @@ for k,q in enumerate(native_iq7.IQ7):
     d=dict(q);d['i']='KN7-IQ%04d'%(k+1);iq.append(d)
 S7[IQ]=iq
 Y7[IQ]=[[native_iq7.C[i],native_iq7.WT[i],native_iq7.UN[i]] for i in range(1,14)]
+EN='तृतीय भाषा (इंग्रजी)'
+en=[]
+for k,q in enumerate(native_en7.EN7):
+    d=dict(q);d['i']='KN7-EN%04d'%(k+1);en.append(d)
+S7[EN]=en
+Y7[EN]=[[native_en7.G[i],native_en7.WT[i],native_en7.UN[i]] for i in range(7)]
 b['SCH7']=S7;s['SCH7']=Y7
 json.dump(b,open('data/sch_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 json.dump(s,open('data/sch_syl_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-print(len(iq),len(ma),len(fl),[(c,len(u)) for c,u in un.items()])
+print(len(en),len(iq),len(ma),len(fl),[(c,len(u)) for c,u in un.items()])
