@@ -1098,6 +1098,23 @@ async function schoolApi(p,r,env){
     const x=await env.DB.prepare('SELECT d,up FROM mdm WHERE mon=? AND udise=?').bind(mon,t.udise).first();let d=null;try{d=x?JSON.parse(x.d):null}catch(e){}
     return J({ok:1,mon,d,up:x?x.up:'',prev:(await mdmPrev(env,mon,new Set([t.udise])))[t.udise]||null,auto:(await mdmAuto(env,mon,new Set([t.udise])))[t.udise]||null});
   }
+  if(p==='/api/s/prop'||p==='/api/s/propsave'||p==='/api/s/propdel'||p==='/api/s/propimg'){
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_prop(udise TEXT, kind INTEGER, img TEXT, upd TEXT, PRIMARY KEY(udise,kind))").run();
+    const kd=parseInt(b.k||b.id)||0,pre='prop/'+t.udise+'/'+kd+'-';
+    if(p!=='/api/s/prop'&&kd!==1&&kd!==2)return J({e:'arg'},400);
+    const row=async()=>await env.DB.prepare('SELECT img FROM sch_prop WHERE udise=? AND kind=?').bind(t.udise,kd).first();
+    if(p==='/api/s/propimg'){const x=await row();return phGet(env,x&&x.img,'prop/'+t.udise+'/',b.n)}
+    if(p==='/api/s/propdel'){const x=await row();if(x){await phDel(env,x.img,'prop/'+t.udise+'/');await env.DB.prepare('DELETE FROM sch_prop WHERE udise=? AND kind=?').bind(t.udise,kd).run()}return J({ok:1})}
+    if(p==='/api/s/propsave'){
+      if(!Array.isArray(b.imgs)||!b.imgs.length)return J({e:'arg'},400);
+      const x=await row();let old=[];try{old=JSON.parse((x&&x.img)||'[]')}catch(e){}
+      const ph=await phPut(env,b.imgs,pre+Date.now().toString(36)+'-',old);if(ph.e)return J({e:ph.e},400);
+      await env.DB.prepare('INSERT INTO sch_prop(udise,kind,img,upd) VALUES(?,?,?,?) ON CONFLICT(udise,kind) DO UPDATE SET img=excluded.img,upd=excluded.upd').bind(t.udise,kd,JSON.stringify(ph.keys),new Date().toISOString()).run();
+      return J({ok:1});
+    }
+    const rs=(await env.DB.prepare('SELECT kind,img,upd FROM sch_prop WHERE udise=?').bind(t.udise).all()).results||[];
+    return J({ok:1,rows:rs.map(x=>({k:x.kind,n:phN(x.img),upd:x.upd}))});
+  }
   if(p==='/api/s/lv'||p==='/api/s/lvsave'||p==='/api/s/lvdel'||p==='/api/s/lvimg'){
     await lvEns(env);const pre='lv/'+t.udise+'/';
     if(p==='/api/s/lvimg'){const x=await env.DB.prepare('SELECT img FROM sch_lv WHERE id=? AND udise=?').bind(parseInt(b.id)||0,t.udise).first();return phGet(env,x&&x.img,pre,b.n)}
