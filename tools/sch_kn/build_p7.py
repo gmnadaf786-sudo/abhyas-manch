@@ -25,10 +25,11 @@ def alloc(sub,g,n,k):
     U=units(sub,g);b,r=divmod(n,len(U));a={u:b for u in U}
     for j in range(r):a[U[(k*r+j)%len(U)]]+=1
     return a
-def take(P,n,seen):
+def take(P,n,seen,ds=None):
     out=[]
-    for _ in range(n):
-        c=[x for x in P if x['q'] not in seen] or P
+    for j in range(n):
+        want=ds[j] if ds else 0
+        c=[x for x in P if x['q'] not in seen and x.get('d')==want] or [x for x in P if x['q'] not in seen and abs(x.get('d',2)-want)==1] or [x for x in P if x['q'] not in seen] or P
         c=sorted(c,key=lambda x:(use[key(x)],rnd.random()));x=c[0];use[key(x)]+=1;seen.add(x['q']);out.append(x)
     return out
 GR={};gu=collections.Counter()
@@ -43,11 +44,22 @@ PSG={FL:sy[FL][0][0],EN:RS}
 def build(sub_pair,k):
     nn=[0];out=[]
     def mk(x):
-        nn[0]+=1;d={'q':x['q'],'o':x['o'],'a':x['a'],'g':x['c'],'u':x['u'],'n':nn[0]}
+        nn[0]+=1;d={'q':x['q'],'o':x['o'],'a':x['a'],'g':x['c'],'u':x['u'],'n':nn[0],'d':x.get('d',2)}
         if x.get('ps'):d['ps']=x['ps']
         return d
     for sub in sub_pair:
         ql=[];seen=set()
+        tot=sum(SUBQ[sub].values());base=[tot*3//10,tot-2*(tot*3//10),tot*3//10]
+        if tot==25:base=[8,10,7] if k%2 else [7,10,8]
+        left=list(base);gd=[]
+        if sub in PSG:
+            for j in range(SUBQ[sub][PSG[sub]]//3):
+                dd=(k+j)%3;gd.append(dd);left[dd]-=3
+        left=[max(0,x) for x in left]
+        pl=[1]*left[0]+[2]*left[1]+[3]*left[2]
+        nps=tot-3*len(gd)
+        while len(pl)<nps:pl.append(2)
+        pl=pl[:nps];rnd.shuffle(pl);pi=0
         for g,n in SUBQ[sub].items():
             if sub in PSG and g==PSG[sub]:
                 G=groups(sub,g);ts=[u for u in dict.fromkeys(kk[0] for kk in G)];ng=n//3
@@ -56,10 +68,13 @@ def build(sub_pair,k):
                 else:pr=[ts[(k+j)%len(ts)] for j in range(ng)]
                 used=set()
                 for u in pr:
-                    c=sorted([kk for kk in G if kk[0]==u and kk not in used],key=lambda kk:(gu[kk],rnd.random()))[0];used.add(c);gu[c]+=1
+                    jj=len(used);wd=gd[jj]+1
+                    cc=[kk for kk in G if kk[0]==u and kk not in used];cd=[kk for kk in cc if G[kk][0].get('d')==wd] or cc
+                    c=sorted(cd,key=lambda kk:(gu[kk],rnd.random()))[0];used.add(c);gu[c]+=1
                     ql+=[mk(x) for x in G[c]]
                 continue
-            for u,m in alloc(sub,g,n,k).items():ql+=[mk(x) for x in take(pool(sub,g,u),m,seen)]
+            for u,m in alloc(sub,g,n,k).items():
+                ds=pl[pi:pi+m];pi+=m;ql+=[mk(x) for x in take(pool(sub,g,u),m,seen,ds)]
         out.append({'n':sub,'q':ql})
     return out
 src='ಅಭ್ಯಾಸ ಮಂಚ · ಪಠ್ಯಕ್ರಮ ಆಧಾರಿತ ಸ್ವತಃ ರಚಿಸಿದ ಪ್ರಶ್ನೆಗಳು' if KN else 'अभ्यास मंच · अभ्यासक्रमावर आधारित स्वतः तयार केलेले प्रश्न'
@@ -86,4 +101,9 @@ for e in ij['SCH7']:
             if g==PSG.get(sb['n']):lim=3
             else:lim=-(-kk[g]//max(1,U[g]))
             if n>lim:bad+=1
-print(MED,len(ij['SCH7']),'overuse',bad)
+dc=collections.Counter()
+for e in ij['SCH7']:
+    d=json.load(open(R+e['f'],encoding='utf-8'))
+    for sb in d['subs']:
+        for q in sb['q']:dc[(sb['n'][:6],q['d'])]+=1
+print(MED,len(ij['SCH7']),'overuse',bad,sorted(dc.items()))
