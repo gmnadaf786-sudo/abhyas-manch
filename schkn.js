@@ -30,7 +30,7 @@ var W={'प्रश्न':'ಪ್ರಶ್ನೆಗಳು','पेपर':'ಪ
 P['प्रश्नांनुसार आपोआप; बदलता येईल']='ಪ್ರಶ್ನೆಗಳ ಪ್ರಕಾರ ತಾನಾಗಿ; ಬದಲಿಸಬಹುದು';P['सेट A']='ಸೆಟ್ A';P['सेट B']='ಸೆಟ್ B';
 function keys(o){return Object.keys(o).sort(function(a,b){return b.length-a.length})}
 for(var k in D)if(!P[k]&&k.length>=9)P[k]=D[k];
-P['बरोबर!']='ಸರಿ!';P['अभ्यासक्रम व शिकूया']='ಪಠ್ಯಕ್ರಮ ಮತ್ತು ಕಲಿಯೋಣ';P['राज्य परीक्षा परिषद, पुणे']='ಮಹಾರಾಷ್ಟ್ರ ರಾಜ್ಯ ಪರೀಕ್ಷಾ ಪರಿಷತ್, ಪುಣೆ';P['अभ्यासक्रम']='ಪಠ್ಯಕ್ರಮ';P['पूर्ण पेपर']='ಪೂರ್ಣ ಪತ್ರಿಕೆ';P['तृतीय भाषा']='ತೃತೀಯ ಭಾಷೆ';P['प्रथम भाषा']='ಪ್ರಥಮ ಭಾಷೆ';P['स्रोत:']='ಮೂಲ:';P['सराव मोड']='ಅಭ್ಯಾಸ ಮೋಡ್';P['दिनांक']='ದಿನಾಂಕ';P['बदलता येईल']='ಬದಲಿಸಬಹುದು';P['वेळ (मिनिटे) — प्रश्नांनुसार आपोआप']='ಸಮಯ (ನಿಮಿಷ) — ಪ್ರಶ್ನೆಗಳ ಪ್ರಕಾರ ತಾನಾಗಿ';P['पर्याय १ २ ३ ४ असे (OMR प्रमाणे) — अन्यथा A B C D']='ಆಯ್ಕೆ ೧ ೨ ೩ ೪ ಹೀಗೆ (OMR ನಂತೆ) — ಇಲ್ಲದಿದ್ದರೆ A B C D';
+P['बरोबर!']='ಸರಿ!';P['शिकूया + सराव ▶']='ಕಲಿಯೋಣ + ಅಭ್ಯಾಸ ▶';P['अभ्यासक्रम व शिकूया']='ಪಠ್ಯಕ್ರಮ ಮತ್ತು ಕಲಿಯೋಣ';P['राज्य परीक्षा परिषद, पुणे']='ಮಹಾರಾಷ್ಟ್ರ ರಾಜ್ಯ ಪರೀಕ್ಷಾ ಪರಿಷತ್, ಪುಣೆ';P['अभ्यासक्रम']='ಪಠ್ಯಕ್ರಮ';P['पूर्ण पेपर']='ಪೂರ್ಣ ಪತ್ರಿಕೆ';P['तृतीय भाषा']='ತೃತೀಯ ಭಾಷೆ';P['प्रथम भाषा']='ಪ್ರಥಮ ಭಾಷೆ';P['स्रोत:']='ಮೂಲ:';P['सराव मोड']='ಅಭ್ಯಾಸ ಮೋಡ್';P['दिनांक']='ದಿನಾಂಕ';P['बदलता येईल']='ಬದಲಿಸಬಹುದು';P['वेळ (मिनिटे) — प्रश्नांनुसार आपोआप']='ಸಮಯ (ನಿಮಿಷ) — ಪ್ರಶ್ನೆಗಳ ಪ್ರಕಾರ ತಾನಾಗಿ';P['पर्याय १ २ ३ ४ असे (OMR प्रमाणे) — अन्यथा A B C D']='ಆಯ್ಕೆ ೧ ೨ ೩ ೪ ಹೀಗೆ (OMR ನಂತೆ) — ಇಲ್ಲದಿದ್ದರೆ A B C D';
 var PK=keys(P),KD='೦೧೨೩೪೫೬೭೮೯';
 function kd(s){if(typeof schCls==='function'&&schCls()===7)return String(s).replace(/[०-९]/g,function(x){return '०१२३४५६७८९'.indexOf(x)}).replace(/[೦-೯]/g,function(x){return '೦೧೨೩೪೫೬೭೮೯'.indexOf(x)});return s.replace(/[0-9]/g,function(x){return KD.charAt(x)}).replace(/[०-९]/g,function(x){return KD.charAt('०१२३४५६७८९'.indexOf(x))})}
 function tr(s,pr){var out=s,i;if(s.indexOf('\u2060')>=0)return s;if(/[\u0900-\u0965\u0970-\u097F]/.test(out)){for(i=0;i<PK.length;i++)if(out.indexOf(PK[i])>=0)out=out.split(PK[i]).join(P[PK[i]]);
@@ -39,7 +39,7 @@ function tr(s,pr){var out=s,i;if(s.indexOf('\u2060')>=0)return s;if(/[\u0900-\u0
 function skip(n){var e=n.parentNode,pr=false;while(e&&e!==document.body){if(e.id==='schprt')pr=true;if(e.nodeType===1){var st=e.getAttribute&&e.getAttribute('style')||'';if(/pre-wrap/.test(st)||/^so\d$/.test(e.id||'')||e.tagName==='STYLE'||e.tagName==='SCRIPT')return 2}e=e.parentNode}return pr?1:0}
 var busy=0;
 function walk(root){if(busy)return;busy=1;try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=skip(n);if(k===2)return;var v=n.nodeValue,t=tr(v,k===1);if(t!==v)n.nodeValue=t});
- root.querySelectorAll&&root.querySelectorAll('button[onclick^="schSyl("],button[onclick*="schSetMenu(\'pm\')"]').forEach(function(b){if(window.schCls&&schCls()==7)return;b.style.display='none'})}catch(e){}busy=0}
+}catch(e){}busy=0}
 function roots(){return ['m','hb','ht','hp','schprt'].map(function(i){return document.getElementById(i)}).filter(Boolean)}
 function all(){roots().forEach(walk)}
 window.SCHKNUI=all;
