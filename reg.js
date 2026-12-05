@@ -102,3 +102,15 @@ function prDraw(){var h=rSchBack()+'<div class="card"><h2>🏛️ शाळा �
 function prForm(k){PH=[];var t=PRK.filter(function(x){return x[0]===k})[0];X.innerHTML='<button class="g" onclick="prDraw()">← मागे</button><div class="card"><h2>'+t[2]+' '+t[1]+' अपलोड</h2>'+phForm(0,t[1]+' (फोटो किंवा PDF)',1)+'<div class="row"><button onclick="prSave('+k+')">💾 जतन करा</button></div><p id="prm" class="m"></p></div>'}
 function prSave(k){var m=document.getElementById('prm');if(!PH.length){m.textContent='आधी फोटो किंवा PDF निवडा.';return}m.textContent='जतन होत आहे…';api('/api/s/propsave',{k:k,imgs:PH}).then(function(j){if(!j.ok){m.innerHTML='<span class="er">'+rEr(j.e)+'</span>';return}prGo()})}
 function prDel(k){if(!confirm('हा उतारा कायमचा काढायचा?'))return;api('/api/s/propdel',{k:k}).then(function(){prGo()})}
+
+
+/* ---- KP / BEO: शाळा मालमत्ता (७/१२, ८अ) पाहणे ---- */
+var PRO=null,PRQ='',PRF='';
+function prOffGo(){X.innerHTML=hdr()+rOffBack()+'<div class="card"><p class="m">⏳ लोड होत आहे…</p></div>';api('/api/o/prop',{}).then(function(j){if(!j.ok){if(j.$s===401){location.reload();return}X.innerHTML=hdr()+rOffBack()+'<div class="card"><p class="er">लोड झाले नाही.</p><button onclick="prOffGo()">पुन्हा प्रयत्न</button></div>';return}PRO=j.rows;prOffDraw()})}
+function prOffDraw(){var R=PRO.filter(function(r){return !FL||r.c===FL}),a=0,b=0;R.forEach(function(r){if(r.a)a++;if(r.b)b++});
+ var L=R.filter(function(r){return (!PRQ||(r.sc+' '+r.u).toLowerCase().indexOf(PRQ.toLowerCase())>=0)&&(PRF==='a'?!r.a:PRF==='b'?!r.b:PRF==='ok'?(r.a&&r.b):true)});
+ var h=hdr()+rOffBack()+'<div class="card"><h2>🏛️ शाळा मालमत्ता</h2><p class="m" style="margin:0 0 6px;font-size:13px">शाळांनी अपलोड केलेले ७/१२ व ८अ उतारे.</p><p style="margin:0">शाळा <b>'+R.length+'</b> · ७/१२ अपलोड <b>'+a+'</b> · ८अ अपलोड <b>'+b+'</b></p><input placeholder="शाळेचे नाव / UDISE शोधा" value="'+esc(PRQ)+'" oninput="PRQ=this.value;prOffDraw();var i=document.querySelector(\'.card input\');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}"><select onchange="PRF=this.value;prOffDraw()"><option value="">सर्व शाळा</option><option value="a"'+(PRF==='a'?' selected':'')+'>७/१२ बाकी</option><option value="b"'+(PRF==='b'?' selected':'')+'>८अ बाकी</option><option value="ok"'+(PRF==='ok'?' selected':'')+'>दोन्ही झाले</option></select><div class="row"><button class="g" onclick="prCsv()">⬇ CSV</button></div></div>';
+ if(!L.length)h+='<div class="card"><p class="m">शाळा नाहीत.</p></div>';
+ L.forEach(function(r){h+='<div class="card"><b>'+esc(r.sc||r.u)+'</b><br><small>'+r.u+(ROLE==='KP'?'':' · '+esc(CEN[r.c]||''))+'</small><div style="margin-top:4px">'+(r.a?phBtns('/api/o/propimg',r.u*10+1,r.a.n,'७/१२'):'<small class="er">७/१२ बाकी</small>')+(r.b?phBtns('/api/o/propimg',r.u*10+2,r.b.n,'८अ'):'<small class="er">८अ बाकी</small>')+'</div></div>'});
+ X.innerHTML=h}
+function prCsv(){var R=PRO.filter(function(r){return !FL||r.c===FL});save('shala_malmatta.csv',[['शाळा','UDISE','केंद्र','७/१२','८अ']].concat(R.map(function(r){return [r.sc,r.u,CEN[r.c]||'',r.a?'होय':'नाही',r.b?'होय':'नाही']})))}

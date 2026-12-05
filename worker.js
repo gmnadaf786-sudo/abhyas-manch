@@ -618,6 +618,13 @@ async function offApi(p,r,env){
     if(kp){o.prev=await mdmPrev(env,mon,ok);o.auto=await mdmAuto(env,mon,ok)}
     return J(o);
   }
+  if(p==='/api/o/prop'||p==='/api/o/propimg'){
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_prop(udise TEXT, kind INTEGER, img TEXT, upd TEXT, PRIMARY KEY(udise,kind))").run();
+    if(p==='/api/o/propimg'){const id=Math.floor(Number(b.id))||0,kd=id%10,u=String(Math.floor(id/10));if(!ok.has(u)||(kd!==1&&kd!==2))return J({e:'nf'},404);const x=await env.DB.prepare('SELECT img FROM sch_prop WHERE udise=? AND kind=?').bind(u,kd).first();return phGet(env,x&&x.img,'prop/'+u+'/',b.n)}
+    const rs=(await env.DB.prepare('SELECT udise,kind,img,upd FROM sch_prop WHERE udise '+SW).bind(...SA).all()).results||[],m={};
+    rs.forEach(x=>{if(ok.has(x.udise)&&phN(x.img))(m[x.udise]=m[x.udise]||{})[x.kind]={n:phN(x.img),upd:x.upd}});
+    return J({ok:1,rows:ss.map(x=>({u:x.udise,sc:x.name||'',c:x.code,a:m[x.udise]&&m[x.udise][1]||null,b:m[x.udise]&&m[x.udise][2]||null}))});
+  }
   if(p==='/api/o/lv'||p==='/api/o/lvimg'){
     await lvEns(env);
     if(p==='/api/o/lvimg'){const x=await env.DB.prepare('SELECT udise,img FROM sch_lv WHERE id=?').bind(parseInt(b.id)||0).first();if(!x||!ok.has(x.udise))return J({e:'nf'},404);return phGet(env,x.img,'lv/'+x.udise+'/',b.n)}
