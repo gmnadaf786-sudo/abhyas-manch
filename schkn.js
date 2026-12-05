@@ -32,7 +32,7 @@ function keys(o){return Object.keys(o).sort(function(a,b){return b.length-a.leng
 for(var k in D)if(!P[k]&&k.length>=9)P[k]=D[k];
 P['बरोबर!']='ಸರಿ!';P['पूर्ण पेपर']='ಪೂರ್ಣ ಪತ್ರಿಕೆ';P['तृतीय भाषा']='ತೃತೀಯ ಭಾಷೆ';P['प्रथम भाषा']='ಪ್ರಥಮ ಭಾಷೆ';P['स्रोत:']='ಮೂಲ:';P['सराव मोड']='ಅಭ್ಯಾಸ ಮೋಡ್';P['दिनांक']='ದಿನಾಂಕ';P['बदलता येईल']='ಬದಲಿಸಬಹುದು';P['वेळ (मिनिटे) — प्रश्नांनुसार आपोआप']='ಸಮಯ (ನಿಮಿಷ) — ಪ್ರಶ್ನೆಗಳ ಪ್ರಕಾರ ತಾನಾಗಿ';P['पर्याय १ २ ३ ४ असे (OMR प्रमाणे) — अन्यथा A B C D']='ಆಯ್ಕೆ ೧ ೨ ೩ ೪ ಹೀಗೆ (OMR ನಂತೆ) — ಇಲ್ಲದಿದ್ದರೆ A B C D';
 var PK=keys(P),KD='೦೧೨೩೪೫೬೭೮೯';
-function kd(s){return s.replace(/[0-9]/g,function(x){return KD.charAt(x)}).replace(/[०-९]/g,function(x){return KD.charAt('०१२३४५६७८९'.indexOf(x))})}
+function kd(s){if(typeof schCls==='function'&&schCls()===7)return String(s).replace(/[०-९]/g,function(x){return '०१२३४५६७८९'.indexOf(x)}).replace(/[೦-೯]/g,function(x){return '೦೧೨೩೪೫೬೭೮೯'.indexOf(x)});return s.replace(/[0-9]/g,function(x){return KD.charAt(x)}).replace(/[०-९]/g,function(x){return KD.charAt('०१२३४५६७८९'.indexOf(x))})}
 function tr(s,pr){var out=s,i;if(s.indexOf('\u2060')>=0)return s;if(/[\u0900-\u0965\u0970-\u097F]/.test(out)){for(i=0;i<PK.length;i++)if(out.indexOf(PK[i])>=0)out=out.split(PK[i]).join(P[PK[i]]);
  var t=out.match(/[\u0900-\u0965\u0970-\u097F]+/g)||[],ok=!pr;t.forEach(function(x){if(!W[x])ok=false});if(ok&&t.length)out=out.replace(/[\u0900-\u0965\u0970-\u097F]+/g,function(x){return W[x]})}
  if(!pr&&!/[\u0900-\u0965\u0970-\u097F]/.test(out)&&/[0-9०-९]/.test(out))out=kd(out);else if(!pr&&out!==s)out=kd(out);return out}
