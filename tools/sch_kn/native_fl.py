@@ -11,13 +11,16 @@ UN = {
  'bhinna': 'ಒಂದೇ ಶಬ್ದದ ಭಿನ್ನ ಅರ್ಥವನ್ನು ಹುಡುಕುವುದು', 'akshara': 'ಅಕ್ಷರಗಳನ್ನು ಜೋಡಿಸಿ ಅರ್ಥಪೂರ್ಣ ಶಬ್ದ ತಯಾರಿಸುವುದು', 'padenudi': 'ಪಡೆನುಡಿ', 'gade': 'ಗಾದೆಮಾತು',
  'varna': 'ವರ್ಣಮಾಲೆ', 'kosha': 'ಶಬ್ದಕೋಶದ ಅನುಗುಣವಾಗಿ ಶಬ್ದಕ್ರಮ ಹಚ್ಚುವುದು', 'prabheda': 'ಶಬ್ದ ಪ್ರಭೇದಗಳು - ನಾಮಪದ, ಸರ್ವನಾಮ, ವಿಶೇಷಣ, ಕ್ರಿಯಾಪದ', 'linga': 'ಲಿಂಗ', 'vachana': 'ವಚನ', 'kala': 'ಕಾಲಗಳು', 'virama': 'ವಿರಾಮ ಚಿಹ್ನೆಗಳು', 'vakya': 'ವಾಕ್ಯಗಳ ಭಾಗಗಳು', 'shuddha': 'ಶುದ್ಧ - ಅಶುದ್ಧ ಶಬ್ದಗಳು',
  'gk': 'ಲೇಖಕ, ಕವಿ, ಸಂತರು, ಗ್ರಂಥ, ಅಂಕಿತನಾಮ, ಆಟ, ಆಟಗಾರರು, ರಾಷ್ಟ್ರೀಯ ಪ್ರತೀಕಗಳು, ದಿನವಿಶೇಷ, ವಿವಿಧ ಪುರಸ್ಕಾರಗಳು'}
-def add(g, u, q, right, wrong, fixed=False):
+def add(g, u, q, right, wrong, fixed=False, ps=None):
     wrong = [w for w in dict.fromkeys(wrong) if w != right]
     if not fixed: wrong = wrong[:3]
-    if len(wrong) < 3 or q in SEEN: return False
-    SEEN.add(q); o = wrong + [right]
+    key = (ps or '') + '||' + q
+    if len(wrong) < 3 or key in SEEN: return False
+    SEEN.add(key); o = wrong + [right]
     if not fixed: R.shuffle(o)
-    OUT.append({'c': g, 'u': UN[u], 'q': q, 'o': o, 'a': o.index(right)})
+    d = {'c': g, 'u': UN[u], 'q': q, 'o': o, 'a': o.index(right)}
+    if ps: d['ps'] = ps
+    OUT.append(d)
     return True
 def pick(pool, n, excl):
     c = [x for x in dict.fromkeys(pool) if x not in excl]
@@ -279,7 +282,7 @@ for q, r, w in [('ಕನ್ನಡ ಭಾಷೆಯ ಲಭ್ಯವಿರುವ �
 # ================= ಘಟಕ ೧: ಆಕಲನ =================
 def pas(u, label, text, qs):
     for q, r, w in qs:
-        add(G1, u, '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: %s' % (label, text, q), r, w)
+        add(G1, u, q, r, w, ps=text)
 GL = 'ಕೆಳಗಿನ ಗದ್ಯಭಾಗವನ್ನು ಓದಿ, ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.'
 PL_ = 'ಕೆಳಗಿನ ಕವಿತೆಯನ್ನು ಓದಿ, ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.'
 SL = 'ಕೆಳಗಿನ ಸಂವಾದವನ್ನು ಓದಿ, ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.'
@@ -349,17 +352,18 @@ for _ in range(80):
     tot = p * k
     t = '%s: ಒಂದು %s %s ಬೆಲೆ ಎಷ್ಟು?\nಅಂಗಡಿಯವನು: ಒಂದು %s %sಗೆ %s ರೂಪಾಯಿ.\n%s: ನನಗೆ %s %s ಕೊಡಿ.' % (n, un, it, un, it, kd(p), n, kd(k), un)
     opts = [x for x in {tot + p, tot - p if tot > p else tot + 2 * p, tot + 5, tot - 5 if tot > 5 else tot + 7} if x != tot]
-    add(G1, 'samvada', '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: %s ಒಟ್ಟು ಎಷ್ಟು ರೂಪಾಯಿ ಕೊಡಬೇಕು?' % (SL, t, n), '%s ರೂಪಾಯಿ' % kd(tot), ['%s ರೂಪಾಯಿ' % kd(x) for x in opts])
-    add(G1, 'samvada', '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: %s ಏನನ್ನು ಖರೀದಿಸುತ್ತಿದ್ದಾರೆ?' % (SL, t, n), it, [x for x, _ in ITM if x != it])
+    add(G1, 'samvada', '%s ಒಟ್ಟು ಎಷ್ಟು ರೂಪಾಯಿ ಕೊಡಬೇಕು?' % n, '%s ರೂಪಾಯಿ' % kd(tot), ['%s ರೂಪಾಯಿ' % kd(x) for x in opts], ps=t)
+    add(G1, 'samvada', '%s ಏನನ್ನು ಖರೀದಿಸುತ್ತಿದ್ದಾರೆ?' % n, it, [x for x, _ in ITM if x != it], ps=t)
+    add(G1, 'samvada', 'ಒಂದು %s %sಯ ಬೆಲೆ ಎಷ್ಟು?' % (un, it), '%s ರೂಪಾಯಿ' % kd(p), ['%s ರೂಪಾಯಿ' % kd(x) for x in {p + 5, p + 10, p * 2, p + 2} if x != p], ps=t)
 PLC = ['ಬೆಂಗಳೂರು','ಮೈಸೂರು','ಧಾರವಾಡ','ಬೆಳಗಾವಿ','ಜತ್','ಸಾಂಗ್ಲಿ','ವಿಜಯಪುರ','ಕಲಬುರಗಿ']
 for _ in range(70):
-    it, un = R.choice(ITM); mrp = R.choice([100, 120, 150, 200, 250, 300, 400, 500]); off = R.choice([10, 20, 25, 30, 40, 50]); pl = R.choice(PLC); d = R.randrange(1, 28)
+    it, un = R.choice(ITM); mrp = R.choice([100, 120, 150, 200, 250, 300, 400, 500]); off = R.choice([10, 20, 25, 30, 40, 50]); pl = R.choice(PLC)
     if mrp - off <= 0: continue
     t = 'ಮಹಾ ಮಾರಾಟ ಮೇಳ!\nವಸ್ತು: %s\nಮೂಲ ಬೆಲೆ: %s ರೂಪಾಯಿ\nರಿಯಾಯಿತಿ: %s ರೂಪಾಯಿ\nಸ್ಥಳ: %s ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ\nದಿನಾಂಕ: ಮುಂದಿನ ಭಾನುವಾರ' % (it, kd(mrp), kd(off), pl)
     sp = mrp - off
-    add(G1, 'jahirat', '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: ರಿಯಾಯಿತಿಯ ನಂತರ %s ಬೆಲೆ ಎಷ್ಟು?' % (JL, t, it), '%s ರೂಪಾಯಿ' % kd(sp), ['%s ರೂಪಾಯಿ' % kd(x) for x in {mrp + off, mrp, off, sp + 10, sp - 10 if sp > 10 else sp + 20} if x != sp])
-    add(G1, 'jahirat', '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: ಈ ಮೇಳ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ?' % (JL, t), '%s ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ' % pl, ['%s ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ' % x for x in PLC if x != pl])
-    add(G1, 'jahirat', '%s\n\n“%s”\n\nಪ್ರಶ್ನೆ: ಈ ಜಾಹೀರಾತಿನಲ್ಲಿ ಯಾವ ವಸ್ತುವಿನ ಮಾರಾಟ ಇದೆ?' % (JL, t), it, [x for x, _ in ITM if x != it])
+    add(G1, 'jahirat', 'ರಿಯಾಯಿತಿಯ ನಂತರ %s ಬೆಲೆ ಎಷ್ಟು?' % it, '%s ರೂಪಾಯಿ' % kd(sp), ['%s ರೂಪಾಯಿ' % kd(x) for x in {mrp + off, mrp, off, sp + 10, sp - 10 if sp > 10 else sp + 20} if x != sp], ps=t)
+    add(G1, 'jahirat', 'ಈ ಮೇಳ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ?', '%s ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ' % pl, ['%s ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ' % x for x in PLC if x != pl], ps=t)
+    add(G1, 'jahirat', 'ಈ ಜಾಹೀರಾತಿನಲ್ಲಿ ಯಾವ ವಸ್ತುವಿನ ಮಾರಾಟ ಇದೆ?', it, [x for x, _ in ITM if x != it], ps=t)
 ADS = [('ಉಚಿತ ಕಣ್ಣಿನ ತಪಾಸಣಾ ಶಿಬಿರ\nಸ್ಥಳ: ಸರ್ಕಾರಿ ಪ್ರಾಥಮಿಕ ಶಾಲೆ\nಸಮಯ: ಬೆಳಿಗ್ಗೆ ೯ ರಿಂದ ಮಧ್ಯಾಹ್ನ ೧ ಗಂಟೆಯವರೆಗೆ\nಎಲ್ಲರಿಗೂ ಉಚಿತ ಪ್ರವೇಶ',[('ಜಾಹೀರಾತು ಯಾವ ಶಿಬಿರದ ಬಗ್ಗೆ ಇದೆ?','ಕಣ್ಣಿನ ತಪಾಸಣಾ ಶಿಬಿರ',['ಹಲ್ಲಿನ ಶಿಬಿರ','ರಕ್ತದಾನ ಶಿಬಿರ','ಕ್ರೀಡಾ ಶಿಬಿರ']),('ಶಿಬಿರ ಎಲ್ಲಿ ನಡೆಯುತ್ತದೆ?','ಸರ್ಕಾರಿ ಪ್ರಾಥಮಿಕ ಶಾಲೆಯಲ್ಲಿ',['ಆಸ್ಪತ್ರೆಯಲ್ಲಿ','ದೇವಸ್ಥಾನದಲ್ಲಿ','ಮೈದಾನದಲ್ಲಿ']),('ಶಿಬಿರದ ಪ್ರವೇಶ ಹೇಗೆ?','ಉಚಿತ',['ನೂರು ರೂಪಾಯಿ','ಐವತ್ತು ರೂಪಾಯಿ','ಆಹ್ವಾನ ಪತ್ರಿಕೆ ಬೇಕು'])]),
 ('ಬೇಸಿಗೆ ರಜೆಯ ಚಿತ್ರಕಲಾ ತರಗತಿ\nವಯಸ್ಸು: ೮ ರಿಂದ ೧೪ ವರ್ಷದ ಮಕ್ಕಳಿಗೆ\nಅವಧಿ: ಏಪ್ರಿಲ್ ೨೦ ರಿಂದ ಮೇ ೨೦\nಶುಲ್ಕ: ತಿಂಗಳಿಗೆ ೩೦೦ ರೂಪಾಯಿ',[('ಈ ತರಗತಿ ಯಾವುದಕ್ಕೆ ಸಂಬಂಧಿಸಿದ್ದು?','ಚಿತ್ರಕಲೆ',['ಸಂಗೀತ','ನೃತ್ಯ','ಕರಾಟೆ']),('ಯಾವ ವಯಸ್ಸಿನ ಮಕ್ಕಳಿಗೆ ಈ ತರಗತಿ?','೮ ರಿಂದ ೧೪ ವರ್ಷ',['೪ ರಿಂದ ೬ ವರ್ಷ','೧೫ ರಿಂದ ೨೦ ವರ್ಷ','ಎಲ್ಲರಿಗೂ']),('ತಿಂಗಳ ಶುಲ್ಕ ಎಷ್ಟು?','೩೦೦ ರೂಪಾಯಿ',['೨೦೦ ರೂಪಾಯಿ','೫೦೦ ರೂಪಾಯಿ','ಉಚಿತ'])]),
 ('ಬಾಡಿಗೆಗೆ ಮನೆ ಬೇಕಾಗಿದೆ\nಎರಡು ಕೋಣೆ ಇರುವ ಮನೆ\nಶಾಲೆಯ ಹತ್ತಿರ ಇರಬೇಕು\nಸಂಪರ್ಕಿಸಿ: ೯೮೪೫೦ ೧೨೩೪೫',[('ಜಾಹೀರಾತಿನಲ್ಲಿ ಏನು ಬೇಕಾಗಿದೆ?','ಬಾಡಿಗೆಗೆ ಮನೆ',['ಕೆಲಸಗಾರರು','ಹಸು','ವಾಹನ']),('ಮನೆಯಲ್ಲಿ ಎಷ್ಟು ಕೋಣೆ ಇರಬೇಕು?','ಎರಡು',['ಒಂದು','ಮೂರು','ನಾಲ್ಕು']),('ಮನೆ ಯಾವುದರ ಹತ್ತಿರ ಇರಬೇಕು?','ಶಾಲೆಯ ಹತ್ತಿರ',['ಆಸ್ಪತ್ರೆಯ ಹತ್ತಿರ','ಬಸ್ ನಿಲ್ದಾಣದ ಹತ್ತಿರ','ದೇವಸ್ಥಾನದ ಹತ್ತಿರ'])]),
@@ -379,17 +383,15 @@ SU = [
 ['ಕುಂಬಾರ ಮಣ್ಣು ತಂದನು.','ಅದನ್ನು ನೀರಿನಿಂದ ಕಲಸಿದನು.','ಚಕ್ರದ ಮೇಲೆ ಮಡಕೆ ಮಾಡಿದನು.','ಬೆಂಕಿಯಲ್ಲಿ ಸುಟ್ಟು ಗಟ್ಟಿ ಮಾಡಿದನು.']]
 for s in SU:
     n = len(s)
-    for t in range(3):
-        idx = list(range(n)); 
-        sh = idx[:]
-        while sh == idx: R.shuffle(sh)
-        lines = ['(%s) %s' % (kd(i + 1), s[j]) for i, j in enumerate(sh)]
-        cor = ''.join(kd(sh.index(k) + 1) for k in range(n))
-        perms = set()
-        while len(perms) < 3:
-            p = idx[:]; R.shuffle(p)
-            c = ''.join(kd(sh.index(k) + 1) for k in p)
-            if c != cor: perms.add(c)
-        add(G1, 'susangata', 'ಕೆಳಗಿನ ವಾಕ್ಯಗಳು ಕ್ರಮವಿಲ್ಲದೆ ಇವೆ. ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದ ಸಂಖ್ಯೆಗಳ ಕ್ರಮ ಯಾವುದು?\n\n' + '\n'.join(lines), cor, list(perms), True) if False else add(G1, 'susangata', 'ಕೆಳಗಿನ ವಾಕ್ಯಗಳು ಕ್ರಮವಿಲ್ಲದೆ ಇವೆ. ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದ ಸಂಖ್ಯೆಗಳ ಕ್ರಮ ಯಾವುದು?\n\n' + '\n'.join(lines), cor, sorted(perms))
-    add(G1, 'susangata', 'ಈ ವಾಕ್ಯಗಳ ಸುಸಂಗತ ಪರಿಚ್ಛೇದದಲ್ಲಿ ಮೊದಲ ವಾಕ್ಯ ಯಾವುದು?\n\n' + '\n'.join('• ' + s[j] for j in R.sample(range(n), n) ), s[0], s[1:])
-    add(G1, 'susangata', 'ಈ ವಾಕ್ಯಗಳ ಸುಸಂಗತ ಪರಿಚ್ಛೇದದಲ್ಲಿ ಕೊನೆಯ ವಾಕ್ಯ ಯಾವುದು?\n\n' + '\n'.join('• ' + s[j] for j in R.sample(range(n), n)), s[-1], s[:-1])
+    idx = list(range(n)); sh = idx[:]
+    while sh == idx: R.shuffle(sh)
+    ps_ = '\n'.join('(%s) %s' % (kd(i + 1), s[j]) for i, j in enumerate(sh))
+    cor = ''.join(kd(sh.index(k) + 1) for k in range(n))
+    perms = set()
+    while len(perms) < 3:
+        p = idx[:]; R.shuffle(p)
+        c = ''.join(kd(sh.index(k) + 1) for k in p)
+        if c != cor: perms.add(c)
+    add(G1, 'susangata', 'ಈ ವಾಕ್ಯಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದ ಸಂಖ್ಯೆಗಳ ಕ್ರಮ ಯಾವುದು?', cor, sorted(perms), ps=ps_)
+    add(G1, 'susangata', 'ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದಾಗ ಮೊದಲ ವಾಕ್ಯ ಯಾವುದು?', s[0], s[1:], ps=ps_)
+    add(G1, 'susangata', 'ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದಾಗ ಕೊನೆಯ ವಾಕ್ಯ ಯಾವುದು?', s[-1], s[:-1], ps=ps_)

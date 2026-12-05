@@ -41,6 +41,7 @@ for _n,_q in enumerate(EN,1):_q['i']='KN-ENX%04d'%_n;_q['c']=nm(_q['c']);_q['u']
 out['गणित']+=MA;out['तृतीय भाषा (इंग्रजी)']+=EN;stat['गणित']=(len(out['गणित']),stat['गणित'][1]);stat['तृतीय भाषा (इंग्रजी)']=(len(out['तृतीय भाषा (इंग्रजी)']),stat['तृतीय भाषा (इंग्रजी)'][1])
 out['बुद्धिमत्ता चाचणी']+=native_iq.OUT+NEW;stat['बुद्धिमत्ता चाचणी']=(len(out['बुद्धिमत्ता चाचणी']),stat['बुद्धिमत्ता चाचणी'][1])
 import native_fl
+import fl_groups
 FL=native_fl.OUT
 for _n,_q in enumerate(FL,1):_q['i']='KN-FL%04d'%_n
 out={MR:FL,**out};stat[MR]=(len(FL),len(FL))
@@ -63,16 +64,24 @@ pool=collections.defaultdict(list)
 for s in SUBS:
     for q in out[s]:pool[(s,q['c'])].append({'q':q['q'],'o':q['o'],'a':q['a'],'g':q['c'],'u':q['u'],**({'m':q['m']} if 'm' in q else {})})
 use=collections.Counter();fb=collections.Counter();reuse=0;idx=json.load(open(R+'data/papers/index.json',encoding='utf-8'));ni=[];random.seed(11)
-for e in idx['SCH4']:
+FLG=fl_groups.group(out[MR]);GUSE=collections.Counter()
+for pidx,e in enumerate(idx['SCH4']):
     p=json.load(open(R+e['f'],encoding='utf-8'));subs=[]
     for sb in p['subs']:
         if sb['n']==MR:
             used=set();ql=[];uc=collections.Counter()
             G_={'कार्यात्मक व्याकरण':native_fl.G3,'शब्दसंपत्तीवरील प्रभुत्व':native_fl.G2,'आकलन':native_fl.G1,'भाषाविषयक सामान्यज्ञान':native_fl.G4}
+            ak=fl_groups.pick(FLG,[native_fl.UN[x] for x in ('gadya','kavite','samvada','susangata','jahirat')],pidx,GUSE,random,sum(1 for q in sb['q'] if q['g']=='आकलन'))
+            ai=0
             for q in sb['q']:
-                g=G_[q['g']];c=[x for x in out[MR] if x['c']==g and x['q'] not in used]
+                g=G_[q['g']]
+                if g==native_fl.G1:
+                    x=ak[ai];ai+=1
+                    ql.append({'q':x['q'],'o':x['o'],'a':x['a'],'g':g,'u':x['u'],'ps':x['ps'],'n':q['n']});continue
+                c=[x for x in out[MR] if x['c']==g and x['q'] not in used]
                 c.sort(key=lambda x:(uc[x['u']],use[x['q']],random.random()));x=c[0];use[x['q']]+=1;uc[x['u']]+=1;used.add(x['q']);reuse+=1
                 ql.append({'q':x['q'],'o':x['o'],'a':x['a'],'g':g,'u':x['u'],'n':q['n']})
+            assert ai==len(ak),ai
             subs.append({'n':sb['n'],'q':ql});continue
         used=set();ql=[]
         for q in sb['q']:
