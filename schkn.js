@@ -39,7 +39,7 @@ function tr(s,pr){var out=s,i;if(s.indexOf('\u2060')>=0)return s;if(/[\u0900-\u0
 function skip(n){var e=n.parentNode,pr=false;while(e&&e!==document.body){if(e.id==='schprt')pr=true;if(e.nodeType===1){var st=e.getAttribute&&e.getAttribute('style')||'';if(/pre-wrap/.test(st)||/^so\d$/.test(e.id||'')||e.tagName==='STYLE'||e.tagName==='SCRIPT')return 2}e=e.parentNode}return pr?1:0}
 var busy=0;
 function walk(root){if(busy)return;busy=1;try{var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var k=skip(n);if(k===2)return;var v=n.nodeValue,t=tr(v,k===1);if(t!==v)n.nodeValue=t});
- root.querySelectorAll&&root.querySelectorAll('button[onclick^="schSyl("],button[onclick*="schSetMenu(\'pm\')"]').forEach(function(b){b.style.display='none'})}catch(e){}busy=0}
+ root.querySelectorAll&&root.querySelectorAll('button[onclick^="schSyl("],button[onclick*="schSetMenu(\'pm\')"]').forEach(function(b){if(/schSetMenu/.test(b.getAttribute('onclick')||'')&&window.schCls&&schCls()==7)return;b.style.display='none'})}catch(e){}busy=0}
 function roots(){return ['m','hb','ht','hp','schprt'].map(function(i){return document.getElementById(i)}).filter(Boolean)}
 function all(){roots().forEach(walk)}
 window.SCHKNUI=all;
