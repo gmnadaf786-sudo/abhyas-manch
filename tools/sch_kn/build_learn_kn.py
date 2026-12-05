@@ -16,7 +16,8 @@ for sc in ('SCH4','SCH7'):
             if u not in N: continue
             q=[{'i':x.get('i',''),'c':x['c'],'q':x['q'],'o':x['o'],'a':x['a'],**({'e':x['e']} if x.get('e') else {})}
                for x in bank[sc][SUB] if x.get('u')==u and not x.get('ps') and not x.get('f') and len(x['o'])>=2 and not any(k in x['q'] for k in DROP.get(u,[]))]
-            q=q+[{'i':x['i'],'c':cat,'q':x['q'],'o':x['o'],'a':x['a']} for x in QX.get(u,[])]
+            ids={x['i'] for x in q}
+            q=q+[{'i':x['i'],'c':cat,'q':x['q'],'o':x['o'],'a':x['a']} for x in QX.get(u,[]) if x['i'] not in ids]
             if len(q)<4: miss.append((sc,u,len(q)))
             out.setdefault(sc,{}).setdefault(SUB,{}).setdefault(cat,{})[u]={'learn':[{'h':h,'t':t} for h,t in N[u]],'q':q}
 json.dump(out,open(R+'/data/sch_learn_kn.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
