@@ -18,16 +18,47 @@ N={U:[
 ('ಜಶ್ತ್ವ, ಶ್ಚುತ್ವ, ಅನುನಾಸಿಕ ಸಂಧಿ','ಜಶ್ತ್ವಸಂಧಿ: ಪೂರ್ವಪದದ ಕೊನೆಯ ವರ್ಗದ ಪ್ರಥಮಾಕ್ಷರಗಳಿಗೆ (ಕ್, ಚ್, ಟ್, ತ್, ಪ್) ಯಾವ ವರ್ಣ ಎದುರಾದರೂ ಅದೇ ವರ್ಗದ ಮೂರನೇ ಅಕ್ಷರ (ಗ್, ಜ್, ಡ್, ದ್, ಬ್) ಆದೇಶವಾಗುತ್ತದೆ.\n'+ex('ಜಶ್ತ್ವಸಂಧಿ')+'\n\nಶ್ಚುತ್ವಸಂಧಿ: ಪೂರ್ವಪದದ ಕೊನೆಯಲ್ಲಿ ಸ್ ಅಥವಾ ತ್ ಇದ್ದು ಉತ್ತರಪದದ ಮೊದಲಲ್ಲಿ ಶ ಅಥವಾ ಚ ಬಂದರೆ ಸ್ ಗೆ ಶ್, ತ್ ಗೆ ಚ್ ಆದೇಶ.\n'+ex('ಶ್ಚುತ್ವಸಂಧಿ')+'\n\nಅನುನಾಸಿಕಸಂಧಿ: ಪೂರ್ವಪದದ ಕೊನೆಯ ಕ್, ಟ್, ತ್, ಪ್ ಗಳಿಗೆ ಅನುನಾಸಿಕ ಅಕ್ಷರ ಪರವಾದರೆ ಅವುಗಳಿಗೆ ಙ್, ಣ್, ನ್, ಮ್ ಆದೇಶ.\n'+ex('ಅನುನಾಸಿಕಸಂಧಿ')),
 ]}
 Q={U:[]}
+DROP={U:['ಸಂಧಿ ಬಿಡಿಸಿ ಬರೆದರೆ','ಸಂಧಿಯಾದಾಗ ಸರಿಯಾದ ರೂಪ']}
 rnd=random.Random(13)
 T=['ಲೋಪಸಂಧಿ','ಆಗಮಸಂಧಿ','ಆದೇಶಸಂಧಿ','ಸವರ್ಣದೀರ್ಘಸಂಧಿ','ಗುಣಸಂಧಿ','ವೃದ್ಧಿಸಂಧಿ','ಯಣ್ಸಂಧಿ','ಜಶ್ತ್ವಸಂಧಿ','ಶ್ಚುತ್ವಸಂಧಿ','ಅನುನಾಸಿಕಸಂಧಿ']
 KN=T[:3];SK=T[3:]
+VS=['ಾ','ಿ','ೀ','ು','ೂ','ೆ','ೇ','ೈ','ೊ','ೋ','ೌ']
+real=set(w for w,_,_ in W)|set(s2 for _,s2,_ in W)
+def mut(w,k):
+    out=[]
+    pos=[i for i,ch in enumerate(w) if ch in VS]
+    tries=0
+    while len(out)<k and tries<80:
+        tries+=1
+        if pos and rnd.random()<0.85:
+            i=rnd.choice(pos);v=rnd.choice([x for x in VS if x!=w[i]]);m=w[:i]+v+w[i+1:]
+        else:
+            i=rnd.randrange(1,len(w));m=w[:i]+w[i+1:]
+        if m!=w and m not in out and m not in real: out.append(m)
+    return out
+def mix(s2,t,k):
+    a,b=[x.strip() for x in s2.split('+')]
+    same=[x for _,x,tt in W if tt==t and x!=s2]
+    c=[]
+    for x in same:
+        a2,b2=[y.strip() for y in x.split('+')]
+        for m in (a+' + '+b2,a2+' + '+b):
+            if m!=s2 and m not in c and m not in real: c.append(m)
+    rnd.shuffle(c)
+    return c[:k]
 n=0
-for w,s,t in W:
+for w,s2,t in W:
     n+=1
     pool=[x for x in (KN if t in KN else SK) if x!=t]
     d=rnd.sample(pool,3) if len(pool)>=3 else pool+[x for x in T if x not in pool and x!=t][:3-len(pool)]
     o=d+[t];rnd.shuffle(o)
     Q[U].append({'i':'KSN-%03d'%n,'q':'‘'+w+'’ — ಇದು ಯಾವ ಸಂಧಿ?','o':o,'a':o.index(t)})
-    pool2=[s2 for _,s2,_ in W if s2!=s]
-    d=rnd.sample(pool2,3);o=d+[s];rnd.shuffle(o)
-    Q[U].append({'i':'KSN-%03dB'%n,'q':'‘'+w+'’ ಪದವನ್ನು ವಿಂಗಡಿಸಿದರೆ ಸರಿಯಾದ ರೂಪ ಯಾವುದು?','o':o,'a':o.index(s)})
+    d=mix(s2,t,3)
+    if len(d)<3: d+=mut(s2.replace(' ',''),3-len(d)) if False else []
+    if len(d)==3:
+        o=d+[s2];rnd.shuffle(o)
+        Q[U].append({'i':'KSN-%03dB'%n,'q':'‘'+w+'’ ಪದವನ್ನು ಸಂಧಿ ಬಿಡಿಸಿ ಬರೆದರೆ ಸರಿಯಾದ ರೂಪ ಯಾವುದು?','o':o,'a':o.index(s2)})
+    d=mut(w,3)
+    if len(d)==3:
+        o=d+[w];rnd.shuffle(o)
+        Q[U].append({'i':'KSN-%03dC'%n,'q':'‘'+s2+'’ ಈ ಪದಗಳು ಸಂಧಿಯಾದಾಗ ಸರಿಯಾದ ರೂಪ ಯಾವುದು?','o':o,'a':o.index(w)})
