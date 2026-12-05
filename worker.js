@@ -2220,14 +2220,14 @@ async function ext(p,r,env){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
     const rs=(await env.DB.prepare("SELECT c.udise,c.cls,c.div,c.hm,(SELECT COUNT(*) FROM roster r WHERE r.udise=c.udise AND r.cls=c.cls AND r.div=c.div) n,(SELECT COUNT(*) FROM roster r JOIN students s ON s.id=r.sid WHERE r.udise=c.udise AND r.cls=c.cls AND r.div=c.div AND s.last_seen>=datetime('now','-7 day')) a7 FROM tclasses c WHERE c.tid=? ORDER BY c.cls,c.div").bind(t.id).all()).results;
     await schCols(env);
-    const sc=await env.DB.prepare('SELECT name,cmin,cmax FROM schools WHERE udise=?').bind(t.udise).first();
+    const sc=await env.DB.prepare('SELECT name,cmin,cmax,med FROM schools WHERE udise=?').bind(t.udise).first();
     const sd=(await env.DB.prepare("SELECT r.cls,COUNT(*) n,SUM(i.gender='M') m,SUM(i.gender='F') f FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? GROUP BY r.cls ORDER BY r.cls").bind(t.udise).all()).results.map(x=>({cls:x.cls,n:x.n,m:x.m||0,f:x.f||0}));
     let cm={};try{await tcEns(env);const th=(await env.DB.prepare('SELECT c.cls,c.div,c.tid,c.ct,c.hm,t.name nm FROM tclasses c JOIN teachers t ON t.id=c.tid WHERE c.udise=?').bind(t.udise).all()).results,rd=(await env.DB.prepare('SELECT cls,div FROM roster WHERE udise=? GROUP BY cls,div').bind(t.udise).all()).results;
       const dvs={};rd.forEach(x=>{(dvs[x.cls]=dvs[x.cls]||new Set()).add(x.div)});th.forEach(x=>{(dvs[x.cls]=dvs[x.cls]||new Set()).add(x.div)});
       for(const k in dvs){const dv=[...dvs[k]].sort()[0],hs=th.filter(x=>x.cls==k&&x.div===dv);cm[k]={div:dv,mine:hs.some(x=>x.tid===t.id)?1:0,mh:hs.some(x=>x.tid===t.id&&x.hm)?1:0,ct:hs.some(x=>x.tid===t.id&&x.ct)?1:0,ctn:(hs.find(x=>x.ct)||{}).nm||'',oth:hs.filter(x=>x.tid!==t.id).map(x=>x.nm)}}}catch(e){}
     let hm='';try{const h=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('hm:'+t.udise).first();hm=h&&h.v||'';if(!hm){const h2=await env.DB.prepare('SELECT hm FROM school_sna WHERE udise=?').bind(t.udise).first();hm=h2&&h2.hm||''}}catch(e){}
     const hmg=await hmm(env,t.udise);if(hmg&&!t.conf){await env.DB.prepare('UPDATE teachers SET conf=1 WHERE id=?').bind(t.id).run();t.conf=1}
-    return J({ok:1,cm,hm,hmm:hmg?1:0,name:t.name,rows:rs,udise:t.udise,school:sc?sc.name:'',conf:t.conf?1:0,lim:sc?0:1,sd,cmin:(sc&&sc.cmin)||0,cmax:(sc&&sc.cmax)||0});
+    return J({ok:1,cm,hm,hmm:hmg?1:0,name:t.name,rows:rs,udise:t.udise,school:sc?sc.name:'',med:(sc&&sc.med)||'',conf:t.conf?1:0,lim:sc?0:1,sd,cmin:(sc&&sc.cmin)||0,cmax:(sc&&sc.cmax)||0});
   }
   if(p==='/api/t/subset'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await tcEns(env);
