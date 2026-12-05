@@ -4,7 +4,7 @@ import itertools
 import native_fl as B
 N4 = list(B.OUT)
 n0 = len(B.OUT)
-R = B.R; add = B.add; pick = B.pick; kd = B.kd; UN = B.UN
+R = B.R; add = B.add; pick = B.pick; B.kd = kd = (lambda x: str(x)); UN = B.UN
 G1 = 'ಆಕಲನ'; G2 = 'ಶಬ್ದ ಸಂಪತ್ತಿನ ಮೇಲೆ ಪ್ರಭುತ್ವ'; G3 = 'ಕಾರ್ಯಾತ್ಮಕ ವ್ಯಾಕರಣ'; G4 = 'ಭಾಷಾವಿಷಯಕ ಸಾಮಾನ್ಯಜ್ಞಾನ'
 UN.update({
  'g7': 'ಗದ್ಯಭಾಗ', 'k7': 'ಕವಿತೆ', 'p7': 'ಪರಿಚ್ಛೇದ', 's7': 'ಸಂವಾದ',
@@ -217,3 +217,10 @@ B_OUT7 = B.OUT[n0:]
 FL7_PART = list(B_OUT7)
 B.OUT[:] = N4
 FL7 = FL7_PART
+
+# ७वी: सर्व अंक इंग्रजी (0-9)
+_T = str.maketrans('೦೧೨೩೪೫೬೭೮೯०१२३४५६७८९', '01234567890123456789')
+for _q in FL7:
+    _q['q'] = _q['q'].translate(_T); _q['o'] = [x.translate(_T) for x in _q['o']]
+    if _q.get('ps'): _q['ps'] = _q['ps'].translate(_T)
+    if _q['o'] and len(set(_q['o'])) < 4: raise SystemExit('dup option after digit change: ' + _q['q'][:40])
