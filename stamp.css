@@ -1,0 +1,5 @@
+/* छपाई/PDF वर प्रत्येक पानावर वॉटरमार्क + खाली "Created by" */
+@media print{
+html::before{content:"abhyasmanch.in";position:fixed;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font:700 64px/1 Arial,sans-serif;color:rgba(100,116,139,.13);white-space:nowrap;z-index:2147483646;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html::after{content:"Created by : Nadaf G.M · Cluster Head, Girgaon  |  abhyasmanch.in";position:fixed;bottom:0;left:0;right:0;text-align:center;font:600 10px/1.2 Arial,sans-serif;color:#64748b;z-index:2147483646;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
