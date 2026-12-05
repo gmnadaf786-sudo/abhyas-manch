@@ -29,7 +29,7 @@ def take(P,n,seen,ds=None):
     out=[]
     for j in range(n):
         want=ds[j] if ds else 0
-        c=[x for x in P if x['q'] not in seen and x.get('d')==want] or [x for x in P if x['q'] not in seen and abs(x.get('d',2)-want)==1] or [x for x in P if x['q'] not in seen] or P
+        c=[x for x in P if x['q'] not in seen and x.get('dl')==want] or [x for x in P if x['q'] not in seen and abs(x.get('dl',2)-want)==1] or [x for x in P if x['q'] not in seen] or P
         c=sorted(c,key=lambda x:(use[key(x)],rnd.random()));x=c[0];use[key(x)]+=1;seen.add(x['q']);out.append(x)
     return out
 GR={};gu=collections.Counter()
@@ -44,7 +44,7 @@ PSG={FL:sy[FL][0][0],EN:RS}
 def build(sub_pair,k):
     nn=[0];out=[]
     def mk(x):
-        nn[0]+=1;d={'q':x['q'],'o':x['o'],'a':x['a'],'g':x['c'],'u':x['u'],'n':nn[0],'d':x.get('d',2)}
+        nn[0]+=1;d={'q':x['q'],'o':x['o'],'a':x['a'],'g':x['c'],'u':x['u'],'n':nn[0],'d':x.get('dl',2)}
         if x.get('ps'):d['ps']=x['ps']
         return d
     for sub in sub_pair:
@@ -69,7 +69,7 @@ def build(sub_pair,k):
                 used=set()
                 for u in pr:
                     jj=len(used);wd=gd[jj]+1
-                    cc=[kk for kk in G if kk[0]==u and kk not in used];cd=[kk for kk in cc if G[kk][0].get('d')==wd] or cc
+                    cc=[kk for kk in G if kk[0]==u and kk not in used];cd=[kk for kk in cc if G[kk][0].get('dl')==wd] or cc
                     c=sorted(cd,key=lambda kk:(gu[kk],rnd.random()))[0];used.add(c);gu[c]+=1
                     ql+=[mk(x) for x in G[c]]
                 continue

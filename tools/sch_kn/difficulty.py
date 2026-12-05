@@ -12,34 +12,25 @@ def feat(q,sub):
     if sub=='बुद्धिमत्ता चाचणी':return ln/25+len(nums)*0.4+mx*0.3+ol/12
     return ln/30+ol/10+len(t.split())/15
 def h(s):return int(hashlib.md5(s.encode()).hexdigest()[:6],16)/0xffffff
-def run(fn):
-    d=json.load(open(R+fn,encoding='utf-8'));S=d['SCH7']
+def tag(S):
     for sub,L in S.items():
         keys=collections.defaultdict(list)
         for i,q in enumerate(L):keys[(q['c'],q.get('u',''))].append(i)
         for (c,u),ix in keys.items():
-            units=[]  # (score, [idx])
-            seen={}
+            units=[];seen={}
             for i in ix:
                 q=L[i]
                 if q.get('ps'):seen.setdefault(q['ps'],[]).append(i)
                 else:units.append([feat(q,sub)+h(q['q'])*1e-3,[i]])
-            for ps,g in seen.items():
-                units.append([len(ps)/40+sum(feat(L[i],sub) for i in g)/len(g)+h(ps)*1e-3,g])
+            for ps,g in seen.items():units.append([len(ps)/40+sum(feat(L[i],sub) for i in g)/len(g)+h(ps)*1e-3,g])
             units.sort(key=lambda x:x[0]);n=len(units)
-            for r,(s,g) in enumerate(units):
+            for r,(sc,g) in enumerate(units):
                 p=(r+0.5)/n;dd=1 if p<0.3 else 2 if p<0.7 else 3
-                for i in g:L[i]['d']=dd
-    json.dump(d,open(R+fn,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-    for sub,L in S.items():print(fn[-12:],sub[:8],dict(collections.Counter(q['d'] for q in L)))
-run('data/sch.json') if False else None
+                for i in g:L[i]['dl']=dd
 if __name__=='__main__':
-    # sch.json मध्ये SCH4 आधीच्या रचनेसह आहे; फक्त SCH7 बदलतो
     for fn in ('data/sch.json','data/sch_kn.json'):
-        d=json.load(open(R+fn,encoding='utf-8'));s7=d['SCH7']
-        import types
-        tmp=R+'/tmp_%s'%fn.split('/')[-1]
-        json.dump({'SCH7':s7},open(tmp,'w',encoding='utf-8'),ensure_ascii=False)
-        run('tmp_'+fn.split('/')[-1]);t=json.load(open(tmp,encoding='utf-8'))['SCH7']
-        d['SCH7']=t;json.dump(d,open(R+fn,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
-        import os;os.remove(tmp)
+        d=json.load(open(R+fn,encoding='utf-8'))
+        for cl in ('SCH4','SCH7'):
+            tag(d[cl])
+            for sub,L in d[cl].items():print(fn[-10:],cl,sub[:8],dict(sorted(collections.Counter(q['dl'] for q in L).items())))
+        json.dump(d,open(R+fn,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
