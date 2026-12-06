@@ -11,7 +11,7 @@ TX={'mr':{'syn':('समानार्थी','='),'ant':('विरुद्�
 def parse(x):
     f=Q.findall(x['q'])
     if len(f)!=1 or any(c in x['q'] for c in '×=–'):return None
-    if not re.search('समानार्थी|विरुद्धार्थी|ಸಮಾನಾರ್ಥ|ವಿರುದ್ಧಾರ್ಥ',x['q']) or re.search('नाही|नसलेला|नसणारा|वेगळा|चुकीची|अयोग्य|नव्हे|ಅಲ್ಲದ|ಅಲ್ಲ|ಬೇರೆ|ತಪ್ಪಾದ|ಹೊರತು',x['q']):return None
+    if not re.search('समानार्थी|विरुद्धार्थी|ಸಮಾನಾರ್ಥ|ವಿರುದ್ಧಾರ್ಥ',x['q']) or re.search('नाही|नसलेला|नसणारा|वेगळा|चुकीची|अयोग्य|नव्हे|ಅಲ್ಲದ|ಅಲ್ಲ|ವಲ್ಲ|ಲ್ಲದ|ಬೇರೆ|ತಪ್ಪಾದ|ಹೊರತು',x['q']):return None
     return f[0],x['o'][x['a']],[o for j,o in enumerate(x['o']) if j!=x['a']]
 def build(items,lang):
     pool={'syn':{},'ant':{}};adj=collections.defaultdict(set)
