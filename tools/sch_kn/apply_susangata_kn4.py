@@ -1,9 +1,11 @@
 import json,glob,random,sys
 sys.path.insert(0,'tools/sch_kn')
 from new_susangata_kn4_draft import D
+from new_susangata_kn4_more_draft import D2
 rnd=random.Random(91)
 U='ಸುಸಂಗತ ವಾಕ್ಯಗಳ ಪರಿಚ್ಛೇದ'
-DL=[1,3,2,2,1,2,3,2]
+DL=[1,3,2,2,1,2,3,2]+[x[2] for x in D2]
+D=list(D)+[(x[0],x[1]) for x in D2]
 INS='ಸೂಚನೆ ಪ್ರಶ್ನೆ {a} ರಿಂದ {b} ಕ್ಕೆ: ಕೆಳಗಿನ ಪರಿಚ್ಛೇದವನ್ನು ಓದಿ, ಖಾಲಿ ಜಾಗಗಳಿಗೆ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಗಳಿಂದ ಆರಿಸಿ.'
 NEW=[]
 for k,(ps,B) in enumerate(D):
