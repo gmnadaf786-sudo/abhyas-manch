@@ -598,4 +598,4 @@ try{if(location.hash==='#login'){history.replaceState(null,'',location.pathname+
 var first=!sessionStorage.getItem('am_vs');try{sessionStorage.setItem('am_vs','1')}catch(e){}
 function show(j){var e=document.getElementById('vcn');if(e&&j&&j.ok)e.innerHTML='👁 एकूण भेटी: <b>'+Number(j.total).toLocaleString('en-IN')+'</b> &nbsp;·&nbsp; आज: <b>'+j.today+'</b> &nbsp;·&nbsp; ७ दिवस: <b>'+j.week+'</b>'}
 fetch(first?'/api/hit':'/api/visits',first?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({u:nw?1:0})}:{}).then(function(r){return r.json()}).then(show).catch(function(){})}catch(e){}})()</script>
-</body></html>
+<script src="pdf.js?v=2"></script></body></html>

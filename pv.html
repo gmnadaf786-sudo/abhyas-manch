@@ -294,4 +294,4 @@ $('rl').onclick=function(){loadRep(showRep)};$('rx').onclick=function(){loadRep(
 $('ac').onclick=function(){var c=$('nc').value.replace(/\D/g,'');msg('am','','');if(c.length!==4){msg('am','er','४ अंकी कोड टाका.');return}
   fetch('/api/admin/pv/code',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:$('ak').value,code:c})}).then(function(r){return r.json()}).then(function(j){
     msg('am',j.ok?'ok':'er',j.ok?'कोड सेट झाला. तो अधिकाऱ्यांना कळवा.':(j.e==='bad'?'Admin key चुकीची.':j.e==='locked'?'खूप चुकीचे प्रयत्न; १५ मिनिटांनी करा.':'त्रुटी: '+j.e))}).catch(function(){msg('am','er','नेटवर्क त्रुटी.')})};
-</script></body></html>
+</script><script src="pdf.js?v=2"></script><script>window.pdfAuto=function(){var h=document.querySelector("#psw h1,#psw h2,#psw h3,#psw h4"),t=h?h.textContent:"शाळा पट पडताळणी";return window.pdfName(t,(document.querySelector("#psw")||{}).getAttribute&&"")}</script></body></html>

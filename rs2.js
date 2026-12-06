@@ -12,7 +12,7 @@ function rsTnSave(){var d={},ks=['ct','hm','sp','dh'].concat(RSS.map(function(s)
 function rsPt(s,d,pf){var g=function(k){return rsN(d[pf+k])},t=s.t,tot=rsSem(s,d,pf);
  if(t==='L')return[g('w'),tot-g('w'),tot];
  if(t==='T'||t==='S')return[g('w1'),g('w2'),tot-g('w1')-g('w2'),tot];return[tot]}
-function rsW(title,css,body){var w=window.open('','_blank');if(!w){alert('पॉप-अप परवानगी द्या.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+title+'</title><style>body{font:12px system-ui,sans-serif;margin:0}table{border-collapse:collapse}th,td{border:1px solid #444;padding:2px 4px;text-align:center}th{background:#eee;font-size:10.5px}'+css+'</style>'+body+'<script>setTimeout(function(){print()},500)<\/script>');w.document.close()}
+function rsW(title,css,body){var w=window.open('','_blank');if(!w){alert('पॉप-अप परवानगी द्या.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(title+' - इ. '+RSC.cls+RSC.dv+' - '+RSC.yr+' - '+String((function(){try{return rsSch()}catch(e){return ''}})()).replace(/<[^>]*>/g,''))+'</title><style>body{font:12px system-ui,sans-serif;margin:0}table{border-collapse:collapse}th,td{border:1px solid #444;padding:2px 4px;text-align:center}th{background:#eee;font-size:10.5px}'+css+'</style>'+body+'<script>setTimeout(function(){print()},500)<\/script>');w.document.close()}
 function rsSch(){return esc(sg('am_ss')||SC||'')}
 function rsRem(r){return r.res==='AB'?'गैरहजर':r.res==='NS'?'नाव कमी':r.res}
 /* ---------- ग्रीन बुक ---------- */
