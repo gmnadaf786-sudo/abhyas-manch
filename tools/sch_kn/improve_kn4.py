@@ -100,6 +100,7 @@ for e in idx:
     f=R+e['f'];p=json.load(open(f,encoding='utf-8'));ch=False
     for sb in p['subs']:
         for q in sb['q']:
+            if not q['o'] or not 0<=q['a']<len(q['o']):continue
             key=(q['q'],q['o'][q['a']])
             if key in qmap and 'ps' not in q:q['o'],q['a']=qmap[key][0],qmap[key][1];ch=True;tot+=1
     if ch:json.dump(p,open(f,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
