@@ -1,6 +1,8 @@
 import json,glob,random,sys
 sys.path.insert(0,'tools/sch_kn')
 from new_pass_kn7_draft import POEM,PROSE,CLOZE
+from new_pass_kn7_more_draft import CLOZE2
+CLOZE=CLOZE+CLOZE2
 rnd=random.Random(131)
 KU={'poem':'ಕವಿತೆ','prose':'ಗದ್ಯಭಾಗ','cloze':'ಪರಿಚ್ಛೇದ'}
 INS_CL='ಸೂಚನೆ ಪ್ರಶ್ನೆ {a} ರಿಂದ {b} ಕ್ಕೆ: ಕೆಳಗಿನ ಪರಿಚ್ಛೇದವನ್ನು ಓದಿ, ಖಾಲಿ ಜಾಗಗಳಿಗೆ ಸರಿಯಾದ ಉತ್ತರವನ್ನು ಆಯ್ಕೆಗಳಿಂದ ಆರಿಸಿ.'
