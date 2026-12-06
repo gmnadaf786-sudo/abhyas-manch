@@ -27,7 +27,7 @@ async function adminKey(env,b){
   if(+fails)await env.DB.prepare("UPDATE settings SET v=? WHERE k='admin'").bind([salt,hh,0,0].join('|')).run();
   return null;
 }
-const PAYP=new Set(['/api/admin/payimp','/api/admin/paymons']);
+const PAYP=new Set(['/api/admin/payimp','/api/admin/paymons','/api/admin/paypdf']);
 async function payKey(env,b){
   const a=await env.DB.prepare("SELECT * FROM settings WHERE k='payadm'").first().catch(()=>null);
   if(!a)return J({e:'nopay'},503);
@@ -114,7 +114,24 @@ const PYL=['मूळ वेतन','महागाई भत्ता','घर
 const PYM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const monOrd=m=>{const a=String(m||'').split('_'),i=PYM.indexOf(a[0]);return i<0||!/^\d{4}$/.test(a[1]||'')?0:(+a[1])*100+i};
 let PDOK=false;
-async function pdEns(env){if(PDOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS payd(mon TEXT,ord INTEGER,hid TEXT,ds TEXT,nm TEXT,v TEXT,PRIMARY KEY(mon,hid,nm))").run();try{await env.DB.prepare("ALTER TABLE payd ADD COLUMN up TEXT").run()}catch(e){}PDOK=true}
+// PDF वरून आलेले वेतन (PAN + २७ आकडे): KP आपल्या केंद्रासाठी / उप-admin कोणत्याही केंद्रासाठी. नावे मागच्या नोंदीवरून PAN ने; नवीन व्यक्तींची नावे b.nn मधून.
+async function payPdf(env,b,kc){
+  await pdEns(env);const mon=cl(b.mon,12);if(!monOrd(mon))return J({e:'month'},400);if(!CEN[kc])return J({e:'kendra'},400);
+  const PR=/^[A-Z]{5}\d{4}[A-Z]$/,num=y=>{const n=Number(y);return isFinite(n)?Math.round(n*100)/100:0},seen=new Set(),rows=[];
+  for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,150)){const p=cl(x.p,10).toUpperCase();if(!PR.test(p)||!Array.isArray(x.v)||x.v.length!==27||seen.has(p))continue;const v=x.v.map(num);if(Math.abs(v[9]-v[25]-v[26])>1&&Math.abs(v[11]-v[25]-v[26])>1)return J({e:'sum',p:p.slice(-4)},400);seen.add(p);rows.push({p,v})}
+  if(!rows.length)return J({e:'rows'},400);
+  const hids=[];for(const r of rows)hids.push(await pdHid(env,'P'+r.p));
+  const old={},cur={};
+  for(let i=0;i<hids.length;i+=90){const c=hids.slice(i,i+90),rs=(await env.DB.prepare('SELECT hid,nm,ds,ord,mon,kc FROM payd WHERE hid IN ('+c.map(()=>'?').join(',')+') ORDER BY ord DESC').bind(...c).all()).results||[];for(const q of rs){if(!old[q.hid])old[q.hid]=q;if(q.mon===mon)cur[q.hid]=q}}
+  const nn=(b.nn&&typeof b.nn==='object')?b.nn:{},need=[];let rep=0;const oth=[];
+  rows.forEach((r,i)=>{const h=hids[i],o=old[h],g=nn[r.p],nm=cl(g&&g.nm,80)||(o?o.nm:''),ds=cl(g&&g.ds,40)||(o?o.ds:'');r.h=h;r.nm=nm;r.ds=ds;if(!nm)need.push(r.p);if(cur[h]){rep++;if(cur[h].kc&&cur[h].kc!==kc&&oth.length<20)oth.push(cur[h].nm)}});
+  const nw=rows.filter(r=>!old[r.h]).length;
+  if(!b.go||need.length)return J({ok:1,pre:1,n:rows.length,rep,oth,need,nw});
+  const NOW=new Date(Date.now()+19800000).toISOString().slice(0,16).replace('T',' '),st=[];
+  for(const r of rows){st.push(env.DB.prepare('DELETE FROM payd WHERE mon=? AND hid=?').bind(mon,r.h));if(cur[r.h])st.push(env.DB.prepare('DELETE FROM payd WHERE mon=? AND nm=? AND hid<>? AND hid<>?').bind(mon,cur[r.h].nm,r.h,r.h));st.push(env.DB.prepare('INSERT INTO payd(mon,ord,hid,ds,nm,v,up,kc) VALUES(?,?,?,?,?,?,?,?)').bind(mon,monOrd(mon),r.h,r.ds,r.nm,JSON.stringify(r.v),NOW,kc))}
+  for(let i=0;i<st.length;i+=40)await env.DB.batch(st.slice(i,i+40));
+  return J({ok:1,done:1,n:rows.length,rep,oth,nw,kc:CEN[kc]})}
+async function pdEns(env){if(PDOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS payd(mon TEXT,ord INTEGER,hid TEXT,ds TEXT,nm TEXT,v TEXT,PRIMARY KEY(mon,hid,nm))").run();try{await env.DB.prepare("ALTER TABLE payd ADD COLUMN up TEXT").run()}catch(e){}try{await env.DB.prepare("ALTER TABLE payd ADD COLUMN kc TEXT").run()}catch(e){}PDOK=true}
 async function pdSalt(env){let q=await env.DB.prepare("SELECT v FROM cfg WHERE k='pay_salt'").first();if(q)return q.v;await env.DB.prepare("INSERT OR IGNORE INTO cfg(k,v) VALUES('pay_salt',?)").bind(rnd(16)).run();q=await env.DB.prepare("SELECT v FROM cfg WHERE k='pay_salt'").first();return q.v}
 async function pdHid(env,id){return (await sha((await pdSalt(env))+'|'+id)).slice(0,32)}
 const nmTok=s=>String(s||'').replace(/[.,()\-_/]/g,' ').split(/\s+/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>1);
@@ -428,6 +445,7 @@ async function offApi(p,r,env){
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
   const kp=!isOff(t.uname);
   await snaFix(env);
+  if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
   if(p==='/api/o/pay'){
     if(!kp&&!OAEO.includes(t.uname))return J({e:'kp'},403);await pdEns(env);
     const bk='kpp:'+t.uname,pan=cl(b.pan,10).toUpperCase();let bound=(await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(bk).first())||null;bound=bound?bound.v:'';
@@ -2383,7 +2401,7 @@ async function ext(p,r,env){
     const q='INSERT OR REPLACE INTO cwsn(pen,udise,sch,blk,clu,name,g,cls,sec,imp) VALUES(?,?,?,?,?,?,?,?,?,?)';
     for(let i=0;i<rs.length;i+=90)await env.DB.batch(rs.slice(i,i+90).map(x=>env.DB.prepare(q).bind(String(x.p),String(x.u),cl(x.s,120),cl(x.b,30),cl(x.k,14),cl(x.n,80),x.g==='F'?'F':'M',cl(x.c,6),cl(x.d,4),cl(x.i,60))));
     await dcClr(env);return J({ok:1,n:rs.length})}
-  if(p==='/api/admin/payimp'||p==='/api/admin/tfind'||p==='/api/admin/tmove'||p==='/api/admin/penchk'||p==='/api/admin/penreset'||p==='/api/admin/aeomap'||p==='/api/admin/schmed'||p==='/api/admin/schlist'||p==='/api/admin/parentreset'||p==='/api/admin/paypw'||p==='/api/admin/kpbind'||p==='/api/admin/paymons'||p==='/api/admin/paydel'||p==='/api/admin/reqsave'||p==='/api/admin/reqlist'||p==='/api/admin/reqresp'||p==='/api/admin/reqdel'||p==='/api/admin/reqtog'||p==='/api/admin/gkcfg'||p==='/api/admin/mailcfg'||p==='/api/admin/snaimp'||p==='/api/admin/wacfg'||p==='/api/admin/fblist'||p==='/api/admin/newscfg'||p==='/api/admin/newsget'||p==='/api/admin/panchimport'||p==='/api/admin/dirsave'||p==='/api/admin/dirlist'||p==='/api/admin/tlist'||p==='/api/admin/tset'||p==='/api/admin/import'||p==='/api/admin/timport'||p==='/api/admin/simport'||p==='/api/admin/hsave'||p==='/api/admin/hdel'||p==='/api/admin/ratesave'||p==='/api/admin/ratedel'||p==='/api/admin/cookimport'||p==='/api/admin/cookmap'||p==='/api/admin/cooknlist'||p==='/api/admin/spwreset'||p==='/api/admin/preqlist'||p==='/api/admin/formlist'||p==='/api/admin/formget'||p==='/api/admin/opwreset'||p==='/api/admin/cenlist'||p==='/api/admin/tinfoimport'||p==='/api/admin/recimport'||p==='/api/admin/sylimport'||p==='/api/admin/ttimport'||p==='/api/admin/tachimport'||p==='/api/admin/paycfg'){
+  if(p==='/api/admin/payimp'||p==='/api/admin/paypdf'||p==='/api/admin/tfind'||p==='/api/admin/tmove'||p==='/api/admin/penchk'||p==='/api/admin/penreset'||p==='/api/admin/aeomap'||p==='/api/admin/schmed'||p==='/api/admin/schlist'||p==='/api/admin/parentreset'||p==='/api/admin/paypw'||p==='/api/admin/kpbind'||p==='/api/admin/paymons'||p==='/api/admin/paydel'||p==='/api/admin/reqsave'||p==='/api/admin/reqlist'||p==='/api/admin/reqresp'||p==='/api/admin/reqdel'||p==='/api/admin/reqtog'||p==='/api/admin/gkcfg'||p==='/api/admin/mailcfg'||p==='/api/admin/snaimp'||p==='/api/admin/wacfg'||p==='/api/admin/fblist'||p==='/api/admin/newscfg'||p==='/api/admin/newsget'||p==='/api/admin/panchimport'||p==='/api/admin/dirsave'||p==='/api/admin/dirlist'||p==='/api/admin/tlist'||p==='/api/admin/tset'||p==='/api/admin/import'||p==='/api/admin/timport'||p==='/api/admin/simport'||p==='/api/admin/hsave'||p==='/api/admin/hdel'||p==='/api/admin/ratesave'||p==='/api/admin/ratedel'||p==='/api/admin/cookimport'||p==='/api/admin/cookmap'||p==='/api/admin/cooknlist'||p==='/api/admin/spwreset'||p==='/api/admin/preqlist'||p==='/api/admin/formlist'||p==='/api/admin/formget'||p==='/api/admin/opwreset'||p==='/api/admin/cenlist'||p==='/api/admin/tinfoimport'||p==='/api/admin/recimport'||p==='/api/admin/sylimport'||p==='/api/admin/ttimport'||p==='/api/admin/tachimport'||p==='/api/admin/paycfg'){
     const b=await body(r);let bad;
     if(b.pk!==undefined&&!PAYP.has(p))return J({e:'bad'},403);
     if(b.pk!==undefined&&PAYP.has(p))bad=await payKey(env,b);else bad=await adminKey(env,b);
@@ -2450,6 +2468,7 @@ async function ext(p,r,env){
     if(p==='/api/admin/dirsave'){await slEnsure(env);const st=[env.DB.prepare('DELETE FROM dir')];for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,300)){const d=cl(x.desig,80);if(!d)continue;st.push(env.DB.prepare('INSERT INTO dir(desig,name,area,mobile) VALUES(?,?,?,?)').bind(d,cl(x.name,80),cl(x.area,80),cl(x.mobile,20).replace(/\D/g,'').slice(-12)))}await env.DB.batch(st);return J({ok:1,n:st.length-1})}
     if(p==='/api/admin/tachimport'){await slEnsure(env);const st=[];if(b.reset)st.push(env.DB.prepare('DELETE FROM tach'));for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,40)){const m=cl(x.m,40),c=cl(x.c,6),sb=cl(x.s,120);if(!m||!c||!sb)continue;st.push(env.DB.prepare('INSERT INTO tach(medium,cls,subject,lesson,points,exp,assess,material,locode,lodesc,activity,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(m,c,sb,cl(x.l,20),cl(x.p,300),cl(x.e,2500),cl(x.a,500),cl(x.t,500),cl(x.lc,200),cl(x.ld,800),cl(x.ac,800),cl(x.n,500)))}if(st.length)await env.DB.batch(st);return J({ok:1,n:st.length})}
     if(p==='/api/admin/paycfg'){await slEnsure(env);const u=cl(b.url,300),k=cl(b.key,100);if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)||k.length<8)return J({e:'bad'},400);await env.DB.batch([env.DB.prepare('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)').bind('pay_url',u),env.DB.prepare('INSERT OR REPLACE INTO cfg(k,v) VALUES(?,?)').bind('pay_key',k)]);return J({ok:1})}
+    if(p==='/api/admin/paypdf')return payPdf(env,b,String(b.kc||'').toUpperCase());
     if(p==='/api/admin/payimp'){
       await slEnsure(env);await pdEns(env);const mon=cl(b.mon,12);if(!monOrd(mon))return J({e:'month'},400);
       const PR=/^[A-Z]{5}\d{4}[A-Z]$/,ord=monOrd(mon),st=[],seen=new Set(),dn=[],bind=[],kbn=[];let nt=0,nk=0,dup=0,rep=0,kb=0;
@@ -2493,7 +2512,7 @@ async function ext(p,r,env){
     if(p==='/api/admin/aeomap'){if(b.pk!==undefined)return J({e:'bad'},403);await slEnsure(env);await pdEns(env);
       if(b.clear){const a=String(b.clear).toUpperCase();if(!OAEO.includes(a))return J({e:'bad'},400);await env.DB.batch([env.DB.prepare('DELETE FROM cfg WHERE k=?').bind('aeonm:'+a),env.DB.prepare('DELETE FROM payd WHERE hid=?').bind(await pdHid(env,'K'+a))])}
       const rows=[];for(const a of OAEO){const q=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('aeonm:'+a).first();rows.push({a,nm:q?q.v:''})}return J({ok:1,rows})}
-    if(p==='/api/admin/paymons'){await pdEns(env);const q=await env.DB.prepare("SELECT mon,ord,COUNT(DISTINCT nm) n,COUNT(DISTINCT CASE WHEN ds LIKE '%endra%' OR ds LIKE '%केंद्र%' OR ds LIKE '%के.प्र%' THEN nm END) kp,MAX(up) up FROM payd GROUP BY mon,ord ORDER BY ord DESC").all();return J({ok:1,rows:q.results||[]})}
+    if(p==='/api/admin/paymons'){await pdEns(env);const q=await env.DB.prepare("SELECT mon,ord,COUNT(DISTINCT nm) n,COUNT(DISTINCT CASE WHEN ds LIKE '%endra%' OR ds LIKE '%केंद्र%' OR ds LIKE '%के.प्र%' THEN nm END) kp,MAX(up) up,COUNT(DISTINCT kc) kcn,GROUP_CONCAT(DISTINCT kc) kcs FROM payd GROUP BY mon,ord ORDER BY ord DESC").all();return J({ok:1,rows:q.results||[]})}
     if(p==='/api/admin/paydel'){await pdEns(env);const mon=cl(b.mon,12);await env.DB.prepare('DELETE FROM payd WHERE mon=?').bind(mon).run();return J({ok:1})}
     if(p==='/api/admin/tinfoimport'){await slEnsure(env);const st=[];for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,20)){const sh=cl(x.sh,20).toUpperCase().replace(/\s/g,'');if(!/^[A-Z0-9]{6,20}$/.test(sh)||!x.d||typeof x.d!=='object')continue;const d={};let n=0;for(const k of Object.keys(x.d)){if(n++>150)break;d[cl(k,80)]=cl(x.d[k],600)}const js=JSON.stringify(d);if(js.length>60000)continue;st.push(env.DB.prepare('INSERT INTO tch_info(shalarth,data,upd) VALUES(?,?,?) ON CONFLICT(shalarth) DO UPDATE SET data=excluded.data,upd=excluded.upd').bind(sh,js,istDay()))}if(st.length)await env.DB.batch(st);return J({ok:1,n:st.length})}
     if(p==='/api/admin/cenlist'){await slEnsure(env);return J({ok:1,rows:(await env.DB.prepare('SELECT code,COUNT(*) n FROM sch_center GROUP BY code').all()).results,cen:await cenAll(env)})}
