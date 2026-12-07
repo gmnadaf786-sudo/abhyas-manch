@@ -1560,6 +1560,53 @@ async function pvCode(env,r,b){const ip=r.headers.get('cf-connecting-ip')||'x',f
 function pvObj(s){try{const o=JSON.parse(s);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}}
 function pvArr2(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(String):[]}catch(e){return[]}}
 function pvArr(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(x=>Number(x)||0):[]}catch(e){return[]}}
+
+// ---- Solapur पट पडताळणी (pvs) ----
+let PVSOK=0,PVSC=null;
+async function pvsEns(env){if(PVSOK)return;await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS pvs_rec(udise TEXT, dt TEXT, hm TEXT, hmm TEXT, officer TEXT, desig TEXT, omob TEXT, med TEXT, a25 TEXT, ad25 TEXT, mo TEXT, vp TEXT, vu TEXT, fw TEXT, sgh INTEGER, sgo INTEGER, upd TEXT, PRIMARY KEY(udise,dt))")]);PVSOK=1}
+async function pvsSch(env,r){if(PVSC)return PVSC;const rs=await env.ASSETS.fetch(new Request(new URL('/data/pvs_schools.json',r.url)));if(!rs.ok)throw new Error('pvs data');PVSC=await rs.json();return PVSC}
+// 12 वर्गांची यादी: रिकामे => null, अन्यथा पूर्णांक; चुकीचे => false
+function pvsA(a){if(a==null||a==='')return Array(12).fill(null);if(!Array.isArray(a)||a.length!==12)return false;const o=[];for(const x of a){if(x===''||x==null){o.push(null);continue}const v=Number(x);if(!Number.isInteger(v)||v<0||v>100000)return false;o.push(v)}return o}
+function pvsJ(s){try{const a=JSON.parse(s);return a}catch(e){return null}}
+async function pvsApi(p,r,env){
+  if(!p.startsWith('/api/pub/pvs/'))return null;
+  const b=await body(r);await pvEns(env,r);await pvsEns(env);
+  const bad=await pvCode(env,r,b);if(bad)return bad;
+  if(p==='/api/pub/pvs/ping')return J({ok:1,today:pvIst()});
+  const SC=await pvsSch(env,r),today=pvIst();let dt=cl(b.dt,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(dt))dt=today;
+  if(p==='/api/pub/pvs/rep'){const rs=(await env.DB.prepare('SELECT udise,dt,hm,hmm,officer FROM pvs_rec r WHERE dt=(SELECT MAX(dt) FROM pvs_rec WHERE udise=r.udise)').all()).results||[],tot={};
+    for(const k in SC){const t=SC[k][1];tot[t]=(tot[t]||0)+1}
+    return J({ok:1,tot,rows:rs.map(x=>{const s=SC[x.udise]||['','','',''];return [x.udise,s[0],s[1],s[2],x.hm||'',x.hmm||'',x.officer||'',x.dt]})})}
+  const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);
+  const s=SC[u];if(!s)return J({e:'nf'},404);
+  const sch={u,n:s[0],t:s[1],k:s[2],g:s[3]};
+  if(p==='/api/pub/pvs/info'){
+    let x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first(),same=!!x;
+    if(!x)x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? ORDER BY dt DESC LIMIT 1').bind(u).first();
+    let ros=null;try{const rs=(await env.DB.prepare('SELECT cls,COUNT(*) n FROM roster WHERE udise=? GROUP BY cls').bind(u).all()).results||[];if(rs.length){ros=Array(12).fill(null);for(const y of rs){const c=parseInt(y.cls);if(c>=1&&c<=12)ros[c-1]=(ros[c-1]||0)+y.n}}}catch(e){}
+    return J({ok:1,today,dt,s:sch,same,ros,rec:x?{dt:x.dt,hm:x.hm||'',hmm:x.hmm||'',o:x.officer||'',ds:x.desig||'',om:x.omob||'',med:x.med||'',a:pvsJ(x.a25),ad:pvsJ(x.ad25),mo:pvsJ(x.mo),vp:same?pvsJ(x.vp):null,vu:same?pvsJ(x.vu):null,fw:same?pvsJ(x.fw):null,sh:same&&x.sgh?1:0,so:same&&x.sgo?1:0}:null})}
+  if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
+  if(p==='/api/pub/pvs/save'){
+    const hm=cl(b.hm,80),hmm=String(b.hmm||'').replace(/\D/g,'');if(!hm)return J({e:'hm'},400);if(!/^[6-9]\d{9}$/.test(hmm))return J({e:'hmm'},400);
+    const off=cl(b.officer,80);if(!off)return J({e:'off'},400);const omob=String(b.omob||'').replace(/\D/g,'');if(omob&&!/^[6-9]\d{9}$/.test(omob))return J({e:'omob'},400);
+    const a=pvsA(b.a),ad=pvsA(b.ad),vp=pvsA(b.vp),vu=pvsA(b.vu),fw=pvsA(b.fw);if(!a||!ad||!vp||!vu||!fw)return J({e:'num'},400);
+    const mo={};for(const k of['jun','jul','aug','sep','oct','nov']){const m=pvsA(b.mo&&b.mo[k]);if(!m)return J({e:'num'},400);mo[k]=m}
+    for(let i=0;i<12;i++){if(a[i]!=null&&ad[i]!=null&&ad[i]>a[i])return J({e:'ad',i:i+1},400);if(vp[i]!=null&&vu[i]!=null&&vu[i]>vp[i])return J({e:'vu',i:i+1},400)}
+    const ex=await env.DB.prepare('SELECT 1 x FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first();
+    await env.DB.prepare('INSERT INTO pvs_rec(udise,dt,hm,hmm,officer,desig,omob,med,a25,ad25,mo,vp,vu,fw,upd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(udise,dt) DO UPDATE SET hm=excluded.hm,hmm=excluded.hmm,officer=excluded.officer,desig=excluded.desig,omob=excluded.omob,med=excluded.med,a25=excluded.a25,ad25=excluded.ad25,mo=excluded.mo,vp=excluded.vp,vu=excluded.vu,fw=excluded.fw,upd=excluded.upd')
+      .bind(u,dt,hm,hmm,off,cl(b.desig,60),omob,cl(b.med,30),JSON.stringify(a),JSON.stringify(ad),JSON.stringify(mo),JSON.stringify(vp),JSON.stringify(vu),JSON.stringify(fw),new Date().toISOString()).run();
+    return J({ok:1,upd:ex?1:0})}
+  if(p==='/api/pub/pvs/sign'){
+    const ex=await env.DB.prepare('SELECT 1 x FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first();if(!ex)return J({e:'nf'},404);
+    const im=String(b.img||''),m=/^data:image\/png;base64,([A-Za-z0-9+\/=]+)$/.exec(im);if(!m||m[1].length>400000)return J({e:'fmt'},400);
+    const o=b.w==='o',bin=Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0));if(!env.BOOKS)return J({e:'nostore'},500);
+    await env.BOOKS.put('pvs/'+u+'/'+dt+'/'+(o?'o':'h')+'.png',bin,{httpMetadata:{contentType:'image/png'}});
+    await env.DB.prepare('UPDATE pvs_rec SET '+(o?'sgo':'sgh')+'=1 WHERE udise=? AND dt=?').bind(u,dt).run();return J({ok:1})}
+  if(p==='/api/pub/pvs/sheet'){
+    const x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first();if(!x)return J({ok:1,dt,s:sch,rec:null});
+    const g=async(f)=>{if(!env.BOOKS)return '';const o=await env.BOOKS.get('pvs/'+u+'/'+dt+'/'+f);if(!o)return '';const a=new Uint8Array(await o.arrayBuffer());let t='';for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return 'data:image/png;base64,'+btoa(t)};
+    return J({ok:1,dt,s:sch,rec:{hm:x.hm||'',hmm:x.hmm||'',o:x.officer||'',ds:x.desig||'',om:x.omob||'',med:x.med||'',a:pvsJ(x.a25),ad:pvsJ(x.ad25),mo:pvsJ(x.mo),vp:pvsJ(x.vp),vu:pvsJ(x.vu),fw:pvsJ(x.fw),sgh:x.sgh?await g('h.png'):'',sgo:x.sgo?await g('o.png'):''}})}
+  return null}
 async function pvApi(p,r,env){
   if(p!=='/api/admin/pv/code'&&!p.startsWith('/api/pub/pv/'))return null;
   const b=await body(r);await pvEns(env,r);
@@ -1633,6 +1680,7 @@ async function ext(p,r,env){
   // /api/s/login, /api/s/chpw and /api/s/result are shared by the school portal and PEN students:
   // student calls (PEN in body / Bearer token) must skip schoolApi, which would reject them.
   {const pk=await pubSk(p,r,env);if(pk)return pk}
+  {const pvs=await pvsApi(p,r,env);if(pvs)return pvs}
   {const pv=await pvApi(p,r,env);if(pv)return pv}
   if(!(await stuCall(p,r))){const sr=await schoolApi(p,r,env);if(sr)return sr}
   {const orr=await offApi(p,r,env);if(orr)return orr}
