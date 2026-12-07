@@ -89,11 +89,11 @@ function mTplSheet(wb,cen,list){
  var TV={D:t[0],E:t[1],F:t[2],G:t[3],H:tc.h1,I:t[4],J:t[5],K:t[6],L:tc.l1,M:t[7],N:t[8],O:t[9],P:t[10],Q:tc.h2,R:t[11],S:t[12],T:t[13],U:tc.l2,V:t[14],W:tc.w,X:t[15],Y:t[16],Z:t[17]};
  Object.keys(TV).forEach(function(k){set(k+tr,list.length?{formula:'SUM('+k+r0+':'+k+re+')',result:TV[k]}:0,{sz:8,b:bM,nf:'HLQU'.indexOf(k)>=0?'0.000':undefined})});
  return ws}
-var MORD=null;function mOrdL(cb){if(MORD){cb();return}fetch('data/mdm_order.json?v=1').then(function(r){return r.json()}).then(function(j){MORD=j;cb()}).catch(function(){MORD={};cb()})}
+var MORD=null;function mOrdL(cb){if(MORD){cb();return}fetch('data/mdm_order.json?v=2').then(function(r){return r.json()}).then(function(j){MORD=j;cb()}).catch(function(){MORD={};cb()})}
 /* केंद्राच्या सर्व शाळा – नमुन्यातील क्रमाने, वगळायच्या वगळून; न भरलेल्या शाळा रिकाम्या (blank) */
 function mOrdList(c,sch,has){var o=(MORD&&MORD[c])||{},ord=o.o||[],ex=o.x||[],L=sch.filter(function(s){return ex.indexOf(s.u)<0});
  L.sort(function(a,b){var i=ord.indexOf(a.u),j=ord.indexOf(b.u);if(i<0)i=999;if(j<0)j=999;return i-j});
- return L.map(function(s){var d=MD.rows[s.u];return{u:s.u,nm:s.nm,d:d||[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],blank:!has(s.u)}})}
+ return L.map(function(s){var d=MD.rows[s.u];return{u:s.u,nm:(o.n&&o.n[s.u])||s.nm,d:d||[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],blank:!has(s.u)}})}
 function mdmXlsT(groups,fn){mEJ(function(){var wb=new ExcelJS.Workbook();groups.forEach(function(g){mTplSheet(wb,g.cen,g.list)});wb.xlsx.writeBuffer().then(function(buf){var b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)})})}
 function mCenNm(){var c=(window.CEN&&window.U&&CEN[U])||'';if(c)return c;return String(window.LB||'').replace(/^.*[–-]\s*/,'')}
 function mdmXlsx(A,fn){mX(function(){var ws=XLSX.utils.aoa_to_sheet(A),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'पोषण आहार');XLSX.writeFile(wb,fn)})}
