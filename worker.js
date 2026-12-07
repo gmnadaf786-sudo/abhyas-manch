@@ -1579,7 +1579,7 @@ async function pvsApi(p,r,env){
     return J({ok:1,tot,rows:rs.map(x=>{const s=SC[x.udise]||['','','',''];return [x.udise,s[0],s[1],s[2],x.hm||'',x.hmm||'',x.officer||'',x.dt]})})}
   const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'udise'},400);
   const s=SC[u];if(!s)return J({e:'nf'},404);
-  const sch={u,n:s[0],t:s[1],k:s[2],g:s[3]};
+  const sch={u,n:s[0],t:s[1],k:s[2],g:s[3],lc:s[4]||0,hc:s[5]||0};
   if(p==='/api/pub/pvs/info'){
     let x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first(),same=!!x;
     if(!x)x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? ORDER BY dt DESC LIMIT 1').bind(u).first();

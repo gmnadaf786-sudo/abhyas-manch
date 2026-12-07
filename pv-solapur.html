@@ -152,6 +152,12 @@ $('fillm').onclick=function(){var any=0;for(var i=0;i<12;i++)MO.forEach(function
   if(any&&!confirm('महिन्यांच्या रकान्यांत आधीचे आकडे आहेत. ते बदलून भेटीच्या दिवशीचा पट भरायचा?'))return;
   var n=0;for(var i=0;i<12;i++){var v=E['yvp'+i].value;MO.forEach(function(m){E['y'+m[0]+i].value=v});if(v!=='')n++}
   chk();msg('m2',n?'ok':'er',n?'सर्व महिन्यांत भेटीच्या दिवशीचा पट भरला आहे; आवश्यक तेथे बदला.':'आधी "भेटीच्या दिवशीचा पट" भरा.')};
+var RNG={lc:0,hc:0};
+function inR(i,arrs){if(!RNG.lc)return true;if(i+1>=RNG.lc&&i+1<=RNG.hc)return true;return (arrs||[]).some(function(a){return a&&a[i]!=null&&a[i]!==''&&Number(a[i])!==0})}
+function applyRange(s){RNG={lc:(s&&s.lc)||0,hc:(s&&s.hc)||0};
+  ['ta','tb'].forEach(function(id){var t=$(id);for(var i=0;i<12;i++){var tr=t.rows[i+1];if(!tr)continue;var has=false;tr.querySelectorAll('input').forEach(function(x){if(x.value!==''&&Number(x.value)!==0)has=true});tr.style.display=(inR(i,[])||has)?'':'none'}});
+  if(RNG.lc)$('si').textContent+=' • वर्ग: '+RNG.lc+' ते '+RNG.hc}
+var draw0=draw;draw=function(j){draw0(j);applyRange(j.s)};
 var TS=[];
 function hmList(ts,hmt){TS=ts;var w=$('hmw'),s=$('hmsel');if(!ts.length){w.style.display='none';return}w.style.display='';
   s.innerHTML='<option value="">— निवडा (किंवा खाली हाताने लिहा) —</option>'+ts.map(function(t,i){return '<option value="'+i+'">'+esc(t.n)+(t.m?' • '+esc(t.m):'')+'</option>'}).join('');
@@ -198,11 +204,13 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return
 function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg('m2','er',ERR(j));return}if(!j.rec){alert('या तारखेची नोंद नाही. आधी सेव्ह करा.');return}
   var r=j.rec,s=j.s,V=function(a,i){return a&&a[i]!=null?a[i]:''},T=function(a){var t=0,any=0;for(var i=0;i<12;i++)if(a&&a[i]!=null){t+=a[i];any=1}return any?t:''};
   var d=String(j.dt).split('-').reverse().join('/');
-  var t1='<table><tr><th class="l">माध्यम</th><th colspan="13">विद्यार्थी संख्या</th></tr><tr><td></td>'+CL.map(function(x){return'<td>'+x+'</td>'}).join('')+'<td>एकूण</td></tr>'
-    +'<tr><td class="l">विद्यार्थी संख्या</td>'+CL.map(function(x,i){return'<td>'+V(r.a,i)+'</td>'}).join('')+'<td>'+T(r.a)+'</td></tr>'
-    +'<tr><td class="l">आधार व्हॅलिड संख्या</td>'+CL.map(function(x,i){return'<td>'+V(r.ad,i)+'</td>'}).join('')+'<td>'+T(r.ad)+'</td></tr></table>';
+  var RG={lc:s.lc||0,hc:s.hc||0},VI=[];for(var q=0;q<12;q++){var inr=!RG.lc||(q+1>=RG.lc&&q+1<=RG.hc);if(!inr){[r.a,r.ad,r.vp,r.vu,r.fw].concat(MO.map(function(m){return r.mo&&r.mo[m[0]]})).forEach(function(a){if(a&&a[q]!=null&&Number(a[q])!==0)inr=true})}if(inr)VI.push(q)}
+  var CV=VI.map(function(i){return CL[i]});
+  var t1='<table><tr><th class="l">माध्यम</th><th colspan="'+(VI.length+1)+'">विद्यार्थी संख्या</th></tr><tr><td></td>'+CV.map(function(x){return'<td>'+x+'</td>'}).join('')+'<td>एकूण</td></tr>'
+    +'<tr><td class="l">विद्यार्थी संख्या</td>'+VI.map(function(i){return'<td>'+V(r.a,i)+'</td>'}).join('')+'<td>'+T(r.a)+'</td></tr>'
+    +'<tr><td class="l">आधार व्हॅलिड संख्या</td>'+VI.map(function(i){return'<td>'+V(r.ad,i)+'</td>'}).join('')+'<td>'+T(r.ad)+'</td></tr></table>';
   var t2='<table><tr><th>इयत्ता</th>'+MO.map(function(m){return'<th>'+m[1]+' अखेर</th>'}).join('')+'<th>भेटीच्या दिवशीचा पट</th><th>भेटीच्या दिवशीची उपस्थिती</th><th>संचमान्यतेसाठी फॉरवर्ड संख्या</th></tr>';
-  for(var i=0;i<12;i++)t2+='<tr><td class="l">'+CL[i]+'</td>'+MO.map(function(m){return'<td>'+V(r.mo&&r.mo[m[0]],i)+'</td>'}).join('')+'<td>'+V(r.vp,i)+'</td><td>'+V(r.vu,i)+'</td><td>'+V(r.fw,i)+'</td></tr>';
+  VI.forEach(function(i){t2+='<tr><td class="l">'+CL[i]+'</td>'+MO.map(function(m){return'<td>'+V(r.mo&&r.mo[m[0]],i)+'</td>'}).join('')+'<td>'+V(r.vp,i)+'</td><td>'+V(r.vu,i)+'</td><td>'+V(r.fw,i)+'</td></tr>'});
   t2+='<tr><td class="l">एकूण</td>'+MO.map(function(m){return'<td>'+T(r.mo&&r.mo[m[0]])+'</td>'}).join('')+'<td>'+T(r.vp)+'</td><td>'+T(r.vu)+'</td><td>'+T(r.fw)+'</td></tr></table>';
   var H='<div class="ps"><div style="display:flex;align-items:center;gap:12px;justify-content:center"><img src="/data/zp_solapur_logo.png" style="height:70px"><div><h2 style="margin:0">शिक्षण विभाग जिल्हा परिषद, सोलापूर</h2><h3 style="margin:2px 0 0">पंचायत समिती शिक्षण विभाग '+esc(s.t)+'</h3></div></div><hr>'
    +'<div class="ln">शाळेचे नाव: <b>'+esc(s.n)+'</b></div><div class="ln">केंद्र: <b>'+esc(s.k)+'</b> &nbsp; तालुका: <b>'+esc(s.t)+'</b></div><div class="ln">यु-डायस क्रमांक: <b>'+esc(s.u)+'</b></div>'
