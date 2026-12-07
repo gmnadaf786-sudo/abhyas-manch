@@ -54,6 +54,7 @@ canvas.pad{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;
         <div class="sn" id="sn"></div><div class="m" id="si"></div>
         <div class="row"><div><label for="dt">भेटीचा दिनांक</label><input id="dt" type="date" style="padding:8px"></div>
         <div><label for="med">शाळेचे माध्यम</label><select id="med"><option value="">निवडा</option><option>मराठी</option><option>उर्दू</option><option>कन्नड</option><option>इंग्रजी</option><option>हिंदी</option><option>तेलगू</option></select></div></div>
+        <div id="hmw" style="display:none"><label for="hmsel">मुख्याध्यापक — शिक्षक यादीतून निवडा</label><select id="hmsel"></select><div class="m" id="hmn"></div></div>
         <label for="hm">मुख्याध्यापक / प्राचार्यांचे नाव</label><input id="hm" maxlength="80">
         <label for="hmm">मुख्याध्यापकाचा मोबाईल</label><input id="hmm" inputmode="numeric" maxlength="13">
         <label for="of">भेट देणाऱ्या अधिकाऱ्याचे नाव</label><input id="of" maxlength="80">
@@ -151,9 +152,16 @@ $('fillm').onclick=function(){var any=0;for(var i=0;i<12;i++)MO.forEach(function
   if(any&&!confirm('महिन्यांच्या रकान्यांत आधीचे आकडे आहेत. ते बदलून भेटीच्या दिवशीचा पट भरायचा?'))return;
   var n=0;for(var i=0;i<12;i++){var v=E['yvp'+i].value;MO.forEach(function(m){E['y'+m[0]+i].value=v});if(v!=='')n++}
   chk();msg('m2',n?'ok':'er',n?'सर्व महिन्यांत भेटीच्या दिवशीचा पट भरला आहे; आवश्यक तेथे बदला.':'आधी "भेटीच्या दिवशीचा पट" भरा.')};
+var TS=[];
+function hmList(ts,hmt){TS=ts;var w=$('hmw'),s=$('hmsel');if(!ts.length){w.style.display='none';return}w.style.display='';
+  s.innerHTML='<option value="">— निवडा (किंवा खाली हाताने लिहा) —</option>'+ts.map(function(t,i){return '<option value="'+i+'">'+esc(t.n)+(t.m?' • '+esc(t.m):'')+'</option>'}).join('');
+  var cur=$('hm').value.trim(),k=-1;ts.forEach(function(t,i){if(k<0&&((hmt&&t.sh===hmt&&!cur)||(cur&&t.n.trim().toLowerCase()===cur.toLowerCase())))k=i});
+  if(k>=0){s.value=String(k);if(!cur)$('hm').value=ts[k].n;if(!$('hmm').value&&ts[k].m)$('hmm').value=ts[k].m}else s.value='';
+  $('hmn').textContent=ts.length+' शिक्षक अ‍ॅपमध्ये नोंदलेले. निवडल्यावर नाव व मोबाईल आपोआप भरतो.'}
+$('hmsel').onchange=function(){var t=TS[this.value];if(!t){return}$('hm').value=t.n;$('hmm').value=t.m||'';if(!t.m)msg('m2','er','या शिक्षकाचा मोबाईल अ‍ॅपमध्ये नाही; हाताने टाका.');else msg('m2','','')};
 function setA(p,k,a){for(var i=0;i<12;i++)E[p+k+i].value=(a&&a[i]!=null)?a[i]:''}
 function draw(j){S=j.s;$('fm').className='';$('sn').textContent=S.n;$('si').textContent='UDISE '+S.u+' • तालुका: '+S.t+' • केंद्र: '+(S.k||'—')+' • '+S.g;
-  var r=j.rec;$('hm').value=r?r.hm:'';$('hmm').value=r?r.hmm:'';$('of').value=(r&&r.o)||(function(){try{return localStorage.getItem('pvso')||''}catch(e){return ''}})();$('ds').value=(r&&r.ds)||(function(){try{return localStorage.getItem('pvsd')||''}catch(e){return ''}})();$('om').value=(r&&r.om)||(function(){try{return localStorage.getItem('pvsm')||''}catch(e){return ''}})();$('med').value=r?r.med:'';
+  var r=j.rec;$('hm').value=r?r.hm:'';$('hmm').value=r?r.hmm:'';hmList(j.ts||[],j.hmt||'');$('of').value=(r&&r.o)||(function(){try{return localStorage.getItem('pvso')||''}catch(e){return ''}})();$('ds').value=(r&&r.ds)||(function(){try{return localStorage.getItem('pvsd')||''}catch(e){return ''}})();$('om').value=(r&&r.om)||(function(){try{return localStorage.getItem('pvsm')||''}catch(e){return ''}})();$('med').value=r?r.med:'';
   setA('x','a',r&&r.a);setA('x','d',r&&r.ad);MO.forEach(function(m){setA('y',m[0],r&&r.mo&&r.mo[m[0]])});setA('y','vp',r&&r.vp);setA('y','vu',r&&r.vu);setA('y','fw',r&&r.fw);
   $('rosm').textContent='';
   if(j.ros&&!(r&&j.same&&r.vp&&r.vp.some(function(x){return x!=null}))){for(var i=0;i<12;i++)if(j.ros[i]!=null)E['yvp'+i].value=j.ros[i];$('rosm').textContent='भेटीच्या दिवशीचा पट अॅपमधील विद्यार्थ्यांच्या संख्येवरून भरला आहे; आवश्यक तर बदला.'}
