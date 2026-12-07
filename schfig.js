@@ -180,7 +180,37 @@ function cellsP(cs){return cs.map(function(q){return {t:'r',x:6+q[0]*22,y:6+q[1]
 function cK(cs){return cs.map(function(q){return q[0]+','+q[1]}).sort().join('|')}
 function rotC(cs){return cs.map(function(q){return [3-q[1],q[0]]})}
 function flipC(cs){return cs.map(function(q){return [3-q[0],q[1]]})}
-function sameQ(){for(var t=0;t<500;t++){var n=5+R(2),cs=[[R(4),R(4)]];
+/* ---------- हुबेहूब (तंतोतंत जुळणारी) आकृती: खूण/जागा/बाण/अक्षर थोडे वेगळे असलेले पर्याय ---------- */
+var XO={circle:'<circle cx="30" cy="30" r="24" fill="none" stroke="'+INK+'" stroke-width="3"/>',square:'<rect x="7" y="7" width="46" height="46" fill="none" stroke="'+INK+'" stroke-width="3"/>',tri:'<polygon points="30,7 54,52 6,52" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>',pent:'<polygon points="30,6 54,24 45,52 15,52 6,24" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'};
+var XP={circle:{c:[30,30],t:[30,17],b:[30,43],l:[17,30],r:[43,30]},square:{c:[30,30],t:[30,18],b:[30,42],l:[18,30],r:[42,30]},tri:{c:[30,38],t:[30,28],b:[30,45],l:[22,45],r:[38,45]},pent:{c:[30,32],t:[30,22],b:[30,44],l:[20,34],r:[40,34]}};
+var XT=['dot','blk','ring','sq'],XD=['none','v','h','d'];
+function xInner(t,x,y){return t==='dot'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+FILL+'"/>':t==='blk'?'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+INK+'"/>':t==='ring'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/>':'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="'+FILL+'"/>'}
+function xDiv(d,o){if(d==='none'||o==='tri'||o==='pent')return '';var a=o==='circle'?24:23,l='stroke="'+INK+'" stroke-width="2.4"';return d==='v'?'<line x1="30" y1="'+(30-a)+'" x2="30" y2="'+(30+a)+'" '+l+'/>':d==='h'?'<line x1="'+(30-a)+'" y1="30" x2="'+(30+a)+'" y2="30" '+l+'/>':'<line x1="'+(o==='circle'?13:7)+'" y1="'+(o==='circle'?13:7)+'" x2="'+(o==='circle'?47:53)+'" y2="'+(o==='circle'?47:53)+'" '+l+'/>'}
+function xDraw(sp){var q=XP[sp.o][sp.p];return XO[sp.o]+xDiv(sp.d,sp.o)+xInner(sp.t,q[0],q[1])}
+function xKey(sp){return [sp.o,sp.t,sp.p,sp.d].join('|')}
+function xMut(sp){var m=[],k;['t','p','d','o'].forEach(function(a){var vals=a==='t'?XT:a==='p'?['c','t','b','l','r']:a==='d'?XD:['circle','square','tri','pent'];vals.forEach(function(v){if(v===sp[a])return;var n={o:sp.o,t:sp.t,p:sp.p,d:sp.d};n[a]=v;if((n.o==='tri'||n.o==='pent')&&n.d!=='none')return;if(n.d!=='none'&&n.p==='c'&&n.t!=='ring'&&n.d!=='d')return;m.push({sp:n,a:a})})});return m}
+function exMarker(){for(var t=0;t<300;t++){var o=pick(['circle','square','tri','pent']),sp={o:o,t:pick(XT),p:pick(['c','t','b','l','r']),d:(o==='circle'||o==='square')&&R(2)?pick(['v','h','d']):'none'};
+  if(sp.d!=='none'&&sp.p==='c'&&sp.d!=='d')continue;
+  var ms=shuf(xMut(sp)),pk=[],used={};ms.forEach(function(x){if(pk.length<3&&!used[x.a]){used[x.a]=1;pk.push(x)}});if(pk.length<3)continue;
+  var ks={};ks[xKey(sp)]=1;if(pk.some(function(x){var k=xKey(x.sp);if(ks[k])return true;ks[k]=1;return false}))continue;
+  var all=shuf([sp].concat(pk.map(function(x){return x.sp}))),ai=all.indexOf(sp);
+  return {f:svgO(xDraw(sp),92),o:all.map(function(z){return optS(xDraw(z))}),a:ai}}
+ return null}
+function arDraw(sp){var l='stroke="'+INK+'" stroke-width="3" stroke-linecap="round"',tail=sp.t==='dot'?'<circle cx="30" cy="50" r="5" fill="'+INK+'"/>':sp.t==='ring'?'<circle cx="30" cy="50" r="4.5" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/>':sp.t==='sq'?'<rect x="25" y="45" width="10" height="10" fill="'+FILL+'"/>':'',
+ hd=sp.h==='o'?'<polyline points="21,22 30,11 39,22" fill="none" '+l+' stroke-linejoin="round"/>':'<polygon points="30,8 40,24 20,24" fill="'+INK+'"/>',ln='<line x1="30" y1="'+(sp.t==='none'?48:44)+'" x2="30" y2="'+(sp.h==='o'?12:20)+'" '+l+'/>',dg={u:0,r:90,d:180,l:270}[sp.d];
+ return '<g transform="rotate('+dg+' 30 30)">'+ln+hd+tail+'</g>'}
+function exArrow(){for(var t=0;t<300;t++){var sp={d:pick(['u','r','d','l']),t:pick(['dot','ring','sq','none']),h:pick(['o','f'])},pk=[],ks={};ks[sp.d+sp.t+sp.h]=1;
+  var cand=[];['u','r','d','l'].forEach(function(v){if(v!==sp.d)cand.push({d:v,t:sp.t,h:sp.h})});['dot','ring','sq','none'].forEach(function(v){if(v!==sp.t)cand.push({d:sp.d,t:v,h:sp.h})});cand.push({d:sp.d,t:sp.t,h:sp.h==='o'?'f':'o'});
+  shuf(cand).forEach(function(c){var k=c.d+c.t+c.h;if(pk.length<3&&!ks[k]){ks[k]=1;pk.push(c)}});if(pk.length<3)continue;
+  var all=shuf([sp].concat(pk)),ai=all.indexOf(sp);return {f:svgO(arDraw(sp),92),o:all.map(function(z){return optS(arDraw(z))}),a:ai}}
+ return null}
+function exGlyph(){var ch=pick(['F','G','J','L','P','R','Q','2','4','5','7','9','K','N']),box=pick(['circle','square']),ou=box==='circle'?'<circle cx="30" cy="30" r="25" fill="none" stroke="'+INK+'" stroke-width="3"/>':'<rect x="6" y="6" width="48" height="48" rx="6" fill="none" stroke="'+INK+'" stroke-width="3"/>',
+ g=function(m){var tx=T(30,42,30,ch,INK,'middle',700);return ou+(m==='i'?tx:m==='h'?'<g transform="translate(60 0) scale(-1 1)">'+tx+'</g>':m==='v'?'<g transform="translate(0 60) scale(1 -1)">'+tx+'</g>':'<g transform="rotate(180 30 30)">'+tx+'</g>')},
+ all=shuf(['i','h','v','r']),ai=all.indexOf('i');return {f:svgO(g('i'),92),o:all.map(function(m){return optS(g(m))}),a:ai}}
+function exactQ(){var r,k=R(10);r=k<5?exMarker():k<8?exArrow():exGlyph();if(!r)r=exGlyph();
+ var qs=['दिलेल्या आकृतीशी तंतोतंत जुळणारी (हुबेहूब) आकृती निवडा.','दिलेल्या आकृतीसारखीच दिसणारी आकृती ओळखा.','समान आकृती शोधा.'];
+ return mk('समान आकृती',pick(qs),r.f,r.o,r.a,'पर्यायांतील प्रत्येक आकृती थोडी वेगळी आहे. आकार, आतील खूण आणि तिची जागा हे सर्व तंतोतंत जुळणारी आकृती हीच बरोबर.')}
+function sameQ(){if(R(10)<7)return exactQ();for(var t=0;t<500;t++){var n=5+R(2),cs=[[R(4),R(4)]];
   while(cs.length<n){var c=pick(cs),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=c[0]+d[0],y=c[1]+d[1];if(x<0||y<0||x>3||y>3)continue;if(cs.some(function(q){return q[0]===x&&q[1]===y}))continue;cs.push([x,y])}
   var rots=[cs],m=[flipC(cs)],i;for(i=0;i<3;i++){rots.push(rotC(rots[i]));m.push(rotC(m[i]))}
   var ks=rots.map(cK),km=m.map(cK),ok=true;
