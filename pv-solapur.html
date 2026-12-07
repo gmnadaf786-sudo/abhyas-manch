@@ -29,8 +29,12 @@ canvas.pad{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;
 .ps .ln{margin:3px 0}.ps table{border-collapse:collapse;width:100%;margin:6px 0}.ps td,.ps th{border:1px solid #000;padding:3px 2px;text-align:center;font-size:11px;background:#fff;color:#000}.ps td.l{text-align:left;font-weight:700}
 .ps .sg{display:flex;justify-content:space-between;margin-top:30px;font-size:13px}
 @media print{body{background:#fff}body>*:not(#psw){display:none!important}#psw{position:static;padding:0;overflow:visible}.pbar{display:none}.ps tr{break-inside:avoid}@page{size:A4;margin:12mm}}
+.cb{width:34px;height:34px;margin:0 0 0 6px;padding:0;font-size:17px;background:#eef3fa;color:#1d4f91;border:1px solid #b9c4d3;border-radius:8px;overflow:hidden;vertical-align:middle}.cb img{width:34px;height:34px;object-fit:cover;display:block}
+.pp{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;break-before:page;page-break-before:always}.pp div{width:48.5%;font-size:10px;text-align:center;break-inside:avoid}.pp img{width:100%;border:1px solid #000}
+.pw{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pw div{width:48%;font-size:12px;text-align:center}.pw img{width:100%;border-radius:8px}
+.lg{display:flex;align-items:center;justify-content:center;gap:12px}.lg img{height:62px}
 </style></head><body>
-<div class="hd"><h1>📋 पट पडताळणी</h1><p>माध्यमिक शिक्षण विभाग · जिल्हा परिषद, सोलापूर</p></div>
+<div class="hd"><div class="lg"><img src="/data/zp_solapur_logo.png" alt="" style="height:54px;background:#fff;border-radius:50%;padding:2px"><div><h1>📋 पट पडताळणी</h1><p>शिक्षण विभाग · जिल्हा परिषद, सोलापूर</p></div></div></div>
 <div class="w">
 <div id="gate" class="card">
   <label for="code">अधिकाऱ्यांसाठी ४ अंकी कोड</label>
@@ -73,12 +77,12 @@ canvas.pad{width:100%;height:150px;border:1px dashed #64748b;border-radius:10px;
     <div class="card"><button id="rl" style="margin-top:0">अहवाल दाखवा</button><div id="m3"></div><div id="rep"></div><button id="csv" class="g hide">⬇ CSV डाउनलोड</button></div>
   </div>
 </div>
-<p class="m" style="text-align:center;margin-top:20px">विकसक: जी. एम. नदाफ • सोलापूर आवृत्ती 1</p>
+<p class="m" style="text-align:center;margin-top:20px">विकसक: जी. एम. नदाफ • सोलापूर आवृत्ती 2 (लोगो, फोटो)</p>
 </div>
 <script>
 var CODE='',S=null,RR=[],CL=['पहिली','दुसरी','तिसरी','चौथी','पाचवी','सहावी','सातवी','आठवी','नववी','दहावी','अकरावी','बारावी'],
   MO=[['jun','30 जून 2026'],['jul','31 जुलै 2026'],['aug','31 ऑगस्ट 2026'],['sep','30 सप्टेंबर 2026'],['oct','31 ऑक्टोबर 2026'],['nov','30 नोव्हेंबर 2026']],
-  COLS=MO.map(function(m){return m[0]}).concat(['vp','vu','fw']),E={},PAD={};
+  COLS=MO.map(function(m){return m[0]}).concat(['vp','vu','fw']),E={},PAD={},CB={},PH={},POS=null;
 var $=function(i){return document.getElementById(i)};
 function msg(i,c,t){var e=$(i);e.innerHTML='';if(!t)return;var d=document.createElement('div');d.className='msg '+c;d.textContent=t;e.appendChild(d)}
 function api(p,b){b=b||{};b.code=CODE;return fetch('/api/pub/pvs/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
@@ -96,12 +100,49 @@ $('t2').onclick=function(){$('p2').className='';$('p1').className='hide';$('t2')
 function N(v){return v===''||v==null?null:Number(v)}
 function mkT(id,heads,cols,pref){ // 12 वर्ग × cols
   var t=$(id);t.innerHTML='';var h='<tr><th>इयत्ता</th>'+heads.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';t.insertAdjacentHTML('beforeend',h);
-  for(var i=0;i<12;i++){var tr=document.createElement('tr'),c=document.createElement('td');c.className='c';c.textContent=CL[i];tr.appendChild(c);
+  for(var i=0;i<12;i++){var tr=document.createElement('tr'),c=document.createElement('td');c.className='c';c.appendChild(document.createTextNode(CL[i]));if(pref==='y')c.appendChild(photoBtn(i+1));tr.appendChild(c);
     cols.forEach(function(k){var td=document.createElement('td'),inp=document.createElement('input');inp.type='number';inp.inputMode='numeric';inp.min=0;inp.oninput=chk;td.appendChild(inp);tr.appendChild(td);E[pref+k+i]=inp});t.appendChild(tr)}
   var tt=document.createElement('tr');tt.className='t';tt.innerHTML='<td class="c">एकूण</td>'+cols.map(function(k){return'<td id="T'+pref+k+'">0</td>'}).join('');t.appendChild(tt)}
 function chk(){var sum=function(p,k){var s=0;for(var i=0;i<12;i++){var v=N(E[p+k+i].value);if(v)s+=v}return s};
   ['a','d'].forEach(function(k){$('Tx'+k).textContent=sum('x',k)});COLS.forEach(function(k){$('Ty'+k).textContent=sum('y',k)});
   for(var i=0;i<12;i++){var a=N(E['xa'+i].value),d=N(E['xd'+i].value);E['xd'+i].className=(a!=null&&d!=null&&d>a)?'bad':'';var p=N(E['yvp'+i].value),u=N(E['yvu'+i].value);E['yvu'+i].className=(p!=null&&u!=null&&u>p)?'bad':''}}
+function camOpen(onShot,fallback){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return}
+  var st=null,devs=[],di=-1,ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column';
+  ov.innerHTML='<video playsinline muted autoplay style="flex:1;min-height:0;width:100%;object-fit:contain;background:#000"></video><div id="cz" style="display:none;padding:8px 14px;color:#fff;font-size:13px">झूम (डावीकडे = लहान/वाइड) <input type="range" id="czr" style="width:100%"></div><div style="display:flex;gap:8px;padding:10px;justify-content:center;flex-wrap:wrap"><button type="button" id="cx" class="g" style="margin:0">✕ बंद</button><button type="button" id="csw" class="g" style="margin:0;display:none">🔄 कॅमेरा बदला</button><button type="button" id="cok" style="margin:0;font-size:18px">⚪ फोटो घ्या</button><button type="button" id="cnat" class="g" style="margin:0">साधा कॅमेरा</button></div><div id="cmsg" style="color:#fbbf24;font-size:12px;text-align:center;padding:0 10px 10px"></div>';
+  document.body.appendChild(ov);
+  var v=ov.querySelector('video'),track=null;
+  function stop(){if(st){st.getTracks().forEach(function(t){t.stop()});st=null}}
+  function close(){stop();ov.remove()}
+  function start(id){stop();var vc={width:{ideal:1920},height:{ideal:1080}};if(id)vc.deviceId={exact:id};else vc.facingMode={ideal:'environment'};
+    return navigator.mediaDevices.getUserMedia({video:vc,audio:false}).then(function(s){st=s;v.srcObject=s;track=s.getVideoTracks()[0];
+      var cap=track.getCapabilities?track.getCapabilities():{},z=ov.querySelector('#cz'),r=ov.querySelector('#czr');
+      if(cap.zoom&&cap.zoom.max>cap.zoom.min){z.style.display='block';r.min=cap.zoom.min;r.max=cap.zoom.max;r.step=cap.zoom.step||0.1;r.value=cap.zoom.min;try{track.applyConstraints({advanced:[{zoom:cap.zoom.min}]})}catch(e){}r.oninput=function(){try{track.applyConstraints({advanced:[{zoom:Number(r.value)}]})}catch(e){}}}else z.style.display='none';
+      return navigator.mediaDevices.enumerateDevices()}).then(function(l){devs=l.filter(function(d){return d.kind==='videoinput'});
+      var cur=track&&track.getSettings?track.getSettings().deviceId:'';di=devs.findIndex(function(d){return d.deviceId===cur});
+      ov.querySelector('#csw').style.display=devs.length>1?'':'none'})}
+  ov.querySelector('#cx').onclick=close;
+  ov.querySelector('#cnat').onclick=function(){close();fallback()};
+  ov.querySelector('#csw').onclick=function(){if(devs.length<2)return;var n=(di+1)%devs.length;if(/front|user|selfie/i.test(devs[n].label||'')&&devs.length>2)n=(n+1)%devs.length;start(devs[n].deviceId).catch(function(){ov.querySelector('#cmsg').textContent='हा कॅमेरा सुरू झाला नाही.'})};
+  ov.querySelector('#cok').onclick=function(){if(!v.videoWidth)return;var cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);cv.toBlob(function(b){close();if(b)onShot(b)},'image/jpeg',0.92)};
+  start().then(function(){
+    // शक्य असल्यास वाइड (अल्ट्रा-वाइड) कॅमेरा आपोआप निवडा
+    var w=devs.findIndex(function(d){return /ultra|wide/i.test(d.label||'')&&!/front|user|selfie/i.test(d.label||'')});
+    if(w>=0&&w!==di)return start(devs[w].deviceId).catch(function(){return start()})
+  }).catch(function(){close();fallback()})}
+function getPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}
+  navigator.geolocation.getCurrentPosition(function(p){POS={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};res(POS)},function(){res(null)},{enableHighAccuracy:true,timeout:15000,maximumAge:20000})})}
+function shrink(file,L,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var M=1000,s=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);var cx=cv.getContext('2d');cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);var fs=Math.max(14,Math.round(cv.width/34)),ph=fs*1.45*L.length+fs*.6;cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(0,cv.height-ph,cv.width,ph);cx.fillStyle='#fff';cx.font='bold '+fs+'px system-ui,sans-serif';cx.textBaseline='top';L.forEach(function(t,i){cx.fillText(t,fs*.5,cv.height-ph+fs*.3+i*fs*1.45,cv.width-fs)});var d=cv.toDataURL('image/jpeg',0.6);cb(d.length>650000?cv.toDataURL('image/jpeg',0.4):d)};im.onerror=function(){URL.revokeObjectURL(u);cb(null)};im.src=u}
+function photoBtn(c){var bt=document.createElement('button');bt.type='button';bt.className='cb';bt.textContent='📷';bt.title='फोटो';CB[c]=bt;
+  var f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.className='hide';
+  bt.onclick=function(){if(!S){return}camOpen(go,function(){f.click()})};
+  var go=function(fl){if(!fl)return;bt.textContent='⏳';getPos().then(function(pos){var pt=E['yvp'+(c-1)].value,up=E['yvu'+(c-1)].value,now=new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour12:false}).replace(',','');
+    var L=[pos?('GPS: '+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+' (±'+Math.round(pos.acc)+'m)'):'GPS: उपलब्ध नाही',now,'UDISE '+S.u+' • इयत्ता '+CL[c-1],'पट: '+(pt===''?'—':pt)+' • उपस्थिती: '+(up===''?'—':up),S.n];
+    shrink(fl,L,function(d){if(!d){bt.textContent='📷';msg('m2','er','फोटो वाचता आला नाही.');return}
+      if(!pos)msg('m2','in','GPS लोकेशन मिळाले नाही — फोटो सेव्ह झाला, पण लोकेशनशिवाय. फोनचे Location चालू करून पुन्हा फोटो घ्या.');
+      api('photo',{udise:S.u,dt:$('dt').value,cls:c,img:d,lat:pos?pos.lat:null,lng:pos?pos.lng:null,acc:pos?pos.acc:null}).then(function(r){if(r.ok){PH[c]=1;bt.textContent='';var im=document.createElement('img');im.src=d;bt.appendChild(im)}else{bt.textContent=PH[c]?'✅':'📷';msg('m2','er',r.e==='bad'?'कोड चुकीचा आहे.':'फोटो सेव्ह झाला नाही ('+(r.e||r._s)+').')}}).catch(function(){bt.textContent=PH[c]?'✅':'📷';msg('m2','er','फोटो पाठवता आला नाही — नेटवर्क तपासा.')});f.value=''})})};
+  f.onchange=function(){go(f.files&&f.files[0])};var w=document.createElement('span');w.appendChild(bt);w.appendChild(f);return w}
 function build(){mkT('ta',['विद्यार्थी संख्या','आधार व्हॅलिड'],['a','d'],'x');
   mkT('tb',MO.map(function(m){return m[1]}).concat(['भेटीच्या दिवशीचा पट','भेटीच्या दिवशीची उपस्थिती','संचमान्यतेसाठी फॉरवर्ड संख्या']),COLS,'y')}
 build();
@@ -112,6 +153,7 @@ function draw(j){S=j.s;$('fm').className='';$('sn').textContent=S.n;$('si').text
   $('rosm').textContent='';
   if(j.ros&&!(r&&j.same&&r.vp&&r.vp.some(function(x){return x!=null}))){for(var i=0;i<12;i++)if(j.ros[i]!=null)E['yvp'+i].value=j.ros[i];$('rosm').textContent='भेटीच्या दिवशीचा पट अॅपमधील विद्यार्थ्यांच्या संख्येवरून भरला आहे; आवश्यक तर बदला.'}
   PAD.h.clear();PAD.o.clear();$('sgnh').textContent=r&&r.sh?'या तारखेची सही जतन आहे; नवी सही केल्यास ती बदलेल.':'';$('sgno').textContent=r&&r.so?'या तारखेची सही जतन आहे; नवी सही केल्यास ती बदलेल.':'';
+  PH={};(j.ph||[]).forEach(function(c){PH[c]=1});for(var c in CB)CB[c].textContent=PH[c]?'✅':'📷';
   $('pb').className=j.same?'g':'g hide';chk()}
 function find(){var u=$('ud').value.replace(/\D/g,'');msg('m1','','');msg('m2','','');if(u.length!==11){msg('m1','er','११ अंकी UDISE कोड टाका.');return}
   $('find').disabled=true;api('info',{udise:u,dt:$('dt').value}).then(function(j){$('find').disabled=false;if(!j.ok){$('fm').className='hide';if(j.e==='bad'){logout();return}msg('m1','er',ERR(j));return}draw(j)}).catch(function(){$('find').disabled=false;msg('m1','er','नेटवर्क त्रुटी.')})}
@@ -149,7 +191,7 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
   var t2='<table><tr><th>इयत्ता</th>'+MO.map(function(m){return'<th>'+m[1]+' अखेर</th>'}).join('')+'<th>भेटीच्या दिवशीचा पट</th><th>भेटीच्या दिवशीची उपस्थिती</th><th>संचमान्यतेसाठी फॉरवर्ड संख्या</th></tr>';
   for(var i=0;i<12;i++)t2+='<tr><td class="l">'+CL[i]+'</td>'+MO.map(function(m){return'<td>'+V(r.mo&&r.mo[m[0]],i)+'</td>'}).join('')+'<td>'+V(r.vp,i)+'</td><td>'+V(r.vu,i)+'</td><td>'+V(r.fw,i)+'</td></tr>';
   t2+='<tr><td class="l">एकूण</td>'+MO.map(function(m){return'<td>'+T(r.mo&&r.mo[m[0]])+'</td>'}).join('')+'<td>'+T(r.vp)+'</td><td>'+T(r.vu)+'</td><td>'+T(r.fw)+'</td></tr></table>';
-  var H='<div class="ps"><h2>माध्यमिक शिक्षण विभाग</h2><h3>जिल्हा परिषद, सोलापूर</h3><hr>'
+  var H='<div class="ps"><div style="display:flex;align-items:center;gap:12px;justify-content:center"><img src="/data/zp_solapur_logo.png" style="height:70px"><div><h2 style="margin:0">शिक्षण विभाग जिल्हा परिषद, सोलापूर</h2><h3 style="margin:2px 0 0">पंचायत समिती शिक्षण विभाग '+esc(s.t)+'</h3></div></div><hr>'
    +'<div class="ln">शाळेचे नाव: <b>'+esc(s.n)+'</b></div><div class="ln">केंद्र: <b>'+esc(s.k)+'</b> &nbsp; तालुका: <b>'+esc(s.t)+'</b></div><div class="ln">यु-डायस क्रमांक: <b>'+esc(s.u)+'</b></div>'
    +'<div class="ln">मुख्याध्यापक/प्राचार्याचे नाव: <b>'+esc(r.hm)+'</b></div><div class="ln">मोबाईल क्रमांक: <b>'+esc(r.hmm)+'</b></div>'
    +'<div class="ln">भेट देणाऱ्या अधिकाऱ्याचे नाव: <b>'+esc(r.o)+'</b></div><div class="ln">पदनाम: <b>'+esc(r.ds)+'</b> &nbsp; मो.क्रमांक: <b>'+esc(r.om)+'</b></div>'
@@ -157,15 +199,19 @@ function sheet(u,dt){api('sheet',{udise:u,dt:dt}).then(function(j){if(!j.ok){msg
    +'<h3 style="text-align:left;margin-top:8px">संचमान्यता सन 2025-26</h3>'+t1+'<h3 style="text-align:left">संचमान्यता सन 2026-27</h3>'+t2
    +'<div class="sg"><div>मुख्याध्यापक/प्राचार्य स्वाक्षरी<br>'+(r.sgh?'<img src="'+r.sgh+'" style="height:48px;display:block">':'<br><br>')+'<small>'+esc(r.hm)+(r.hmm?' ('+esc(r.hmm)+')':'')+'</small></div>'
    +'<div>भेट देणाऱ्या अधिकाऱ्याची स्वाक्षरी<br>'+(r.sgo?'<img src="'+r.sgo+'" style="height:48px;display:block">':'<br><br>')+'<small>'+esc(r.o)+'</small><br><small>पदनाम: '+esc(r.ds)+'</small></div></div></div>';
-  var old=document.getElementById('psw');while(old){old.remove();old=document.getElementById('psw')}
-  var w=document.createElement('div');w.id='psw';w.innerHTML='<div class="pbar"><button class="g" id="pcl">✕ बंद</button><button id="ppr">🖨 प्रिंट / PDF</button></div>'+H;document.body.appendChild(w);
-  $('pcl').onclick=function(){w.remove()};$('ppr').onclick=function(){window.print()}}).catch(function(){msg('m2','er','नेटवर्क त्रुटी.')})}
+  var openS=function(H){var old=document.getElementById('psw');while(old){old.remove();old=document.getElementById('psw')}
+    var w=document.createElement('div');w.id='psw';w.innerHTML='<div class="pbar"><button class="g" id="pcl">✕ बंद</button><button id="ppr">🖨 प्रिंट / PDF</button></div>'+H;document.body.appendChild(w);
+    $('pcl').onclick=function(){w.remove()};$('ppr').onclick=function(){window.print()}};
+  api('pics',{udise:u,dt:j.dt}).then(function(pj){var P='';if(pj.ok&&pj.pics.length)P='<div class="pp">'+pj.pics.map(function(p){return'<div><img src="'+p.d+'"><br>इयत्ता '+CL[p.c-1]+'</div>'}).join('')+'</div>';openS(H.replace(/<\/div>$/,P+'</div>'))}).catch(function(){openS(H)})}).catch(function(){msg('m2','er','नेटवर्क त्रुटी.')})}
 $('pb').onclick=function(){sheet(S.u,$('dt').value)};
 function loadRep(){msg('m3','','');$('rl').disabled=true;api('rep').then(function(j){$('rl').disabled=false;if(!j.ok){if(j.e==='bad'){logout();return}msg('m3','er',ERR(j));return}RR=j.rows;showRep(j.tot)}).catch(function(){$('rl').disabled=false;msg('m3','er','नेटवर्क त्रुटी.')})}
 function showRep(tot){var box=$('rep');box.innerHTML='';var by={};RR.forEach(function(r){(by[r[2]]=by[r[2]]||[]).push(r)});
   Object.keys(tot).sort().forEach(function(t){var L=by[t]||[],d=L.length,T=tot[t],dv=document.createElement('details');dv.className='kd';var sm=document.createElement('summary');sm.textContent=t+' — '+d+'/'+T+' शाळा';var bar=document.createElement('div');bar.className='bar';var bi=document.createElement('i');bi.style.width=Math.round(d*100/T)+'%';bar.appendChild(bi);sm.appendChild(bar);dv.appendChild(sm);
-    L.forEach(function(r){var it=document.createElement('div');it.className='it';var a=document.createElement('span'),b=document.createElement('span');a.textContent=r[1]+' ('+r[0]+')';var p=document.createElement('a');p.href='#';p.textContent='🖨 '+r[7].split('-').reverse().join('/');p.onclick=function(e){e.preventDefault();sheet(r[0],r[7])};b.appendChild(p);it.appendChild(a);it.appendChild(b);dv.appendChild(it)});box.appendChild(dv)});
+    L.forEach(function(r){var it=document.createElement('div');it.className='it';var a=document.createElement('span'),b=document.createElement('span');a.textContent=r[1]+' ('+r[0]+')';var p=document.createElement('a');p.href='#';p.textContent='🖨 '+r[7].split('-').reverse().join('/');p.onclick=function(e){e.preventDefault();sheet(r[0],r[7])};b.appendChild(p);var pc=document.createElement('a');pc.href='#';pc.textContent=' 📷';pc.onclick=function(e){e.preventDefault();togglePics(it,r)};b.appendChild(pc);it.appendChild(a);it.appendChild(b);dv.appendChild(it)});box.appendChild(dv)});
   $('csv').className=RR.length?'g':'g hide'}
+function togglePics(it,r){var nx=it.nextSibling;if(nx&&nx.className==='pw'){nx.remove();return}var box=document.createElement('div');box.className='pw';box.textContent='फोटो लोड होत आहेत…';it.parentNode.insertBefore(box,it.nextSibling);
+  api('pics',{udise:r[0],dt:r[7]}).then(function(j){box.textContent='';if(!j.ok||!j.pics.length){box.textContent='फोटो मिळाले नाहीत.';return}j.pics.forEach(function(p){var d=document.createElement('div'),im=document.createElement('img');im.src=p.d;var t=document.createElement('span');t.textContent='इयत्ता '+CL[p.c-1];d.appendChild(im);d.appendChild(t);
+    if(p.lat!=null){var g=document.createElement('a');g.href='https://www.google.com/maps?q='+p.lat+','+p.lng;g.target='_blank';g.rel='noopener';g.textContent=' 📍 नकाशा';d.appendChild(g)}else{var n=document.createElement('i');n.textContent=' (GPS नाही)';d.appendChild(n)}box.appendChild(d)})}).catch(function(){box.textContent='त्रुटी.'})}
 $('rl').onclick=loadRep;
 $('csv').onclick=function(){var L=[['क्र','UDISE','शाळा','तालुका','केंद्र','मुख्याध्यापक','मोबाईल','अधिकारी','दिनांक']];RR.forEach(function(r,i){L.push([i+1,r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7]])});
   var s='﻿'+L.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='solapur_pat_padtalni.csv';a.click()};

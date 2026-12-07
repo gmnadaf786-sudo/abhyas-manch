@@ -1563,7 +1563,7 @@ function pvArr(s){try{const a=JSON.parse(s);return Array.isArray(a)?a.map(x=>Num
 
 // ---- Solapur पट पडताळणी (pvs) ----
 let PVSOK=0,PVSC=null;
-async function pvsEns(env){if(PVSOK)return;await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS pvs_rec(udise TEXT, dt TEXT, hm TEXT, hmm TEXT, officer TEXT, desig TEXT, omob TEXT, med TEXT, a25 TEXT, ad25 TEXT, mo TEXT, vp TEXT, vu TEXT, fw TEXT, sgh INTEGER, sgo INTEGER, upd TEXT, PRIMARY KEY(udise,dt))")]);PVSOK=1}
+async function pvsEns(env){if(PVSOK)return;await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS pvs_rec(udise TEXT, dt TEXT, hm TEXT, hmm TEXT, officer TEXT, desig TEXT, omob TEXT, med TEXT, a25 TEXT, ad25 TEXT, mo TEXT, vp TEXT, vu TEXT, fw TEXT, sgh INTEGER, sgo INTEGER, upd TEXT, PRIMARY KEY(udise,dt))"),env.DB.prepare("CREATE TABLE IF NOT EXISTS pvs_photo(udise TEXT, dt TEXT, cls INTEGER, upd TEXT, lat REAL, lng REAL, acc REAL, PRIMARY KEY(udise,dt,cls))")]);PVSOK=1}
 async function pvsSch(env,r){if(PVSC)return PVSC;const rs=await env.ASSETS.fetch(new Request(new URL('/data/pvs_schools.json',r.url)));if(!rs.ok)throw new Error('pvs data');PVSC=await rs.json();return PVSC}
 // 12 वर्गांची यादी: रिकामे => null, अन्यथा पूर्णांक; चुकीचे => false
 function pvsA(a){if(a==null||a==='')return Array(12).fill(null);if(!Array.isArray(a)||a.length!==12)return false;const o=[];for(const x of a){if(x===''||x==null){o.push(null);continue}const v=Number(x);if(!Number.isInteger(v)||v<0||v>100000)return false;o.push(v)}return o}
@@ -1584,8 +1584,19 @@ async function pvsApi(p,r,env){
     let x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? AND dt=?').bind(u,dt).first(),same=!!x;
     if(!x)x=await env.DB.prepare('SELECT * FROM pvs_rec WHERE udise=? ORDER BY dt DESC LIMIT 1').bind(u).first();
     let ros=null;try{const rs=(await env.DB.prepare('SELECT cls,COUNT(*) n FROM roster WHERE udise=? GROUP BY cls').bind(u).all()).results||[];if(rs.length){ros=Array(12).fill(null);for(const y of rs){const c=parseInt(y.cls);if(c>=1&&c<=12)ros[c-1]=(ros[c-1]||0)+y.n}}}catch(e){}
-    return J({ok:1,today,dt,s:sch,same,ros,rec:x?{dt:x.dt,hm:x.hm||'',hmm:x.hmm||'',o:x.officer||'',ds:x.desig||'',om:x.omob||'',med:x.med||'',a:pvsJ(x.a25),ad:pvsJ(x.ad25),mo:pvsJ(x.mo),vp:same?pvsJ(x.vp):null,vu:same?pvsJ(x.vu):null,fw:same?pvsJ(x.fw):null,sh:same&&x.sgh?1:0,so:same&&x.sgo?1:0}:null})}
+    const ph=((await env.DB.prepare('SELECT cls FROM pvs_photo WHERE udise=? AND dt=?').bind(u,dt).all()).results||[]).map(y=>y.cls);
+    return J({ok:1,today,dt,s:sch,same,ros,ph,rec:x?{dt:x.dt,hm:x.hm||'',hmm:x.hmm||'',o:x.officer||'',ds:x.desig||'',om:x.omob||'',med:x.med||'',a:pvsJ(x.a25),ad:pvsJ(x.ad25),mo:pvsJ(x.mo),vp:same?pvsJ(x.vp):null,vu:same?pvsJ(x.vu):null,fw:same?pvsJ(x.fw):null,sh:same&&x.sgh?1:0,so:same&&x.sgo?1:0}:null})}
+  if(p==='/api/pub/pvs/pics'){const cs=(await env.DB.prepare('SELECT cls,lat,lng,acc FROM pvs_photo WHERE udise=? AND dt=? ORDER BY cls').bind(u,dt).all()).results||[],out=[];
+    for(const y of cs){const o=env.BOOKS?await env.BOOKS.get('pvs/'+u+'/'+dt+'/'+y.cls+'.jpg'):null;if(!o)continue;const a=new Uint8Array(await o.arrayBuffer());let t='';for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode.apply(null,a.subarray(i,i+8192));out.push({c:y.cls,lat:y.lat,lng:y.lng,acc:y.acc,d:'data:image/jpeg;base64,'+btoa(t)})}
+    return J({ok:1,dt,pics:out})}
   if(dt>today||dt<pvIst(-45))return J({e:'date'},400);
+  if(p==='/api/pub/pvs/photo'){
+    if(!env.BOOKS)return J({e:'nostore'},503);const c=parseInt(b.cls);if(!(c>=1&&c<=12))return J({e:'fmt'},400);
+    const m=/^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(b.img||''));if(!m||m[1].length>700000)return J({e:'img'},400);
+    const bin=atob(m[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    await env.BOOKS.put('pvs/'+u+'/'+dt+'/'+c+'.jpg',a,{httpMetadata:{contentType:'image/jpeg'}});
+    const lat=Number(b.lat),lng=Number(b.lng),acc=Number(b.acc),gp=isFinite(lat)&&isFinite(lng)&&b.lat!=null&&Math.abs(lat)<=90&&Math.abs(lng)<=180;
+    await env.DB.prepare('INSERT INTO pvs_photo(udise,dt,cls,upd,lat,lng,acc) VALUES(?,?,?,?,?,?,?) ON CONFLICT(udise,dt,cls) DO UPDATE SET upd=excluded.upd,lat=excluded.lat,lng=excluded.lng,acc=excluded.acc').bind(u,dt,c,new Date().toISOString(),gp?lat:null,gp?lng:null,gp&&isFinite(acc)?acc:null).run();return J({ok:1})}
   if(p==='/api/pub/pvs/save'){
     const hm=cl(b.hm,80),hmm=String(b.hmm||'').replace(/\D/g,'');if(!hm)return J({e:'hm'},400);if(!/^[6-9]\d{9}$/.test(hmm))return J({e:'hmm'},400);
     const off=cl(b.officer,80);if(!off)return J({e:'off'},400);const omob=String(b.omob||'').replace(/\D/g,'');if(omob&&!/^[6-9]\d{9}$/.test(omob))return J({e:'omob'},400);
