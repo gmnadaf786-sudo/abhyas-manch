@@ -443,6 +443,7 @@ async function offApi(p,r,env){
   }
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
+  if(p==='/api/o/spchk'||p==='/api/o/splist')return spCentre(p,env,t);
   const kp=!isOff(t.uname);
   await snaFix(env);
   if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
@@ -1054,6 +1055,43 @@ async function offApi(p,r,env){
   }
   return J({e:'nf'},404);
 }
+/* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (फक्त SP_KC केंद्र) */
+const SP_KC='CLU3603591',SP_END='2026-12-08';
+const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1});
+ for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',2));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
+ add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
+ for(const gr of ['P','U'])for(const g of ['M','F']){const ind=['100 मी धावणे','200 मी धावणे','उंच उडी','लांब उडी','बुद्धिबळ'].concat(gr==='U'?['गोळा फेक','थाळी फेक']:[]);ind.forEach((n,i)=>add(gr+g+'s'+i,gr,n,g,2));(gr==='P'?['लंगडी']:['खो-खो','कबड्डी']).forEach((n,i)=>add(gr+g+'t'+i,gr,n,g,12));add(gr+g+'relay',gr,'4×100 रिले',g,4,4)}
+ return L})();
+let SPOK=false;async function spEns(env){if(SPOK)return;await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_entry(udise TEXT, ev TEXT, pen TEXT, PRIMARY KEY(udise,ev,pen))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_sub(udise TEXT PRIMARY KEY, n INTEGER, upd TEXT)')]);SPOK=true}
+const spNow=()=>new Date(Date.now()+19800000).toISOString().slice(0,16).replace('T',' ');
+async function spSchool(p,b,env,udise){
+  const sc=await env.DB.prepare('SELECT c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.udise=?').bind(udise).first();
+  if(!sc||sc.code!==SP_KC)return J({e:'na'},403);
+  if(p==='/api/s/spchk')return J({ok:1});
+  await spEns(env);const open=istD()<=SP_END;
+  const st=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls BETWEEN 3 AND 8 ORDER BY r.cls,r.div,r.name').bind(udise).all()).results||[];
+  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,school:sc.name||udise,ev:SP_EV,st,sel,sub:sb?sb.upd:''})}
+  if(p==='/api/s/spsave'){
+    if(!open)return J({e:'closed'},403);if(!Array.isArray(b.sel)||b.sel.length>600)return J({e:'args'},400);
+    const S=new Map(st.map(x=>[x.p,x])),E=new Map(SP_EV.map(v=>[v.id,v])),cnt={},seen=new Set(),rows=[];
+    for(const x of b.sel){const v=E.get(x&&x[0]),s=S.get(x&&x[1]);if(!v||!s)return J({e:'args'},400);
+      if((v.gr==='P'?s.c>5:s.c<6)||(v.g&&s.g!==v.g))return J({e:'elig'},400);
+      const k=v.id+'|'+s.p;if(seen.has(k))continue;seen.add(k);cnt[v.id]=(cnt[v.id]||0)+1;rows.push([v.id,s.p])}
+    for(const id of Object.keys(cnt)){const v=E.get(id);if(cnt[id]>v.max||cnt[id]<v.min)return J({e:'count',ev:id},400)}
+    const upd=spNow(),ops=[env.DB.prepare('DELETE FROM sp_entry WHERE udise=?').bind(udise)];
+    rows.forEach(x=>ops.push(env.DB.prepare('INSERT INTO sp_entry(udise,ev,pen) VALUES(?,?,?)').bind(udise,x[0],x[1])));
+    ops.push(env.DB.prepare('INSERT INTO sp_sub(udise,n,upd) VALUES(?,?,?) ON CONFLICT(udise) DO UPDATE SET n=excluded.n,upd=excluded.upd').bind(udise,rows.length,upd));
+    await env.DB.batch(ops);return J({ok:1,n:rows.length,sub:upd})}
+  return J({e:'nf'},404);
+}
+async function spCentre(p,env,t){
+  if(t.uname!==SP_KC)return J({e:'na'},403);
+  if(p==='/api/o/spchk')return J({ok:1});
+  await spEns(env);
+  const schools=(await env.DB.prepare('SELECT c.udise u,s.name n,x.upd sub FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise LEFT JOIN sp_sub x ON x.udise=c.udise WHERE c.code=? ORDER BY s.name').bind(SP_KC).all()).results||[];
+  const rows=(await env.DB.prepare('SELECT e.ev,e.udise,e.pen,r.name n,r.cls c FROM sp_entry e JOIN sch_center k ON k.udise=e.udise AND k.code=? JOIN roster r ON r.pen=e.pen AND r.udise=e.udise ORDER BY e.udise,r.name').bind(SP_KC).all()).results||[];
+  return J({ok:1,ev:SP_EV,schools,rows});
+}
 async function schoolApi(p,r,env){
   if(!p.startsWith('/api/s/'))return null;
   await slEnsure(env);const b=await body(r);
@@ -1088,6 +1126,7 @@ async function schoolApi(p,r,env){
   }
   const t=await schoolAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/s/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड बदलेपर्यंत दुसरे काही चालत नाही
+  if(p.startsWith('/api/s/sp')&&['/api/s/spchk','/api/s/spget','/api/s/spsave'].includes(p))return spSchool(p,b,env,t.udise);
   if(p==='/api/s/pqlist'||p==='/api/s/pqdo'){
     await pqEns(env);
     if(p==='/api/s/pqlist'){const rs=(await env.DB.prepare("SELECT * FROM pwq WHERE role='T' AND udise=? ORDER BY ts DESC LIMIT 100").bind(t.udise).all()).results||[];return J({ok:1,n:rs.length,rows:b.c?[]:rs.map(x=>pqRow(x,{}))})}
