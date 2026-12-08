@@ -4,19 +4,23 @@ function spPoll(role){var e=document.getElementById('spb');if(!e)return;api(role
 function spEv(id){return SP.ev.filter(function(v){return v.id===id})[0]}
 function spLab(v){return (v.gr==='P'?'3-5 · ':'6-8 · ')+v.n+(v.g==='M'?' (मुले)':v.g==='F'?' (मुली)':'')}
 function spElig(v){return SP.st.filter(function(s){return (v.gr==='P'?s.c>=3&&s.c<=5:s.c>=6&&s.c<=8)&&(!v.g||s.g===v.g)})}
-var SPK='A',SPY=false;
+var SPK='A0',SPY=false;
+var SPT=[['A0','🎨 कला वैयक्तिक'],['A1','🎭 कला सामूहिक'],['S0','🏃 क्रीडा वैयक्तिक'],['S1','🤼 क्रीडा सांघिक']];
+function spSec(v){return v.k+v.tm}
+function spIn(k){return SP.ev.filter(function(v){return spSec(v)===k})}
 function spUi(){X.innerHTML='<p class="m">लोड होत आहे…</p>';api('/api/s/spget',{}).then(function(j){if(!j||!j.ok){X.innerHTML='<div class="card"><p>लोड झाले नाही.</p><button onclick="spUi()">पुन्हा</button><button class="g" onclick="home()">← मागे</button></div>';return}SP=j;SPS={};SPA={};SPE='';SPQ='';SPD=false;j.ans.forEach(function(x){SPA[x.ev]=x.yes});j.sel.forEach(function(x){(SPS[x.ev]=SPS[x.ev]||{})[x.pen]=1;SPA[x.ev]=1});spDraw()})}
 function spBack(){if(SPD&&!confirm('ही स्पर्धा Save केलेली नाही. तरीही बाहेर पडायचे?'))return;home()}
 function spCnt(id){return Object.keys(SPS[id]||{}).length}
-function spLeft(k){return SP.ev.filter(function(v){return (!k||v.k===k)&&SPA[v.id]===undefined})}
+function spLeft(k){return SP.ev.filter(function(v){return (!k||spSec(v)===k)&&SPA[v.id]===undefined})}
 function spBtn(on,t,fn){return '<button class="'+(on?'':'g')+'" style="width:auto;margin:0;padding:8px 14px;white-space:nowrap" onclick="'+fn+'">'+t+'</button>'}
 function spRow(v){var a=SPA[v.id],open=SPE===v.id,h='<div style="padding:10px 0;border-bottom:1px solid var(--l)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">'+esc(v.n+(v.g==='M'?' (मुले)':v.g==='F'?' (मुली)':''))+'<br><small class="m">'+(a===1?'✔ होय – '+spCnt(v.id)+' विद्यार्थी':a===0?'✖ नाही':'उत्तर बाकी')+'</small></span>';
  if(SP.open)h+='<span style="display:flex;gap:8px;flex:none">'+spBtn(open||a===1,'होय','spYes(\''+v.id+'\')')+spBtn(!open&&a===0,'नाही','spNahi(\''+v.id+'\')')+'</span>';
  h+='</div>';if(open)h+='<p class="m">निवडले <b id="spc">'+spCnt(v.id)+'</b> / जास्तीत जास्त '+v.max+(v.min>1?' (किमान '+v.min+')':'')+'</p><input placeholder="नाव शोधा" value="'+esc(SPQ)+'" oninput="SPQ=this.value;spList()"><div id="spl"></div><button onclick="spSaveEv()">✔ Save</button>';return h+'</div>'}
 function spDraw(msg){var y=window.scrollY,tot=SP.ev.length,done=tot-spLeft().length,h='<button class="g" onclick="spBack()">← मागे</button><div class="card"><h2>🏆 केंद्रस्तरीय कला व क्रीडा स्पर्धा</h2><p class="m">'+(SP.open?'नोंदणी आज रात्री 12 पर्यंत.':'<b>नोंदणी बंद झाली आहे.</b>')+'</p><p><b>'+tot+' पैकी '+done+' पूर्ण</b></p>';
- h+='<div class="row"><button class="'+(SPK==='A'?'':'g')+'" onclick="spTab(\'A\')">🎨 कला</button><button class="'+(SPK==='S'?'':'g')+'" onclick="spTab(\'S\')">🏃 क्रीडा</button></div></div>';
- [['P','इ. 3 ते 5'],['U','इ. 6 ते 8']].forEach(function(g){var R=SP.ev.filter(function(v){return v.k===SPK&&v.gr===g[0]});if(R.length)h+='<div class="card"><h2>'+g[1]+'</h2>'+R.map(spRow).join('')+'</div>'});
- var left=spLeft(SPK).length;h+='<div class="card"><p class="er">'+esc(msg||'')+'</p>'+(SP.open&&left?'<button class="g" onclick="spRest()">'+(SPK==='A'?'कला':'क्रीडा')+' मधील उरलेल्या '+left+' स्पर्धांना "नाही"</button>':'')+'<button class="g" onclick="spPrint()">🖨 आमची प्रवेश यादी</button></div>';
+ var T=SPT.filter(function(t){return spIn(t[0]).length});if(T.length&&!spIn(SPK).length)SPK=T[0][0];
+ h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+T.map(function(t){var n=spIn(t[0]).length;return '<button class="'+(SPK===t[0]?'':'g')+'" style="margin:0;padding:10px 4px" onclick="spTab(\''+t[0]+'\')">'+t[1]+'<br><small style="color:inherit">'+(n-spLeft(t[0]).length)+'/'+n+(spLeft(t[0]).length?'':' ✔')+'</small></button>'}).join('')+'</div></div>';
+ [['P','इ. 3 ते 5'],['U','इ. 6 ते 8']].forEach(function(g){var R=SP.ev.filter(function(v){return spSec(v)===SPK&&v.gr===g[0]});if(R.length)h+='<div class="card"><h2>'+g[1]+'</h2>'+R.map(spRow).join('')+'</div>'});
+ var left=spLeft(SPK).length;h+='<div class="card"><p class="er">'+esc(msg||'')+'</p>'+(SP.open&&left?'<button class="g" onclick="spRest()">'+SPT.filter(function(t){return t[0]===SPK})[0][1].slice(3)+' मधील उरलेल्या '+left+' स्पर्धांना "नाही"</button>':'')+'<button class="g" onclick="spPrint()">🖨 आमची प्रवेश यादी</button></div>';
  X.innerHTML=h;if(SPE)spList();window.scrollTo(0,y)}
 function spDrop(){if(!SPE||!SPD)return true;if(!confirm('आधीची स्पर्धा Save केलेली नाही. बदल सोडायचे?'))return false;SPS[SPE]=SPOLD;SPD=false;return true}
 function spTab(k){if(!spDrop())return;SPK=k;SPE='';spDraw()}
@@ -26,7 +30,7 @@ function spTog(p,el){var v=spEv(SPE),m=SPS[SPE]=SPS[SPE]||{};if(el.checked){if(s
 function spFail(j){alert(j&&j.e==='closed'?'नोंदणी बंद झाली आहे.':'Save झाले नाही. पुन्हा प्रयत्न करा.')}
 function spSaveEv(){var v=spEv(SPE),n=spCnt(SPE);if(n<v.min){alert('किमान '+v.min+' विद्यार्थी निवडा.');return}api('/api/s/spev',{ev:v.id,yes:1,pens:Object.keys(SPS[v.id])}).then(function(j){if(!j||!j.ok){spFail(j);return}SPA[v.id]=1;SP.sub=j.sub;SPE='';SPD=false;spDraw('✔ Save झाले.')})}
 function spNahi(id){if(SPE&&SPE!==id&&!spDrop())return;if(spCnt(id)&&!confirm('निवडलेली नावे काढून "नाही" नोंदवायचे?'))return;api('/api/s/spev',{ev:id,yes:0}).then(function(j){if(!j||!j.ok){spFail(j);return}SPA[id]=0;delete SPS[id];SP.sub=j.sub;SPE='';SPD=false;spDraw()})}
-function spRest(){if(!spDrop())return;if(!confirm('उरलेल्या सर्व स्पर्धांना "नाही" नोंदवायचे?'))return;api('/api/s/sprest',{k:SPK}).then(function(j){if(!j||!j.ok){spFail(j);return}j.rest.forEach(function(id){SPA[id]=0});if(j.rest.length)SP.sub=j.sub;SPE='';spDraw('✔ Save झाले.')})}
+function spRest(){if(!spDrop())return;if(!confirm('उरलेल्या सर्व स्पर्धांना "नाही" नोंदवायचे?'))return;api('/api/s/sprest',{k:SPK.charAt(0),tm:+SPK.charAt(1)}).then(function(j){if(!j||!j.ok){spFail(j);return}j.rest.forEach(function(id){SPA[id]=0});if(j.rest.length)SP.sub=j.sub;SPE='';spDraw('✔ Save झाले.')})}
 function spWin(title,body){var w=window.open('','_blank');if(!w){alert('पॉप-अप परवानगी द्या.');return}w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(title)+'</title><style>body{font:13px system-ui;margin:12mm}table{width:100%;border-collapse:collapse;margin-bottom:14px}td,th{border:1px solid #555;padding:4px;text-align:left}</style><h3>'+esc(title)+'</h3>'+body+'<button onclick="print()">प्रिंट</button>');w.document.close()}
 function spPrint(){if(SPD){alert('आधी Save करा.');return}var by={};SP.st.forEach(function(s){by[s.p]=s});spWin('प्रवेश यादी – '+SP.school,SP.ev.filter(function(v){return spCnt(v.id)}).map(function(v){return '<b>'+esc(spLab(v))+'</b><table><tr><th>अ.क्र.</th><th>विद्यार्थी</th><th>इयत्ता</th></tr>'+Object.keys(SPS[v.id]).map(function(p,i){var s=by[p]||{};return '<tr><td>'+(i+1)+'</td><td>'+esc(s.n)+'</td><td>'+(s.c||'')+'</td></tr>'}).join('')+'</table>'}).join('')+'<p>मुख्याध्यापक सही व शिक्का:</p>')}
 var SPC=null;

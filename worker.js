@@ -1057,7 +1057,7 @@ async function offApi(p,r,env){
 }
 /* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (फक्त SP_KC केंद्र) */
 const SP_KC='CLU3603591',SP_END='2026-12-08',SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
-const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
+const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,tm:max>SP_IND?1:0,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
  for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',SP_IND));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
  for(const gr of ['P','U'])for(const g of ['M','F']){const ind=['100 मी धावणे','200 मी धावणे','उंच उडी','लांब उडी','बुद्धिबळ'].concat(gr==='U'?['गोळा फेक','थाळी फेक']:[]);ind.forEach((n,i)=>add(gr+g+'s'+i,gr,n,g,SP_IND));(gr==='P'?['लंगडी']:['खो-खो','कबड्डी']).forEach((n,i)=>add(gr+g+'t'+i,gr,n,g,12));add(gr+g+'relay',gr,'4×100 रिले',g,4,4)}
@@ -1087,7 +1087,7 @@ async function spSchool(p,b,env,udise){
     return J({ok:1,sub:upd})}
   if(p==='/api/s/sprest'){ // उरलेल्या (या विभागातील) सर्वांना नाही
     const have=new Set([...((await env.DB.prepare('SELECT ev FROM sp_ans WHERE udise=?').bind(udise).all()).results||[]),...((await env.DB.prepare('SELECT ev FROM sp_entry WHERE udise=?').bind(udise).all()).results||[])].map(x=>x.ev));
-    const rest=app.filter(v=>v.k===b.k&&!have.has(v.id)).map(v=>v.id);
+    const rest=app.filter(v=>v.k===b.k&&(b.tm===undefined||v.tm===b.tm)&&!have.has(v.id)).map(v=>v.id);
     if(rest.length)await env.DB.batch([...rest.map(ev=>setAns(ev,0)),spTouch(env,udise,upd)]);
     return J({ok:1,rest,sub:upd})}
   return J({e:'nf'},404);
