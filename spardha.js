@@ -9,9 +9,9 @@ function spUi(){X.innerHTML='<p class="m">लोड होत आहे…</p>';
 function spBack(){if(SPD&&!confirm('ही स्पर्धा Save केलेली नाही. तरीही बाहेर पडायचे?'))return;home()}
 function spCnt(id){return Object.keys(SPS[id]||{}).length}
 function spLeft(k){return SP.ev.filter(function(v){return (!k||v.k===k)&&SPA[v.id]===undefined})}
-function spBtn(on,t,fn){return '<button class="'+(on?'':'g')+'" style="width:auto;margin:0;padding:6px 16px" onclick="'+fn+'">'+t+'</button>'}
-function spRow(v){var a=SPA[v.id],open=SPE===v.id,h='<div style="padding:10px 0;border-bottom:1px solid var(--l)"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1;min-width:140px">'+esc(v.n+(v.g==='M'?' (मुले)':v.g==='F'?' (मुली)':''))+'<br><small class="m">'+(a===1?'✔ होय – '+spCnt(v.id)+' विद्यार्थी':a===0?'✖ नाही':'उत्तर बाकी')+'</small></span>';
- if(SP.open)h+=spBtn(open||a===1,'होय','spYes(\''+v.id+'\')')+spBtn(!open&&a===0,'नाही','spNahi(\''+v.id+'\')');
+function spBtn(on,t,fn){return '<button class="'+(on?'':'g')+'" style="width:auto;margin:0;padding:8px 14px;white-space:nowrap" onclick="'+fn+'">'+t+'</button>'}
+function spRow(v){var a=SPA[v.id],open=SPE===v.id,h='<div style="padding:10px 0;border-bottom:1px solid var(--l)"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0">'+esc(v.n+(v.g==='M'?' (मुले)':v.g==='F'?' (मुली)':''))+'<br><small class="m">'+(a===1?'✔ होय – '+spCnt(v.id)+' विद्यार्थी':a===0?'✖ नाही':'उत्तर बाकी')+'</small></span>';
+ if(SP.open)h+='<span style="display:flex;gap:8px;flex:none">'+spBtn(open||a===1,'होय','spYes(\''+v.id+'\')')+spBtn(!open&&a===0,'नाही','spNahi(\''+v.id+'\')')+'</span>';
  h+='</div>';if(open)h+='<p class="m">निवडले <b id="spc">'+spCnt(v.id)+'</b> / जास्तीत जास्त '+v.max+(v.min>1?' (किमान '+v.min+')':'')+'</p><input placeholder="नाव शोधा" value="'+esc(SPQ)+'" oninput="SPQ=this.value;spList()"><div id="spl"></div><button onclick="spSaveEv()">✔ Save</button>';return h+'</div>'}
 function spDraw(msg){var y=window.scrollY,tot=SP.ev.length,done=tot-spLeft().length,h='<button class="g" onclick="spBack()">← मागे</button><div class="card"><h2>🏆 केंद्रस्तरीय कला व क्रीडा स्पर्धा</h2><p class="m">'+(SP.open?'नोंदणी आज रात्री 12 पर्यंत.':'<b>नोंदणी बंद झाली आहे.</b>')+'</p><p><b>'+tot+' पैकी '+done+' पूर्ण</b></p>';
  if(SP.no)h+='<p><b>आपल्या शाळेचा नकार नोंदलेला आहे.</b><br>कारण: '+esc(SP.no.reason)+'<br>मुख्याध्यापक: '+esc(SP.no.hm)+'</p><button class="g" onclick="spNoPrint()">🖨 नकार पत्र</button>';
