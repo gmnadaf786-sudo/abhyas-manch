@@ -1056,7 +1056,7 @@ async function offApi(p,r,env){
   return J({e:'nf'},404);
 }
 /* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (फक्त SP_CEN मधील केंद्रे; प्रत्येक केंद्राची माहिती वेगळी) */
-const SP_CEN={CLU3603591:'गिरगाव',CLU3603600:'उटगी'},SP_END='2026-12-08',SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
+const SP_CEN={CLU3603591:'गिरगाव',CLU3603600:'उटगी'},SP_END='2026-12-08',SP_ENDK={CLU3603600:'2026-12-13'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
 const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,tm:max>SP_IND?1:0,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
  for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',SP_IND));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
@@ -1071,7 +1071,7 @@ async function spSchool(p,b,env,udise){
   const sc=await env.DB.prepare('SELECT c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.udise=?').bind(udise).first();
   if(!sc||!Object.hasOwn(SP_CEN,sc.code))return J({e:'na'},403);
   if(p==='/api/s/spchk')return J({ok:1});
-  await spEns(env);const open=istD()<=SP_END;
+  await spEns(env);const open=istD()<=(SP_ENDK[sc.code]||SP_END);
   const st=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls BETWEEN 3 AND 8 ORDER BY r.cls,r.div,r.name').bind(udise).all()).results||[];
   const app=spApp(st);
   if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
