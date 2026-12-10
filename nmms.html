@@ -33,11 +33,11 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <div><small>संपूर्ण पत्रिका, सरळ वरून, सावलीशिवाय. गडद टेबलावर ठेवा. एकावेळी अनेक फोटो निवडता येतात.</small></div>
 <div id="prog"></div></section>
 <section id="rev" hidden><h2>पडताळणी</h2>
-<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <div id="score" style="font-size:26px;font-weight:800;color:var(--ac)"></div></div>
-<canvas id="cv"></canvas><div id="msg"></div>
+<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <div id="score" style="font-size:26px;font-weight:800;color:var(--ac)"></div><button id="save" style="width:100%;font-size:18px">जतन करा व पुढे ▶</button><div id="msg" style="font-weight:700"></div></div>
+<canvas id="cv"></canvas>
 <div id="qs" class="grid"></div>
 <small>प्रश्नावर टॅप केल्यास वाचलेले उत्तर बदलते (– → 1 → 2 → 3 → 4 → अवैध). पिवळी चौकट म्हणजे पत्रिका पाहून खात्री करा.</small><br>
-<button id="save">जतन करा व पुढे</button><button class="sec" id="manual">४ कोपरे स्वतः निवडा</button><button class="sec" id="skip">वगळा</button></section>
+<button id="save2">जतन करा व पुढे</button><button class="sec" id="manual">४ कोपरे स्वतः निवडा</button><button class="sec" id="skip">वगळा</button></section>
 <section><h2>निकाल <small id="n"></small></h2><div id="list"></div>
 <button id="xl">केंद्रनिहाय निकाल (Excel)</button><br><button class="sec" id="csv">CSV (Excel) डाउनलोड</button><div id="dl"></div><small>निकाल सर्व्हरवर एकत्र होतात. खाली अलीकडील ३० दिसतात; Excel मध्ये सर्व येतात.</small></section>
 <details id="adm"><summary>⚙ समन्वयक सेटिंग (यादी, उत्तरसूची)</summary>
@@ -99,9 +99,9 @@ function highpass(g,w,h,r){const F=integ(g,w,h),o=new Float32Array(w*h);for(let 
 function tplLevel(P,s){if(P.lv[s])return P.lv[s];const w=Math.round(1659/s),h=Math.round(2212/s),F=integ(P.g,P.w,P.h),g=new Float32Array(w*h),f=P.w/1659*s;for(let y=0;y<h;y++)for(let x=0;x<w;x++)g[y*w+x]=F(Math.floor(x*f),Math.floor(y*f),Math.floor((x+1)*f),Math.floor((y+1)*f));return P.lv[s]={w,h,v:highpass(g,w,h,Math.round(40/s))}}
 function warpLevel(B,H,s,k){const w=Math.round(1659/s),h=Math.round(2212/s),g=new Float32Array(w*h),r=Math.max(.5,s*k/2);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=map(H,[(x+.5)*s,(y+.5)*s]);g[y*w+x]=B(q[0],q[1],r)}return{w,h,v:highpass(g,w,h,Math.round(40/s))}}
 const scaleOf=H=>{const a=map(H,[300,1100]),b=map(H,[1300,1100]);return Math.hypot(b[0]-a[0],b[1]-a[1])/1000};
-function matches(A,Bv,s,R){const out=[],P=Math.round(110/s),n=(2*P+1)*(2*P+1),w=A.w;for(let ty=130;ty<=2100;ty+=150)for(let tx=190;tx<=1450;tx+=150){const cx=Math.round(tx/s),cy=Math.round(ty/s);if(cx-P<0||cy-P<0||cx+P>=w||cy+P>=A.h)continue;
-const t=new Float32Array(n);let i=0,st=0,stt=0;for(let y=-P;y<=P;y++)for(let x=-P;x<=P;x++){const v=A.v[(cy+y)*w+cx+x];t[i++]=v;st+=v;stt+=v*v}const td=stt-st*st/n;if(td/n<.002)continue;
-const sc=new Float32Array((2*R+1)**2).fill(-1);let best=-1,bx=0,by=0;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){if(cx+dx-P<0||cy+dy-P<0||cx+dx+P>=w||cy+dy+P>=A.h)continue;let sa=0,aa=0,ab=0,j=0;for(let y=-P;y<=P;y++){let o=(cy+dy+y)*w+cx+dx-P;for(let x=-P;x<=P;x++,o++,j++){const v=Bv.v[o];sa+=v;aa+=v*v;ab+=v*t[j]}}const c=(ab-sa*st/n)/Math.sqrt((aa-sa*sa/n)*td+1e-12);sc[(dy+R)*(2*R+1)+dx+R]=c;if(c>best){best=c;bx=dx;by=dy}}
+function matches(A,Bv,s,R){const out=[],P=Math.round(110/s),st_=2,n=(Math.floor(2*P/st_)+1)**2,w=A.w;for(let ty=130;ty<=2100;ty+=150)for(let tx=190;tx<=1450;tx+=150){const cx=Math.round(tx/s),cy=Math.round(ty/s);if(cx-P<0||cy-P<0||cx+P>=w||cy+P>=A.h)continue;
+const t=new Float32Array(n);let i=0,st=0,stt=0;for(let y=-P;y<=P;y+=st_)for(let x=-P;x<=P;x+=st_){const v=A.v[(cy+y)*w+cx+x];t[i++]=v;st+=v;stt+=v*v}const td=stt-st*st/n;if(td/n<.002)continue;
+const sc=new Float32Array((2*R+1)**2).fill(-1);let best=-1,bx=0,by=0;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){if(cx+dx-P<0||cy+dy-P<0||cx+dx+P>=w||cy+dy+P>=A.h)continue;let sa=0,aa=0,ab=0,j=0;for(let y=-P;y<=P;y+=st_){let o=(cy+dy+y)*w+cx+dx-P;for(let x=-P;x<=P;x+=st_,o+=st_,j++){const v=Bv.v[o];sa+=v;aa+=v*v;ab+=v*t[j]}}const c=(ab-sa*st/n)/Math.sqrt((aa-sa*sa/n)*td+1e-12);sc[(dy+R)*(2*R+1)+dx+R]=c;if(c>best){best=c;bx=dx;by=dy}}
 if(best>.42&&Math.abs(bx)<R&&Math.abs(by)<R){const at=(x,y)=>sc[(y+R)*(2*R+1)+x+R],sub=(l,m,r)=>{const d=l-2*m+r;return d<0?Math.max(-.5,Math.min(.5,(l-r)/(2*d))):0};out.push({t:[cx*s+s/2,cy*s+s/2],d:[(bx+sub(at(bx-1,by),best,at(bx+1,by)))*s,(by+sub(at(bx,by-1),best,at(bx,by+1)))*s],c:best})}}return out}
 function ransac(src,dst,tol){let seed=7;const rnd=n=>(seed=(seed*16807)%2147483647)%n;const n=src.length;if(n<10)return null;let best=[],bh=null;const inl=h=>{const L=[];for(let i=0;i<n;i++){const q=map(h,src[i]);if(Math.hypot(q[0]-dst[i][0],q[1]-dst[i][1])<tol)L.push(i)}return L};
 for(let it=0;it<500;it++){const s=new Set();while(s.size<4)s.add(rnd(n));const a=[...s],h=homog(a.map(i=>src[i]),a.map(i=>dst[i]));if(!h.every(Number.isFinite))continue;const L=inl(h);if(L.length>best.length){best=L;bh=h}}
@@ -141,31 +141,31 @@ async function next(){const f=queue.shift();$('prog').textContent=f?'वाच�
 cur={name:f.name};const url=URL.createObjectURL(f),img=new Image();img.src=url;try{await img.decode()}catch(e){alertBox('हा फोटो उघडला नाही: '+f.name);return next()}
 const k=Math.min(1,2200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
 cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};inkType(cur.I);try{cur.I.tpl=await loadTpl()}catch(e){}$('rev').hidden=false;$('seat').value=lastC;who();
-await new Promise(r=>setTimeout(r,30));const h=cur.I.tpl?autoFind(cur.I):null;$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');$('rev').scrollIntoView()}
+{const v=$('cv');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0);$('qs').innerHTML='';$('msg').textContent='';$('score').textContent='⏳ वाचत आहे… थांबा';$('rev').scrollIntoView()}
+await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));let h=null;try{if(cur.I.tpl)h=autoFind(cur.I)}catch(e){}$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');cur.ready=performance.now();$('rev').scrollIntoView()}
 function alertBox(t){$('prog').textContent=t}
 function apply(h){Object.assign(cur,read(cur.I,h),{h,tap:null});const kind=paperOf(cur.I,h);cur.kind=kind;if(kind&&$('paper').value!=kind){$('paper').value=kind;$('paper').dispatchEvent(new Event('change'));$('seat').value='';who()}$('set').value=cur.set;draw()}
 const NAMES=['प्रश्न १ चा गोल ①','प्रश्न ७६ चा गोल ④','प्रश्न ९० चा गोल ④','प्रश्न २५ चा गोल ①'];
-function startManual(why){cur.tap=[];cur.ans=null;cur.why=why||'';$('qs').innerHTML='';$('score').textContent='';const v=$('cv');v.width=cur.c.width;v.height=cur.c.height;v.getContext('2d').drawImage(cur.c,0,0);$('msg').textContent=cur.why+' फोटोवर टॅप करा: '+NAMES[0]}
+function startManual(why){cur.tap=[];cur.ans=null;cur.why=why||'';$('qs').innerHTML='';$('score').textContent='⚠ वाचता आले नाही: नवीन फोटो घ्या';const v=$('cv');v.width=cur.c.width;v.height=cur.c.height;v.getContext('2d').drawImage(cur.c,0,0);$('msg').textContent=cur.why+' फोटोवर टॅप करा: '+NAMES[0]}
 $('manual').onclick=()=>cur&&startManual();
 $('cv').onclick=e=>{if(!cur||!cur.tap)return;const v=$('cv'),r=v.getBoundingClientRect(),p=[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height];cur.tap.push(p);const x=v.getContext('2d');x.strokeStyle='#0a0';x.lineWidth=4;x.beginPath();x.arc(p[0],p[1],14,0,7);x.stroke();
 if(cur.tap.length<4)$('msg').textContent='आता टॅप करा: '+NAMES[cur.tap.length];else{const q=T.q,h=homog([q[0][0],q[75][3],q[89][3],q[24][0]],cur.tap);apply(refine(cur.I,h))}};
 function draw(){const v=$('cv'),x=v.getContext('2d');v.width=cur.c.width;v.height=cur.c.height;x.drawImage(cur.c,0,0);const set=$('set').value,k=keyOf(set),ok=k.length==90;x.lineWidth=3;
 cur.ans.forEach((a,i)=>{if(a>=1&&a<=4){const q=map(cur.h,cur.pos[i][a-1]);x.strokeStyle=!ok?'#06c':good(k[i],a)?'#0a0':'#e00';x.beginPath();x.arc(q[0],q[1],cur.c.width/110,0,7);x.stroke()}});
-const m=mark(cur.ans,set);$('score').textContent=m?$('paper').value+' गुण: '+m.t+'/90 · बरोबर '+m.t+', चूक '+(90-m.t):!set?'गुण पाहण्यासाठी संच निवडा':'';
+const m=mark(cur.ans,set);$('score').textContent=m?$('paper').value+' गुण: '+m.t+'/90 · बरोबर '+m.t+', चूक '+(90-m.t):!set?'गुण पाहण्यासाठी संच निवडा':$('paper').value+' उत्तरसूची अजून नाही. जतन करा, गुण नंतर दिसतील.';
 const nf=cur.flag.filter(Boolean).length;$('msg').textContent=(!cur.kind?'MAT की SAT ते वर निवडून खात्री करा. ':'')+(!set?'संच निवडा. ':!ok?'या संचाची उत्तरसूची अपूर्ण आहे. ':'')+(nf?nf+' प्रश्न पाहून खात्री करा.':'');
 $('qs').innerHTML='';cur.ans.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+': '+(a==9?'✕':a||'–');b.className=(ok&&set?(good(k[i],a)?'c':'w'):'')+(cur.flag[i]?' f':'');b.onclick=()=>{cur.ans[i]=a==4?9:a==9?0:a+1;draw()};$('qs').appendChild(b)})}
 $('set').onchange=()=>cur&&cur.ans&&draw();
 let armed='',unknown='',lastC='';
-let busy=false;
-$('save').onclick=async()=>{if(busy||!cur)return;if(!cur.ans){$('msg').textContent='ही पत्रिका अजून वाचलेली नाही. सांगितलेले ४ गोल टॅप करा, किंवा "वगळा" दाबून नवीन फोटो काढा.';$('msg').scrollIntoView({block:'center'});return}const seat=canon(num($('seat').value)),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
+$('save').onclick=e=>{if(!cur||(cur.ready&&e&&e.timeStamp<cur.ready))return;if(!cur.ans){$('msg').textContent='ही पत्रिका अजून वाचलेली नाही. सांगितलेले ४ गोल टॅप करा, किंवा "वगळा" दाबून नवीन फोटो काढा.';$('msg').scrollIntoView({block:'center'});return}const seat=canon(num($('seat').value)),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
 if(Object.keys(ros).length&&!ros[seat]&&unknown!=seat){unknown=seat;$('msg').textContent='हा क्रमांक यादीत नाही. तरीही जतन करण्यासाठी पुन्हा दाबा.';return}
 const blank=cur.ans.filter(a=>!a).length,doubt=(!cur.kind?'पेपर '+p+' आहे का ते वर पाहा. ':'')+(blank>=20?blank+' प्रश्न रिकामे वाचले आहेत; पत्रिका पाहा. ':'');
 if(doubt&&cur.sure!=p+seat){cur.sure=p+seat;$('msg').textContent=doubt+'बरोबर असेल तर पुन्हा "जतन करा" दाबा.';$('msg').scrollIntoView({block:'center'});return}
 const same=x=>x.seat==seat&&(x.p||'SAT')==p,force=armed==p+seat;
 if(res.some(same)&&!force){armed=p+seat;$('msg').textContent='हा बैठक क्रमांक आधी जतन आहे. बदलण्यासाठी पुन्हा "जतन करा" दाबा.';return}
-const r={seat,set,p,ans:cur.ans.join('')};busy=true;$('msg').textContent='जतन करत आहे…';const j=await call('nmsave',{...r,force});busy=false;
-if(j&&j.e=='dup'){armed=p+seat;$('msg').textContent=j.who+' ने हीच पत्रिका वेगळ्या उत्तरांसह जतन केली आहे. पत्रिका तपासा; बदलण्यासाठी पुन्हा दाबा.';return}
-if(!j||!j.ok){r.u=1;r.f=force?1:0}else r.who=j.who;res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?(ros[+seat+1]?String(+seat+1):centre(seat)):'';list();next()};
+const r={seat,set,p,ans:cur.ans.join(''),u:1,f:force?1:0,at:Date.now()};res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?(ros[+seat+1]?String(+seat+1):centre(seat)):'';list();send(r);next()};
+$('save2').onclick=e=>$('save').onclick(e);
+async function send(r){const k=await call('nmsave',{seat:r.seat,set:r.set,p:r.p,ans:r.ans,force:!!r.f});if(k&&k.ok){delete r.u;r.who=k.who}else if(k&&k.e=='dup'){r.c=k.who;$('net').textContent='⚠ '+r.seat+' ही पत्रिका '+k.who+' ने वेगळ्या उत्तरांसह जतन केली आहे. पत्रिका तपासा.'}else $('net').textContent='⏳ '+r.seat+' अजून सर्व्हरवर गेली नाही. नंतर 🔄 दाबा.';store('omrRes',res);list()}
 $('skip').onclick=()=>next();
 function list(){const L=$('list');L.innerHTML='';const papers=p=>res.filter(r=>(r.p||'SAT')==p).length;$('n').textContent='(SAT '+papers('SAT')+', MAT '+papers('MAT')+')';
 const show=[...res.filter(r=>r.u),...res.filter(r=>!r.u).slice(-30).reverse()];for(const r of show){const p=r.p||'SAT',m=mark([...r.ans].map(Number),r.set,p),d=document.createElement('div');d.className='row';const s=document.createElement('span');s.textContent=r.seat+(ros&&ros[r.seat]?' '+ros[r.seat].n:'')+' · '+p+' · संच '+r.set+' · '+(m?m.t+'/90'+(p=='SAT'?' ('+m.s.join(' + ')+')':''):'उत्तरसूची नाही')+(r.c?' · ⚠ '+r.c+' ने आधीच वेगळी तपासली आहे':r.u?' · ⏳ पाठवायचे बाकी':'');const b=document.createElement('button');b.className='sec';b.textContent='हटवा';b.onclick=async()=>{if(b.textContent=='हटवा'){b.textContent='नक्की?';return}if(!r.u){const j=await call('nmdel',{seat:r.seat,p});if(!j||!j.ok){b.textContent=j&&j.e=='na'?'दुसऱ्याची नोंद':'इंटरनेट नाही';return}}res=res.filter(x=>x!==r);store('omrRes',res);list()};d.append(s,b);L.appendChild(d)}}
@@ -211,10 +211,9 @@ owner=j.owner;me=j.me;store('omrOwner',owner);showView();
 const some=o=>Object.values(o).some(Boolean);
 if(mine()&&load('omrDirty2',0)&&some(keys)){if(await pushSetup({keys})){store('omrDirty2',0);j.keys=keys}}else{keys=j.keys;store('omrKeys',keys)}
 if(j.ros){ros=j.ros;store('omrRoster',ros);rv=j.rv;store('omrRv',rv)}else if(!j.rv&&mine()&&Object.keys(ros).length)await pushSetup({ros});
-const wait=[];for(const r of res.filter(x=>x.u&&!x.c)){const k=await call('nmsave',{...r,force:!!r.f});if(k&&k.ok)continue;if(k&&k.e=='dup')r.c=k.who;wait.push(r)}
-wait.push(...res.filter(x=>x.u&&x.c));
+const since=Date.now();for(const r of res.filter(x=>x.u&&!x.c)){const k=await call('nmsave',{...r,force:!!r.f});if(k&&k.ok)delete r.u;else if(k&&k.e=='dup')r.c=k.who}
 const n=await call('nmget',{rv});if(n&&n.ok)j.res=n.res;
-res=[...j.res.filter(x=>!wait.some(w=>!w.c&&w.seat==x.seat&&w.p==x.p)),...wait];store('omrRes',res);
+const wait=res.filter(x=>x.u),keep=res.filter(x=>x.u||x.at>since);res=[...j.res.filter(x=>!keep.some(w=>!w.c&&w.seat==x.seat&&w.p==x.p)),...keep];store('omrRes',res);
 $('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();showView();vDraw();if(cur&&cur.ans)draw()}finally{syncing=false}}
 $('sync').onclick=sync;
 let kt;$('key').addEventListener('input',()=>{if(!mine())return;store('omrDirty2',1);clearTimeout(kt);kt=setTimeout(async()=>{if(await pushSetup({keys}))store('omrDirty2',0)},1500)});
