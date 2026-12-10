@@ -443,7 +443,7 @@ async function offApi(p,r,env){
   }
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
-  if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave')return spCentre(p,env,t,b);
+  if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave'||p==='/api/o/spbr')return spCentre(p,env,t,b);
   const kp=!isOff(t.uname);
   await snaFix(env);
   if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
@@ -1062,7 +1062,7 @@ const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
  for(const gr of ['P','U'])for(const g of ['M','F']){const ind=['100 मी धावणे','200 मी धावणे','उंच उडी','लांब उडी','बुद्धिबळ'].concat(gr==='U'?['गोळा फेक','थाळी फेक']:[]);ind.forEach((n,i)=>add(gr+g+'s'+i,gr,n,g,SP_IND));(gr==='P'?['लंगडी']:['खो-खो','कबड्डी']).forEach((n,i)=>add(gr+g+'t'+i,gr,n,g,12));add(gr+g+'relay',gr,'4×100 रिले',g,4,4)}
  return L})();
-let SPOK=false;async function spEns(env){if(SPOK)return;await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_entry(udise TEXT, ev TEXT, pen TEXT, PRIMARY KEY(udise,ev,pen))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_sub(udise TEXT PRIMARY KEY, n INTEGER, upd TEXT)'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_ans(udise TEXT, ev TEXT, yes INTEGER, PRIMARY KEY(udise,ev))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_res(ev TEXT, k TEXT, rk INTEGER, mk TEXT, PRIMARY KEY(ev,k))')]);SPOK=true}
+let SPOK=false;async function spEns(env){if(SPOK)return;await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_entry(udise TEXT, ev TEXT, pen TEXT, PRIMARY KEY(udise,ev,pen))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_sub(udise TEXT PRIMARY KEY, n INTEGER, upd TEXT)'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_ans(udise TEXT, ev TEXT, yes INTEGER, PRIMARY KEY(udise,ev))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_res(ev TEXT, k TEXT, rk INTEGER, mk TEXT, PRIMARY KEY(ev,k))'),env.DB.prepare('CREATE TABLE IF NOT EXISTS sp_br(ev TEXT PRIMARY KEY, js TEXT)')]);SPOK=true}
 const spNow=()=>new Date(Date.now()+19800000).toISOString().slice(0,16).replace('T',' ');
 // शाळेच्या पटावरील इयत्ता व मुले/मुली यांनुसार लागू स्पर्धा
 const spApp=st=>SP_EV.filter(v=>st.some(s=>(v.gr==='P'?s.c>=3&&s.c<=5:s.c>=6&&s.c<=8)&&(!v.g||s.g===v.g)));
@@ -1101,14 +1101,22 @@ async function spCentre(p,env,t,b){
   const pat=(await env.DB.prepare('SELECT DISTINCT r.udise u,r.cls c,i.gender g FROM roster r JOIN sch_center k ON k.udise=r.udise AND k.code=? LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.cls BETWEEN 3 AND 8').bind(t.uname).all()).results||[];
   const done=(await env.DB.prepare('SELECT udise,ev FROM sp_ans UNION SELECT udise,ev FROM sp_entry').all()).results||[];
   for(const x of schools){const ap=new Set(spApp(pat.filter(r=>r.u===x.u)).map(v=>v.id));x.total=ap.size;x.done=done.filter(d=>d.udise===x.u&&ap.has(d.ev)).length}
-  if(p==='/api/o/spsave'){ // गुण/क्रमांक जतन: b.ev, b.items=[{k,rk,mk}]
-    const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||!Array.isArray(b.items))return J({e:'args'},400);
+  const saveRes=async(v,items)=>{ // गुण/क्रमांक जतन
     const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));
-    const ins=[];for(const it of b.items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
-    await env.DB.batch([...[...ok].map(k=>env.DB.prepare('DELETE FROM sp_res WHERE ev=? AND k=?').bind(v.id,k)),...ins]);
-    return J({ok:1,n:ins.length})}
+    const ins=[];for(const it of items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
+    await env.DB.batch([...[...ok].map(k=>env.DB.prepare('DELETE FROM sp_res WHERE ev=? AND k=?').bind(v.id,k)),...ins]);return ins.length};
+  if(p==='/api/o/spsave'){ // b.ev, b.items=[{k,rk,mk}]
+    const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||!Array.isArray(b.items))return J({e:'args'},400);
+    return J({ok:1,n:await saveRes(v,b.items)})}
+  if(p==='/api/o/spbr'){ // बाद फेरी (सामने): b.ev, b.js (JSON मजकूर), b.items (निकाल क्रमांक)
+    const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||typeof b.js!=='string'||b.js.length>8000)return J({e:'args'},400);
+    try{JSON.parse(b.js)}catch(e){return J({e:'args'},400)}
+    await env.DB.prepare('INSERT INTO sp_br(ev,js) VALUES(?,?) ON CONFLICT(ev) DO UPDATE SET js=excluded.js').bind(v.id,b.js).run();
+    if(Array.isArray(b.items))await saveRes(v,b.items);
+    return J({ok:1})}
   const res=(await env.DB.prepare('SELECT ev,k,rk,mk FROM sp_res').all()).results||[];
-  return J({ok:1,kn:SP_CEN[t.uname],ev:SP_EV,schools,rows,res});
+  const br=(await env.DB.prepare('SELECT ev,js FROM sp_br').all()).results||[];
+  return J({ok:1,kn:SP_CEN[t.uname],ev:SP_EV,schools,rows,res,br});
 }
 async function schoolApi(p,r,env){
   if(!p.startsWith('/api/s/'))return null;

@@ -80,7 +80,7 @@ function spSortKey(a){return a.filter(function(x){return x!==''}).sort(function(
 function spCmp(a,b){var x=spSortKey(a),y=spSortKey(b);for(var i=0;i<3;i++){var p=x[i]||0,q=y[i]||0;if(p!==q)return q-p}return 0}
 function spMkShow(v,mk){if(!mk)return '';if(spAtt(v)){var b=spBest(spAttArr(mk));return b?b.toFixed(2):''}return mk}
 function spAutoRank(v,vals){var R=vals.map(function(a,i){return {i:i,a:a,b:spBest(a)}}).filter(function(x){return x.b>0}).sort(function(x,y){return spCmp(x.a,y.a)}),out={},rk=0;R.forEach(function(x,j){if(j===0||spCmp(R[j-1].a,x.a)!==0)rk=j+1;out[x.i]=rk});return out}
-function spResEv(id){var v=SPC.ev.filter(function(x){return x.id===id})[0],m=spResMap(),U=spUnits(v);SPRK=id;var att=spAtt(v);
+function spResEv(id){var v=SPC.ev.filter(function(x){return x.id===id})[0],m=spResMap(),U=spUnits(v);SPRK=id;if(spBrEv(v)){spBrUi(id);return}var att=spAtt(v);
  var h='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+'</h2><p class="m">'+(att?'तीन चान्स भरा. सर्वोत्तम (जास्तीत जास्त) आपोआप घेतला जाईल आणि क्रमांक आपोआप ठरेल. बरोबरी असल्यास दुसरा सर्वोत्तम चान्स पाहिला जातो.':'प्रथम/द्वितीय/तृतीय क्रमांक निवडा; गुण ऐच्छिक.')+'</p>'+U.map(function(u,i){var r=m[id+'|'+u.k]||{};
   var head='<div>'+(u.ch?'<small class="m">चेस्ट '+u.ch+' · </small>':'')+'<b>'+esc(u.t)+'</b>'+(v.tm?' <small class="m">('+u.n+' खेळाडू)</small>':'<br><small class="m">'+esc(u.s)+' · इ. '+u.c+'</small>')+'</div>';
   if(att){var a=spAttArr(r.mk);return '<div style="padding:8px 0;border-bottom:1px solid var(--l)">'+head+'<div style="display:flex;gap:6px;margin-top:6px">'+[0,1,2].map(function(k){return '<input id="a'+i+'_'+k+'" inputmode="decimal" placeholder="चान्स '+(k+1)+'" value="'+(a[k]===''?'':a[k])+'" oninput="spAttLive()" style="flex:1;min-width:0">'}).join('')+'</div><small class="m" id="ab'+i+'"></small></div>'}
@@ -108,3 +108,52 @@ function spPickRk(i,n){var v=SPC.ev.filter(function(x){return x.id===SPRK})[0],N
  for(var j=0;j<N;j++){var h=document.getElementById('rk'+j);if(j!==i&&+h.value===n)h.value=0}
  document.getElementById('rk'+i).value=cur===n?0:n;
  for(var j=0;j<N;j++){var val=+document.getElementById('rk'+j).value;[1,2,3].forEach(function(m){var b=document.getElementById('rb'+j+'_'+m);if(b)b.className=val===m?'':'g'})}}
+
+/* ---- बाद फेरी (Knockout): बुद्धिबळ, खो-खो, कबड्डी, लंगडी ---- */
+var SPB=null;
+function spBrEv(v){return v.n==='बुद्धिबळ'||(v.tm&&v.k==='S'&&v.n.indexOf('रिले')<0)}
+function spBrGet(id){var r=(SPC.br||[]).filter(function(x){return x.ev===id})[0];if(!r)return null;try{return JSON.parse(r.js)}catch(e){return null}}
+function spBrBuild(keys){var a=keys.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+ var N=a.length,size=2;while(size<N)size*=2;var b=size-N,half=size/2,bye={},p=[],idx=0,i2;
+ for(i2=0;i2<b;i2++)bye[Math.floor(i2*half/b)]=1;
+ for(var m=0;m<half;m++){p.push(a[idx++]);p.push(bye[m]?null:a[idx++])}
+ return {p:p,w:{}}}
+function spBrLoser(m){return m.w?(m.w===m.a?m.b:m.a):null}
+function spBrCalc(js){var p=js.p,size=p.length,R=[],m0=[],m,prev;
+ for(m=0;m<size/2;m++){var a=p[2*m],b=p[2*m+1],w=js.w['0,'+m];if(a&&!b)w=a;else if(!a&&b)w=b;else if(w!==a&&w!==b)w=null;m0.push({a:a,b:b,w:w||null,auto:!(a&&b)})}
+ R.push(m0);prev=m0;
+ while(prev.length>1){var nx=[];for(m=0;m<prev.length/2;m++){var a2=prev[2*m].w,b2=prev[2*m+1].w,w2=js.w[R.length+','+m];if(!w2||(w2!==a2&&w2!==b2))w2=null;nx.push({a:a2,b:b2,w:w2,auto:false})}R.push(nx);prev=nx}
+ var L=R.length-1,fin=R[L][0],T=null,rk={};
+ if(L>=1){var sA=R[L-1][0],sB=R[L-1][1],la=spBrLoser(sA),lb=spBrLoser(sB),ready=!!(sA.w&&sB.w),tw=null;
+  if(ready){if(la&&lb){tw=js.w.t;if(tw!==la&&tw!==lb)tw=null}else tw=la||lb||null}
+  T={a:la,b:lb,w:tw,ready:ready,auto:ready&&!(la&&lb)}}
+ if(fin.w){rk[fin.w]=1;var l2=spBrLoser(fin);if(l2)rk[l2]=2}
+ if(T&&T.w)rk[T.w]=3;
+ return {R:R,T:T,rk:rk,L:L}}
+function spBrUi(id){var v=SPC.ev.filter(function(x){return x.id===id})[0],U=spUnits(v),js=spBrGet(id);SPB={id:id,v:v,U:U,js:js};
+ var map={};U.forEach(function(u){map[u.k]=u});SPB.map=map;
+ if(U.length<2){X.innerHTML='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+'</h2><p>सामने घेण्यासाठी किमान २ '+(v.tm?'संघ':'खेळाडू')+' लागतात (सध्या '+U.length+').</p></div>';return}
+ if(js){var cur=U.map(function(u){return u.k}).sort().join(','),old=js.p.filter(function(x){return x}).sort().join(',');if(cur!==old){SPB.stale=1}}
+ spBrDraw()}
+function spBrNm(k){var u=SPB.map[k];if(!u)return '—';return u.t+(SPB.v.tm?'':' · '+u.s)}
+function spBrDraw(){var v=SPB.v,js=SPB.js,NM=['','प्रथम','द्वितीय','तृतीय'],h='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+' – सामने</h2><p class="m">'+SPB.U.length+(v.tm?' संघ':' खेळाडू')+'. जोडी चिठ्ठीने ठरते. जिंकणाऱ्याच्या नावावर बटण दाबा. उपांत्य फेरीत हरलेल्यांचा तृतीय क्रमांकाचा सामना होतो.</p>';
+ if(!js){h+='<button onclick="spBrDraw0()">🎲 चिठ्ठी काढा (जोड्या ठरवा)</button></div>';X.innerHTML=h;return}
+ if(SPB.stale)h+='<p class="er">नोंदणी बदलली आहे, म्हणून नवी चिठ्ठी काढा.</p>';
+ var c=spBrCalc(js),R=c.R;
+ var sm=[1,2,3].map(function(n){var k=Object.keys(c.rk).filter(function(x){return c.rk[x]===n})[0];return k?'<b>'+NM[n]+':</b> '+esc(spBrNm(k)):''}).filter(function(x){return x}).join('<br>');
+ h+=(sm?'<div style="padding:8px;background:var(--l,#eef);border-radius:8px;margin:8px 0">'+sm+'</div>':'')+'</div>';
+ R.forEach(function(rd,r){var nm=r===c.L?'अंतिम सामना':r===c.L-1?'उपांत्य फेरी':'फेरी '+(r+1);h+='<div class="card"><h2>'+nm+'</h2>'+rd.map(function(m,mi){return spBrMatch(r+','+mi,m,mi+1)}).join('')+'</div>'});
+ if(c.T)h+='<div class="card"><h2>तृतीय क्रमांकाचा सामना</h2>'+(c.T.ready?(c.T.auto?'<p class="m">'+(c.T.w?esc(spBrNm(c.T.w))+' आपोआप तृतीय (समोर कोणी नाही).':'—')+'</p>':spBrMatch('t',c.T,'')):'<p class="m">उपांत्य फेरी संपल्यावर येथे सामना येईल.</p>')+'</div>';
+ h+='<div class="card"><button class="g" onclick="spBrRedo()">🎲 पुन्हा चिठ्ठी काढा (निकाल पुसला जाईल)</button></div>';X.innerHTML=h}
+function spBrMatch(key,m,no){var h='<div style="padding:8px 0;border-bottom:1px solid var(--l)">'+(no?'<small class="m">सामना '+no+'</small>':'');
+ if(m.auto&&!(m.a&&m.b))return h+'<div>'+esc(spBrNm(m.a||m.b))+' <small class="m">(बाय – पुढे)</small></div></div>';
+ [m.a,m.b].forEach(function(k){h+=k?'<button class="'+(m.w===k?'':'g')+'" style="width:100%;margin:4px 0;text-align:left" onclick="spBrPick(\''+key+'\',\''+k+'\')">'+(m.w===k?'✔ ':'')+esc(spBrNm(k))+'</button>':'<div class="m" style="margin:4px 0">… (मागील सामना बाकी)</div>'});
+ return h+'</div>'}
+function spBrDraw0(){var keys=SPB.U.map(function(u){return u.k});SPB.js=spBrBuild(keys);SPB.stale=0;spBrSave()}
+function spBrRedo(){if(!confirm('नवी चिठ्ठी काढली तर आधीचे सर्व सामन्यांचे निकाल पुसले जातील. पुढे जायचे?'))return;spBrDraw0()}
+function spBrPick(key,k){var js=SPB.js,cur=spBrCalc(js);if(js.w[key]===k)delete js.w[key];else js.w[key]=k;
+ var c=spBrCalc(js),w={};c.R.forEach(function(rd,r){rd.forEach(function(m,mi){if(m.w&&!m.auto)w[r+','+mi]=m.w})});if(c.T&&c.T.w&&!c.T.auto)w.t=c.T.w;js.w=w;spBrSave()}
+function spBrSave(){var js=SPB.js,c=spBrCalc(js),items=SPB.U.map(function(u){return {k:u.k,rk:c.rk[u.k]||0,mk:''}}),id=SPB.id;
+ api('/api/o/spbr',{ev:id,js:JSON.stringify(js),items:items}).then(function(j){if(!j||!j.ok){alert('Save झाले नाही. पुन्हा प्रयत्न करा.');return}
+  SPC.br=(SPC.br||[]).filter(function(x){return x.ev!==id});SPC.br.push({ev:id,js:JSON.stringify(js)});
+  SPC.res=SPC.res.filter(function(r){return r.ev!==id});items.forEach(function(it){if(it.rk)SPC.res.push({ev:id,k:it.k,rk:it.rk,mk:''})});spBrDraw()})}
