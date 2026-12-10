@@ -127,7 +127,9 @@ function read(I,h){const ans=[],flag=[],pos=[];for(let i=0;i<90;i++){const P=T.q
 const parseKey=s=>(s||'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/[^1-4*]/g,'');
 const kid=(set,p)=>p=='MAT'?'MAT-'+set:set;
 const keyOf=(set,p)=>parseKey(keys[kid(set,p||$('paper').value)]);
-function mark(ans,set,p){const k=keyOf(set,p);if(k.length!=90)return null;const a=+$('s1').value,b=+$('s2').value,r={t:0,s:[0,0,0]};ans.forEach((v,i)=>{if(k[i]=='*'||v==+k[i]){r.t++;r.s[i<a?0:i<b?1:2]++}});return r}
+/* * = या प्रश्नाचा कोणताही एक पर्याय बरोबर */
+const good=(k,v)=>k=='*'?v>=1&&v<=4:v==+k;
+function mark(ans,set,p){const k=keyOf(set,p);if(k.length!=90)return null;const a=+$('s1').value,b=+$('s2').value,r={t:0,s:[0,0,0]};ans.forEach((v,i)=>{if(good(k[i],v)){r.t++;r.s[i<a?0:i<b?1:2]++}});return r}
 function showKey(){const s=$('ks').value;$('key').value=keys[kid(s,$('paper').value)]||'';count()}
 function count(){const n=parseKey($('key').value).length;$('kc').textContent=n+'/90'+(n==90?' ✓':'')}
 $('ks').onchange=showKey;$('paper').onchange=()=>{$('subj').hidden=$('paper').value=='MAT';showKey();if(cur&&cur.ans)draw()};$('key').oninput=()=>{keys[kid($('ks').value,$('paper').value)]=$('key').value;store('omrKeys',keys);count();if(cur&&cur.ans)draw();list()};
@@ -148,10 +150,10 @@ $('manual').onclick=()=>cur&&startManual();
 $('cv').onclick=e=>{if(!cur||!cur.tap)return;const v=$('cv'),r=v.getBoundingClientRect(),p=[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height];cur.tap.push(p);const x=v.getContext('2d');x.strokeStyle='#0a0';x.lineWidth=4;x.beginPath();x.arc(p[0],p[1],14,0,7);x.stroke();
 if(cur.tap.length<4)$('msg').textContent='आता टॅप करा: '+NAMES[cur.tap.length];else{const q=T.q,h=homog([q[0][0],q[75][3],q[89][3],q[24][0]],cur.tap);apply(refine(cur.I,h))}};
 function draw(){const v=$('cv'),x=v.getContext('2d');v.width=cur.c.width;v.height=cur.c.height;x.drawImage(cur.c,0,0);const set=$('set').value,k=keyOf(set),ok=k.length==90;x.lineWidth=3;
-cur.ans.forEach((a,i)=>{if(a>=1&&a<=4){const q=map(cur.h,cur.pos[i][a-1]);x.strokeStyle=!ok?'#06c':(k[i]=='*'||+k[i]==a)?'#0a0':'#e00';x.beginPath();x.arc(q[0],q[1],cur.c.width/110,0,7);x.stroke()}});
+cur.ans.forEach((a,i)=>{if(a>=1&&a<=4){const q=map(cur.h,cur.pos[i][a-1]);x.strokeStyle=!ok?'#06c':good(k[i],a)?'#0a0':'#e00';x.beginPath();x.arc(q[0],q[1],cur.c.width/110,0,7);x.stroke()}});
 const m=mark(cur.ans,set);$('score').textContent=m?$('paper').value+' गुण: '+m.t+'/90 · बरोबर '+m.t+', चूक '+(90-m.t):!set?'गुण पाहण्यासाठी संच निवडा':'';
 const nf=cur.flag.filter(Boolean).length;$('msg').textContent=(!cur.kind?'MAT की SAT ते वर निवडून खात्री करा. ':'')+(!set?'संच निवडा. ':!ok?'या संचाची उत्तरसूची अपूर्ण आहे. ':'')+(nf?nf+' प्रश्न पाहून खात्री करा.':'');
-$('qs').innerHTML='';cur.ans.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+': '+(a==9?'✕':a||'–');b.className=(ok&&set?(k[i]=='*'||+k[i]==a?'c':'w'):'')+(cur.flag[i]?' f':'');b.onclick=()=>{cur.ans[i]=a==4?9:a==9?0:a+1;draw()};$('qs').appendChild(b)})}
+$('qs').innerHTML='';cur.ans.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+': '+(a==9?'✕':a||'–');b.className=(ok&&set?(good(k[i],a)?'c':'w'):'')+(cur.flag[i]?' f':'');b.onclick=()=>{cur.ans[i]=a==4?9:a==9?0:a+1;draw()};$('qs').appendChild(b)})}
 $('set').onchange=()=>cur&&cur.ans&&draw();
 let armed='',unknown='',lastC='';
 let busy=false;
