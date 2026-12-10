@@ -28,10 +28,14 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <div style="overflow-x:auto"><table id="vt" style="width:100%;border-collapse:collapse;font-size:13px"></table></div><button class="sec" id="vmore" hidden>आणखी दाखवा</button></div></section>
 <section><b>कोणता पेपर तपासत आहात?</b> <select id="paper" autocomplete="off"><option>SAT</option><option selected>MAT</option></select></section>
 <section><h2>पत्रिकांचे फोटो</h2>
+<label class="btn">📄 PDF निवडा (आपोआप तपासणी)<input id="pdf" type="file" accept="application/pdf,.pdf" hidden></label>
 <label class="btn">गॅलरीतून फोटो निवडा<input id="files" type="file" accept="image/*" multiple hidden></label>
 <label class="btn">कॅमेरा<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
 <div><small>संपूर्ण पत्रिका, सरळ वरून, सावलीशिवाय. गडद टेबलावर ठेवा. एकावेळी अनेक फोटो निवडता येतात.</small></div>
 <div id="prog"></div></section>
+<section id="bat" hidden><h2>PDF तपासणी</h2><div id="bm" style="font-weight:700"></div>
+<small>पहिल्या पानाचा बैठक क्रमांक भरा; पुढचे क्रमाने आपोआप भरतील. प्रत्येक क्रमांक फोटोतील हस्ताक्षराशी पाहून घ्या. गैरहजर विद्यार्थ्यामुळे क्रम तुटला तर तिथे योग्य क्रमांक टाका.</small>
+<div id="bl"></div><button id="bsave">✔ सर्व जतन करा</button><button class="sec" id="bclose">यादी बंद करा</button></section>
 <section id="rev" hidden><h2>पडताळणी</h2>
 <div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <div id="score" style="font-size:26px;font-weight:800;color:var(--ac)"></div><button id="save" style="width:100%;font-size:18px">जतन करा व पुढे ▶</button><div id="msg" style="font-weight:700"></div></div>
 <canvas id="cv"></canvas>
@@ -76,6 +80,8 @@ I.grey=n<tot*.03||!m;if(I.grey){I.pc=1;I.fc=1;return}const q=sum.map((v,c)=>(v/n
 const TG=[];for(let y=405;y<=505;y+=5)for(let x=330;x<=1330;x+=5)TG.push([x,y]);
 function titleFeat(B,h){const o=map(h,[300,450]),e=map(h,[1300,450]),k=Math.hypot(e[0]-o[0],e[1]-o[1])/1000;return TG.map(p=>feat(B,map(h,p),k,[2,30]))}
 function corr(a,b){let sa=0,sb=0,aa=0,bb=0,ab=0;const n=a.length;for(let i=0;i<n;i++){sa+=a[i];sb+=b[i];aa+=a[i]*a[i];bb+=b[i]*b[i];ab+=a[i]*b[i]}return(ab-sa*sb/n)/Math.sqrt((aa-sa*sa/n)*(bb-sb*sb/n)+1e-12)}
+/* वरचा भाग (शीर्षक, संच) साठी वेगळी जुळणी: गोलांवरून काढलेली जुळणी वर ताणल्यावर सरकू शकते */
+function headFit(I,h){const B=plane(I),P=I.tpl;let g=h;for(const[s,R]of[[6,16],[4,10],[3,5]]){const k=scaleOf(g),M=matches(tplLevel(P,s),warpLevel(B,g,s,k),s,R).filter(m=>m.t[1]<800),r=ransac(M.map(m=>m.t),M.map(m=>map(g,[m.t[0]+m.d[0],m.t[1]+m.d[1]])),Math.max(2,14*k));if(r)g=r.h}return g}
 function paperOf(I,h){const B=plane(I);let best={SAT:-1,MAT:-1};for(let dx=-6;dx<=6;dx+=3)for(let dy=-6;dy<=6;dy+=3){const o=map(h,[830,455]),p=map(h,[830+dx,455+dy]),g=h.slice(),d=h[6]*((830-830)/800)+h[7]*((455-1100)/800)+1;g[2]+=(p[0]-o[0])*d;g[5]+=(p[1]-o[1])*d;const v=titleFeat(B,g);for(const n of['SAT','MAT'])best[n]=Math.max(best[n],corr(v,T.title[n]))}
 const d=best.SAT-best.MAT;return Math.abs(d)<.08?'':d>0?'SAT':'MAT'}
 function plane(I){const n=I.w*I.h,S=new Float64Array((I.w+1)*(I.h+1)),W=I.w+1;for(let y=0;y<I.h;y++){let row=0;for(let x=0;x<I.w;x++){row+=I.d[(y*I.w+x)*4+I.pc];S[(y+1)*W+x+1]=S[y*W+x+1]+row}}return(x,y,r)=>{const a=Math.max(0,Math.min(I.w-1,x-r|0)),b=Math.max(0,Math.min(I.h-1,y-r|0)),c=Math.max(a+1,Math.min(I.w,x+r+1|0)),d=Math.max(b+1,Math.min(I.h,y+r+1|0));return(S[d*W+c]-S[b*W+c]-S[d*W+a]+S[b*W+a])/((c-a)*(d-b))}}
@@ -120,9 +126,9 @@ const tryH=H=>{let r=patchFit(P,B,H,6,14);if(!r)return;const r2=patchFit(P,B,r.h
 for(const H of coarse(P,B,I)){tryH(H);if(best&&best.n>=95)break}
 if(!best||best.n<95){const pc=paperCorners(I);for(let rot=0;rot<4&&(!best||best.n<95);rot++){const H=homog(T.paper,pc.map((_,i)=>pc[(i+rot)%4]));tryH(H)}}
 if(!best)return null;let H=best.h;for(const[s,R]of[[4,6],[3,4]]){const r=patchFit(P,B,H,s,R);if(r&&r.n>=14)H=r.h}
-const h=refine(I,H),t=titleFeat(B,h);return quality(I,h)>.9&&Math.max(corr(t,T.title.SAT),corr(t,T.title.MAT))>.3?h:null}
+const h=refine(I,H);if(quality(I,h)<=.9)return null;if(best.n>=75)return h;const t=titleFeat(B,headFit(I,h));return Math.max(corr(t,T.title.SAT),corr(t,T.title.MAT))>.3?h:null}
 function fill(I,h,p){const bg=[];for(const[c,s]of CIRC){const q=map(h,[p[0]+c*16,p[1]+s*16]);bg.push(px(I,q[0],q[1],I.fc))}bg.sort((a,b)=>a-b);const lim=bg[8]*0.63;let n=0,t=0;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){if(x*x+y*y>64)continue;const q=map(h,[p[0]+x,p[1]+y]);t++;if(px(I,q[0],q[1],I.fc)<lim)n++}return n/t}
-function read(I,h){const ans=[],flag=[],pos=[];for(let i=0;i<90;i++){const P=T.q[i].map(p=>snap(I,h,p,3,1).p),f=P.map(p=>fill(I,h,p));pos.push(P);const hi=I.grey?.62:.5,lo=I.grey?.42:.22,on=f.map((v,j)=>v>hi?j+1:0).filter(Boolean),mid=f.some(v=>v>lo&&v<=hi);ans.push(on.length==1?on[0]:on.length?9:0);flag.push(mid||on.length>1)}const sf=T.set.map(p=>fill(I,h,snap(I,h,p,4,1).p)),on=sf.map((v,j)=>v>.45?'ABCD'[j]:'').join('');return{ans,flag,pos,set:on.length==1?on:''}}
+function read(I,h){const ans=[],flag=[],pos=[];for(let i=0;i<90;i++){const P=T.q[i].map(p=>snap(I,h,p,3,1).p),f=P.map(p=>fill(I,h,p));pos.push(P);const hi=I.grey?.62:.5,lo=I.grey?.42:.22,on=f.map((v,j)=>v>hi?j+1:0).filter(Boolean),mid=f.some(v=>v>lo&&v<=hi);ans.push(on.length==1?on[0]:on.length?9:0);flag.push(mid||on.length>1)}const hh=headFit(I,h),sf=T.set.map(p=>fill(I,hh,snap(I,hh,p,5,1).p)),on=sf.map((v,j)=>v>.45?'ABCD'[j]:'').join('');return{ans,flag,pos,set:on.length==1?on:'',kind:paperOf(I,hh),hh}}
 /* ---------- marking ---------- */
 const parseKey=s=>(s||'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/[^1-4*]/g,'');
 const kid=(set,p)=>p=='MAT'?'MAT-'+set:set;
@@ -138,13 +144,13 @@ for(const id of['s1','s2']){$(id).value=load(id,+$(id).value);$(id).onchange=()=
 function addFiles(e){queue.push(...e.target.files);e.target.value='';if(!cur)next()}
 $('files').onchange=addFiles;$('cam').onchange=addFiles;
 async function next(){const f=queue.shift();$('prog').textContent=f?'वाचत आहे… बाकी '+queue.length:'';if(!f){cur=null;$('rev').hidden=true;return}
-cur={name:f.name};const url=URL.createObjectURL(f),img=new Image();img.src=url;try{await img.decode()}catch(e){alertBox('हा फोटो उघडला नाही: '+f.name);return next()}
+cur={name:f.name,pg:f.pg};const url=URL.createObjectURL(f),img=new Image();img.src=url;try{await img.decode()}catch(e){alertBox('हा फोटो उघडला नाही: '+f.name);return next()}
 const k=Math.min(1,2200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};inkType(cur.I);try{cur.I.tpl=await loadTpl()}catch(e){}$('rev').hidden=false;$('seat').value=lastC;who();
+cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};inkType(cur.I);try{cur.I.tpl=await loadTpl()}catch(e){}$('rev').hidden=false;$('seat').value=f.seat||lastC;who();
 {const v=$('cv');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0);$('qs').innerHTML='';$('msg').textContent='';$('score').textContent='⏳ वाचत आहे… थांबा';$('rev').scrollIntoView()}
-await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));let h=null;try{if(cur.I.tpl)h=autoFind(cur.I)}catch(e){}$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');cur.ready=performance.now();$('rev').scrollIntoView()}
+await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));let h=null;try{if(cur.I.tpl)h=autoFind(cur.I)}catch(e){}$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');if(f.seat){$('seat').value=f.seat;who()}cur.ready=performance.now();$('rev').scrollIntoView()}
 function alertBox(t){$('prog').textContent=t}
-function apply(h){Object.assign(cur,read(cur.I,h),{h,tap:null});const kind=paperOf(cur.I,h);cur.kind=kind;if(kind&&$('paper').value!=kind){$('paper').value=kind;$('paper').dispatchEvent(new Event('change'));$('seat').value='';who()}$('set').value=cur.set;draw()}
+function apply(h){Object.assign(cur,read(cur.I,h),{h,tap:null});const kind=cur.kind;if(kind&&$('paper').value!=kind){$('paper').value=kind;$('paper').dispatchEvent(new Event('change'));$('seat').value='';who()}$('set').value=cur.set;draw()}
 const NAMES=['प्रश्न १ चा गोल ①','प्रश्न ७६ चा गोल ④','प्रश्न ९० चा गोल ④','प्रश्न २५ चा गोल ①'];
 function startManual(why){cur.tap=[];cur.ans=null;cur.why=why||'';$('qs').innerHTML='';$('score').textContent='⚠ वाचता आले नाही: नवीन फोटो घ्या';const v=$('cv');v.width=cur.c.width;v.height=cur.c.height;v.getContext('2d').drawImage(cur.c,0,0);$('msg').textContent=cur.why+' फोटोवर टॅप करा: '+NAMES[0]}
 $('manual').onclick=()=>cur&&startManual();
@@ -163,7 +169,7 @@ const blank=cur.ans.filter(a=>!a).length,doubt=(!cur.kind?'पेपर '+p+' �
 if(doubt&&cur.sure!=p+seat){cur.sure=p+seat;$('msg').textContent=doubt+'बरोबर असेल तर पुन्हा "जतन करा" दाबा.';$('msg').scrollIntoView({block:'center'});return}
 const same=x=>x.seat==seat&&(x.p||'SAT')==p,force=armed==p+seat;
 if(res.some(same)&&!force){armed=p+seat;$('msg').textContent='हा बैठक क्रमांक आधी जतन आहे. बदलण्यासाठी पुन्हा "जतन करा" दाबा.';return}
-const r={seat,set,p,ans:cur.ans.join(''),u:1,f:force?1:0,at:Date.now()};res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?(ros[+seat+1]?String(+seat+1):centre(seat)):'';list();send(r);next()};
+const r={seat,set,p,ans:cur.ans.join(''),u:1,f:force?1:0,at:Date.now()};if(cur.pg){const w=cur.pg;w.done=true;w.seat=seat;w.set=set;w.kind=p;w.ans=cur.ans.slice();setTimeout(()=>{bFill();bDraw()})}res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?(ros[+seat+1]?String(+seat+1):centre(seat)):'';list();send(r);next()};
 $('save2').onclick=e=>$('save').onclick(e);
 async function send(r){const k=await call('nmsave',{seat:r.seat,set:r.set,p:r.p,ans:r.ans,force:!!r.f});if(k&&k.ok){delete r.u;r.who=k.who}else if(k&&k.e=='dup'){r.c=k.who;$('net').textContent='⚠ '+r.seat+' ही पत्रिका '+k.who+' ने वेगळ्या उत्तरांसह जतन केली आहे. पत्रिका तपासा.'}else $('net').textContent='⏳ '+r.seat+' अजून सर्व्हरवर गेली नाही. नंतर 🔄 दाबा.';store('omrRes',res);list()}
 $('skip').onclick=()=>next();
@@ -172,6 +178,42 @@ const show=[...res.filter(r=>r.u),...res.filter(r=>!r.u).slice(-30).reverse()];f
 const dlP=window.claude?window.claude.use('downloads'):Promise.resolve(null);
 $('csv').onclick=async()=>{const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const rows=[['बैठक क्र.','पेपर','संच','विज्ञान','समाजशास्त्र','गणित','एकूण','MAT+SAT',...[...Array(90)].map((_,i)=>'प्र'+(i+1))]];for(const r of res){const p=r.p||'SAT',m=mark([...r.ans].map(Number),r.set,p),all=res.filter(x=>x.seat==r.seat).map(x=>mark([...x.ans].map(Number),x.set,x.p||'SAT'));rows.push([r.seat,p,r.set,...(m?(p=='SAT'?m.s:['','','']).concat(m.t):['','','','']),all.length==2&&all.every(Boolean)?all[0].t+all[1].t:'',...[...r.ans].map(v=>v=='0'?'':v=='9'?'X':v)])}
 const text='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');try{const d=await dlP;if(d)await d.save({filename:'nmms-nikal.csv',data:text});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='nmms-nikal.csv';a.click()}$('dl').textContent=''}catch(e){$('dl').textContent='डाउनलोड झाले नाही. पुन्हा प्रयत्न करा.'}};
+
+/* ---------- PDF: सर्व पाने आपोआप ---------- */
+const PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pjp,bat=[],bdoc=null,bbusy=false;
+function pdfLib(){return window.pdfjsLib?Promise.resolve():pjp||(pjp=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok()};e.onerror=()=>{pjp=null;e.remove();no()};document.head.appendChild(e)}))}
+async function pageCanvas(n){const pg=await bdoc.getPage(n),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:2200/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=vp.width|0;c.height=vp.height|0;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;pg.cleanup();return c}
+function seatCrop(c,h){const P=[[335,468],[905,468],[905,540],[335,540]].map(p=>map(h,p)),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x=Math.max(0,Math.min(...X)),y=Math.max(0,Math.min(...Y)),w=Math.max(...X)-x,H=Math.max(...Y)-y,o=document.createElement('canvas');o.width=440;o.height=Math.max(1,440*H/w|0);o.getContext('2d').drawImage(c,x,y,w,H,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.7)}
+$('pdf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||bbusy)return;bbusy=true;bat=[];$('bat').hidden=false;$('bl').innerHTML='';$('bm').textContent='⏳ PDF उघडत आहे…';
+try{await pdfLib();if(bdoc)bdoc.destroy();bdoc=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;const tpl=await loadTpl();
+for(let n=1;n<=bdoc.numPages&&bbusy;n++){$('bm').textContent='⏳ पान '+n+'/'+bdoc.numPages+' वाचत आहे… हे पान उघडेच ठेवा';await new Promise(r=>setTimeout(r,30));const w={n,seat:'',set:'',kind:'',ans:null,nf:0};
+try{const c=await pageCanvas(n),I={d:c.getContext('2d').getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};inkType(I);I.tpl=tpl;const h=autoFind(I);if(h){const r=read(I,h);w.ans=r.ans;w.set=r.set;w.kind=r.kind;w.nf=r.flag.filter(Boolean).length;w.img=seatCrop(c,r.hh);const d=bat.find(o=>o.ans&&o.ans.filter((a,i)=>a!=r.ans[i]).length<=3);if(d){w.dup=d.n;w.skip=true}}else{const o=document.createElement('canvas');o.width=440;o.height=440*c.height*.3/c.width|0;o.getContext('2d').drawImage(c,0,0,c.width,c.height*.3,0,0,o.width,o.height);w.img=o.toDataURL('image/jpeg',.7)}}catch(x){}
+if(!bbusy)break;bat.push(w);bRow(w)}
+if(bbusy)bSum()}catch(x){$('bm').textContent=window.pdfjsLib?'⚠ ही PDF उघडली नाही.':'⚠ इंटरनेट तपासा आणि PDF पुन्हा निवडा.'}bbusy=false};
+const bKind=w=>w.kind||$('paper').value;
+function bSum(){const ok=bat.filter(w=>w.ans).length,done=bat.filter(w=>w.done).length;$('bm').textContent='पाने '+bat.length+' · वाचली '+ok+' · जतन '+done+(ok<bat.length?' · वाचता न आलेली: '+bat.filter(w=>!w.ans).map(w=>w.n).join(', '):'')}
+function bRow(w){const d=document.createElement('div');d.style.cssText='border-top:1px solid var(--line);padding:8px 0';w.el=d;
+const t=document.createElement('b');t.textContent='पान '+w.n;const im=document.createElement('img');im.style.cssText='width:100%;display:block;border-radius:6px';if(w.img)im.src=w.img;
+const s=document.createElement('input');s.inputMode='numeric';s.placeholder='बैठक क्र.';s.style.width='140px';s.oninput=()=>{w.seat=s.value;w.typed=!!s.value;w.msg='';bFill(w)};
+const set=document.createElement('select');for(const v of['','A','B','C','D']){const o=document.createElement('option');o.value=v;o.textContent=v?'संच '+v:'संच?';set.appendChild(o)}set.onchange=()=>{w.set=set.value;w.msg='';bDraw()};
+const info=document.createElement('div'),see=document.createElement('button');see.className='sec';see.textContent='पत्रिका पाहा';see.onclick=async()=>{if(!bdoc||bbusy&&bat.length<bdoc.numPages){info.textContent='सर्व पाने वाचून होईपर्यंत थांबा.';return}const c=await pageCanvas(w.n),f=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));f.name='पान '+w.n;f.pg=w;f.seat=w.seat;w.skip=false;queue=[f];next()};
+w.ui={s,set,info,t};const parts=[t,im,s,set,see,info];if(!w.ans)parts.splice(2,2);d.append(...parts);$('bl').appendChild(d);bFill()}
+/* टाकलेल्या क्रमांकापासून पुढचे क्रमाने */
+function bFill(){let prev='';for(const w of bat){if(w.dup&&w.skip){const o=bat[w.dup-1];if(!w.typed)w.seat=o.seat;continue}if(w.typed||w.done)prev=canon(num(w.seat));else if(prev){const n=String(+prev+1);w.seat=/^\d+$/.test(prev)&&(!Object.keys(ros).length||ros[n])?n:'';prev=w.seat}else w.seat=''}bDraw()}
+function bDraw(){for(const w of bat){if(!w.ui)continue;const{s,set,info,t}=w.ui;if(document.activeElement!==s)s.value=w.seat;set.value=w.set;s.disabled=set.disabled=!!w.done;
+const p=bKind(w),m=w.ans&&w.set?mark(w.ans,w.set,p):null,st=ros[canon(num(w.seat))];t.textContent='पान '+w.n+(w.done?' ✓ जतन':'');
+info.textContent=!w.ans?'⚠ आपोआप वाचता आले नाही. "पत्रिका पाहा" दाबा.':[w.dup&&w.skip?'⚠ पान '+w.dup+' सारखीच पत्रिका (दोनदा आली?) · जतन होणार नाही':'',p+(m?' · गुण '+m.t+'/90':w.set?' · उत्तरसूची नाही':' · संच निवडा'),st?st.n:w.seat&&Object.keys(ros).length?'यादीत नाही':'',w.nf?w.nf+' प्रश्न पाहून खात्री करा':'',w.msg||''].filter(Boolean).join(' · ')}}
+$('bsave').onclick=async()=>{if(bbusy){$('bm').textContent='सर्व पाने वाचून होईपर्यंत थांबा.';return}const out=[],use=bat.filter(w=>w.ans&&!w.done&&!w.skip);
+for(const w of use){const seat=canon(num(w.seat)),p=bKind(w),same=x=>x.seat==seat&&(x.p||'SAT')==p;w.msg='';
+if(!/^\d+$/.test(seat)||!w.set){w.msg='❌ बैठक क्रमांक व संच भरा';continue}
+if(Object.keys(ros).length&&!ros[seat]){w.msg='❌ क्रमांक यादीत नाही';continue}
+if(use.filter(o=>canon(num(o.seat))==seat&&bKind(o)==p).length>1){w.msg='❌ हाच क्रमांक दोन पानांना दिला आहे';continue}
+if(res.some(same)){w.msg='❌ आधी जतन आहे. बदलायचे असल्यास "पत्रिका पाहा"';continue}
+const r={seat,set:w.set,p,ans:w.ans.join(''),u:1,f:0,at:Date.now()};res.push(r);out.push(r);w.done=true}
+if(out.length&&!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';bDraw();bSum();$('bm').textContent=out.length+' पत्रिका जतन झाल्या. '+$('bm').textContent;list();$('bm').scrollIntoView();for(const r of out)await send(r)};
+$('bclose').onclick=()=>{bbusy=false;bat=[];$('bat').hidden=true;$('bl').innerHTML=''};
+$('paper').addEventListener('change',()=>bDraw());
 
 /* ---------- विद्यार्थी यादी ---------- */
 ros=load('omrRoster',{});
