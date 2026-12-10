@@ -45,6 +45,7 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <section><h2>निकाल <small id="n"></small></h2><div id="list"></div>
 <button id="xl">केंद्रनिहाय निकाल (Excel)</button><br><button class="sec" id="csv">CSV (Excel) डाउनलोड</button><div id="dl"></div><small>निकाल सर्व्हरवर एकत्र होतात. खाली अलीकडील ३० दिसतात; Excel मध्ये सर्व येतात.</small></section>
 <details id="adm"><summary>⚙ समन्वयक सेटिंग (यादी, उत्तरसूची)</summary>
+<section><h2>तयार निकाल फाईल भरा</h2><label class="btn">निकाल फाईल निवडा<input id="imf" type="file" accept=".json,application/json" hidden></label><div id="imm" style="font-weight:700"></div><button id="imn" hidden>फक्त नवीन भरा</button><button class="sec" id="ima" hidden>जुन्या वेगळ्या नोंदीही बदला</button></section>
 <section id="rsec"><h2>विद्यार्थी यादी <small id="rn"></small></h2>
 <label class="btn">यादी (Excel) जोडा<input id="rf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="sec" id="rx">यादी काढून टाका</button>
 <div id="rm"></div><small>प्रत्येक केंद्राची फाईल जोडा. यादी एकदाच जोडा; ती सर्व KP ना आपोआप मिळते.</small></section>
@@ -239,6 +240,16 @@ const all=[...new Set([...Object.keys(ros),...Object.keys(got)])].sort(),by={};f
 const keys_=Object.keys(by).sort();if(!keys_.length){$('dl').textContent='अजून यादी किंवा निकाल नाही.';return}
 const wb=XLSX.utils.book_new();for(const c of keys_){const L=by[c].sort((a,b)=>a.b-b.b||a.roll.localeCompare(b.roll)),tot=L.map(x=>x.row[10]).filter(v=>v!=='');const rows=[['ब्लॉक','बैठक क्र.','विद्यार्थ्याचे नाव','माध्यम','शाळा','MAT','विज्ञान','समाजशास्त्र','गणित','SAT','एकूण','क्रमांक'],...L.map(x=>[...x.row,x.row[10]===''?'':1+tot.filter(v=>v>x.row[10]).length])];const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[6,11,34,9,40,6,8,11,6,6,7,7].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,'केंद्र '+c)}
 XLSX.writeFile(wb,'NMMS_nikal.xlsx');$('dl').textContent=''};
+/* ---------- तयार निकाल फाईल (स्कॅनवरून) ---------- */
+let imp=null;
+$('imf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('imn').hidden=$('ima').hidden=true;imp=null;let L;try{const d=JSON.parse(await f.text());L=d.nmms===1&&d.res.filter(r=>/^\d{7}$/.test(r.seat)&&/^[A-D]$/.test(r.set)&&/^(SAT|MAT)$/.test(r.p)&&/^[0-49]{90}$/.test(r.ans))}catch(x){}
+if(!L||!L.length){$('imm').textContent='ही निकाल फाईल नाही.';return}$('imm').textContent='⏳ आधीच्या नोंदी तपासत आहे…';const j=await call('nmget',{rv});if(!j||!j.ok){$('imm').textContent='⚠ इंटरनेट / KP login तपासा आणि फाईल पुन्हा निवडा.';return}
+const old={};for(const x of j.res)old[x.seat+x.p]=x;const neu=[],dif=[];let same=0;for(const r of L){const o=old[r.seat+r.p];if(!o)neu.push(r);else if(o.set==r.set&&o.ans==r.ans)same++;else dif.push(r)}
+imp={neu,dif};$('imm').textContent='फाईलमध्ये '+L.length+' · नवीन '+neu.length+' · आधीच सारख्या '+same+' · आधीच्या वेगळ्या '+dif.length+(dif.length?' ('+dif.map(r=>r.seat+' '+r.p).join(', ')+')':'');$('imn').hidden=!neu.length;$('ima').hidden=!dif.length};
+async function impRun(all){if(!imp)return;const L=all?imp.neu.concat(imp.dif):imp.neu;imp=null;$('imn').hidden=$('ima').hidden=true;let i=0,ok=0,bad=0;
+const one=async()=>{while(i<L.length){const r=L[i++],k=await call('nmsave',{seat:r.seat,set:r.set,p:r.p,ans:r.ans,force:all});if(k&&k.ok)ok++;else bad++;$('imm').textContent='⏳ '+(ok+bad)+'/'+L.length+' · हे पान उघडेच ठेवा'}};
+await Promise.all([one(),one(),one(),one()]);$('imm').textContent='✅ '+ok+' नोंदी भरल्या'+(bad?' · '+bad+' राहिल्या. फाईल पुन्हा निवडा.':'');await sync()}
+$('imn').onclick=()=>impRun(false);$('ima').onclick=()=>impRun(true);
 /* ---------- सर्व्हर ---------- */
 const sg=k=>{try{return sessionStorage.getItem(k)||''}catch(e){return ''}};
 function call(a,b){const t=sg('o_t');if(!t)return Promise.resolve(null);return fetch('/api/o/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,token:t,u:sg('o_u')}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}).then(r=>r.json()).catch(()=>null)}
