@@ -435,7 +435,8 @@ async function nmmsApi(p,env,t,b){const me=t.uname,pf=offPf(me);
     let rv=await get('rv');
     if(b.ros&&typeof b.ros==='object'){const o={};for(const [s,v] of Object.entries(b.ros).slice(0,4000))if(/^\d{4,12}$/.test(s)&&v)o[s]={n:cl(v.n,80),b:cl(v.b,6),m:cl(v.m,12),s:cl(v.s,100)};const js=JSON.stringify(o);if(js.length>900000)return J({e:'big'},413);await put('ros',js);rv=String(Date.now());await put('rv',rv)}
     return J({ok:1,rv})}
-  const seat=cl(b.seat,12),paper=b.p==='MAT'?'MAT':'SAT';if(!/^\d{1,12}$/.test(seat))return J({e:'seat'},400);
+  let seat=cl(b.seat,12);const paper=b.p==='MAT'?'MAT':'SAT';if(!/^\d{1,12}$/.test(seat))return J({e:'seat'},400);
+  if(p==='/api/o/nmsave'&&seat.length>7){let ro={};try{ro=JSON.parse(await get('ros')||'{}')}catch(e){}if(ro[seat.slice(-7)])seat=seat.slice(-7)}
   const old=await env.DB.prepare('SELECT st,ans,who FROM nm_res WHERE seat=? AND paper=?').bind(seat,paper).first();
   if(p==='/api/o/nmsave'){const st=cl(b.set,1),ans=cl(b.ans,90);if(!/^[A-D]$/.test(st)||!/^[0-49]{90}$/.test(ans))return J({e:'data'},400);
     if(old&&!b.force&&(old.st!==st||old.ans!==ans))return J({e:'dup',who:old.who});

@@ -22,6 +22,10 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <p style="margin:0"><a href="office.html" style="color:var(--ac)">← मेनू</a></p>
 <h1>NMMS OMR तपासणी</h1>
 <section><b id="net">जोडत आहे…</b><br><button class="sec" id="sync">🔄 सर्व निकाल ताजे करा</button></section>
+<section id="view" hidden><button id="vbtn">👁 विद्यार्थीनिहाय निकाल पाहा</button><div id="vbox" hidden>
+केंद्र <select id="vc"></select> ब्लॉक <select id="vb"></select> क्रम <select id="vo"><option value="r">बैठक क्रमांक</option><option value="m">जास्त गुण आधी</option></select>
+<input id="vq" placeholder="नाव, बैठक क्रमांक किंवा शाळा शोधा" style="width:100%;margin-top:6px"><div id="vsum" style="font-weight:700;margin:6px 0"></div>
+<div style="overflow-x:auto"><table id="vt" style="width:100%;border-collapse:collapse;font-size:13px"></table></div><button class="sec" id="vmore" hidden>आणखी दाखवा</button></div></section>
 <section><b>कोणता पेपर तपासत आहात?</b> <select id="paper"><option>SAT</option><option>MAT</option></select></section>
 <section><h2>पत्रिकांचे फोटो</h2>
 <label class="btn">गॅलरीतून फोटो निवडा<input id="files" type="file" accept="image/*" multiple hidden></label>
@@ -36,10 +40,6 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <button id="save">जतन करा व पुढे</button><button class="sec" id="manual">४ कोपरे स्वतः निवडा</button><button class="sec" id="skip">वगळा</button></section>
 <section><h2>निकाल <small id="n"></small></h2><div id="list"></div>
 <button id="xl">केंद्रनिहाय निकाल (Excel)</button><br><button class="sec" id="csv">CSV (Excel) डाउनलोड</button><div id="dl"></div><small>निकाल सर्व्हरवर एकत्र होतात. खाली अलीकडील ३० दिसतात; Excel मध्ये सर्व येतात.</small></section>
-<section id="view" hidden><button id="vbtn">👁 विद्यार्थीनिहाय निकाल पाहा</button><div id="vbox" hidden>
-केंद्र <select id="vc"></select> ब्लॉक <select id="vb"></select> क्रम <select id="vo"><option value="r">बैठक क्रमांक</option><option value="m">जास्त गुण आधी</option></select>
-<input id="vq" placeholder="नाव, बैठक क्रमांक किंवा शाळा शोधा" style="width:100%;margin-top:6px"><div id="vsum" style="font-weight:700;margin:6px 0"></div>
-<div style="overflow-x:auto"><table id="vt" style="width:100%;border-collapse:collapse;font-size:13px"></table></div><button class="sec" id="vmore" hidden>आणखी दाखवा</button></div></section>
 <details id="adm"><summary>⚙ समन्वयक सेटिंग (यादी, उत्तरसूची)</summary>
 <section id="rsec"><h2>विद्यार्थी यादी <small id="rn"></small></h2>
 <label class="btn">यादी (Excel) जोडा<input id="rf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="sec" id="rx">यादी काढून टाका</button>
@@ -157,8 +157,10 @@ $('qs').innerHTML='';cur.ans.forEach((a,i)=>{const b=document.createElement('but
 $('set').onchange=()=>cur&&cur.ans&&draw();
 let armed='',unknown='',lastC='';
 let busy=false;
-$('save').onclick=async()=>{if(busy||!cur)return;if(!cur.ans){$('msg').textContent='ही पत्रिका अजून वाचलेली नाही. सांगितलेले ४ गोल टॅप करा, किंवा "वगळा" दाबून नवीन फोटो काढा.';$('msg').scrollIntoView({block:'center'});return}const seat=num($('seat').value),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
+$('save').onclick=async()=>{if(busy||!cur)return;if(!cur.ans){$('msg').textContent='ही पत्रिका अजून वाचलेली नाही. सांगितलेले ४ गोल टॅप करा, किंवा "वगळा" दाबून नवीन फोटो काढा.';$('msg').scrollIntoView({block:'center'});return}const seat=canon(num($('seat').value)),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
 if(Object.keys(ros).length&&!ros[seat]&&unknown!=seat){unknown=seat;$('msg').textContent='हा क्रमांक यादीत नाही. तरीही जतन करण्यासाठी पुन्हा दाबा.';return}
+const blank=cur.ans.filter(a=>!a).length,doubt=(!cur.kind?'पेपर '+p+' आहे का ते वर पाहा. ':'')+(blank>=20?blank+' प्रश्न रिकामे वाचले आहेत; पत्रिका पाहा. ':'');
+if(doubt&&cur.sure!=p+seat){cur.sure=p+seat;$('msg').textContent=doubt+'बरोबर असेल तर पुन्हा "जतन करा" दाबा.';$('msg').scrollIntoView({block:'center'});return}
 const same=x=>x.seat==seat&&(x.p||'SAT')==p,force=armed==p+seat;
 if(res.some(same)&&!force){armed=p+seat;$('msg').textContent='हा बैठक क्रमांक आधी जतन आहे. बदलण्यासाठी पुन्हा "जतन करा" दाबा.';return}
 const r={seat,set,p,ans:cur.ans.join('')};busy=true;$('msg').textContent='जतन करत आहे…';const j=await call('nmsave',{...r,force});busy=false;
@@ -175,6 +177,8 @@ const text='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');try{const d=await 
 ros=load('omrRoster',{});
 const num=v=>String(v==null?'':v).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim();
 const centre=roll=>roll.slice(0,4);
+/* पत्रिकेवरील लांब क्रमांक (33927 4303002) -> यादीतील शेवटचे ७ अंक */
+const canon=v=>v.length>7&&ros&&ros[v.slice(-7)]?v.slice(-7):v;
 let xp;function lib(){return window.XLSX?Promise.resolve():xp||(xp=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=ok;e.onerror=()=>{xp=null;e.remove();no()};document.head.appendChild(e)}))}
 function rosInfo(){const c={};for(const r in ros)c[centre(r)]=(c[centre(r)]||0)+1;$('rn').textContent=Object.keys(c).sort().map(k=>'केंद्र '+k+': '+c[k]).join(', ')}
 $('rf').onchange=async e=>{const files=[...e.target.files];e.target.value='';$('rm').textContent='यादी वाचत आहे…';try{await lib()}catch(x){$('rm').textContent='इंटरनेट तपासून पुन्हा प्रयत्न करा.';return}
@@ -182,9 +186,9 @@ const msg=[];for(const f of files){let added=0;try{const wb=XLSX.read(await f.ar
 for(const r of A.slice(hi+1)){const roll=num(r[ci.r]);if(!/^\d+$/.test(roll))continue;const g=i=>i<0?'':String(r[i]).trim();ros[roll]={n:g(ci.n),b:num(g(ci.b)),m:g(ci.m),s:g(ci.s)};added++}}}catch(x){}msg.push(f.name+': '+(added?added+' विद्यार्थी':'वाचता आली नाही'))}
 if(!store('omrRoster',ros))msg.push('फोनमध्ये यादी जतन झाली नाही.');if(Object.keys(ros).length&&!await pushSetup({ros}))msg.push('सर्व्हरवर गेली नाही');$('rm').textContent=msg.join(' | ');rosInfo();who();list()};
 $('rx').onclick=e=>{const b=e.target;if(b.textContent!='नक्की काढायची?'){b.textContent='नक्की काढायची?';return}ros={};store('omrRoster',ros);pushSetup({ros});b.textContent='यादी काढून टाका';$('rm').textContent='';rosInfo();who();list()};
-function who(){const v=num($('seat').value),w=$('who'),s=ros[v];if(!Object.keys(ros).length||v.length<4){w.textContent='';return}w.textContent=s?s.n+' · ब्लॉक '+s.b+' · '+s.s:'यादीत हा क्रमांक नाही';w.style.color=s?'var(--ok)':'var(--no)'}
+function who(){const v=canon(num($('seat').value)),w=$('who'),s=ros[v];if(!Object.keys(ros).length||v.length<4){w.textContent='';return}w.textContent=s?s.n+' · ब्लॉक '+s.b+' · '+s.s:'यादीत हा क्रमांक नाही';w.style.color=s?'var(--ok)':'var(--no)'}
 $('seat').oninput=who;
-function step(d){const v=num($('seat').value);if(ros[+v+d]){$('seat').value=String(+v+d);who()}}
+function step(d){const v=canon(num($('seat').value));if(ros[+v+d]){$('seat').value=String(+v+d);who()}}
 $('prv').onclick=()=>step(-1);$('nxt').onclick=()=>step(1);
 $('paper').addEventListener('change',()=>{lastC='';$('seat').value='';who()});
 $('xl').onclick=async()=>{await sync();try{await lib()}catch(x){$('dl').textContent='इंटरनेट तपासून पुन्हा प्रयत्न करा.';return}
@@ -196,15 +200,16 @@ XLSX.writeFile(wb,'NMMS_nikal.xlsx');$('dl').textContent=''};
 /* ---------- सर्व्हर ---------- */
 const sg=k=>{try{return sessionStorage.getItem(k)||''}catch(e){return ''}};
 function call(a,b){const t=sg('o_t');if(!t)return Promise.resolve(null);return fetch('/api/o/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,token:t,u:sg('o_u')}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}).then(r=>r.json()).catch(()=>null)}
-let owner='',rv=load('omrRv',''),syncing=false;
-const mine=()=>!owner||owner==sg('o_u');
+let me='',owner='',rv=load('omrRv',''),syncing=false;
+const myId=()=>{let u=me||sg('o_u').toUpperCase().replace(/\s/g,'');if(/^\d{7}$/.test(u))u='CLU'+u;return u==='273502'?'BEO':u};
+const mine=()=>!owner||owner==myId();
 function lock(){const m=mine();$('adm').hidden=!m;if(m&&!Object.keys(ros).length)$('adm').open=true}
-async function pushSetup(b){const j=await call('nmsetup',b);if(!j||!j.ok){$('net').textContent='⚠ यादी/उत्तरसूची सर्व्हरवर गेली नाही. 🔄 दाबा.';store('omrDirty',1);return false}if(b.ros){rv=j.rv;store('omrRv',rv)}owner=owner||sg('o_u');return true}
+async function pushSetup(b){const j=await call('nmsetup',b);if(!j||!j.ok){$('net').textContent='⚠ यादी/उत्तरसूची सर्व्हरवर गेली नाही. 🔄 दाबा.';if(b.keys)store('omrDirty2',1);return false}if(b.ros){rv=j.rv;store('omrRv',rv)}owner=owner||myId();return true}
 async function sync(){if(syncing)return;if(!sg('o_t')){$('net').textContent='⚠ KP login करून या पानावर या. तोपर्यंत निकाल एकत्र होणार नाहीत.';return}syncing=true;$('net').textContent='जोडत आहे…';
 try{let j=await call('nmget',{rv});if(!j||!j.ok){$('net').textContent=j&&(j.e=='auth'||j.e=='pwchg')?'⚠ पुन्हा KP login करा.':j&&j.e=='na'?'⚠ या लॉगिनला परवानगी नाही.':'⚠ इंटरनेट नाही. निकाल फोनमध्ये ठेवले आहेत.';return}
-owner=j.owner;
+owner=j.owner;me=j.me;
 const some=o=>Object.values(o).some(Boolean);
-if(mine()&&load('omrDirty',0)&&some(keys)){if(await pushSetup({keys})){store('omrDirty',0);j.keys=keys}}else{keys=j.keys;store('omrKeys',keys)}
+if(mine()&&load('omrDirty2',0)&&some(keys)){if(await pushSetup({keys})){store('omrDirty2',0);j.keys=keys}}else{keys=j.keys;store('omrKeys',keys)}
 if(j.ros){ros=j.ros;store('omrRoster',ros);rv=j.rv;store('omrRv',rv)}else if(!j.rv&&mine()&&Object.keys(ros).length)await pushSetup({ros});
 const wait=[];for(const r of res.filter(x=>x.u&&!x.c)){const k=await call('nmsave',{...r,force:!!r.f});if(k&&k.ok)continue;if(k&&k.e=='dup')r.c=k.who;wait.push(r)}
 wait.push(...res.filter(x=>x.u&&x.c));
@@ -212,10 +217,10 @@ const n=await call('nmget',{rv});if(n&&n.ok)j.res=n.res;
 res=[...j.res.filter(x=>!wait.some(w=>!w.c&&w.seat==x.seat&&w.p==x.p)),...wait];store('omrRes',res);
 $('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();$('view').hidden=!canView();vDraw();if(cur&&cur.ans)draw()}finally{syncing=false}}
 $('sync').onclick=sync;
-let kt;$('key').addEventListener('input',()=>{if(!mine())return;store('omrDirty',1);clearTimeout(kt);kt=setTimeout(async()=>{if(await pushSetup({keys}))store('omrDirty',0)},1500)});
+let kt;$('key').addEventListener('input',()=>{if(!mine())return;store('omrDirty2',1);clearTimeout(kt);kt=setTimeout(async()=>{if(await pushSetup({keys}))store('omrDirty2',0)},1500)});
 /* ---------- BEO / समन्वयक: विद्यार्थीनिहाय निकाल ---------- */
 let vlim=100;
-const canView=()=>/^(BEO|273502|2735|AEO[1-3])$/.test(sg('o_u'))||(!!owner&&owner==sg('o_u'));
+const canView=()=>/^(BEO|2735|AEO[1-3])$/.test(myId())||(!!owner&&owner==myId());
 function vOpts(el,vals,all){const v=el.value;el.innerHTML='';for(const x of['',...vals]){const o=document.createElement('option');o.value=x;o.textContent=x||all;el.appendChild(o)}el.value=vals.includes(v)?v:''}
 function vData(){const got={};for(const r of res){(got[r.seat]=got[r.seat]||{})[r.p||'SAT']=mark([...r.ans].map(Number),r.set,r.p||'SAT')}
 return[...new Set([...Object.keys(ros),...Object.keys(got)])].sort().map(roll=>{const s=ros[roll]||{},g=got[roll]||{},M=g.MAT?g.MAT.t:'',S=g.SAT?g.SAT.t:'';return{roll,n:s.n||'यादीत नाही',b:s.b||'',s:s.s||'',M,S,hm:'MAT'in g,hs:'SAT'in g,t:M===''&&S===''?'':(+M||0)+(+S||0)}})}
