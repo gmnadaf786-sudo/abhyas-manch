@@ -124,7 +124,7 @@ function spBrCalc(js){var p=js.p,size=p.length,R=[],m0=[],m,prev;
  R.push(m0);prev=m0;
  while(prev.length>1){var nx=[];for(m=0;m<prev.length/2;m++){var a2=prev[2*m].w,b2=prev[2*m+1].w,w2=js.w[R.length+','+m];if(!w2||(w2!==a2&&w2!==b2))w2=null;nx.push({a:a2,b:b2,w:w2,auto:false})}R.push(nx);prev=nx}
  var L=R.length-1,fin=R[L][0],T=null,rk={};
- if(L>=1){var sA=R[L-1][0],sB=R[L-1][1],la=spBrLoser(sA),lb=spBrLoser(sB),ready=!!(sA.w&&sB.w),tw=null;
+ if(L>=1&&!(SPB&&SPB.v&&SPB.v.tm)){var sA=R[L-1][0],sB=R[L-1][1],la=spBrLoser(sA),lb=spBrLoser(sB),ready=!!(sA.w&&sB.w),tw=null;
   if(ready){if(la&&lb){tw=js.w.t;if(tw!==la&&tw!==lb)tw=null}else tw=la||lb||null}
   T={a:la,b:lb,w:tw,ready:ready,auto:ready&&!(la&&lb)}}
  if(fin.w){rk[fin.w]=1;var l2=spBrLoser(fin);if(l2)rk[l2]=2}
@@ -136,7 +136,7 @@ function spBrUi(id){var v=SPC.ev.filter(function(x){return x.id===id})[0],U=spUn
  if(js){var ab=js.ab||[],cur=U.map(function(u){return u.k}).filter(function(k){return ab.indexOf(k)<0}).sort().join(','),old=js.p.filter(function(x){return x}).sort().join(',');if(cur!==old){SPB.stale=1}}
  spBrDraw()}
 function spBrNm(k){var u=SPB.map[k];if(!u)return '—';return u.t+(SPB.v.tm?'':' · '+u.s)}
-function spBrDraw(){var v=SPB.v,js=SPB.js,NM=['','प्रथम','द्वितीय','तृतीय'],h='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+' – सामने</h2><p class="m">'+SPB.U.length+(v.tm?' संघ':' खेळाडू')+'. जोडी चिठ्ठीने ठरते. जिंकणाऱ्याच्या नावावर बटण दाबा. उपांत्य फेरीत हरलेल्यांचा तृतीय क्रमांकाचा सामना होतो.</p>';
+function spBrDraw(){var v=SPB.v,js=SPB.js,NM=['','प्रथम','द्वितीय','तृतीय'],h='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+' – सामने</h2><p class="m">'+SPB.U.length+(v.tm?' संघ':' खेळाडू')+'. जोडी चिठ्ठीने ठरते. जिंकणाऱ्याच्या नावावर बटण दाबा. '+(v.tm?'सांघिक स्पर्धेत फक्त प्रथम व द्वितीय क्रमांक.':'उपांत्य फेरीत हरलेल्यांचा तृतीय क्रमांकाचा सामना होतो.')+'</p>';
  if(!js){var ab0=SPB.ab||[];h+='<p><b>उपस्थित असलेल्यांवरच ✔ ठेवा.</b> गैरहजर असलेल्यांचा ✔ काढा; त्यांना चिठ्ठीत घेतले जाणार नाही.</p>'+SPB.U.map(function(u,i){return '<label style="display:block;padding:6px 0"><input type="checkbox" class="brp" value="'+esc(u.k)+'"'+(ab0.indexOf(u.k)<0?' checked':'')+'> '+esc(spBrNm(u.k))+'</label>'}).join('')+'<button onclick="spBrDraw0()">🎲 चिठ्ठी काढा (जोड्या ठरवा)</button></div>';X.innerHTML=h;return}
  if(js.ab&&js.ab.length)h+='<p class="m">गैरहजर: '+js.ab.map(spBrNm).map(esc).join(', ')+'</p>';
  if(SPB.stale)h+='<p class="er">नोंदणी बदलली आहे, म्हणून नवी चिठ्ठी काढा.</p>';
