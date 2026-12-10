@@ -145,7 +145,7 @@ function spBrDraw(){var v=SPB.v,js=SPB.js,NM=['','प्रथम','द्वि
  h+=(sm?'<div style="padding:8px;background:var(--l,#eef);border-radius:8px;margin:8px 0">'+sm+'</div>':'')+'</div>';
  R.forEach(function(rd,r){var nm=r===c.L?'अंतिम सामना':r===c.L-1?'उपांत्य फेरी':'फेरी '+(r+1);h+='<div class="card"><h2>'+nm+'</h2>'+rd.map(function(m,mi){return spBrMatch(r+','+mi,m,mi+1)}).join('')+'</div>'});
  if(c.T)h+='<div class="card"><h2>तृतीय क्रमांकाचा सामना</h2>'+(c.T.ready?(c.T.auto?'<p class="m">'+(c.T.w?esc(spBrNm(c.T.w))+' आपोआप तृतीय (समोर कोणी नाही).':'—')+'</p>':spBrMatch('t',c.T,'')):'<p class="m">उपांत्य फेरी संपल्यावर येथे सामना येईल.</p>')+'</div>';
- h+='<div class="card"><button class="g" onclick="spBrPrint()">🖨 सामना पत्रक छापा</button> <button class="g" onclick="spBrRedo()">🎲 पुन्हा चिठ्ठी काढा (निकाल पुसला जाईल)</button></div>';X.innerHTML=h}
+ h+='<div class="card"><button class="g" onclick="spBrPrint()">🖨 सामना पत्रक छापा</button>'+(SPB.v.tm?' <button class="g" onclick="spBrTally()">🖨 गुणनोंद तक्ता (खेळताना)</button>':'')+' <button class="g" onclick="spBrRedo()">🎲 पुन्हा चिठ्ठी काढा (निकाल पुसला जाईल)</button></div>';X.innerHTML=h}
 function spBrMatch(key,m,no){var h='<div style="padding:8px 0;border-bottom:1px solid var(--l)">'+(no?'<small class="m">सामना '+no+'</small>':'');
  if(m.auto&&!(m.a&&m.b))return h+'<div>'+esc(spBrNm(m.a||m.b))+' <small class="m">(बाय – पुढे)</small></div></div>';
  var sc=(SPB.js.sc||{})[key]||{};
@@ -159,6 +159,14 @@ function spBrPrint(){var js=SPB.js;if(!js)return;var c=spBrCalc(js),rows=[],nm=f
  c.R.forEach(function(rd,r){var t=r===c.L?'अंतिम सामना':r===c.L-1&&c.L>0?'उपांत्य फेरी':'फेरी '+(r+1);rd.forEach(function(m,mi){if(m.auto&&!(m.a&&m.b))return;rows.push([t,mi+1,nm(m.a),'',nm(m.b),'',''])})});
  if(c.T)rows.push(['तृतीय क्रमांक',1,nm(c.T.a),'',nm(c.T.b),'','']);
  spWin(spLab(SPB.v)+' – सामना पत्रक',spTbl(SPB.v,[['फेरी','13%'],['क्र.','5%','c'],['संघ/खेळाडू अ','27%'],['गुण','8%'],['संघ/खेळाडू ब','27%'],['गुण','8%'],['विजेता','12%']],rows,'सामने'),'')}
+function spBrTally(){var js=SPB.js;if(!js)return;var c=spBrCalc(js),L=[],nm=function(k){return k?esc(spBrNm(k)):'………………'};
+ c.R.forEach(function(rd,r){var t=r===c.L?'अंतिम सामना':r===c.L-1&&c.L>0?'उपांत्य फेरी':'फेरी '+(r+1);rd.forEach(function(m,mi){if(m.auto&&!(m.a&&m.b))return;L.push([t+' – सामना '+(mi+1),m.a,m.b])})});
+ var box=function(n){var o='';for(var i=1;i<=n;i++)o+='<span class="bx">'+i+'</span>';return o};
+ var h=L.map(function(x){return '<div class="mt"><h3>'+esc(spLab(SPB.v))+' · '+x[0]+'</h3>'+[x[1],x[2]].map(function(k){return '<table><tr><th colspan="3" style="text-align:left">संघ: '+nm(k)+'</th></tr>'
+  +['पहिला डाव','दुसरा डाव'].map(function(d){return '<tr><td style="width:14%"><b>'+d+'</b></td><td style="width:14%">गुण (गोल करा)</td><td>'+box(25)+'</td></tr><tr><td></td><td>बाद (गोल करा)</td><td>'+box(12)+'</td></tr>'}).join('')
+  +'<tr><td colspan="2"><b>एकूण गुण</b></td><td style="height:26px"></td></tr></table>'}).join('')+'<p style="margin:6px 0">विजेता संघ: ____________________ &nbsp; पंच सही: ____________</p></div>'}).join('');
+ var w=document.createElement('style');
+ spWin(spLab(SPB.v)+' – गुणनोंद तक्ता','<style>.mt{break-inside:avoid;margin-bottom:14px;border:2px solid #000;padding:6px}.mt h3{margin:0 0 6px;font-size:14px}.mt table{width:100%;border-collapse:collapse;margin-bottom:6px}.mt td,.mt th{border:1px solid #000;padding:3px;font-size:12px}.bx{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border:1px solid #777;margin:1px;font-size:11px}</style>'+h,'')}
 function spBrDraw0(){var bx=document.querySelectorAll('.brp'),keys=[],ab=[];if(!bx.length){keys=SPB.U.map(function(u){return u.k})}else for(var i=0;i<bx.length;i++)(bx[i].checked?keys:ab).push(bx[i].value);
  if(keys.length<2){alert('किमान २ उपस्थित '+(SPB.v.tm?'संघ':'खेळाडू')+' हवेत.');return}
  SPB.js=spBrBuild(keys);SPB.js.ab=ab;SPB.stale=0;spBrSave()}
