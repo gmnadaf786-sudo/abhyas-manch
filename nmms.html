@@ -29,7 +29,7 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <div><small>संपूर्ण पत्रिका, सरळ वरून, सावलीशिवाय. गडद टेबलावर ठेवा. एकावेळी अनेक फोटो निवडता येतात.</small></div>
 <div id="prog"></div></section>
 <section id="rev" hidden><h2>पडताळणी</h2>
-<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <b id="score"></b></div>
+<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <div id="score" style="font-size:26px;font-weight:800;color:var(--ac)"></div></div>
 <canvas id="cv"></canvas><div id="msg"></div>
 <div id="qs" class="grid"></div>
 <small>प्रश्नावर टॅप केल्यास वाचलेले उत्तर बदलते (– → 1 → 2 → 3 → 4 → अवैध). पिवळी चौकट म्हणजे पत्रिका पाहून खात्री करा.</small><br>
@@ -60,12 +60,14 @@ const map=(h,p)=>{const[x,y]=nm(p),d=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])
 /* ---------- image ---------- */
 function px(I,x,y,c){x=Math.max(0,Math.min(I.w-1,x|0));y=Math.max(0,Math.min(I.h-1,y|0));return I.d[(y*I.w+x)*4+c]}
 const CIRC=[...Array(16)].map((_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)]);
-function ring(I,h,p){let a=0,b=0;for(const[c,s]of CIRC){let q=map(h,[p[0]+c*10.5,p[1]+s*10.5]);a+=px(I,q[0],q[1],1);q=map(h,[p[0]+c*15,p[1]+s*15]);b+=px(I,q[0],q[1],1)}return(b-a)/16}
+function ring(I,h,p){let a=0,b=0;for(const[c,s]of CIRC){let q=map(h,[p[0]+c*10.5,p[1]+s*10.5]);a+=px(I,q[0],q[1],I.pc);q=map(h,[p[0]+c*15,p[1]+s*15]);b+=px(I,q[0],q[1],I.pc)}return(b-a)/16}
 function snap(I,h,p,R,st){let best=-1e9,bx=0,by=0;for(let dy=-R;dy<=R;dy+=st)for(let dx=-R;dx<=R;dx+=st){const s=ring(I,h,[p[0]+dx,p[1]+dy])-0.15*Math.hypot(dx,dy);if(s>best){best=s;bx=dx;by=dy}}return{s:best,p:[p[0]+bx,p[1]+by]}}
 const ALL=T.q.flat();
 function refine(I,h){for(const[R,st,tol]of[[10,2,12],[7,1.5,7],[4,1,4],[3,1,3]]){let S=[],D=[];for(const p of ALL){const m=snap(I,h,p,R,st);if(m.s>6){S.push(p);D.push(map(h,m.p))}}if(S.length<60)break;let g=homog(S,D);for(let k=0;k<3;k++){const A=[],B=[],scale=Math.hypot(...[0,1].map(i=>map(g,[900,1100])[i]-map(g,[800,1100])[i]))/100;S.forEach((s,i)=>{const q=map(g,s);if(Math.hypot(q[0]-D[i][0],q[1]-D[i][1])<tol*scale){A.push(s);B.push(D[i])}});if(A.length<60)break;g=homog(A,B)}h=g}return h}
 function quality(I,h){let n=0;for(const p of ALL)if(snap(I,h,p,4,2).s>7)n++;return n/ALL.length}
-function plane(I){const n=I.w*I.h,S=new Float64Array((I.w+1)*(I.h+1)),W=I.w+1;for(let y=0;y<I.h;y++){let row=0;for(let x=0;x<I.w;x++){row+=I.d[(y*I.w+x)*4+1];S[(y+1)*W+x+1]=S[y*W+x+1]+row}}return(x,y,r)=>{const a=Math.max(0,Math.min(I.w-1,x-r|0)),b=Math.max(0,Math.min(I.h-1,y-r|0)),c=Math.max(a+1,Math.min(I.w,x+r+1|0)),d=Math.max(b+1,Math.min(I.h,y+r+1|0));return(S[d*W+c]-S[b*W+c]-S[d*W+a]+S[b*W+a])/((c-a)*(d-b))}}
+/* पत्रिकेचा रंग: गुलाबी (SAT) – छपाई हिरव्या चॅनेलमध्ये गडद, लाल मध्ये फिकट; निळी (MAT) – लाल मध्ये गडद, निळ्या मध्ये फिकट */
+function inkType(I){let pink=0,blue=0;for(let y=I.h*.2|0;y<I.h*.9;y+=5)for(let x=I.w*.15|0;x<I.w*.85;x+=5){const i=(y*I.w+x)*4,r=I.d[i],g=I.d[i+1],b=I.d[i+2];if(r>110&&r-g>25&&b>=g)pink++;else if(b>110&&b-r>30)blue++}I.pc=blue>pink?0:1;I.fc=blue>pink?1:0}
+function plane(I){const n=I.w*I.h,S=new Float64Array((I.w+1)*(I.h+1)),W=I.w+1;for(let y=0;y<I.h;y++){let row=0;for(let x=0;x<I.w;x++){row+=I.d[(y*I.w+x)*4+I.pc];S[(y+1)*W+x+1]=S[y*W+x+1]+row}}return(x,y,r)=>{const a=Math.max(0,Math.min(I.w-1,x-r|0)),b=Math.max(0,Math.min(I.h-1,y-r|0)),c=Math.max(a+1,Math.min(I.w,x+r+1|0)),d=Math.max(b+1,Math.min(I.h,y+r+1|0));return(S[d*W+c]-S[b*W+c]-S[d*W+a]+S[b*W+a])/((c-a)*(d-b))}}
 const GRID=[];for(let y=180;y<=2080;y+=19)for(let x=150;x<=1480;x+=19)GRID.push([x,y]);
 const LV=[[11,70],[5,45]];
 function feat(B,p,k,L){const big=B(p[0],p[1],L[1]*k);return(B(p[0],p[1],L[0]*k)-big)/(big+20)}
@@ -77,11 +79,19 @@ const moves=[[0,1,2,3],[0,1],[2,3],[0,3],[1,2],[0],[1],[2],[3]];for(const m of m
 function paperCorners(I){const s=Math.max(I.w,I.h)/300,w=I.w/s|0,H=I.h/s|0,V=[],m=new Uint8Array(w*H);for(let y=0;y<H;y++)for(let x=0;x<w;x++){const i=(((y+.5)*s|0)*I.w+((x+.5)*s|0))*4,r=I.d[i],g=I.d[i+1],b=I.d[i+2],mx=Math.max(r,g,b);V.push([mx,mx-Math.min(r,g,b)])}const hi=V.map(v=>v[0]).sort((a,b)=>a-b)[V.length*.9|0];V.forEach((v,i)=>m[i]=v[0]>hi*.55&&v[1]<v[0]*.2?1:0);
 const seen=new Uint8Array(w*H);let best=[];for(let k=0;k<m.length;k++){if(!m[k]||seen[k])continue;const st=[k],comp=[];seen[k]=1;while(st.length){const j=st.pop(),x=j%w,y=j/w|0;comp.push([x*s,y*s]);for(const[X,Y]of[[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){const q=Y*w+X;if(X>=0&&Y>=0&&X<w&&Y<H&&m[q]&&!seen[q]){seen[q]=1;st.push(q)}}}if(comp.length>best.length)best=comp}
 return[p=>p[0]+p[1],p=>p[1]-p[0],p=>-p[0]-p[1],p=>p[0]-p[1]].map(f=>best.reduce((a,b)=>f(b)<f(a)?b:a))}
+/* कोपरे न सापडल्यास (बोटे, कापलेली कड, निळी पत्रिका): आकार व जागा बदलत टेम्पलेटशी जुळणी शोधा */
+function search(B,I,rot){const sub=[];for(let i=0;i<GRID.length;i+=11)sub.push(i);const t=sub.map(i=>T.f[0][i]);let st=0,stt=0;for(const v of t){st+=v;stt+=v*v}const n=t.length,td=stt-st*st/n;
+const turned=Math.abs(Math.sin(rot))>.5,base=turned?Math.min(I.h/1659,I.w/2212):Math.min(I.w/1659,I.h/2212),top=[];
+for(let f=.62;f<=1.22;f+=.045)for(const tilt of[-.1,-.05,0,.05,.1]){const k=base*f,cs=Math.cos(rot+tilt),sn=Math.sin(rot+tilt),P=sub.map(i=>{const x=GRID[i][0]-815,y=GRID[i][1]-1130;return[k*(x*cs-y*sn),k*(x*sn+y*cs)]});
+for(let cy=I.h*.34;cy<=I.h*.7;cy+=20*k)for(let cx=I.w*.36;cx<=I.w*.64;cx+=20*k){let sa=0,aa=0,ab=0;for(let i=0;i<n;i++){const a=feat(B,[cx+P[i][0],cy+P[i][1]],k,LV[0]);sa+=a;aa+=a*a;ab+=a*t[i]}const v=(ab-sa*st/n)/Math.sqrt((aa-sa*sa/n)*td+1e-12);if(top.length<5||v>top[4].v){top.push({v,k,c:BOX.map(p=>{const x=p[0]-815,y=p[1]-1130;return[cx+k*(x*cs-y*sn),cy+k*(x*sn+y*cs)]})});top.sort((a,b)=>b.v-a.v);if(top.length>5)top.pop()}}}return top}
+function finish(I,B,cand){cand.sort((a,b)=>b.v-a.v);let best=null;for(const x of cand.slice(0,4)){const r=climb(B,x.c,x.k,0,[48,24,12,6]);r.k=x.k;if(!best||r.v>best.v)best=r;if(r.v>.6)break}
+const f=climb(B,best.c,best.k,1,[10,5,2.5]);if(f.v<.3)return null;const h=refine(I,f.h);const v=ncc(B,h,best.k,1);return quality(I,h)>.85&&v>.38?{h,v}:null}
 function autoFind(I){const B=plane(I),pc=paperCorners(I),full=[[0,0],[I.w,0],[I.w,I.h],[0,I.h]],cand=[];
 for(const q of[pc,full])for(let rot=0;rot<4;rot++){const d=q.map((_,i)=>q[(i+rot)%4]),g=homog(T.paper,d),c=BOX.map(p=>map(g,p)),k=Math.hypot(c[1][0]-c[0][0],c[1][1]-c[0][1])/1330;cand.push({c,k,v:ncc(B,g,k,0)})}
-cand.sort((a,b)=>b.v-a.v);let best=null;for(const x of cand.slice(0,3)){const r=climb(B,x.c,x.k,0,[48,24,12,6]);r.k=x.k;if(!best||r.v>best.v)best=r;if(r.v>.6)break}
-const f=climb(B,best.c,best.k,1,[10,5,2.5]);if(f.v<.45)return null;const h=refine(I,f.h);return quality(I,h)>.72&&ncc(B,h,best.k,1)>.5?h:null}
-function fill(I,h,p){const bg=[];for(const[c,s]of CIRC){const q=map(h,[p[0]+c*16,p[1]+s*16]);bg.push(px(I,q[0],q[1],0))}bg.sort((a,b)=>a-b);const lim=bg[8]*0.63;let n=0,t=0;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){if(x*x+y*y>64)continue;const q=map(h,[p[0]+x,p[1]+y]);t++;if(px(I,q[0],q[1],0)<lim)n++}return n/t}
+const a=finish(I,B,cand);if(a&&a.v>.5)return a.h;
+for(const rot of I.h>=I.w?[0]:[-Math.PI/2,Math.PI/2]){const t=search(B,I,rot);if(t[0].v<.25)continue;const r=finish(I,B,t);if(r)return r.h}
+return a?a.h:null}
+function fill(I,h,p){const bg=[];for(const[c,s]of CIRC){const q=map(h,[p[0]+c*16,p[1]+s*16]);bg.push(px(I,q[0],q[1],I.fc))}bg.sort((a,b)=>a-b);const lim=bg[8]*0.63;let n=0,t=0;for(let y=-8;y<=8;y++)for(let x=-8;x<=8;x++){if(x*x+y*y>64)continue;const q=map(h,[p[0]+x,p[1]+y]);t++;if(px(I,q[0],q[1],I.fc)<lim)n++}return n/t}
 function read(I,h){const ans=[],flag=[],pos=[];for(let i=0;i<90;i++){const P=T.q[i].map(p=>snap(I,h,p,3,1).p),f=P.map(p=>fill(I,h,p));pos.push(P);const on=f.map((v,j)=>v>.5?j+1:0).filter(Boolean),mid=f.some(v=>v>.22&&v<=.5);ans.push(on.length==1?on[0]:on.length?9:0);flag.push(mid||on.length>1)}const sf=T.set.map(p=>fill(I,h,snap(I,h,p,4,1).p)),on=sf.map((v,j)=>v>.45?'ABCD'[j]:'').join('');return{ans,flag,pos,set:on.length==1?on:''}}
 /* ---------- marking ---------- */
 const parseKey=s=>(s||'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/[^1-4*]/g,'');
@@ -98,7 +108,7 @@ $('files').onchange=addFiles;$('cam').onchange=addFiles;
 async function next(){const f=queue.shift();$('prog').textContent=f?'वाचत आहे… बाकी '+queue.length:'';if(!f){cur=null;$('rev').hidden=true;return}
 cur={name:f.name};const url=URL.createObjectURL(f),img=new Image();img.src=url;try{await img.decode()}catch(e){alertBox('हा फोटो उघडला नाही: '+f.name);return next()}
 const k=Math.min(1,2200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};$('rev').hidden=false;$('seat').value=lastC;who();
+cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};inkType(cur.I);{const p=cur.I.pc==0?'MAT':'SAT';if($('paper').value!=p){$('paper').value=p;$('paper').dispatchEvent(new Event('change'))}}$('rev').hidden=false;$('seat').value=lastC;who();
 await new Promise(r=>setTimeout(r,30));const h=autoFind(cur.I);$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');$('rev').scrollIntoView()}
 function alertBox(t){$('prog').textContent=t}
 function apply(h){Object.assign(cur,read(cur.I,h),{h,tap:null});$('set').value=cur.set;draw()}
@@ -109,13 +119,13 @@ $('cv').onclick=e=>{if(!cur||!cur.tap)return;const v=$('cv'),r=v.getBoundingClie
 if(cur.tap.length<4)$('msg').textContent='आता टॅप करा: '+NAMES[cur.tap.length];else{const q=T.q,h=homog([q[0][0],q[75][3],q[89][3],q[24][0]],cur.tap);apply(refine(cur.I,h))}};
 function draw(){const v=$('cv'),x=v.getContext('2d');v.width=cur.c.width;v.height=cur.c.height;x.drawImage(cur.c,0,0);const set=$('set').value,k=keyOf(set),ok=k.length==90;x.lineWidth=3;
 cur.ans.forEach((a,i)=>{if(a>=1&&a<=4){const q=map(cur.h,cur.pos[i][a-1]);x.strokeStyle=!ok?'#06c':(k[i]=='*'||+k[i]==a)?'#0a0':'#e00';x.beginPath();x.arc(q[0],q[1],cur.c.width/110,0,7);x.stroke()}});
-const m=mark(cur.ans,set);$('score').textContent=m?'गुण: '+m.t+'/90':'';
+const m=mark(cur.ans,set);$('score').textContent=m?$('paper').value+' गुण: '+m.t+'/90 · बरोबर '+m.t+', चूक '+(90-m.t):!set?'गुण पाहण्यासाठी संच निवडा':'';
 const nf=cur.flag.filter(Boolean).length;$('msg').textContent=(!set?'संच निवडा. ':!ok?'या संचाची उत्तरसूची अपूर्ण आहे. ':'')+(nf?nf+' प्रश्न पाहून खात्री करा.':'');
 $('qs').innerHTML='';cur.ans.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+': '+(a==9?'✕':a||'–');b.className=(ok&&set?(k[i]=='*'||+k[i]==a?'c':'w'):'')+(cur.flag[i]?' f':'');b.onclick=()=>{cur.ans[i]=a==4?9:a==9?0:a+1;draw()};$('qs').appendChild(b)})}
 $('set').onchange=()=>cur&&cur.ans&&draw();
 let armed='',unknown='',lastC='';
 let busy=false;
-$('save').onclick=async()=>{if(busy||!cur||!cur.ans)return;const seat=num($('seat').value),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
+$('save').onclick=async()=>{if(busy||!cur)return;if(!cur.ans){$('msg').textContent='ही पत्रिका अजून वाचलेली नाही. सांगितलेले ४ गोल टॅप करा, किंवा "वगळा" दाबून नवीन फोटो काढा.';$('msg').scrollIntoView({block:'center'});return}const seat=num($('seat').value),set=$('set').value,p=$('paper').value;if(!/^\d+$/.test(seat)||!set){$('msg').textContent='बैठक क्रमांक व संच भरा.';return}
 if(Object.keys(ros).length&&!ros[seat]&&unknown!=seat){unknown=seat;$('msg').textContent='हा क्रमांक यादीत नाही. तरीही जतन करण्यासाठी पुन्हा दाबा.';return}
 const same=x=>x.seat==seat&&(x.p||'SAT')==p,force=armed==p+seat;
 if(res.some(same)&&!force){armed=p+seat;$('msg').textContent='हा बैठक क्रमांक आधी जतन आहे. बदलण्यासाठी पुन्हा "जतन करा" दाबा.';return}
