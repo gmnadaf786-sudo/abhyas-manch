@@ -36,6 +36,10 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <button id="save">जतन करा व पुढे</button><button class="sec" id="manual">४ कोपरे स्वतः निवडा</button><button class="sec" id="skip">वगळा</button></section>
 <section><h2>निकाल <small id="n"></small></h2><div id="list"></div>
 <button id="xl">केंद्रनिहाय निकाल (Excel)</button><br><button class="sec" id="csv">CSV (Excel) डाउनलोड</button><div id="dl"></div><small>निकाल सर्व्हरवर एकत्र होतात. खाली अलीकडील ३० दिसतात; Excel मध्ये सर्व येतात.</small></section>
+<section id="view" hidden><button id="vbtn">👁 विद्यार्थीनिहाय निकाल पाहा</button><div id="vbox" hidden>
+केंद्र <select id="vc"></select> ब्लॉक <select id="vb"></select> क्रम <select id="vo"><option value="r">बैठक क्रमांक</option><option value="m">जास्त गुण आधी</option></select>
+<input id="vq" placeholder="नाव, बैठक क्रमांक किंवा शाळा शोधा" style="width:100%;margin-top:6px"><div id="vsum" style="font-weight:700;margin:6px 0"></div>
+<div style="overflow-x:auto"><table id="vt" style="width:100%;border-collapse:collapse;font-size:13px"></table></div><button class="sec" id="vmore" hidden>आणखी दाखवा</button></div></section>
 <details id="adm"><summary>⚙ समन्वयक सेटिंग (यादी, उत्तरसूची)</summary>
 <section id="rsec"><h2>विद्यार्थी यादी <small id="rn"></small></h2>
 <label class="btn">यादी (Excel) जोडा<input id="rf" type="file" accept=".xlsx,.xls,.csv" multiple hidden></label><button class="sec" id="rx">यादी काढून टाका</button>
@@ -185,8 +189,23 @@ const wait=[];for(const r of res.filter(x=>x.u&&!x.c)){const k=await call('nmsav
 wait.push(...res.filter(x=>x.u&&x.c));
 const n=await call('nmget',{rv});if(n&&n.ok)j.res=n.res;
 res=[...j.res.filter(x=>!wait.some(w=>!w.c&&w.seat==x.seat&&w.p==x.p)),...wait];store('omrRes',res);
-$('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();if(cur&&cur.ans)draw()}finally{syncing=false}}
+$('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();$('view').hidden=!canView();vDraw();if(cur&&cur.ans)draw()}finally{syncing=false}}
 $('sync').onclick=sync;
 let kt;$('key').addEventListener('input',()=>{if(!mine())return;store('omrDirty',1);clearTimeout(kt);kt=setTimeout(async()=>{if(await pushSetup({keys}))store('omrDirty',0)},1500)});
+/* ---------- BEO / समन्वयक: विद्यार्थीनिहाय निकाल ---------- */
+let vlim=100;
+const canView=()=>/^(BEO|273502|2735|AEO[1-3])$/.test(sg('o_u'))||(!!owner&&owner==sg('o_u'));
+function vOpts(el,vals,all){const v=el.value;el.innerHTML='';for(const x of['',...vals]){const o=document.createElement('option');o.value=x;o.textContent=x||all;el.appendChild(o)}el.value=vals.includes(v)?v:''}
+function vData(){const got={};for(const r of res){(got[r.seat]=got[r.seat]||{})[r.p||'SAT']=mark([...r.ans].map(Number),r.set,r.p||'SAT')}
+return[...new Set([...Object.keys(ros),...Object.keys(got)])].sort().map(roll=>{const s=ros[roll]||{},g=got[roll]||{},M=g.MAT?g.MAT.t:'',S=g.SAT?g.SAT.t:'';return{roll,n:s.n||'यादीत नाही',b:s.b||'',s:s.s||'',M,S,hm:'MAT'in g,hs:'SAT'in g,t:M===''&&S===''?'':(+M||0)+(+S||0)}})}
+function vDraw(){if($('vbox').hidden)return;const all=vData();vOpts($('vc'),[...new Set(all.map(x=>centre(x.roll)))].sort(),'सर्व');const c=$('vc').value,inC=all.filter(x=>!c||centre(x.roll)==c);
+vOpts($('vb'),c?[...new Set(inC.map(x=>x.b).filter(Boolean))].sort((a,b)=>a-b):[],'सर्व');const b=$('vb').value,q=$('vq').value.trim().toLowerCase();
+const L=inC.filter(x=>(!b||x.b==b)&&(!q||(x.roll+' '+x.n+' '+x.s).toLowerCase().includes(q)));if($('vo').value=='m')L.sort((a,z)=>(z.t===''?-1:z.t)-(a.t===''?-1:a.t));
+$('vsum').textContent='विद्यार्थी '+L.length+' · MAT तपासले '+L.filter(x=>x.hm).length+' · SAT तपासले '+L.filter(x=>x.hs).length;
+const T_=$('vt');T_.innerHTML='';const row=(cells,tag)=>{const tr=document.createElement('tr');cells.forEach(v=>{const td=document.createElement(tag||'td');td.textContent=v;td.style.cssText='border-bottom:1px solid var(--line);padding:6px 3px;text-align:left;vertical-align:top';tr.appendChild(td)});T_.appendChild(tr);return tr};
+row(['विद्यार्थी','MAT','SAT','एकूण'],'th');for(const x of L.slice(0,vlim)){const tr=row([x.n,x.hm&&x.M===''?'✓':x.M,x.hs&&x.S===''?'✓':x.S,x.t]);const sm=document.createElement('small');sm.style.display='block';sm.textContent=x.roll+(x.b?' · ब्लॉक '+x.b:'')+(x.s?' · '+x.s:'');tr.firstChild.appendChild(sm)}
+$('vmore').hidden=L.length<=vlim}
+$('vbtn').onclick=async()=>{const open=$('vbox').hidden;$('vbox').hidden=!open;$('vbtn').textContent=open?'✕ निकाल बंद करा':'👁 विद्यार्थीनिहाय निकाल पाहा';if(open){vlim=100;vDraw();await sync();vDraw()}};
+for(const id of['vc','vb','vo'])$(id).onchange=()=>{vlim=100;vDraw()};$('vq').oninput=()=>{vlim=100;vDraw()};$('vmore').onclick=()=>{vlim+=200;vDraw()};
 showKey();list();rosInfo();sync();
 </script></body></html>
