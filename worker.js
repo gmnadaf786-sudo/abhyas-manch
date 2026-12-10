@@ -1111,7 +1111,7 @@ async function spCentre(p,env,t,b){
   if(p==='/api/o/spcm'){ // कला/क्रीडा समिती (पंच): केंद्रातील शिक्षकांमधून निवड
     const ts=(await env.DB.prepare("SELECT t.shalarth sh,t.name n,t.udise u,t.mobile m FROM teachers t JOIN sch_center c ON c.udise=t.udise AND c.code=? WHERE t.status='ok' ORDER BY t.udise,t.name").bind(t.uname).all()).results||[];
     const ok=new Set(ts.map(x=>x.sh));
-    if(Array.isArray(b&&b.sel)){const ins=[];for(const it of b.sel){const sh=String(it&&it.sh||'');if(!ok.has(sh))continue;for(const g of ['A','S'])if(Array.isArray(it.g)&&it.g.includes(g))ins.push(env.DB.prepare('INSERT OR IGNORE INTO sp_cm(sh,grp) VALUES(?,?)').bind(sh,g))}
+    if(Array.isArray(b&&b.sel)){const ins=[];for(const it of b.sel){const sh=String(it&&it.sh||'');if(!ok.has(sh))continue;for(const g of ['A','S','Q'])if(Array.isArray(it.g)&&it.g.includes(g))ins.push(env.DB.prepare('INSERT OR IGNORE INTO sp_cm(sh,grp) VALUES(?,?)').bind(sh,g))}
       await env.DB.batch([...[...ok].map(sh=>env.DB.prepare('DELETE FROM sp_cm WHERE sh=?').bind(sh)),...ins])}
     const sl=(await env.DB.prepare('SELECT sh,grp FROM sp_cm').all()).results||[];
     return J({ok:1,t:ts.map(x=>({...x,g:sl.filter(y=>y.sh===x.sh).map(y=>y.grp)})),schools:schools.map(x=>({u:x.u,n:x.n}))})}
