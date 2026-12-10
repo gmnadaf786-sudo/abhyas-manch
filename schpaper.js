@@ -192,4 +192,4 @@ function schSetMenu(pre){var c=schCls(),ks=schKs(),A=pre==='pm'?['प्रथ�
 
 function schIsT(){try{if(typeof TV!=='undefined'&&TV)return true}catch(e){}try{if(typeof RL!=='undefined'&&RL==='tch')return true}catch(e){}try{if(sessionStorage.getItem('am_tn'))return true}catch(e){}try{if(localStorage.getItem('am_role')==='tch')return true}catch(e){}return false}
 
-function schOmr(i,si){if(window.omOpenT)return omOpenT(i,si);var sc=document.createElement('script');sc.src='omr.js?v=3';sc.onload=function(){omOpenT(i,si)};document.head.appendChild(sc)}
+function schOmr(i,si){if(window.omOpenT)return omOpenT(i,si);var sc=document.createElement('script');sc.src='omr.js?v=4';sc.onload=function(){omOpenT(i,si)};document.head.appendChild(sc)}

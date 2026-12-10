@@ -2,7 +2,7 @@
 var OM={cls:4,med:'mr',pid:'',mode:'a',set:'A',pen:'',st:[],rs:[],idx:{},pp:{},key:null,ans:[],q:0,tab:'e'};
 var OMSN=['A','B','C','D'];
 /* दोन्ही ठिकाणी चालते: शाळा लॉगिन (school.html: X, api, esc) व शिक्षक लॉगिन (index.html: m, sx, सत्र टोकन) */
-function omTch(){return typeof api!=='function'}
+function omTch(){return typeof schPapers==='function'||typeof schCls==='function'}
 function OMX(){return typeof X!=='undefined'&&X?X:m}
 if(typeof esc!=='function')window.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 function omApi(a,b){b=b||{};if(!omTch())return api('/api/s/'+a,b);var t='';try{t=sessionStorage.getItem('am_t')||''}catch(e){}b.token=t;return fetch('/api/t/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(){return null})}
