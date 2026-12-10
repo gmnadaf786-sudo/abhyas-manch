@@ -200,14 +200,14 @@ XLSX.writeFile(wb,'NMMS_nikal.xlsx');$('dl').textContent=''};
 /* ---------- सर्व्हर ---------- */
 const sg=k=>{try{return sessionStorage.getItem(k)||''}catch(e){return ''}};
 function call(a,b){const t=sg('o_t');if(!t)return Promise.resolve(null);return fetch('/api/o/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,token:t,u:sg('o_u')}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined}).then(r=>r.json()).catch(()=>null)}
-let me='',owner='',rv=load('omrRv',''),syncing=false;
+let me='',owner=load('omrOwner',''),rv=load('omrRv',''),syncing=false;
 const myId=()=>{let u=me||sg('o_u').toUpperCase().replace(/\s/g,'');if(/^\d{7}$/.test(u))u='CLU'+u;return u==='273502'?'BEO':u};
 const mine=()=>!owner||owner==myId();
 function lock(){const m=mine();$('adm').hidden=!m;if(m&&!Object.keys(ros).length)$('adm').open=true}
 async function pushSetup(b){const j=await call('nmsetup',b);if(!j||!j.ok){$('net').textContent='⚠ यादी/उत्तरसूची सर्व्हरवर गेली नाही. 🔄 दाबा.';if(b.keys)store('omrDirty2',1);return false}if(b.ros){rv=j.rv;store('omrRv',rv)}owner=owner||myId();return true}
 async function sync(){if(syncing)return;if(!sg('o_t')){$('net').textContent='⚠ KP login करून या पानावर या. तोपर्यंत निकाल एकत्र होणार नाहीत.';return}syncing=true;$('net').textContent='जोडत आहे…';
 try{let j=await call('nmget',{rv});if(!j||!j.ok){$('net').textContent=j&&(j.e=='auth'||j.e=='pwchg')?'⚠ पुन्हा KP login करा.':j&&j.e=='na'?'⚠ या लॉगिनला परवानगी नाही.':'⚠ इंटरनेट नाही. निकाल फोनमध्ये ठेवले आहेत.';return}
-owner=j.owner;me=j.me;
+owner=j.owner;me=j.me;store('omrOwner',owner);showView();
 const some=o=>Object.values(o).some(Boolean);
 if(mine()&&load('omrDirty2',0)&&some(keys)){if(await pushSetup({keys})){store('omrDirty2',0);j.keys=keys}}else{keys=j.keys;store('omrKeys',keys)}
 if(j.ros){ros=j.ros;store('omrRoster',ros);rv=j.rv;store('omrRv',rv)}else if(!j.rv&&mine()&&Object.keys(ros).length)await pushSetup({ros});
@@ -215,7 +215,7 @@ const wait=[];for(const r of res.filter(x=>x.u&&!x.c)){const k=await call('nmsav
 wait.push(...res.filter(x=>x.u&&x.c));
 const n=await call('nmget',{rv});if(n&&n.ok)j.res=n.res;
 res=[...j.res.filter(x=>!wait.some(w=>!w.c&&w.seat==x.seat&&w.p==x.p)),...wait];store('omrRes',res);
-$('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();$('view').hidden=!canView();vDraw();if(cur&&cur.ans)draw()}finally{syncing=false}}
+$('net').textContent='✅ सर्व्हरशी जोडले'+(owner?' · समन्वयक: '+owner:'')+(wait.length?' · बाकी '+wait.length:'');showKey();rosInfo();lock();list();showView();vDraw();if(cur&&cur.ans)draw()}finally{syncing=false}}
 $('sync').onclick=sync;
 let kt;$('key').addEventListener('input',()=>{if(!mine())return;store('omrDirty2',1);clearTimeout(kt);kt=setTimeout(async()=>{if(await pushSetup({keys}))store('omrDirty2',0)},1500)});
 /* ---------- BEO / समन्वयक: विद्यार्थीनिहाय निकाल ---------- */
@@ -233,5 +233,7 @@ row(['विद्यार्थी','MAT','SAT','एकूण'],'th');for(cons
 $('vmore').hidden=L.length<=vlim}
 $('vbtn').onclick=async()=>{const open=$('vbox').hidden;$('vbox').hidden=!open;$('vbtn').textContent=open?'✕ निकाल बंद करा':'👁 विद्यार्थीनिहाय निकाल पाहा';if(open){vlim=100;vDraw();await sync();vDraw()}};
 for(const id of['vc','vb','vo'])$(id).onchange=()=>{vlim=100;vDraw()};$('vq').oninput=()=>{vlim=100;vDraw()};$('vmore').onclick=()=>{vlim+=200;vDraw()};
-showKey();list();rosInfo();sync();
+/* BEO / समन्वयक: view लगेच दाखवणे; मेनूतील "NMMS निकाल" (#view) थेट यादी उघडतो */
+function showView(){$('view').hidden=!(sg('o_t')&&canView());if(!$('view').hidden&&location.hash=='#view'&&$('vbox').hidden){$('vbox').hidden=false;$('vbtn').textContent='✕ निकाल बंद करा';vDraw();$('view').scrollIntoView()}}
+showKey();list();rosInfo();showView();sync();
 </script></body></html>
