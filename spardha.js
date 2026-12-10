@@ -133,11 +133,12 @@ function spBrCalc(js){var p=js.p,size=p.length,R=[],m0=[],m,prev;
 function spBrUi(id){var v=SPC.ev.filter(function(x){return x.id===id})[0],U=spUnits(v),js=spBrGet(id);SPB={id:id,v:v,U:U,js:js};
  var map={};U.forEach(function(u){map[u.k]=u});SPB.map=map;
  if(U.length<2){X.innerHTML='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+'</h2><p>सामने घेण्यासाठी किमान २ '+(v.tm?'संघ':'खेळाडू')+' लागतात (सध्या '+U.length+').</p></div>';return}
- if(js){var cur=U.map(function(u){return u.k}).sort().join(','),old=js.p.filter(function(x){return x}).sort().join(',');if(cur!==old){SPB.stale=1}}
+ if(js){var ab=js.ab||[],cur=U.map(function(u){return u.k}).filter(function(k){return ab.indexOf(k)<0}).sort().join(','),old=js.p.filter(function(x){return x}).sort().join(',');if(cur!==old){SPB.stale=1}}
  spBrDraw()}
 function spBrNm(k){var u=SPB.map[k];if(!u)return '—';return u.t+(SPB.v.tm?'':' · '+u.s)}
 function spBrDraw(){var v=SPB.v,js=SPB.js,NM=['','प्रथम','द्वितीय','तृतीय'],h='<button class="g" onclick="spResUi()">← मागे</button><div class="card"><h2>'+esc(spLab(v))+' – सामने</h2><p class="m">'+SPB.U.length+(v.tm?' संघ':' खेळाडू')+'. जोडी चिठ्ठीने ठरते. जिंकणाऱ्याच्या नावावर बटण दाबा. उपांत्य फेरीत हरलेल्यांचा तृतीय क्रमांकाचा सामना होतो.</p>';
- if(!js){h+='<button onclick="spBrDraw0()">🎲 चिठ्ठी काढा (जोड्या ठरवा)</button></div>';X.innerHTML=h;return}
+ if(!js){var ab0=SPB.ab||[];h+='<p><b>उपस्थित असलेल्यांवरच ✔ ठेवा.</b> गैरहजर असलेल्यांचा ✔ काढा; त्यांना चिठ्ठीत घेतले जाणार नाही.</p>'+SPB.U.map(function(u,i){return '<label style="display:block;padding:6px 0"><input type="checkbox" class="brp" value="'+esc(u.k)+'"'+(ab0.indexOf(u.k)<0?' checked':'')+'> '+esc(spBrNm(u.k))+'</label>'}).join('')+'<button onclick="spBrDraw0()">🎲 चिठ्ठी काढा (जोड्या ठरवा)</button></div>';X.innerHTML=h;return}
+ if(js.ab&&js.ab.length)h+='<p class="m">गैरहजर: '+js.ab.map(spBrNm).map(esc).join(', ')+'</p>';
  if(SPB.stale)h+='<p class="er">नोंदणी बदलली आहे, म्हणून नवी चिठ्ठी काढा.</p>';
  var c=spBrCalc(js),R=c.R;
  var sm=[1,2,3].map(function(n){var k=Object.keys(c.rk).filter(function(x){return c.rk[x]===n})[0];return k?'<b>'+NM[n]+':</b> '+esc(spBrNm(k)):''}).filter(function(x){return x}).join('<br>');
@@ -149,8 +150,10 @@ function spBrMatch(key,m,no){var h='<div style="padding:8px 0;border-bottom:1px 
  if(m.auto&&!(m.a&&m.b))return h+'<div>'+esc(spBrNm(m.a||m.b))+' <small class="m">(बाय – पुढे)</small></div></div>';
  [m.a,m.b].forEach(function(k){h+=k?'<button class="'+(m.w===k?'':'g')+'" style="width:100%;margin:4px 0;text-align:left" onclick="spBrPick(\''+key+'\',\''+k+'\')">'+(m.w===k?'✔ ':'')+esc(spBrNm(k))+'</button>':'<div class="m" style="margin:4px 0">… (मागील सामना बाकी)</div>'});
  return h+'</div>'}
-function spBrDraw0(){var keys=SPB.U.map(function(u){return u.k});SPB.js=spBrBuild(keys);SPB.stale=0;spBrSave()}
-function spBrRedo(){if(!confirm('नवी चिठ्ठी काढली तर आधीचे सर्व सामन्यांचे निकाल पुसले जातील. पुढे जायचे?'))return;spBrDraw0()}
+function spBrDraw0(){var bx=document.querySelectorAll('.brp'),keys=[],ab=[];if(!bx.length){keys=SPB.U.map(function(u){return u.k})}else for(var i=0;i<bx.length;i++)(bx[i].checked?keys:ab).push(bx[i].value);
+ if(keys.length<2){alert('किमान २ उपस्थित '+(SPB.v.tm?'संघ':'खेळाडू')+' हवेत.');return}
+ SPB.js=spBrBuild(keys);SPB.js.ab=ab;SPB.stale=0;spBrSave()}
+function spBrRedo(){if(!confirm('नवी चिठ्ठी काढली तर आधीचे सर्व सामन्यांचे निकाल पुसले जातील. पुढे जायचे?'))return;SPB.ab=SPB.js.ab||[];SPB.js=null;spBrDraw()}
 function spBrPick(key,k){var js=SPB.js,cur=spBrCalc(js);if(js.w[key]===k)delete js.w[key];else js.w[key]=k;
  var c=spBrCalc(js),w={};c.R.forEach(function(rd,r){rd.forEach(function(m,mi){if(m.w&&!m.auto)w[r+','+mi]=m.w})});if(c.T&&c.T.w&&!c.T.auto)w.t=c.T.w;js.w=w;spBrSave()}
 function spBrSave(){var js=SPB.js,c=spBrCalc(js),items=SPB.U.map(function(u){return {k:u.k,rk:c.rk[u.k]||0,mk:''}}),id=SPB.id;
