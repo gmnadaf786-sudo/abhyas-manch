@@ -29,7 +29,7 @@ small{opacity:.75}canvas{width:100%;display:block;border-radius:8px;touch-action
 <div><small>संपूर्ण पत्रिका, सरळ वरून, सावलीशिवाय. गडद टेबलावर ठेवा. एकावेळी अनेक फोटो निवडता येतात.</small></div>
 <div id="prog"></div></section>
 <section id="rev" hidden><h2>पडताळणी</h2>
-<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <b id="score"></b></div>
+<div>बैठक क्र. <input id="seat" style="width:100%" inputmode="numeric"><div><button class="sec" id="prv">◀ मागचा</button><button class="sec" id="nxt">पुढचा (गैरहजर) ▶</button></div><div id="who" style="font-weight:700"></div>संच <select id="set"><option value="">?</option><option>A</option><option>B</option><option>C</option><option>D</option></select> <b id="score"></b></div>
 <canvas id="cv"></canvas><div id="msg"></div>
 <div id="qs" class="grid"></div>
 <small>प्रश्नावर टॅप केल्यास वाचलेले उत्तर बदलते (– → 1 → 2 → 3 → 4 → अवैध). पिवळी चौकट म्हणजे पत्रिका पाहून खात्री करा.</small><br>
@@ -98,7 +98,7 @@ $('files').onchange=addFiles;$('cam').onchange=addFiles;
 async function next(){const f=queue.shift();$('prog').textContent=f?'वाचत आहे… बाकी '+queue.length:'';if(!f){cur=null;$('rev').hidden=true;return}
 cur={name:f.name};const url=URL.createObjectURL(f),img=new Image();img.src=url;try{await img.decode()}catch(e){alertBox('हा फोटो उघडला नाही: '+f.name);return next()}
 const k=Math.min(1,2200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};$('rev').hidden=false;$('seat').value=lastC;$('who').textContent='';
+cur.c=c;cur.I={d:x.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};$('rev').hidden=false;$('seat').value=lastC;who();
 await new Promise(r=>setTimeout(r,30));const h=autoFind(cur.I);$('prog').textContent='बाकी फोटो: '+queue.length;if(h)apply(h);else startManual('पत्रिका आपोआप सापडली नाही.');$('rev').scrollIntoView()}
 function alertBox(t){$('prog').textContent=t}
 function apply(h){Object.assign(cur,read(cur.I,h),{h,tap:null});$('set').value=cur.set;draw()}
@@ -121,7 +121,7 @@ const same=x=>x.seat==seat&&(x.p||'SAT')==p,force=armed==p+seat;
 if(res.some(same)&&!force){armed=p+seat;$('msg').textContent='हा बैठक क्रमांक आधी जतन आहे. बदलण्यासाठी पुन्हा "जतन करा" दाबा.';return}
 const r={seat,set,p,ans:cur.ans.join('')};busy=true;$('msg').textContent='जतन करत आहे…';const j=await call('nmsave',{...r,force});busy=false;
 if(j&&j.e=='dup'){armed=p+seat;$('msg').textContent=j.who+' ने हीच पत्रिका वेगळ्या उत्तरांसह जतन केली आहे. पत्रिका तपासा; बदलण्यासाठी पुन्हा दाबा.';return}
-if(!j||!j.ok){r.u=1;r.f=force?1:0}else r.who=j.who;res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?centre(seat):'';list();next()};
+if(!j||!j.ok){r.u=1;r.f=force?1:0}else r.who=j.who;res=res.filter(x=>!same(x));res.push(r);armed='';if(!store('omrRes',res))$('dl').textContent='फोनमध्ये जतन होत नाही.';lastC=ros[seat]?(ros[+seat+1]?String(+seat+1):centre(seat)):'';list();next()};
 $('skip').onclick=()=>next();
 function list(){const L=$('list');L.innerHTML='';const papers=p=>res.filter(r=>(r.p||'SAT')==p).length;$('n').textContent='(SAT '+papers('SAT')+', MAT '+papers('MAT')+')';
 const show=[...res.filter(r=>r.u),...res.filter(r=>!r.u).slice(-30).reverse()];for(const r of show){const p=r.p||'SAT',m=mark([...r.ans].map(Number),r.set,p),d=document.createElement('div');d.className='row';const s=document.createElement('span');s.textContent=r.seat+(ros&&ros[r.seat]?' '+ros[r.seat].n:'')+' · '+p+' · संच '+r.set+' · '+(m?m.t+'/90'+(p=='SAT'?' ('+m.s.join(' + ')+')':''):'उत्तरसूची नाही')+(r.c?' · ⚠ '+r.c+' ने आधीच वेगळी तपासली आहे':r.u?' · ⏳ पाठवायचे बाकी':'');const b=document.createElement('button');b.className='sec';b.textContent='हटवा';b.onclick=async()=>{if(b.textContent=='हटवा'){b.textContent='नक्की?';return}if(!r.u){const j=await call('nmdel',{seat:r.seat,p});if(!j||!j.ok){b.textContent=j&&j.e=='na'?'दुसऱ्याची नोंद':'इंटरनेट नाही';return}}res=res.filter(x=>x!==r);store('omrRes',res);list()};d.append(s,b);L.appendChild(d)}}
@@ -142,6 +142,9 @@ if(!store('omrRoster',ros))msg.push('फोनमध्ये यादी ज�
 $('rx').onclick=e=>{const b=e.target;if(b.textContent!='नक्की काढायची?'){b.textContent='नक्की काढायची?';return}ros={};store('omrRoster',ros);pushSetup({ros});b.textContent='यादी काढून टाका';$('rm').textContent='';rosInfo();who();list()};
 function who(){const v=num($('seat').value),w=$('who'),s=ros[v];if(!Object.keys(ros).length||v.length<4){w.textContent='';return}w.textContent=s?s.n+' · ब्लॉक '+s.b+' · '+s.s:'यादीत हा क्रमांक नाही';w.style.color=s?'var(--ok)':'var(--no)'}
 $('seat').oninput=who;
+function step(d){const v=num($('seat').value);if(ros[+v+d]){$('seat').value=String(+v+d);who()}}
+$('prv').onclick=()=>step(-1);$('nxt').onclick=()=>step(1);
+$('paper').addEventListener('change',()=>{lastC='';$('seat').value='';who()});
 $('xl').onclick=async()=>{await sync();try{await lib()}catch(x){$('dl').textContent='इंटरनेट तपासून पुन्हा प्रयत्न करा.';return}
 const got={};for(const r of res){(got[r.seat]=got[r.seat]||{})[r.p||'SAT']=mark([...r.ans].map(Number),r.set,r.p||'SAT')}
 const all=[...new Set([...Object.keys(ros),...Object.keys(got)])].sort(),by={};for(const roll of all){const s=ros[roll]||{},g=got[roll]||{},M=g.MAT,S=g.SAT;(by[centre(roll)]=by[centre(roll)]||[]).push({b:+s.b||0,roll,row:[+s.b||'',+roll||roll,s.n||'यादीत नाही',s.m||'',s.s||'',M?M.t:'',S?S.s[0]:'',S?S.s[1]:'',S?S.s[2]:'',S?S.t:'',M&&S?M.t+S.t:'']})}
