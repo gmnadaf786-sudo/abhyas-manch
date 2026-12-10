@@ -423,6 +423,25 @@ async function patImport(env,r){if(PATD)return;
     await env.DB.batch(st)}
    await env.DB.prepare("INSERT OR REPLACE INTO cfg(k,v) VALUES('patmed','1')").run();await dcClr(env);PATD=true}catch(e){}}
 async function tcOf(env,ts){const ids=ts.map(x=>x.id),o=[];for(let i=0;i<ids.length;i+=80){const c=ids.slice(i,i+80);o.push(...((await env.DB.prepare('SELECT tid,cls,div FROM tclasses WHERE tid IN ('+c.map(()=>'?').join(',')+')').bind(...c).all()).results||[]))}return o}
+/* NMMS सराव OMR तपासणी (nmms.html): जत तालुक्यातील KP/अधिकारी लॉगिनचे निकाल एकत्र. पहिली यादी/उत्तरसूची भरणारा लॉगिन = समन्वयक (फक्त तोच त्या बदलू शकतो). */
+let NMOK=false;async function nmEns(env){if(NMOK)return;await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS nm_cfg(k TEXT PRIMARY KEY, v TEXT)'),env.DB.prepare('CREATE TABLE IF NOT EXISTS nm_res(seat TEXT, paper TEXT, st TEXT, ans TEXT, who TEXT, upd TEXT, PRIMARY KEY(seat,paper))')]);NMOK=true}
+async function nmmsApi(p,env,t,b){const me=t.uname,pf=offPf(me);
+  if(isOff(me)){if(pf!=='273502'&&pf!=='2735')return J({e:'na'},403)}else if(!(await env.DB.prepare("SELECT 1 x FROM sch_center WHERE code=? AND udise LIKE '273502%' LIMIT 1").bind(me).first()))return J({e:'na'},403);
+  await nmEns(env);const get=async k=>{const x=await env.DB.prepare('SELECT v FROM nm_cfg WHERE k=?').bind(k).first();return x?x.v:''};
+  const put=(k,v)=>env.DB.prepare('INSERT INTO nm_cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(k,v).run();
+  if(p==='/api/o/nmget'){const res=(await env.DB.prepare('SELECT seat,paper p,st "set",ans,who FROM nm_res ORDER BY upd').all()).results||[],rv=await get('rv'),o={ok:1,me,owner:await get('owner'),keys:JSON.parse(await get('keys')||'{}'),rv,res};if(rv&&b.rv!==rv)o.ros=JSON.parse(await get('ros')||'{}');return J(o)}
+  if(p==='/api/o/nmsetup'){await env.DB.prepare("INSERT OR IGNORE INTO nm_cfg(k,v) VALUES('owner',?)").bind(me).run();if((await get('owner'))!==me)return J({e:'owner'},403);
+    if(b.keys&&typeof b.keys==='object'){const k={};for(const n of ['A','B','C','D','MAT-A','MAT-B','MAT-C','MAT-D'])if(b.keys[n])k[n]=cl(b.keys[n],400);await put('keys',JSON.stringify(k))}
+    let rv=await get('rv');
+    if(b.ros&&typeof b.ros==='object'){const o={};for(const [s,v] of Object.entries(b.ros).slice(0,4000))if(/^\d{4,12}$/.test(s)&&v)o[s]={n:cl(v.n,80),b:cl(v.b,6),m:cl(v.m,12),s:cl(v.s,100)};const js=JSON.stringify(o);if(js.length>900000)return J({e:'big'},413);await put('ros',js);rv=String(Date.now());await put('rv',rv)}
+    return J({ok:1,rv})}
+  const seat=cl(b.seat,12),paper=b.p==='MAT'?'MAT':'SAT';if(!/^\d{1,12}$/.test(seat))return J({e:'seat'},400);
+  const old=await env.DB.prepare('SELECT st,ans,who FROM nm_res WHERE seat=? AND paper=?').bind(seat,paper).first();
+  if(p==='/api/o/nmsave'){const st=cl(b.set,1),ans=cl(b.ans,90);if(!/^[A-D]$/.test(st)||!/^[0-49]{90}$/.test(ans))return J({e:'data'},400);
+    if(old&&!b.force&&(old.st!==st||old.ans!==ans))return J({e:'dup',who:old.who});
+    await env.DB.prepare('INSERT INTO nm_res(seat,paper,st,ans,who,upd) VALUES(?,?,?,?,?,?) ON CONFLICT(seat,paper) DO UPDATE SET st=excluded.st,ans=excluded.ans,who=excluded.who,upd=excluded.upd').bind(seat,paper,st,ans,me,new Date().toISOString()).run();return J({ok:1,who:me})}
+  if(p==='/api/o/nmdel'){if(old&&old.who!==me&&(await get('owner'))!==me)return J({e:'na'},403);await env.DB.prepare('DELETE FROM nm_res WHERE seat=? AND paper=?').bind(seat,paper).run();return J({ok:1})}
+  return J({e:'nf'},404)}
 async function offApi(p,r,env){
   if(!p.startsWith('/api/o/'))return null;
   await slEnsure(env);await ixEnsure(env);const b=await body(r);
@@ -444,6 +463,7 @@ async function offApi(p,r,env){
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
   if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave'||p==='/api/o/spbr'||p==='/api/o/spcm')return spCentre(p,env,t,b);
+  if(/^\/api\/o\/nm(get|setup|save|del)$/.test(p))return nmmsApi(p,env,t,b);
   const kp=!isOff(t.uname);
   await snaFix(env);
   if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
