@@ -1104,7 +1104,7 @@ async function spCentre(p,env,t,b){
   if(p==='/api/o/spsave'){ // गुण/क्रमांक जतन: b.ev, b.items=[{k,rk,mk}]
     const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||!Array.isArray(b.items))return J({e:'args'},400);
     const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));
-    const ins=[];for(const it of b.items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,20);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
+    const ins=[];for(const it of b.items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
     await env.DB.batch([...[...ok].map(k=>env.DB.prepare('DELETE FROM sp_res WHERE ev=? AND k=?').bind(v.id,k)),...ins]);
     return J({ok:1,n:ins.length})}
   const res=(await env.DB.prepare('SELECT ev,k,rk,mk FROM sp_res').all()).results||[];
