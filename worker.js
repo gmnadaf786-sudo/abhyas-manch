@@ -1095,6 +1095,20 @@ async function spSchool(p,b,env,udise){
     return J({ok:1,rest,sub:upd})}
   return J({e:'nf'},404);
 }
+
+async function omApi(env,p,b,udise){ // शिष्यवृत्ती सराव OMR निकाल (शाळा व शिक्षक लॉगिन)
+    await omEns(env);
+    if(p==='/api/s/omrls'){
+      const st=(await env.DB.prepare('SELECT pen,cls c,div d,name n FROM roster WHERE udise=? AND cls IN (4,7) ORDER BY cls,div,name').bind(udise).all()).results||[];
+      const rs=(await env.DB.prepare('SELECT pen,paper,st,ans,sc,tot,sub,upd FROM sch_omr WHERE udise=?').bind(udise).all()).results||[];
+      return J({ok:1,st,rs})}
+    const pen=cl(b.pen,20).replace(/\D/g,''),pp=cl(b.paper,12);
+    if(!/^[pq][me]\d{2}#[a01]$/.test(pp)||!(await env.DB.prepare('SELECT 1 x FROM roster WHERE pen=? AND udise=? AND cls IN (4,7)').bind(pen,udise).first()))return J({e:'arg'},400);
+    if(p==='/api/s/omrdel'){await env.DB.prepare('DELETE FROM sch_omr WHERE udise=? AND pen=? AND paper=?').bind(udise,pen,pp).run();return J({ok:1})}
+    const ans=String(b.ans||''),sc=parseInt(b.sc),tot=parseInt(b.tot),sb=cl(JSON.stringify(Array.isArray(b.sub)?b.sub.slice(0,3).map(x=>[String(x&&x[0]||'').slice(0,30),parseInt(x&&x[1])||0,parseInt(x&&x[2])||0]):[]),300);
+    if(!/^[0-4]{1,120}$/.test(ans)||!/^[ABCD]$/.test(b.st)||!(sc>=0&&sc<=tot&&tot>=1&&tot<=120))return J({e:'arg'},400);
+    await env.DB.prepare('INSERT INTO sch_omr(udise,pen,paper,st,ans,sc,tot,sub,upd) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(udise,pen,paper) DO UPDATE SET st=excluded.st,ans=excluded.ans,sc=excluded.sc,tot=excluded.tot,sub=excluded.sub,upd=excluded.upd').bind(udise,pen,pp,b.st,ans,sc,tot,sb,new Date().toISOString()).run();
+    return J({ok:1})}
 let OMOK=false;async function omEns(env){if(OMOK)return;await env.DB.prepare('CREATE TABLE IF NOT EXISTS sch_omr(udise TEXT, pen TEXT, paper TEXT, st TEXT, ans TEXT, sc INTEGER, tot INTEGER, sub TEXT, upd TEXT, PRIMARY KEY(udise,pen,paper))').run();OMOK=true}
 async function spCentre(p,env,t,b){
   if(!Object.hasOwn(SP_CEN,t.uname))return J({e:'na'},403);
@@ -1266,19 +1280,7 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/schl'){ // इ. 4 थी व 7 वी: शिष्यवृत्ती नोंदणी माहिती (आधार मुखवटा)
     await kyEns(env);const rs=(await env.DB.prepare("SELECT r.pen,r.cls,r.div,r.name,r.med rmed,i.gender,i.dob idob,i.cat icat,i.father,i.mother,i.mobile imob,i.extra,k.a4,k.photo,k.aenr,k.mob,k.email,k.inc,k.dom,k.land,k.dis,k.wri,k.cat,k.med,k.dob FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen LEFT JOIN stu_kyc k ON k.pen=r.pen WHERE r.udise=? AND r.cls IN (4,7) ORDER BY r.cls,r.div,r.name").bind(t.udise).all()).results||[];
     return J({ok:1,key:env.AADHAAR_KEY?1:0,rows:rs.map(x=>{let e={};try{e=JSON.parse(x.extra||'{}')}catch(_){}return {pen:x.pen,c:x.cls,d:x.div,n:x.name,g:x.gender||'',f:x.father||'',mo:x.mother||'',rmed:x.rmed||'',idob:x.idob||'',icat:x.icat||'',imob:x.imob||'',iemail:e.email||'',icwsn:e.cwsn||'',a4:x.a4||'',ph:x.photo?1:0,k:Object.fromEntries(KYF.map(f=>[f,x[f]||'']))}})})}
-  if(p==='/api/s/omrls'||p==='/api/s/omrsave'||p==='/api/s/omrdel'){ // शिष्यवृत्ती सराव OMR निकाल
-    await omEns(env);
-    if(p==='/api/s/omrls'){
-      const st=(await env.DB.prepare('SELECT pen,cls c,div d,name n FROM roster WHERE udise=? AND cls IN (4,7) ORDER BY cls,div,name').bind(t.udise).all()).results||[];
-      const rs=(await env.DB.prepare('SELECT pen,paper,st,ans,sc,tot,sub,upd FROM sch_omr WHERE udise=?').bind(t.udise).all()).results||[];
-      return J({ok:1,st,rs})}
-    const pen=cl(b.pen,20).replace(/\D/g,''),pp=cl(b.paper,12);
-    if(!/^[pq][me]\d{2}#[a01]$/.test(pp)||!(await env.DB.prepare('SELECT 1 x FROM roster WHERE pen=? AND udise=? AND cls IN (4,7)').bind(pen,t.udise).first()))return J({e:'arg'},400);
-    if(p==='/api/s/omrdel'){await env.DB.prepare('DELETE FROM sch_omr WHERE udise=? AND pen=? AND paper=?').bind(t.udise,pen,pp).run();return J({ok:1})}
-    const ans=String(b.ans||''),sc=parseInt(b.sc),tot=parseInt(b.tot),sb=cl(JSON.stringify(Array.isArray(b.sub)?b.sub.slice(0,3).map(x=>[String(x&&x[0]||'').slice(0,30),parseInt(x&&x[1])||0,parseInt(x&&x[2])||0]):[]),300);
-    if(!/^[0-4]{1,120}$/.test(ans)||!/^[ABCD]$/.test(b.st)||!(sc>=0&&sc<=tot&&tot>=1&&tot<=120))return J({e:'arg'},400);
-    await env.DB.prepare('INSERT INTO sch_omr(udise,pen,paper,st,ans,sc,tot,sub,upd) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(udise,pen,paper) DO UPDATE SET st=excluded.st,ans=excluded.ans,sc=excluded.sc,tot=excluded.tot,sub=excluded.sub,upd=excluded.upd').bind(t.udise,pen,pp,b.st,ans,sc,tot,sb,new Date().toISOString()).run();
-    return J({ok:1})}
+  if(/^\/api\/s\/omr(ls|save|del)$/.test(p))return omApi(env,p,b,t.udise);
   if(p==='/api/s/schph'){await kyEns(env);const k=await env.DB.prepare('SELECT photo FROM stu_kyc WHERE pen=? AND udise=?').bind(cl(b.pen,20),t.udise).first();return J({ok:1,img:await kyImg(env,k&&k.photo)})}
   if(p==='/api/s/schlsave'){try{return await kySave(env,t,b)}catch(e){return J({e:'srv',m:String(e&&e.message||e).slice(0,120)},500)}}
 
@@ -2027,6 +2029,7 @@ async function ext(p,r,env){
     let pend=0,psc='';if(x.status!=='ok'&&x.udise){try{const q=await env.DB.prepare('SELECT s.name n,(SELECT code FROM sch_center WHERE udise=s.udise) c FROM schools s WHERE s.udise=?').bind(x.udise).first();if(q){psc=q.n||'';pend=q.c?1:0}}catch(e){}}
     return J({ok:1,token:tok,status:x.status,name:x.name,udise:x.udise,chg:x.chg?1:0,tmp:x.tmpid?1:0,sh:x.shalarth,pend,psc});
   }
+  if(/^\/api\/t\/omr(ls|save|del)$/.test(p)){const b=await body(r),t=await teacher(env,b,true);if(!t||!t.udise)return J({e:'auth'},401);return omApi(env,p.replace('/api/t/','/api/s/'),b,t.udise)}
   if(p==='/api/t/school'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);
     const u=cl(b.udise,11).replace(/\D/g,'');

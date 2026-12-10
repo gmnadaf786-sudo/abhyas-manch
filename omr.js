@@ -1,8 +1,15 @@
 /* शिष्यवृत्ती सराव OMR तपासणी – शाळा लॉगिन (इ. 4 थी व 7 वी). school.html: X, api, esc, home. नावे om/OM ने सुरू. ES5 */
 var OM={cls:4,med:'mr',pid:'',mode:'a',set:'A',pen:'',st:[],rs:[],idx:{},pp:{},key:null,ans:[],q:0,tab:'e'};
 var OMSN=['A','B','C','D'];
+/* दोन्ही ठिकाणी चालते: शाळा लॉगिन (school.html: X, api, esc) व शिक्षक लॉगिन (index.html: m, sx, सत्र टोकन) */
+function omTch(){return typeof api!=='function'}
+function OMX(){return typeof X!=='undefined'&&X?X:m}
+if(typeof esc!=='function')window.esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function omApi(a,b){b=b||{};if(!omTch())return api('/api/s/'+a,b);var t='';try{t=sessionStorage.getItem('am_t')||''}catch(e){}b.token=t;return fetch('/api/t/'+a,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(){return null})}
+function omBack(){if(omTch()&&OM.back){eval(OM.back);return}home()}
+function omOpenT(i,si){var d=SCHPI['SCH'+schCls()][i];OM.cls=schCls();OM.med=schKn()?'kn':'mr';OM.pid=d.id;OM.mode=si<0?'a':String(si);OM.back='schPaperRun('+i+','+si+')';OM.tab='e';OM.key=null;OM.idx={};omUi()}
 function omMed(){return OM.med==='kn'?'data/papers_kn/':'data/papers/'}
-function omUi(){X.innerHTML='<p class="m">लोड होत आहे…</p>';api('/api/s/omrls',{}).then(function(j){if(!j||!j.ok){X.innerHTML='<button class="g" onclick="home()">← मागे</button><div class="card"><p>लोड झाले नाही.</p></div>';return}OM.st=j.st||[];OM.rs=j.rs||[];omIdx(function(){omDraw()})})}
+function omUi(){OMX().innerHTML='<p class="m">लोड होत आहे…</p>';omApi('omrls',{}).then(function(j){if(!j||!j.ok){OMX().innerHTML='<button class="g" onclick="omBack()">← मागे</button><div class="card"><p>लोड झाले नाही.</p></div>';return}OM.st=j.st||[];OM.rs=j.rs||[];omIdx(function(){omDraw()})})}
 function omIdx(cb){var k=OM.med;if(OM.idx[k])return cb();fetch(omMed()+'index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){OM.idx[k]=d;cb()}).catch(function(){alert('पेपरची यादी मिळाली नाही.');cb()})}
 function omPapers(){var d=OM.idx[OM.med]||{};return (d['SCH'+OM.cls]||[]).filter(function(x){return /^[pq][me]\d{2}$/.test(x.id)})}
 function omSel(id,opts,cur,fn){return '<select id="'+id+'" onchange="'+fn+'" style="width:100%;padding:12px;font:inherit;border:1px solid #cbd5e1;border-radius:8px;margin:2px 0 8px">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(cur)?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select>'}
@@ -12,8 +19,9 @@ function omDraw(){
  var P=omPapers();if(P.length&&!P.some(function(x){return x.id===OM.pid}))OM.pid=P[0].id;
  var cur=P.filter(function(x){return x.id===OM.pid})[0],S=cur&&cur.s||['विषय १','विषय २'];
  var stu=OM.st.filter(function(x){return x.c===OM.cls});if(!stu.some(function(x){return x.pen===OM.pen}))OM.pen=stu.length?stu[0].pen:'';
- var h='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📝 सराव OMR तपासणी</h2><div style="display:flex;gap:8px;margin-bottom:8px">'+omChip('✍ उत्तरे भरा',OM.tab==='e',"OM.tab='e';omDraw()")+omChip('📋 निकाल यादी',OM.tab==='l',"OM.tab='l';omDraw()")+'</div></div>';
- if(OM.tab==='l'){X.innerHTML=h+omListHtml();return}
+ if(omTch())toolHead('📝 OMR तपासणी','इयत्ता '+OM.cls,OM.back||'schPapers()');
+ var h=(omTch()?'':'<button class="g" onclick="omBack()">← मागे</button>')+'<div class="card"><h2>📝 सराव OMR तपासणी</h2><div style="display:flex;gap:8px;margin-bottom:8px">'+omChip('✍ उत्तरे भरा',OM.tab==='e',"OM.tab='e';omDraw()")+omChip('📋 निकाल यादी',OM.tab==='l',"OM.tab='l';omDraw()")+'</div></div>';
+ if(OM.tab==='l'){OMX().innerHTML=h+omListHtml();return}
  h+='<div class="card"><b>वर्ग</b><div style="display:flex;gap:8px;margin:4px 0 8px">'+omChip('इ. ४ थी',OM.cls===4,'omSet(\'cls\',4)')+omChip('इ. ७ वी',OM.cls===7,'omSet(\'cls\',7)')+'</div>'
   +'<b>माध्यम</b><div style="display:flex;gap:8px;margin:4px 0 8px">'+omChip('मराठी',OM.med==='mr',"omSet('med','mr')")+omChip('कन्नड',OM.med==='kn',"omSet('med','kn')")+'</div>'
   +'<b>प्रश्नपत्रिका</b>'+omSel('omp',P.map(function(x){return [x.id,x.t]}),OM.pid,"omSet('pid',this.value)")
@@ -21,15 +29,15 @@ function omDraw(){
   +'<b>संच (OMR वर रंगवलेला)</b><div style="display:flex;gap:8px;margin:4px 0 8px">'+OMSN.map(function(c){return omChip(c,OM.set===c,"omSet('set','"+c+"')")}).join('')+'</div>'
   +'<b>विद्यार्थी</b>'+(stu.length?omSel('omst',stu.map(function(x){return [x.pen,(omHas(x.pen)?'✔ ':'')+x.d+' · '+x.n]}),OM.pen,"OM.pen=this.value"):'<p class="m">या वर्गात विद्यार्थी नाहीत.</p>')
   +(stu.length?'<button onclick="omStart()">✍ उत्तरे टाईप करून भरा</button><button class="g" onclick="omScanStart()">📷 OMR चा फोटो काढून तपासा</button>':'')+'</div>';
- X.innerHTML=h}
+ OMX().innerHTML=h}
 function omSet(k,v){OM[k]=v;if(k==='cls'||k==='med'){OM.pid='';OM.key=null;if(k==='med'){omIdx(omDraw);return}}omDraw()}
 /* ---- उत्तरसूची (छापलेल्या संचाप्रमाणेच) ---- */
-function omLoadFig(cb){var kn=OM.med==='kn'&&OM.cls===4,need=function(f,ok,next){if(ok())return next();var s=document.createElement('script');s.src=f;s.onload=s.onerror=function(){next()};document.head.appendChild(s)};
+function omLoadFig(cb){if(omTch()&&typeof schFigLoad==='function')return schFigLoad(cb);var kn=OM.med==='kn'&&OM.cls===4,need=function(f,ok,next){if(ok())return next();var s=document.createElement('script');s.src=f;s.onload=s.onerror=function(){next()};document.head.appendChild(s)};
  need('schfig.js?v=15',function(){return !!window.SCHFIG},function(){need('schfigkn.js?v=4',function(){return !kn||!!window.SCHFIGKN},cb)})}
 function omShuf(a,seed){a=a.slice();var x=seed;for(var j=a.length-1;j>0;j--){x=(x*1103515245+12345)&0x7fffffff;var r=x%(j+1),t=a[j];a[j]=a[r];a[r]=t}return a}
 function omSetK(qs,k){if(!k)return qs.slice();var B=[],i=0;while(i<qs.length){var q=qs[i],j=i+1;if(q.ps){while(j<qs.length&&qs[j].ps===q.ps)j++}B.push(qs.slice(i,j));i=j}
  var o=[];omShuf(B,k*37+11).forEach(function(b){b.forEach(function(q){o.push(q)})});return o}
-function omFig(sn,g,u){var o=SCHFIG.make;
+function omFig(sn,g,u){var o=SCHFIG.make;if(SCHFIG._kp){var r0=null;try{r0=o.call(SCHFIG,4,sn,g,u,1)[0]}catch(e){}return r0||null}
  if(OM.med==='kn'&&OM.cls===4){var E=sn==='तृतीय भाषा (इंग्रजी)',I=sn==='बुद्धिमत्ता चाचणी'||sn==='गणित';if(!E&&!I&&sn!=='प्रथम भाषा (मराठी)')return null;
   if(I){var K=window.SCHFIGKN;if(!K)return null;var out=null,t=0;while(!out&&t<10){t++;var r=[];try{r=o.call(SCHFIG,4,sn,g,u,1)||[]}catch(e){r=[]}
    r.forEach(function(q){if(out)return;var a=K.tx(q.q),b=q.e?K.tx(q.e):'',f=q.f?K.svg(q.f):'',os=q.o.map(K.opt);if(a==null||b==null||f==null||os.indexOf(null)>=0)return;out=q})}return out}}
@@ -46,13 +54,13 @@ function omKey(cb){var P=omPapers().filter(function(x){return x.id===OM.pid})[0]
  fetch(P.f,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){OM.pp[OM.med+OM.pid]=d;go(d)}).catch(function(){alert('प्रश्नपत्रिका मिळाली नाही.');cb(null)})}
 /* ---- उत्तरे टाईप करून भरणे ---- */
 function omStu(){return OM.st.filter(function(x){return x.pen===OM.pen})[0]||{n:'',d:''}}
-function omStart(){if(!OM.pid||!OM.pen)return;X.innerHTML='<p class="m">उत्तरसूची तयार होत आहे…</p>';omKey(function(k){if(!k){omDraw();return}
+function omStart(){if(!OM.pid||!OM.pen)return;OMX().innerHTML='<p class="m">उत्तरसूची तयार होत आहे…</p>';omKey(function(k){if(!k){omDraw();return}
  var pp=OM.pid+'#'+OM.mode,old=OM.rs.filter(function(r){return r.pen===OM.pen&&r.paper===pp})[0];
  OM.ans=[];for(var i=0;i<k.a.length;i++)OM.ans.push(old&&old.ans.length===k.a.length?+old.ans.charAt(i):0);OM.q=0;OM.res=0;omQ()})}
 function omPal(k){var h='<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px">';OM.ans.forEach(function(a,i){var cur=i===OM.q;h+='<button class="'+(a?'':'g')+'" style="margin:0;padding:8px 0;font-size:13px;'+(cur?'outline:3px solid #f59e0b;':'')+'" onclick="OM.q='+i+';omQ()">'+(i+1)+'</button>'});return h+'</div>'}
 function omQ(){var k=OM.key,n=k.a.length,i=OM.q,st=omStu(),sb='';k.sub.forEach(function(s){if(i>=s[1]&&i<s[1]+s[2])sb=s[0]});var done=OM.ans.filter(function(a){return a}).length;
  var btn=function(v,t){return '<button class="'+(OM.ans[i]===v?'':'g')+'" style="margin:0;padding:22px 0;font-size:26px;font-weight:800" onclick="omAns('+v+')">'+t+'</button>'};
- X.innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+' · संच '+OM.set+'</small><div style="font-weight:700">'+esc(sb)+'</div><div style="font-size:34px;font-weight:800;margin:6px 0">प्रश्न '+(i+1)+' / '+n+'</div><small class="m">भरलेले: '+done+' / '+n+'</small>'
+ OMX().innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+' · संच '+OM.set+'</small><div style="font-weight:700">'+esc(sb)+'</div><div style="font-size:34px;font-weight:800;margin:6px 0">प्रश्न '+(i+1)+' / '+n+'</div><small class="m">भरलेले: '+done+' / '+n+'</small>'
   +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 8px">'+btn(1,'1')+btn(2,'2')+btn(3,'3')+btn(4,'4')+'</div><button class="'+(OM.ans[i]===0?'':'g')+'" style="width:100%" onclick="omAns(0)">— रिकामे / अवैध (एकापेक्षा जास्त रंगवलेले)</button>'
   +'<div style="display:flex;gap:8px;margin-top:8px"><button class="g" style="flex:1;margin:0" onclick="omGo(-1)">◀ मागील</button><button class="g" style="flex:1;margin:0" onclick="omGo(1)">पुढील ▶</button></div>'+omPal()
   +'<button style="width:100%;margin-top:12px" onclick="omCheck()">✅ तपासा</button></div>'}
@@ -60,9 +68,9 @@ function omAns(v){OM.ans[OM.q]=v;if(OM.q<OM.ans.length-1)OM.q++;omQ();window.scr
 function omGo(d){OM.q=Math.max(0,Math.min(OM.ans.length-1,OM.q+d));omQ()}
 function omScore(ans){var k=OM.key,sc=0,wr=[],sub=k.sub.map(function(s){return [s[0],0,s[2]]});ans.forEach(function(a,i){if(a&&a===k.a[i]){sc++;k.sub.forEach(function(s,z){if(i>=s[1]&&i<s[1]+s[2])sub[z][1]++})}else wr.push(i+1)});return {sc:sc,tot:ans.length,sub:sub,wr:wr}}
 function omCheck(){var r=omScore(OM.ans),st=omStu(),blank=OM.ans.filter(function(a){return !a}).length;OM.res=r;
- X.innerHTML='<button class="g" onclick="omQ()">← उत्तरे पाहा / बदला</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+'</small><div style="font-size:42px;font-weight:800;margin:6px 0">'+r.sc+' / '+r.tot+'</div>'
+ OMX().innerHTML='<button class="g" onclick="omQ()">← उत्तरे पाहा / बदला</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+'</small><div style="font-size:42px;font-weight:800;margin:6px 0">'+r.sc+' / '+r.tot+'</div>'
   +r.sub.map(function(s){return '<div>'+esc(s[0])+': <b>'+s[1]+' / '+s[2]+'</b></div>'}).join('')+'<p class="m">न सोडवलेले / अवैध: '+blank+'</p><p class="m">चुकलेले प्रश्न क्र.: '+(r.wr.length?r.wr.join(', '):'—')+'</p><button onclick="omSave()">💾 जतन करा</button></div>'}
-function omSave(){var r=OM.res,pp=OM.pid+'#'+OM.mode,as=OM.ans.join('');api('/api/s/omrsave',{pen:OM.pen,paper:pp,st:OM.set,ans:as,sc:r.sc,tot:r.tot,sub:r.sub}).then(function(j){if(!j||!j.ok){alert('जतन झाले नाही. पुन्हा प्रयत्न करा.');return}
+function omSave(){var r=OM.res,pp=OM.pid+'#'+OM.mode,as=OM.ans.join('');omApi('omrsave',{pen:OM.pen,paper:pp,st:OM.set,ans:as,sc:r.sc,tot:r.tot,sub:r.sub}).then(function(j){if(!j||!j.ok){alert('जतन झाले नाही. पुन्हा प्रयत्न करा.');return}
   OM.rs=OM.rs.filter(function(x){return !(x.pen===OM.pen&&x.paper===pp)});OM.rs.push({pen:OM.pen,paper:pp,st:OM.set,ans:as,sc:r.sc,tot:r.tot,sub:JSON.stringify(r.sub),upd:new Date().toISOString()});
   var L=OM.st.filter(function(x){return x.c===OM.cls}),i=L.map(function(x){return x.pen}).indexOf(OM.pen);if(i>=0&&i<L.length-1)OM.pen=L[i+1].pen;OM.tab='e';omDraw();window.scrollTo(0,0)})}
 /* ---- निकाल यादी ---- */
@@ -71,7 +79,7 @@ function omListHtml(){var nm={};OM.st.forEach(function(x){nm[x.pen]=x});var L=OM
  if(!L.length)return '<div class="card"><p class="m">अजून कोणतेही निकाल भरलेले नाहीत.</p></div>';
  return '<div class="card"><button class="g" onclick="omCsv()">⬇ CSV (Excel)</button></div><div class="card" style="padding:6px 10px">'+L.map(function(x){var r=x.r,sb='';try{sb=JSON.parse(r.sub).map(function(s){return esc(s[0])+' '+s[1]+'/'+s[2]}).join(' · ')}catch(e){}
   return '<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #ddd;text-align:left"><div style="flex:1"><b>'+esc(x.s.n)+'</b><br><small class="m">इ.'+x.s.c+' '+esc(x.s.d)+' · '+esc(omPN(r.paper))+' · संच '+esc(r.st)+'<br>'+sb+'</small></div><div style="font-size:20px;font-weight:800">'+r.sc+'/'+r.tot+'</div><button class="g" style="margin:0;padding:6px 10px" onclick="omDel(\''+r.pen+'\',\''+r.paper+'\')">🗑</button></div>'}).join('')+'</div>'}
-function omDel(pen,pp){if(!confirm('हा निकाल काढायचा?'))return;api('/api/s/omrdel',{pen:pen,paper:pp}).then(function(j){if(j&&j.ok){OM.rs=OM.rs.filter(function(x){return !(x.pen===pen&&x.paper===pp)});omDraw()}})}
+function omDel(pen,pp){if(!confirm('हा निकाल काढायचा?'))return;omApi('omrdel',{pen:pen,paper:pp}).then(function(j){if(j&&j.ok){OM.rs=OM.rs.filter(function(x){return !(x.pen===pen&&x.paper===pp)});omDraw()}})}
 function omCsv(){var nm={};OM.st.forEach(function(x){nm[x.pen]=x});var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},o=[['इयत्ता','तुकडी','विद्यार्थी','PEN','प्रश्नपत्रिका','संच','गुण','एकूण','विषयनिहाय'].map(q).join(',')];
  OM.rs.forEach(function(r){var s=nm[r.pen]||{n:'',d:'',c:''},sb='';try{sb=JSON.parse(r.sub).map(function(z){return z[0]+' '+z[1]+'/'+z[2]}).join(' | ')}catch(e){}o.push([s.c,s.d,s.n,r.pen,omPN(r.paper),r.st,r.sc,r.tot,sb].map(q).join(','))});
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+o.join('\n')],{type:'text/csv;charset=utf-8'}));a.download='omr_nikal.csv';document.body.appendChild(a);a.click();a.remove()}
@@ -115,15 +123,15 @@ function omRead(g,w,h,n){var G=omGeo(n),D=omDark(g,w,h),B=omBlobs(D,w,h),Q=omQua
   if(mk.length===1){ans.push(mk[0]+1);fl.push(0)}else if(mk.length===0){ans.push(0);fl.push(1)}else{ans.push(0);fl.push(2)}}
  return {ans:ans,fl:fl,ps:ps,rad:rad,Q:Q}}
 function omScanStart(){omKey(function(k){if(!k)return;var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.style.display='none';
- inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;X.innerHTML='<p class="m">फोटो वाचत आहे…</p>';omScanImg(f)};document.body.appendChild(inp);inp.click()})}
+ inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;OMX().innerHTML='<p class="m">फोटो वाचत आहे…</p>';omScanImg(f)};document.body.appendChild(inp);inp.click()})}
 function omScanImg(f){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var mx=1800,sc=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc),cv=document.createElement('canvas');cv.width=w;cv.height=h;var cx=cv.getContext('2d');cx.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
   setTimeout(function(){var d=cx.getImageData(0,0,w,h).data,g=omGray(d,w,h),r=omRead(g,w,h,OM.key.a.length);
-   if(r.err){X.innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><p class="er">OMR च्या चार कोपऱ्यांतील काळ्या चौकोनी खुणा दिसल्या नाहीत.</p><p class="m">• संपूर्ण OMR (चारही कोपऱ्यांच्या खुणांसह) फोटोत यावा.<br>• उजेड चांगला असावा, सावली नको.<br>• कागद सपाट आणि फोटो सरळ वरून घ्या.<br>• निवडलेल्या पेपरचा OMR आहे का ते पाहा (प्रश्नसंख्या जुळली पाहिजे).</p><button onclick="omScanStart()">📷 पुन्हा फोटो घ्या</button><button class="g" onclick="omStart()">✍ टाईप करून भरा</button></div>';return}
+   if(r.err){OMX().innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><p class="er">OMR च्या चार कोपऱ्यांतील काळ्या चौकोनी खुणा दिसल्या नाहीत.</p><p class="m">• संपूर्ण OMR (चारही कोपऱ्यांच्या खुणांसह) फोटोत यावा.<br>• उजेड चांगला असावा, सावली नको.<br>• कागद सपाट आणि फोटो सरळ वरून घ्या.<br>• निवडलेल्या पेपरचा OMR आहे का ते पाहा (प्रश्नसंख्या जुळली पाहिजे).</p><button onclick="omScanStart()">📷 पुन्हा फोटो घ्या</button><button class="g" onclick="omStart()">✍ टाईप करून भरा</button></div>';return}
    OM.ans=r.ans;OM.fl=r.fl;OM.cv=cv;OM.scn=r;omScanView()},30)};im.onerror=function(){alert('फोटो उघडता आला नाही.')};im.src=u}
 function omScanView(){var r=OM.scn,cv=OM.cv,cx=cv.getContext('2d'),o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var c=o.getContext('2d');c.drawImage(cv,0,0);
  r.fl.forEach(function(f,i){for(var j=0;j<4;j++){var p=r.ps[i*4+j],on=OM.ans[i]===j+1;c.beginPath();c.arc(p[0],p[1],r.rad*(on?1.5:1.1),0,6.2832);c.lineWidth=on?3:1.5;c.strokeStyle=on?'#16a34a':f===2?'#dc2626':f===1?'#f59e0b':'rgba(80,80,80,.45)';c.stroke()}});
  var nb=r.fl.filter(function(f){return f===1}).length,nm=r.fl.filter(function(f){return f===2}).length,ok=r.fl.length-nb-nm,st=omStu(),bad=[];r.fl.forEach(function(f,i){if(f)bad.push((i+1)+(f===2?'(दोन)':'(रिकामे)'))});
- OM.res=0;X.innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+' · संच '+OM.set+'</small><h2>📷 स्कॅन निकाल</h2><p>वाचलेली उत्तरे: <b>'+ok+'</b> / '+r.fl.length+'<br>रिकामे: <b>'+nb+'</b> · एकापेक्षा जास्त रंगवलेले: <b>'+nm+'</b></p>'
+ OM.res=0;OMX().innerHTML='<button class="g" onclick="omDraw()">← मागे</button><div class="card"><small class="m">'+esc(st.d+' · '+st.n)+' · संच '+OM.set+'</small><h2>📷 स्कॅन निकाल</h2><p>वाचलेली उत्तरे: <b>'+ok+'</b> / '+r.fl.length+'<br>रिकामे: <b>'+nb+'</b> · एकापेक्षा जास्त रंगवलेले: <b>'+nm+'</b></p>'
   +(bad.length?'<p class="m">तपासा: '+bad.join(', ')+'</p>':'')+'<div style="overflow:auto;border:1px solid #ccc;margin:8px 0"><img id="omimg" style="width:100%;display:block" alt=""></div><small class="m">हिरवी वर्तुळे = वाचलेले उत्तर, पिवळे = रिकामे, लाल = एकापेक्षा जास्त. फोटो मोठा करून पाहता येईल.</small>'
   +'<button onclick="omCheck()">✅ तपासा</button><button class="g" onclick="OM.q=Math.max(0,OM.fl.findIndex(function(f){return f}));omQ()">✍ उत्तरे पाहा / दुरुस्त करा</button><button class="g" onclick="omScanStart()">📷 पुन्हा फोटो घ्या</button></div>';
  document.getElementById('omimg').src=o.toDataURL('image/jpeg',0.85)}
