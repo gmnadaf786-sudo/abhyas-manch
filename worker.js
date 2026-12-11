@@ -1080,7 +1080,7 @@ async function offApi(p,r,env){
   return J({e:'nf'},404);
 }
 /* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (फक्त SP_CEN मधील केंद्रे; प्रत्येक केंद्राची माहिती वेगळी) */
-const SP_CEN={CLU3603591:'गिरगाव',CLU3603600:'उटगी'},SP_END='2026-12-08',SP_ENDK={CLU3603600:'2026-12-13'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
+const SP_CEN={CLU3603591:'गिरगाव',CLU3603600:'उटगी',CLU3604076:'कडबगाव'},SP_END='2026-12-08',SP_ENDK={CLU3603600:'2026-12-13',CLU3604076:'2026-12-18'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
 const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,tm:max>SP_IND?1:0,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
  for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',SP_IND));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
