@@ -193,16 +193,6 @@ async function aEnc(env,s){const k=await aKey(env);if(!k)return null;const iv=cr
 async function aDec(env,s,k){try{k=k||await aKey(env);if(!k||!s)return '';const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12)))}catch(e){return ''}}
 const KYF=['aenr','mob','email','inc','dom','land','dis','wri','cat','med','dob'];
 async function kyImg(env,key){if(!key||!env.BOOKS)return '';const o=await env.BOOKS.get(key);if(!o)return '';const u=new Uint8Array(await o.arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'data:image/jpeg;base64,'+btoa(b)}
-/* लॉगिनशिवाय शिष्यवृत्ती फॉर्म (sk.html): केंद्र → शाळा → इयत्ता → विद्यार्थी. आधीची संवेदनशील माहिती कधीही परत दाखवत नाही. */
-async function pubSk(p,r,env){if(!p.startsWith('/api/pub/sk/'))return null;const b=await body(r);
-  if(p==='/api/pub/sk/list'){const ck='pubsk:list';{const h=await dcGet(env,ck,0);if(h)return J(h)}const cm=await jatCen(env),rs=(await env.DB.prepare('SELECT c.code,s.udise,s.name FROM sch_center c JOIN schools s ON s.udise=c.udise').all()).results||[],C={};
-    rs.forEach(x=>{if(!cm[x.code])return;(C[x.code]=C[x.code]||{n:cm[x.code],s:[]}).s.push([x.udise,x.name||x.udise])});const out={ok:1,c:Object.keys(C).map(k=>[k,C[k].n,C[k].s.sort((a,b)=>String(a[1]).localeCompare(String(b[1])))]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])))};await dcPut(env,ck,out,6*3600000);return J(out)}
-  const u=cl(b.udise,11).replace(/\D/g,'');if(u.length!==11)return J({e:'bad'},400);
-  const cm=await jatCen(env),sc=await env.DB.prepare('SELECT code FROM sch_center WHERE udise=?').bind(u).first();if(!sc||!cm[sc.code])return J({e:'na'},403);
-  if(p==='/api/pub/sk/stu'){await kyEns(env);const c=parseInt(b.cls)===7?7:4,rs=(await env.DB.prepare("SELECT r.pen,r.div,r.name,r.med rmed,i.gender,i.cat icat,k.a4,k.photo,k.inc,k.aenr FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen LEFT JOIN stu_kyc k ON k.pen=r.pen WHERE r.udise=? AND r.cls=? ORDER BY r.div,r.name").bind(u,c).all()).results||[];
-    return J({ok:1,key:env.AADHAAR_KEY?1:0,rows:rs.map(x=>({pen:x.pen,d:x.div,n:x.name,g:x.gender||'',cat:x.icat||'',med:x.rmed||'',ph:x.photo?1:0,ad:(x.a4||x.aenr)?1:0,inc:x.inc?1:0}))})}
-  if(p==='/api/pub/sk/save'){b.keep=1;try{const rs=await kySave(env,{udise:u},b),jj=await rs.clone().json();return jj.ok?J({ok:1}):rs}catch(e){return J({e:'srv',m:String(e&&e.message||e).slice(0,120)},500)}}
-  return J({e:'nf'},404)}
 async function kySave(env,t,b){
     await kyEns(env);const pen=cl(b.pen,20),ro=await env.DB.prepare('SELECT pen FROM roster WHERE pen=? AND udise=?').bind(pen,t.udise).first();if(!ro)return J({e:'nf'},404);
     const cur=await env.DB.prepare('SELECT * FROM stu_kyc WHERE pen=?').bind(pen).first()||{},v={};KYF.forEach(f=>{v[f]=cl(b.f&&b.f[f],f==='email'?80:40);if(b.keep&&!v[f])v[f]=cur[f]||''});
@@ -423,26 +413,6 @@ async function patImport(env,r){if(PATD)return;
     await env.DB.batch(st)}
    await env.DB.prepare("INSERT OR REPLACE INTO cfg(k,v) VALUES('patmed','1')").run();await dcClr(env);PATD=true}catch(e){}}
 async function tcOf(env,ts){const ids=ts.map(x=>x.id),o=[];for(let i=0;i<ids.length;i+=80){const c=ids.slice(i,i+80);o.push(...((await env.DB.prepare('SELECT tid,cls,div FROM tclasses WHERE tid IN ('+c.map(()=>'?').join(',')+')').bind(...c).all()).results||[]))}return o}
-/* NMMS सराव OMR तपासणी (nmms.html): जत तालुक्यातील KP/अधिकारी लॉगिनचे निकाल एकत्र. पहिली यादी/उत्तरसूची भरणारा लॉगिन = समन्वयक (फक्त तोच त्या बदलू शकतो). */
-let NMOK=false;async function nmEns(env){if(NMOK)return;await env.DB.batch([env.DB.prepare('CREATE TABLE IF NOT EXISTS nm_cfg(k TEXT PRIMARY KEY, v TEXT)'),env.DB.prepare('CREATE TABLE IF NOT EXISTS nm_res(seat TEXT, paper TEXT, st TEXT, ans TEXT, who TEXT, upd TEXT, PRIMARY KEY(seat,paper))')]);NMOK=true}
-async function nmmsApi(p,env,t,b){const me=t.uname,pf=offPf(me);
-  if(isOff(me)){if(pf!=='273502'&&pf!=='2735')return J({e:'na'},403)}else if(!(await env.DB.prepare("SELECT 1 x FROM sch_center WHERE code=? AND udise LIKE '273502%' LIMIT 1").bind(me).first()))return J({e:'na'},403);
-  await nmEns(env);const get=async k=>{const x=await env.DB.prepare('SELECT v FROM nm_cfg WHERE k=?').bind(k).first();return x?x.v:''};
-  const put=(k,v)=>env.DB.prepare('INSERT INTO nm_cfg(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(k,v).run();
-  if(p==='/api/o/nmget'){const res=(await env.DB.prepare('SELECT seat,paper p,st "set",ans,who FROM nm_res ORDER BY upd').all()).results||[],rv=await get('rv'),o={ok:1,me,owner:await get('owner'),keys:JSON.parse(await get('keys')||'{}'),rv,res};if(rv&&b.rv!==rv)o.ros=JSON.parse(await get('ros')||'{}');return J(o)}
-  if(p==='/api/o/nmsetup'){await env.DB.prepare("INSERT OR IGNORE INTO nm_cfg(k,v) VALUES('owner',?)").bind(me).run();if((await get('owner'))!==me)return J({e:'owner'},403);
-    if(b.keys&&typeof b.keys==='object'){const k={};for(const n of ['A','B','C','D','MAT-A','MAT-B','MAT-C','MAT-D'])if(b.keys[n])k[n]=cl(b.keys[n],400);await put('keys',JSON.stringify(k))}
-    let rv=await get('rv');
-    if(b.ros&&typeof b.ros==='object'){const o={};for(const [s,v] of Object.entries(b.ros).slice(0,4000))if(/^\d{4,12}$/.test(s)&&v)o[s]={n:cl(v.n,80),b:cl(v.b,6),m:cl(v.m,12),s:cl(v.s,100)};const js=JSON.stringify(o);if(js.length>900000)return J({e:'big'},413);await put('ros',js);rv=String(Date.now());await put('rv',rv)}
-    return J({ok:1,rv})}
-  let seat=cl(b.seat,12);const paper=b.p==='MAT'?'MAT':'SAT';if(!/^\d{1,12}$/.test(seat))return J({e:'seat'},400);
-  if(p==='/api/o/nmsave'&&seat.length>7){let ro={};try{ro=JSON.parse(await get('ros')||'{}')}catch(e){}if(ro[seat.slice(-7)])seat=seat.slice(-7)}
-  const old=await env.DB.prepare('SELECT st,ans,who FROM nm_res WHERE seat=? AND paper=?').bind(seat,paper).first();
-  if(p==='/api/o/nmsave'){const st=cl(b.set,1),ans=cl(b.ans,90);if(!/^[A-D]$/.test(st)||!/^[0-49]{90}$/.test(ans))return J({e:'data'},400);
-    if(old&&!b.force&&(old.st!==st||old.ans!==ans))return J({e:'dup',who:old.who});
-    await env.DB.prepare('INSERT INTO nm_res(seat,paper,st,ans,who,upd) VALUES(?,?,?,?,?,?) ON CONFLICT(seat,paper) DO UPDATE SET st=excluded.st,ans=excluded.ans,who=excluded.who,upd=excluded.upd').bind(seat,paper,st,ans,me,new Date().toISOString()).run();return J({ok:1,who:me})}
-  if(p==='/api/o/nmdel'){if(old&&old.who!==me&&(await get('owner'))!==me)return J({e:'na'},403);await env.DB.prepare('DELETE FROM nm_res WHERE seat=? AND paper=?').bind(seat,paper).run();return J({ok:1})}
-  return J({e:'nf'},404)}
 async function offApi(p,r,env){
   if(!p.startsWith('/api/o/'))return null;
   await slEnsure(env);await ixEnsure(env);const b=await body(r);
@@ -464,7 +434,6 @@ async function offApi(p,r,env){
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
   if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave'||p==='/api/o/spbr'||p==='/api/o/spcm')return spCentre(p,env,t,b);
-  if(/^\/api\/o\/nm(get|setup|save|del)$/.test(p))return nmmsApi(p,env,t,b);
   const kp=!isOff(t.uname);
   await snaFix(env);
   if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
@@ -1810,7 +1779,6 @@ async function pvApi(p,r,env){
 async function ext(p,r,env){
   // /api/s/login, /api/s/chpw and /api/s/result are shared by the school portal and PEN students:
   // student calls (PEN in body / Bearer token) must skip schoolApi, which would reject them.
-  {const pk=await pubSk(p,r,env);if(pk)return pk}
   {const pvs=await pvsApi(p,r,env);if(pvs)return pvs}
   {const pv=await pvApi(p,r,env);if(pv)return pv}
   if(!(await stuCall(p,r))){const sr=await schoolApi(p,r,env);if(sr)return sr}
