@@ -433,7 +433,7 @@ async function offApi(p,r,env){
   }
   const t=await offAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/o/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड (123456) बदलेपर्यंत दुसरे काही चालत नाही
-  if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave'||p==='/api/o/spbr'||p==='/api/o/spcm')return spCentre(p,env,t,b);
+  if(p==='/api/o/spchk'||p==='/api/o/splist'||p==='/api/o/spsave'||p==='/api/o/spbr'||p==='/api/o/spcm'||p==='/api/o/spph')return spCentre(p,env,t,b);
   const kp=!isOff(t.uname);
   await snaFix(env);
   if(p==='/api/o/payup'){if(!kp)return J({e:'kp'},403);return payPdf(env,b,t.uname)}
@@ -1060,6 +1060,10 @@ const spNow=()=>new Date(Date.now()+19800000).toISOString().slice(0,16).replace(
 // शाळेच्या पटावरील इयत्ता व मुले/मुली यांनुसार लागू स्पर्धा
 const spApp=st=>SP_EV.filter(v=>st.some(s=>(v.gr==='P'?s.c>=3&&s.c<=5:s.c>=6&&s.c<=8)&&(!v.g||s.g===v.g)));
 const spTouch=(env,udise,upd)=>env.DB.prepare('INSERT INTO sp_sub(udise,n,upd) VALUES(?,(SELECT COUNT(*) FROM sp_entry WHERE udise=?),?) ON CONFLICT(udise) DO UPDATE SET n=excluded.n,upd=excluded.upd').bind(udise,udise,upd);
+const SP_YR='2026-27';
+// या वर्षाचे विद्यार्थी फोटो {pen: dataURL}
+async function spPhotos(env,udise){const out={},rs=(await env.DB.prepare("SELECT k,v FROM cce_doc WHERE udise=? AND yr=? AND kind='ph' AND cls BETWEEN 3 AND 8 ORDER BY upd").bind(udise,SP_YR).all()).results||[];
+  for(const x of rs){let v=x.v;try{v=JSON.parse(x.v)}catch(e){}if(typeof v==='string'&&v.startsWith('data:image/'))out[x.k]=v;else delete out[x.k]}return out}
 async function spSchool(p,b,env,udise){
   const sc=await env.DB.prepare('SELECT c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.udise=?').bind(udise).first();
   if(!sc||!Object.hasOwn(SP_CEN,sc.code))return J({e:'na'},403);
@@ -1068,6 +1072,12 @@ async function spSchool(p,b,env,udise){
   await spEns(env);
   const st=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g,i.dob b,i.gr j FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls BETWEEN 3 AND 8 ORDER BY r.cls,r.div,r.name').bind(udise).all()).results||[];
   const app=spApp(st);
+  if(p==='/api/s/spphget')return J({ok:1,img:await spPhotos(env,udise)});
+  if(p==='/api/s/spphput'){ // फोटो CCE च्याच नोंदीत (cce_doc, kind 'ph') — प्रगती पुस्तकातही तोच दिसतो. अंतिम दिनांकानंतरही चालते.
+    const pen=String(b.pen||''),x=await env.DB.prepare('SELECT cls,div FROM roster WHERE pen=? AND udise=? AND cls BETWEEN 3 AND 8').bind(pen,udise).first();if(!x)return J({e:'args'},400);
+    const img=String(b.img||'');if(img&&(img.length>90000||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(img)))return J({e:'img'},400);
+    await env.DB.prepare("INSERT INTO cce_doc(udise,yr,cls,div,kind,k,v,tid,upd) VALUES(?,?,?,?,'ph',?,?,0,?) ON CONFLICT(udise,yr,cls,div,kind,k) DO UPDATE SET v=excluded.v,tid=excluded.tid,upd=excluded.upd").bind(udise,SP_YR,x.cls,x.div,pen,img?JSON.stringify(img):'null',new Date().toISOString()).run();
+    return J({ok:1})}
   if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
   if(!open)return J({e:'closed'},403);
   const upd=spNow();
@@ -1119,6 +1129,9 @@ async function spCentre(p,env,t,b){
     const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));
     const ins=[];for(const it of items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
     await env.DB.batch([...[...ok].map(k=>env.DB.prepare('DELETE FROM sp_res WHERE ev=? AND k=?').bind(v.id,k)),...ins]);return ins.length};
+  if(p==='/api/o/spph'){ // केंद्रातील एका शाळेच्या स्पर्धकांचेच फोटो
+    const u=String(b&&b.udise||''),mine=new Set(rows.filter(r=>r.udise===u).map(r=>r.pen));if(!mine.size)return J({ok:1,img:{}});
+    const all=await spPhotos(env,u),img={};for(const k of mine)if(all[k])img[k]=all[k];return J({ok:1,img})}
   if(p==='/api/o/spsave'){ // b.ev, b.items=[{k,rk,mk}]
     const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||!Array.isArray(b.items))return J({e:'args'},400);
     return J({ok:1,n:await saveRes(v,b.items)})}
@@ -1174,7 +1187,7 @@ async function schoolApi(p,r,env){
   }
   const t=await schoolAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/s/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड बदलेपर्यंत दुसरे काही चालत नाही
-  if(p.startsWith('/api/s/sp')&&['/api/s/spchk','/api/s/spget','/api/s/spev','/api/s/sprest'].includes(p))return spSchool(p,b,env,t.udise);
+  if(p.startsWith('/api/s/sp')&&['/api/s/spchk','/api/s/spget','/api/s/spev','/api/s/sprest','/api/s/spphget','/api/s/spphput'].includes(p))return spSchool(p,b,env,t.udise);
   if(p==='/api/s/pqlist'||p==='/api/s/pqdo'){
     await pqEns(env);
     if(p==='/api/s/pqlist'){const rs=(await env.DB.prepare("SELECT * FROM pwq WHERE role='T' AND udise=? ORDER BY ts DESC LIMIT 100").bind(t.udise).all()).results||[];return J({ok:1,n:rs.length,rows:b.c?[]:rs.map(x=>pqRow(x,{}))})}
@@ -2513,6 +2526,7 @@ async function ext(p,r,env){
       let q='SELECT cls,kind,k,v,upd FROM cce_doc WHERE udise=? AND yr=? AND ((cls=? AND div=?)'+(b.school?' OR cls=0':'')+')',pr=[ud,yr,cls,dv];
       if(kinds.length){q+=' AND kind IN ('+kinds.map(()=>'?').join(',')+')';pr=pr.concat(kinds)}
       const rows=(await env.DB.prepare(q).bind(...pr).all()).results;
+      for(const x of rows)if(x.kind==='ph'&&String(x.v).startsWith('data:'))x.v=JSON.stringify(x.v); // पान JSON.parse करते
       let my={ct:0,subs:[]};if(cls){try{await tcEns(env);const m=await env.DB.prepare('SELECT ct,subs FROM tclasses WHERE tid=? AND udise=? AND cls=? AND div=?').bind(t.id,ud,cls,dv).first();if(m)my={ct:m.ct?1:0,subs:String(m.subs||'').split(',').filter(Boolean)}}catch(e){}}
       let info={};if(cls){try{await schCols(env);const sc=await env.DB.prepare('SELECT name FROM schools WHERE udise=?').bind(ud).first();info.school=sc&&sc.name||'';
         let hm='';const h=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind('hm:'+ud).first();hm=h&&h.v||'';if(!hm){try{const h2=await env.DB.prepare('SELECT hm FROM school_sna WHERE udise=?').bind(ud).first();hm=h2&&h2.hm||''}catch(e){}}info.hm=hm;
