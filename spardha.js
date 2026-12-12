@@ -20,7 +20,7 @@ function spDraw(msg){var y=window.scrollY,tot=SP.ev.length,done=tot-spLeft().len
  var T=SPT.filter(function(t){return spIn(t[0]).length});if(T.length&&!spIn(SPK).length)SPK=T[0][0];
  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+T.map(function(t){var n=spIn(t[0]).length;return '<button class="'+(SPK===t[0]?'':'g')+'" style="margin:0;padding:10px 4px" onclick="spTab(\''+t[0]+'\')">'+t[1]+'<br><small style="color:inherit">'+(n-spLeft(t[0]).length)+'/'+n+(spLeft(t[0]).length?'':' ✔')+'</small></button>'}).join('')+'</div></div>';
  [['P','इ. 3 ते 5'],['U','इ. 6 ते 8']].forEach(function(g){var R=SP.ev.filter(function(v){return spSec(v)===SPK&&v.gr===g[0]});if(R.length)h+='<div class="card"><h2>'+g[1]+'</h2>'+R.map(spRow).join('')+'</div>'});
- var left=spLeft(SPK).length;h+='<div class="card"><p class="er">'+esc(msg||'')+'</p>'+(SP.open&&left?'<button class="g" onclick="spRest()">'+SPT.filter(function(t){return t[0]===SPK})[0][1].slice(3)+' मधील उरलेल्या '+left+' स्पर्धांना "नाही"</button>':'')+'<button class="g" onclick="spPrint()">🖨 आमची प्रवेश यादी</button><button class="g" onclick="spFormSch()">🖨 सांघिक खेळाडू यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtTmSch()">🖨 कला सामूहिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtInSch()">🖨 कला वैयक्तिक यादी (अधिकृत नमुना)</button></div>';
+ var left=spLeft(SPK).length;h+='<div class="card"><p class="er">'+esc(msg||'')+'</p>'+(SP.open&&left?'<button class="g" onclick="spRest()">'+SPT.filter(function(t){return t[0]===SPK})[0][1].slice(3)+' मधील उरलेल्या '+left+' स्पर्धांना "नाही"</button>':'')+'<button class="g" onclick="spPrint()">🖨 आमची प्रवेश यादी</button><button class="g" onclick="spFormSch()">🖨 सांघिक खेळाडू यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtTmSch()">🖨 कला सामूहिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtInSch()">🖨 कला वैयक्तिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spSpInSch()">🖨 क्रीडा वैयक्तिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spGround()">📐 मैदान आखणी व मापे</button></div>';
  X.innerHTML=h;if(SPE)spList();window.scrollTo(0,y)}
 function spDrop(){if(!SPE||!SPD)return true;if(!confirm('आधीची स्पर्धा Save केलेली नाही. बदल सोडायचे?'))return false;SPS[SPE]=SPOLD;SPD=false;return true}
 function spTab(k){if(!spDrop())return;SPK=k;SPE='';spDraw()}
@@ -45,7 +45,7 @@ function spPrint(){if(SPD){alert('आधी Save करा.');return}var by={};S
 var SPC=null;
 function spCen(){X.innerHTML='<p class="m">लोड होत आहे…</p>';api('/api/o/splist',{}).then(function(j){if(!j||!j.ok){X.innerHTML='<div class="card"><p>लोड झाले नाही.</p><button class="g" onclick="draw()">← मागे</button></div>';return}SPC=j;SPKN=j.kn||'';
  var done=j.schools.filter(function(s){return s.total&&s.done>=s.total}),left=j.schools.filter(function(s){return !(s.total&&s.done>=s.total)});
- X.innerHTML='<button class="g" onclick="draw()">← मागे</button><div class="card"><h2>🏆 स्पर्धा नोंदणी</h2><p>पूर्ण: <b>'+done.length+'</b> / '+j.schools.length+' शाळा · प्रवेश: <b>'+j.rows.length+'</b></p><button onclick="spCen()">↻ ताजे करा</button><button class="g" onclick="spCenPrint(\'A0\')">🖨 कला वैयक्तिक यादी</button><button class="g" onclick="spCenPrint(\'S0\')">🖨 क्रीडा वैयक्तिक यादी</button><button class="g" onclick="spCenPrint()">🖨 स्पर्धानिहाय यादी (सर्व)</button><button class="g" onclick="spSchPrint()">🖨 शाळानिहाय यादी</button><button class="g" onclick="spCsv()">⬇ CSV</button></div><div class="card"><h2>🤝 सांघिक याद्या</h2><button class="g" onclick="spTeamPrint(\'A\')">🎭 कला – सांघिक यादी</button><button class="g" onclick="spTeamPrint(\'S\')">🤼 क्रीडा – सांघिक यादी</button><button class="g" onclick="spFormCen()">🖨 सांघिक खेळाडू यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtTmCen()">🖨 कला सामूहिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtInCen()">🖨 कला वैयक्तिक यादी (अधिकृत नमुना)</button></div><div class="card"><h2>👥 कला / क्रीडा समिती (पंच)</h2><button onclick="spCm()">✍ शिक्षकांमधून निवड करा</button></div><div class="card"><h2>📝 गुणपत्रक व निकाल</h2><button class="g" onclick="spMarkPrint()">🖨 गुणपत्रक छापा (परीक्षकांसाठी)</button><button class="g" onclick="spArtGp()">🖨 कला गुणपत्रक (अधिकृत निकष)</button><button onclick="spResUi()">✍ गुण / क्रमांक भरा</button><button class="g" onclick="spResPrint()">🏅 निकाल यादी छापा</button></div>'+'<div class="card"><h2>बाकी / अपूर्ण शाळा ('+left.length+')</h2>'+(left.map(function(s){return '<div>'+esc(s.n)+' <small class="m">'+(s.done?s.total+' पैकी '+s.done:'सुरू नाही')+'</small></div>'}).join('')||'<p>सर्व शाळा पूर्ण.</p>')+'</div><div class="card"><h2>स्पर्धानिहाय संख्या</h2><table>'+j.ev.map(function(v){return '<tr><td>'+esc(spLabC(v))+'</td><td>'+j.rows.filter(function(r){return r.ev===v.id}).length+'</td></tr>'}).join('')+'</table></div>'})}
+ X.innerHTML='<button class="g" onclick="draw()">← मागे</button><div class="card"><h2>🏆 स्पर्धा नोंदणी</h2><p>पूर्ण: <b>'+done.length+'</b> / '+j.schools.length+' शाळा · प्रवेश: <b>'+j.rows.length+'</b></p><button onclick="spCen()">↻ ताजे करा</button><button class="g" onclick="spCenPrint(\'A0\')">🖨 कला वैयक्तिक यादी</button><button class="g" onclick="spCenPrint(\'S0\')">🖨 क्रीडा वैयक्तिक यादी</button><button class="g" onclick="spCenPrint()">🖨 स्पर्धानिहाय यादी (सर्व)</button><button class="g" onclick="spSchPrint()">🖨 शाळानिहाय यादी</button><button class="g" onclick="spCsv()">⬇ CSV</button></div><div class="card"><h2>🤝 सांघिक याद्या</h2><button class="g" onclick="spTeamPrint(\'A\')">🎭 कला – सांघिक यादी</button><button class="g" onclick="spTeamPrint(\'S\')">🤼 क्रीडा – सांघिक यादी</button><button class="g" onclick="spFormCen()">🖨 सांघिक खेळाडू यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtTmCen()">🖨 कला सामूहिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spArtInCen()">🖨 कला वैयक्तिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spSpInCen()">🖨 क्रीडा वैयक्तिक यादी (अधिकृत नमुना)</button><button class="g" onclick="spGround()">📐 मैदान आखणी व मापे</button></div><div class="card"><h2>👥 कला / क्रीडा समिती (पंच)</h2><button onclick="spCm()">✍ शिक्षकांमधून निवड करा</button></div><div class="card"><h2>📝 गुणपत्रक व निकाल</h2><button class="g" onclick="spMarkPrint()">🖨 गुणपत्रक छापा (परीक्षकांसाठी)</button><button class="g" onclick="spArtGp()">🖨 कला गुणपत्रक (अधिकृत निकष)</button><button onclick="spResUi()">✍ गुण / क्रमांक भरा</button><button class="g" onclick="spResPrint()">🏅 निकाल यादी छापा</button></div>'+'<div class="card"><h2>बाकी / अपूर्ण शाळा ('+left.length+')</h2>'+(left.map(function(s){return '<div>'+esc(s.n)+' <small class="m">'+(s.done?s.total+' पैकी '+s.done:'सुरू नाही')+'</small></div>'}).join('')||'<p>सर्व शाळा पूर्ण.</p>')+'</div><div class="card"><h2>स्पर्धानिहाय संख्या</h2><table>'+j.ev.map(function(v){return '<tr><td>'+esc(spLabC(v))+'</td><td>'+j.rows.filter(function(r){return r.ev===v.id}).length+'</td></tr>'}).join('')+'</table></div>'})}
 function spLabC(v){return spLab(v)}
 function spChest(){var m={},n=100;SPC.rows.forEach(function(r){if(!m[r.pen])m[r.pen]=++n});return m}
 // शाळानिहाय यादी: प्रत्येक शाळा वेगळ्या पानावर, आत स्पर्धानिहाय तक्ते (शाळा लॉगिनप्रमाणे)
@@ -289,4 +289,48 @@ function spArtTmCen(){var sn=spSn(),T=[];SPC.ev.filter(spArtTmEv).forEach(functi
  T.sort(function(a,b){return String(a.s).localeCompare(String(b.s),'mr')});spArtTm(T)}
 function spArtInCen(){var sn=spSn(),S={};SPC.rows.forEach(function(r){var x=S[r.udise]=S[r.udise]||{s:sn[r.udise]||r.udise,m:{}};(x.m[r.ev]=x.m[r.ev]||[]).push(r)});
  spArtIn(Object.keys(S).map(function(u){return S[u]}).sort(function(a,b){return String(a.s).localeCompare(String(b.s),'mr')}))}
+
+/* ---- क्रीडा वैयक्तिक: अधिकृत खेळाडू यादी (शाळा, गट, मुले/मुली निहाय) ---- */
+function spSpIn(S,EV){var P=[];S.forEach(function(x){['P','U'].forEach(function(g){['M','F'].forEach(function(sx){
+  var E=EV.filter(function(v){return v.gr===g&&v.g===sx&&!v.tm&&v.k==='S'});if(!E.some(function(v){return (x.m[v.id]||[]).length}))return;
+  var h=spStHd('खेळाडू विद्यार्थी यादी',x.s)+'<p><b>वैयक्तिक स्पर्धा</b> &nbsp; <b>गट:</b> '+spGat({gr:g,g:sx})+'</p><table>'+SPSTH;
+  E.forEach(function(v){var R=x.m[v.id]||[];h+='<tr><td colspan="7" class="c"><b>'+esc(v.n)+'</b></td></tr>';for(var i=0;i<Math.max(2,R.length);i++)h+=spStRow(i+1,R[i])});
+  P.push(h+'</table><div class="ft"><span>शिक्षक स्वाक्षरी</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक (सही व शिक्का)</span></div></div>')})})});
+ if(!P.length){alert('क्रीडा वैयक्तिक स्पर्धेत अजून नोंद नाही.');return}
+ spWin('खेळाडू विद्यार्थी यादी',SPOCSS+P.join(''),'')}
+function spSpInSch(){if(SPD){alert('आधी Save करा.');return}var m={};SP.ev.forEach(function(v){m[v.id]=spMine(v.id)});spSpIn([{s:SP.school,m:m}],SP.ev)}
+function spSpInCen(){var sn=spSn(),S={};SPC.rows.forEach(function(r){var x=S[r.udise]=S[r.udise]||{s:sn[r.udise]||r.udise,m:{}};(x.m[r.ev]=x.m[r.ev]||[]).push(r)});
+ spSpIn(Object.keys(S).map(function(u){return S[u]}).sort(function(a,b){return String(a.s).localeCompare(String(b.s),'mr')}),SPC.ev)}
+
+/* ---- मैदान आखणी व मापे (खो-खो, कबड्डी, लंगडी) ---- */
+function spSvg(w,h,b){return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;font:13px system-ui" fill="none" stroke="#000" stroke-width="1.5">'+b+'</svg>'}
+function spR(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'}
+function spL(a,b,c,d,dash){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>'}
+function spTx(x,y,t,rot,sz){return '<text x="'+x+'" y="'+y+'" fill="#000" stroke="none" text-anchor="middle"'+(sz?' font-size="'+sz+'"':'')+(rot?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+t+'</text>'}
+// आडवे / उभे मापाचे बाण
+function spDh(a,b,y,t){return spL(a,y,b,y)+spL(a,y-5,a,y+5)+spL(b,y-5,b,y+5)+spTx((a+b)/2,y-5,t)}
+function spDv(x,a,b,t){return spL(x,a,x,b)+spL(x-5,a,x+5,a)+spL(x-5,b,x+5,b)+spTx(x-6,(a+b)/2,t,1)}
+function spKhoSvg(){var k=30,X0=40,Y0=45,h=spR(X0,Y0,23*k,14*k),p1=X0+1.5*k,p2=X0+21.5*k,cy=Y0+7*k;
+ h+=spL(p1,Y0,p1,Y0+14*k,1)+spL(p2,Y0,p2,Y0+14*k,1)+spR(p1,cy-.15*k,20*k,.3*k);
+ for(var i=0;i<8;i++){var x=p1+(2.15+i*2.2)*k;h+=spR(x,Y0,.3*k,14*k)+spTx(x+.15*k,Y0+14*k+16,i+1)}
+ h+='<circle cx="'+p1+'" cy="'+cy+'" r="6" fill="#000"/><circle cx="'+p2+'" cy="'+cy+'" r="6" fill="#000"/>'+spTx(p1,cy-12,'पोल')+spTx(p2,cy-12,'पोल');
+ h+=spDh(X0,X0+23*k,22,'23 मी')+spDv(24,Y0,Y0+14*k,'14 मी')+spDh(p1,p2,Y0+2*k,'दोन पोलमधील अंतर 20 मी')+spDh(p1,p1+2.15*k,cy+2*k,'2.15')+spDh(p1+2.45*k,p1+4.35*k,cy+2*k,'1.90')+spDh(p2-2.15*k,p2,cy+2*k,'2.15')+spDh(X0,p1,Y0+14*k+40,'1.5 मी')+spDh(p2,X0+23*k,Y0+14*k+40,'1.5 मी');
+ return spSvg(760,520,h)}
+function spKabSvg(){var k=55,X0=45,Y0=45,m=X0+5.5*k,h=spR(X0,Y0,11*k,8*k)+spL(X0,Y0+k,X0+11*k,Y0+k)+spL(X0,Y0+7*k,X0+11*k,Y0+7*k)+spL(m,Y0,m,Y0+8*k);
+ [-4,-3,3,4].forEach(function(d){h+=spL(m+d*k,Y0+k,m+d*k,Y0+7*k)});
+ h+=spTx(m-3*k-6,Y0+4*k,'बॉक रेषा',1)+spTx(m-4*k-6,Y0+4*k,'बोनस रेषा',1)+spTx(m+3*k+16,Y0+4*k,'बॉक रेषा',1)+spTx(m+4*k+16,Y0+4*k,'बोनस रेषा',1)+spTx(m-6,Y0+4*k,'मध्य रेषा',1)+spTx(m-2*k,Y0+k*.65,'लॉबी 1 मी')+spTx(m-2*k,Y0+7*k+k*.65,'लॉबी 1 मी');
+ h+=spDh(X0,X0+11*k,22,'11 मी')+spDv(24,Y0,Y0+8*k,'8 मी')+spDh(m,m+3*k,Y0+2.5*k,'3 मी')+spDh(m+3*k,m+4*k,Y0+3*k,'1 मी')+spDh(m+4*k,m+5.5*k,Y0+2.5*k,'1.5 मी');
+ h+=spR(m-3*k,Y0+10*k,6*k,k);for(var i=1;i<6;i++)h+=spL(m-3*k+i*k,Y0+10*k,m-3*k+i*k,Y0+11*k);
+ h+=spDv(m-3*k-14,Y0+8*k,Y0+10*k,'2 मी')+spTx(m,Y0+11*k+20,'बसण्याची जागा 6 × 1 मी (मैदानापासून 2 मी)');
+ return spSvg(700,690,h)}
+function spLanSvg(){var k=50,X0=150,Y0=45,h=spR(X0,Y0,8*k,8*k)+spL(X0+4*k,Y0,X0+4*k,Y0+8*k),s=.5*k;
+ var grid=function(x,y){var o='';for(var i=0;i<3;i++)for(var j=0;j<3;j++)o+=spR(x+i*s,y+j*s,s,s);return o};
+ h+=grid(X0-3*s,Y0)+grid(X0-3*s,Y0+8*k-3*s)+grid(X0+8*k,Y0)+grid(X0+8*k,Y0+8*k-3*s)+spR(X0-k,Y0+3.5*k,k,k)+spR(X0+8*k,Y0+3.5*k,k,k);
+ h+=spDh(X0,X0+8*k,22,'8 मी')+spDv(X0-3*s-25,Y0,Y0+8*k,'8 मी')+spDh(X0,X0+4*k,Y0+8*k+25,'4 मी')+spDh(X0+4*k,X0+8*k,Y0+8*k+25,'4 मी')+spTx(X0-1.5*s,Y0+3*s+18,'0.5 × 0.5 मी बॉक्स')+spTx(X0+8*k+k,Y0+4.5*k+18,'1 × 1 मी बॉक्स');
+ return spSvg(700,490,h)}
+function spGround(){var pg=function(t,s,n){return '<div class="pg"><div class="oh"><b>'+t+'</b><br>'+s+'</div>'+n+'</div>'};
+ var css='<style>.hd{display:none}.pg{break-after:page;margin-bottom:30px}.pg:last-child{break-after:auto}.oh{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;line-height:1.6}</style>';
+ spWin('मैदान आखणी व मापे',css+pg('खो-खो मैदान (किशोर गट)','23 मी × 14 मी',spKhoSvg()+'<p>पोलमधील अंतर 20 मी · मधली पाटी 30 सेमी रुंद · पोलपासून पहिली फाटी 2.15 मी · फाट्यांमधील अंतर 1.90 मी · प्रत्येक फाटी 30 सेमी · दोन्ही टोकांना 1.5 मी मोकळी जागा (डी) · बसण्याचा बॉक्स 30 × 30 सेमी</p>')
+  +pg('कबड्डी मैदान (14 वर्षाखालील गट)','11 मी × 8 मी',spKabSvg()+'<p>मध्य रेषेपासून बॉक रेषा 3 मी · बॉक ते बोनस रेषा 1 मी · बोनस ते अंतिम रेषा 1.5 मी · दोन्ही बाजूंना लॉबी 1 मी · रेषेची रुंदी 3 ते 5 सेमी</p>')
+  +pg('लंगडी मैदान','8 मी × 8 मी',spLanSvg()),'')}
 
