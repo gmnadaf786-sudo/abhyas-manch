@@ -1078,22 +1078,20 @@ async function spSchool(p,b,env,udise){
     const img=String(b.img||'');if(img&&(img.length>90000||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(img)))return J({e:'img'},400);
     await env.DB.prepare("INSERT INTO cce_doc(udise,yr,cls,div,kind,k,v,tid,upd) VALUES(?,?,?,?,'ph',?,?,0,?) ON CONFLICT(udise,yr,cls,div,kind,k) DO UPDATE SET v=excluded.v,tid=excluded.tid,upd=excluded.upd").bind(udise,SP_YR,x.cls,x.div,pen,img?JSON.stringify(img):'null',new Date().toISOString()).run();
     return J({ok:1})}
-  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
+  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,udise,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
   if(!open)return J({e:'closed'},403);
   const upd=spNow();
-  const setAns=(ev,yes)=>env.DB.prepare('INSERT INTO sp_ans(udise,ev,yes) VALUES(?,?,?) ON CONFLICT(udise,ev) DO UPDATE SET yes=excluded.yes').bind(udise,ev,yes);
-  if(p==='/api/s/spev'){ // एका स्पर्धेचे होय/नाही
-    const v=app.find(x=>x.id===b.ev),yes=b.yes?1:0;if(!v)return J({e:'args'},400);
-    const S=new Map(st.map(x=>[x.p,x])),pens=yes?[...new Set(Array.isArray(b.pens)?b.pens:[])]:[];
-    for(const pen of pens){const x=S.get(pen);if(!x)return J({e:'args'},400);if((v.gr==='P'?x.c>5:x.c<6)||(v.g&&x.g!==v.g))return J({e:'elig'},400)}
-    if(yes&&(pens.length<v.min||pens.length>v.max))return J({e:'count'},400);
-    await env.DB.batch([env.DB.prepare('DELETE FROM sp_entry WHERE udise=? AND ev=?').bind(udise,v.id),...pens.map(pen=>env.DB.prepare('INSERT INTO sp_entry(udise,ev,pen) VALUES(?,?,?)').bind(udise,v.id,pen)),setAns(v.id,yes),spTouch(env,udise,upd)]);
+  if(p==='/api/s/spall'){ // सर्व लागू स्पर्धांचे होय/नाही आल्याशिवाय काहीही Save होत नाही. b.ans=[{ev,yes,pens}]
+    const A=new Map((Array.isArray(b.ans)?b.ans:[]).map(x=>[x&&x.ev,x])),left=app.filter(v=>!A.has(v.id)).map(v=>v.id);
+    if(left.length)return J({e:'incomplete',left},400);
+    const S=new Map(st.map(x=>[x.p,x])),E=[],Y=[];
+    for(const v of app){const a=A.get(v.id),yes=a.yes?1:0,pens=yes?[...new Set(Array.isArray(a.pens)?a.pens:[])]:[];
+      for(const pen of pens){const x=S.get(pen);if(!x)return J({e:'args'},400);if((v.gr==='P'?x.c>5:x.c<6)||(v.g&&x.g!==v.g))return J({e:'elig',ev:v.id},400);E.push([v.id,pen])}
+      if(yes&&(pens.length<v.min||pens.length>v.max))return J({e:'count',ev:v.id},400);
+      Y.push([v.id,yes])}
+    const ins=(t,c,rows)=>env.DB.prepare(`INSERT INTO ${t}(udise,ev,${c}) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]') FROM json_each(?)`).bind(udise,JSON.stringify(rows));
+    await env.DB.batch([env.DB.prepare('DELETE FROM sp_entry WHERE udise=?').bind(udise),env.DB.prepare('DELETE FROM sp_ans WHERE udise=?').bind(udise),ins('sp_entry','pen',E),ins('sp_ans','yes',Y),spTouch(env,udise,upd)]);
     return J({ok:1,sub:upd})}
-  if(p==='/api/s/sprest'){ // उरलेल्या (या विभागातील) सर्वांना नाही
-    const have=new Set([...((await env.DB.prepare('SELECT ev FROM sp_ans WHERE udise=?').bind(udise).all()).results||[]),...((await env.DB.prepare('SELECT ev FROM sp_entry WHERE udise=?').bind(udise).all()).results||[])].map(x=>x.ev));
-    const rest=app.filter(v=>v.k===b.k&&(b.tm===undefined||v.tm===b.tm)&&!have.has(v.id)).map(v=>v.id);
-    if(rest.length)await env.DB.batch([...rest.map(ev=>setAns(ev,0)),spTouch(env,udise,upd)]);
-    return J({ok:1,rest,sub:upd})}
   return J({e:'nf'},404);
 }
 
@@ -1187,7 +1185,7 @@ async function schoolApi(p,r,env){
   }
   const t=await schoolAuth(env,b);if(!t)return J({e:'auth'},401);
   if(!t.changed&&p!=='/api/s/chpw')return J({e:'pwchg'},403); // सुरुवातीचा पासवर्ड बदलेपर्यंत दुसरे काही चालत नाही
-  if(p.startsWith('/api/s/sp')&&['/api/s/spchk','/api/s/spget','/api/s/spev','/api/s/sprest','/api/s/spphget','/api/s/spphput'].includes(p))return spSchool(p,b,env,t.udise);
+  if(p.startsWith('/api/s/sp')&&['/api/s/spchk','/api/s/spget','/api/s/spall','/api/s/spphget','/api/s/spphput'].includes(p))return spSchool(p,b,env,t.udise);
   if(p==='/api/s/pqlist'||p==='/api/s/pqdo'){
     await pqEns(env);
     if(p==='/api/s/pqlist'){const rs=(await env.DB.prepare("SELECT * FROM pwq WHERE role='T' AND udise=? ORDER BY ts DESC LIMIT 100").bind(t.udise).all()).results||[];return J({ok:1,n:rs.length,rows:b.c?[]:rs.map(x=>pqRow(x,{}))})}
