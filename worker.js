@@ -1049,7 +1049,7 @@ async function offApi(p,r,env){
   return J({e:'nf'},404);
 }
 /* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (SP_CEN मधील केंद्रे; प्रत्येक केंद्राची माहिती वेगळी. SP_END = सर्वसाधारण अंतिम दिनांक, SP_ENDK = केंद्रनिहाय अपवाद) */
-const SP_CEN={CLU3603574:'अचकनहळ्ळी',CLU3603586:'आसंगी',CLU3603584:'अवंढी',CLU3603592:'बाज',CLU3603590:'बनाळी',CLU3603593:'बिळूर',CLU3603576:'बोर्गी',CLU3603580:'डफळापूर',CLU3603598:'दरिबाडची',CLU3603591:'गिरगांव',CLU3603597:'गुड्डापूर',CLU3603594:'जा.बोबलाद',CLU3603573:'जत कन्या',CLU3603596:'जिरग्याळ',CLU3603577:'खोजनवाडी',CLU3603595:'को.बोबलाद',CLU3603575:'कुंभारी',CLU3603589:'मुचंडी',CLU3603587:'निगडी खुर्द',CLU3603579:'संख',CLU3603582:'सनमडी',CLU3603578:'शेगाव',CLU3603581:'सिंदुर',CLU3603583:'तिकोंडी',CLU3603588:'उमदी',CLU3603600:'उटगी',CLU3603599:'वाळेखिंडी',CLU3603585:'वळसंग',CLU3604076:'कडबगाव'},SP_END='2026-12-14',SP_ENDK={CLU3603591:'2026-12-08',CLU3603600:'2026-12-13',CLU3604076:'2026-12-18'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
+const SP_CEN={CLU3603574:'अचकनहळ्ळी',CLU3603586:'आसंगी',CLU3603584:'अवंढी',CLU3603592:'बाज',CLU3603590:'बनाळी',CLU3603593:'बिळूर',CLU3603576:'बोर्गी',CLU3603580:'डफळापूर',CLU3603598:'दरिबाडची',CLU3603591:'गिरगांव',CLU3603597:'गुड्डापूर',CLU3603594:'जा.बोबलाद',CLU3603573:'जत कन्या',CLU3603596:'जिरग्याळ',CLU3603577:'खोजनवाडी',CLU3603595:'को.बोबलाद',CLU3603575:'कुंभारी',CLU3603589:'मुचंडी',CLU3603587:'निगडी खुर्द',CLU3603579:'संख',CLU3603582:'सनमडी',CLU3603578:'शेगाव',CLU3603581:'सिंदुर',CLU3603583:'तिकोंडी',CLU3603588:'उमदी',CLU3603600:'उटगी',CLU3603599:'वाळेखिंडी',CLU3603585:'वळसंग',CLU3604076:'कडबगाव'},SP_END='2026-12-14',SP_ENDK={CLU3603600:'2026-12-13',CLU3604076:'2026-12-18'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
 const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,tm:max>SP_IND?1:0,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
  for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',SP_IND));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
@@ -1064,6 +1064,8 @@ const SP_YR='2026-27';
 // या वर्षाचे विद्यार्थी फोटो {pen: dataURL}
 async function spPhotos(env,udise){const out={},rs=(await env.DB.prepare("SELECT k,v FROM cce_doc WHERE udise=? AND yr=? AND kind='ph' AND cls BETWEEN 3 AND 8 ORDER BY upd").bind(udise,SP_YR).all()).results||[];
   for(const x of rs){let v=x.v;try{v=JSON.parse(x.v)}catch(e){}if(typeof v==='string'&&v.startsWith('data:image/'))out[x.k]=v;else delete out[x.k]}return out}
+// या केंद्रात ज्या स्पर्धांचा निकाल (क्रमांक) जाहीर झाला आहे, त्यांच्या नोंदणीत बदल होत नाही
+const spLock=async(env,code)=>new Set((((await env.DB.prepare('SELECT DISTINCT r.ev ev FROM sp_res r JOIN sp_entry e ON e.ev=r.ev AND (e.pen=r.k OR e.udise=r.k) JOIN sch_center c ON c.udise=e.udise WHERE c.code=? AND r.rk>0').bind(code).all()).results)||[]).map(x=>x.ev));
 async function spSchool(p,b,env,udise){
   const sc=await env.DB.prepare('SELECT c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.udise=?').bind(udise).first();
   if(!sc||!Object.hasOwn(SP_CEN,sc.code))return J({e:'na'},403);
@@ -1078,19 +1080,20 @@ async function spSchool(p,b,env,udise){
     const img=String(b.img||'');if(img&&(img.length>90000||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(img)))return J({e:'img'},400);
     await env.DB.prepare("INSERT INTO cce_doc(udise,yr,cls,div,kind,k,v,tid,upd) VALUES(?,?,?,?,'ph',?,?,0,?) ON CONFLICT(udise,yr,cls,div,kind,k) DO UPDATE SET v=excluded.v,tid=excluded.tid,upd=excluded.upd").bind(udise,SP_YR,x.cls,x.div,pen,img?JSON.stringify(img):'null',new Date().toISOString()).run();
     return J({ok:1})}
-  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,udise,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
+  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,udise,lock:[...await spLock(env,sc.code)],kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
   if(!open)return J({e:'closed'},403);
   const upd=spNow();
   if(p==='/api/s/spall'){ // सर्व लागू स्पर्धांचे होय/नाही आल्याशिवाय काहीही Save होत नाही. b.ans=[{ev,yes,pens}]
-    const A=new Map((Array.isArray(b.ans)?b.ans:[]).map(x=>[x&&x.ev,x])),left=app.filter(v=>!A.has(v.id)).map(v=>v.id);
+    const lock=await spLock(env,sc.code),free=app.filter(v=>!lock.has(v.id)),keep=JSON.stringify([...lock]);
+    const A=new Map((Array.isArray(b.ans)?b.ans:[]).map(x=>[x&&x.ev,x])),left=free.filter(v=>!A.has(v.id)).map(v=>v.id);
     if(left.length)return J({e:'incomplete',left},400);
     const S=new Map(st.map(x=>[x.p,x])),E=[],Y=[];
-    for(const v of app){const a=A.get(v.id),yes=a.yes?1:0,pens=yes?[...new Set(Array.isArray(a.pens)?a.pens:[])]:[];
+    for(const v of free){const a=A.get(v.id),yes=a.yes?1:0,pens=yes?[...new Set(Array.isArray(a.pens)?a.pens:[])]:[];
       for(const pen of pens){const x=S.get(pen);if(!x)return J({e:'args'},400);if((v.gr==='P'?x.c>5:x.c<6)||(v.g&&x.g!==v.g))return J({e:'elig',ev:v.id},400);E.push([v.id,pen])}
       if(yes&&(pens.length<v.min||pens.length>v.max))return J({e:'count',ev:v.id},400);
       Y.push([v.id,yes])}
     const ins=(t,c,rows)=>env.DB.prepare(`INSERT INTO ${t}(udise,ev,${c}) SELECT ?,json_extract(value,'$[0]'),json_extract(value,'$[1]') FROM json_each(?)`).bind(udise,JSON.stringify(rows));
-    await env.DB.batch([env.DB.prepare('DELETE FROM sp_entry WHERE udise=?').bind(udise),env.DB.prepare('DELETE FROM sp_ans WHERE udise=?').bind(udise),ins('sp_entry','pen',E),ins('sp_ans','yes',Y),spTouch(env,udise,upd)]);
+    await env.DB.batch([env.DB.prepare('DELETE FROM sp_entry WHERE udise=? AND ev NOT IN (SELECT value FROM json_each(?))').bind(udise,keep),env.DB.prepare('DELETE FROM sp_ans WHERE udise=? AND ev NOT IN (SELECT value FROM json_each(?))').bind(udise,keep),ins('sp_entry','pen',E),ins('sp_ans','yes',Y),spTouch(env,udise,upd)]);
     return J({ok:1,sub:upd})}
   return J({e:'nf'},404);
 }
@@ -1122,7 +1125,8 @@ async function spCentre(p,env,t,b){
   const rows=(await env.DB.prepare('SELECT e.ev,e.udise,e.pen,r.name n,r.cls c,i.dob b,i.gr j,i.gender g FROM sp_entry e JOIN sch_center k ON k.udise=e.udise AND k.code=? JOIN roster r ON r.pen=e.pen LEFT JOIN sinfo i ON i.pen=r.pen ORDER BY e.udise,r.cls,r.name').bind(t.uname).all()).results||[];
   const pat=(await env.DB.prepare('SELECT DISTINCT r.udise u,r.cls c,i.gender g FROM roster r JOIN sch_center k ON k.udise=r.udise AND k.code=? LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.cls BETWEEN 3 AND 8').bind(t.uname).all()).results||[];
   const done=(await env.DB.prepare('SELECT udise,ev FROM sp_ans UNION SELECT udise,ev FROM sp_entry').all()).results||[];
-  for(const x of schools){const ap=new Set(spApp(pat.filter(r=>r.u===x.u)).map(v=>v.id));x.total=ap.size;x.done=done.filter(d=>d.udise===x.u&&ap.has(d.ev)).length}
+  const lk=await spLock(env,t.uname);
+  for(const x of schools){const ap=new Set(spApp(pat.filter(r=>r.u===x.u)).map(v=>v.id));x.total=ap.size;const dn=new Set(done.filter(d=>d.udise===x.u).map(d=>d.ev));x.done=[...ap].filter(id=>dn.has(id)||lk.has(id)).length}
   const saveRes=async(v,items)=>{ // गुण/क्रमांक जतन
     const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));
     const ins=[];for(const it of items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
