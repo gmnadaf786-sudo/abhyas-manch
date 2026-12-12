@@ -1079,8 +1079,8 @@ async function offApi(p,r,env){
   }
   return J({e:'nf'},404);
 }
-/* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (फक्त SP_CEN मधील केंद्रे; प्रत्येक केंद्राची माहिती वेगळी) */
-const SP_CEN={CLU3603591:'गिरगाव',CLU3603600:'उटगी',CLU3604076:'कडबगाव'},SP_END='2026-12-08',SP_ENDK={CLU3603600:'2026-12-13',CLU3604076:'2026-12-18'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
+/* केंद्रस्तरीय कला व क्रीडा स्पर्धा 2026-27 (SP_CEN मधील केंद्रे; प्रत्येक केंद्राची माहिती वेगळी. SP_END = सर्वसाधारण अंतिम दिनांक, SP_ENDK = केंद्रनिहाय अपवाद) */
+const SP_CEN={CLU3603574:'अचकनहळ्ळी',CLU3603586:'आसंगी',CLU3603584:'अवंढी',CLU3603592:'बाज',CLU3603590:'बनाळी',CLU3603593:'बिळूर',CLU3603576:'बोर्गी',CLU3603580:'डफळापूर',CLU3603598:'दरिबाडची',CLU3603591:'गिरगांव',CLU3603597:'गुड्डापूर',CLU3603594:'जा.बोबलाद',CLU3603573:'जत कन्या',CLU3603596:'जिरग्याळ',CLU3603577:'खोजनवाडी',CLU3603595:'को.बोबलाद',CLU3603575:'कुंभारी',CLU3603589:'मुचंडी',CLU3603587:'निगडी खुर्द',CLU3603579:'संख',CLU3603582:'सनमडी',CLU3603578:'शेगाव',CLU3603581:'सिंदुर',CLU3603583:'तिकोंडी',CLU3603588:'उमदी',CLU3603600:'उटगी',CLU3603599:'वाळेखिंडी',CLU3603585:'वळसंग',CLU3604076:'कडबगाव'},SP_END='2026-12-14',SP_ENDK={CLU3603591:'2026-12-08',CLU3603600:'2026-12-13',CLU3604076:'2026-12-18'},SP_IND=2; // SP_IND: वैयक्तिक स्पर्धेत प्रति शाळा विद्यार्थी
 const SP_EV=(()=>{const L=[],add=(id,gr,n,g,max,min)=>L.push({id,gr,n,g,max,min:min||1,tm:max>SP_IND?1:0,k:/^[PU](a\d|song|dance|quiz|drama)$/.test(id)?'A':'S'});
  for(const gr of ['P','U']){['वक्तृत्व','चित्रकला','हस्ताक्षर','निबंध'].forEach((n,i)=>add(gr+'a'+i,gr,n,'',SP_IND));add(gr+'song',gr,'समूहगीत','',12,8);add(gr+'dance',gr,'समूहनृत्य','',12,8)}
  add('Uquiz','U','प्रश्नमंजुषा','',3);add('Udrama','U','नाट्य','',12);
@@ -1094,11 +1094,12 @@ const spTouch=(env,udise,upd)=>env.DB.prepare('INSERT INTO sp_sub(udise,n,upd) V
 async function spSchool(p,b,env,udise){
   const sc=await env.DB.prepare('SELECT c.code,s.name FROM sch_center c LEFT JOIN schools s ON s.udise=c.udise WHERE c.udise=?').bind(udise).first();
   if(!sc||!Object.hasOwn(SP_CEN,sc.code))return J({e:'na'},403);
-  if(p==='/api/s/spchk')return J({ok:1});
-  await spEns(env);const open=istD()<=(SP_ENDK[sc.code]||SP_END);
+  const end=SP_ENDK[sc.code]||SP_END,open=istD()<=end;
+  if(p==='/api/s/spchk')return J({ok:1,end,open});
+  await spEns(env);
   const st=(await env.DB.prepare('SELECT r.pen p,r.cls c,r.div d,r.name n,i.gender g,i.dob b,i.gr j FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.cls BETWEEN 3 AND 8 ORDER BY r.cls,r.div,r.name').bind(udise).all()).results||[];
   const app=spApp(st);
-  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
+  if(p==='/api/s/spget'){const sel=(await env.DB.prepare('SELECT ev,pen FROM sp_entry WHERE udise=?').bind(udise).all()).results||[],ans=(await env.DB.prepare('SELECT ev,yes FROM sp_ans WHERE udise=?').bind(udise).all()).results||[],sb=await env.DB.prepare('SELECT upd FROM sp_sub WHERE udise=?').bind(udise).first();return J({ok:1,open,end,kn:SP_CEN[sc.code],school:sc.name||udise,ev:app,st,sel,ans,sub:sb?sb.upd:''})}
   if(!open)return J({e:'closed'},403);
   const upd=spNow();
   const setAns=(ev,yes)=>env.DB.prepare('INSERT INTO sp_ans(udise,ev,yes) VALUES(?,?,?) ON CONFLICT(udise,ev) DO UPDATE SET yes=excluded.yes').bind(udise,ev,yes);
@@ -1131,6 +1132,11 @@ async function omApi(env,p,b,udise){ // शिष्यवृत्ती सर
     await env.DB.prepare('INSERT INTO sch_omr(udise,pen,paper,st,ans,sc,tot,sub,upd) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(udise,pen,paper) DO UPDATE SET st=excluded.st,ans=excluded.ans,sc=excluded.sc,tot=excluded.tot,sub=excluded.sub,upd=excluded.upd').bind(udise,pen,pp,b.st,ans,sc,tot,sb,new Date().toISOString()).run();
     return J({ok:1})}
 let OMOK=false;async function omEns(env){if(OMOK)return;await env.DB.prepare('CREATE TABLE IF NOT EXISTS sch_omr(udise TEXT, pen TEXT, paper TEXT, st TEXT, ans TEXT, sc INTEGER, tot INTEGER, sub TEXT, upd TEXT, PRIMARY KEY(udise,pen,paper))').run();OMOK=true}
+// केंद्राचेच सामने निवडा. जुन्या (केंद्रकोड नसलेल्या) नोंदी त्यातील संघ/खेळाडू ज्या केंद्राचे त्यालाच दिसतात.
+function spBrMine(all,code,mine){const out={};
+  for(const x of all){const i=x.ev.indexOf('|');if(i>=0){if(x.ev.slice(0,i)===code)out[x.ev.slice(i+1)]=x.js;continue}
+    let p=[];try{p=JSON.parse(x.js).p||[]}catch(e){}if(!out[x.ev]&&mine[x.ev]&&p.some(k=>k&&mine[x.ev].has(k)))out[x.ev]=x.js}
+  return Object.keys(out).map(ev=>({ev,js:out[ev]}))}
 async function spCentre(p,env,t,b){
   if(!Object.hasOwn(SP_CEN,t.uname))return J({e:'na'},403);
   if(p==='/api/o/spchk')return J({ok:1});
@@ -1157,11 +1163,12 @@ async function spCentre(p,env,t,b){
   if(p==='/api/o/spbr'){ // बाद फेरी (सामने): b.ev, b.js (JSON मजकूर), b.items (निकाल क्रमांक)
     const v=SP_EV.find(x=>x.id===(b&&b.ev));if(!v||typeof b.js!=='string'||b.js.length>8000)return J({e:'args'},400);
     try{JSON.parse(b.js)}catch(e){return J({e:'args'},400)}
-    await env.DB.prepare('INSERT INTO sp_br(ev,js) VALUES(?,?) ON CONFLICT(ev) DO UPDATE SET js=excluded.js').bind(v.id,b.js).run();
+    await env.DB.prepare('INSERT INTO sp_br(ev,js) VALUES(?,?) ON CONFLICT(ev) DO UPDATE SET js=excluded.js').bind(t.uname+'|'+v.id,b.js).run();
     if(Array.isArray(b.items))await saveRes(v,b.items);
     return J({ok:1})}
-  const res=(await env.DB.prepare('SELECT ev,k,rk,mk FROM sp_res').all()).results||[];
-  const br=(await env.DB.prepare('SELECT ev,js FROM sp_br').all()).results||[];
+  const mine={};for(const x of rows){const v=SP_EV.find(y=>y.id===x.ev);if(v)(mine[x.ev]=mine[x.ev]||new Set()).add(v.tm?x.udise:x.pen)}
+  const res=((await env.DB.prepare('SELECT ev,k,rk,mk FROM sp_res').all()).results||[]).filter(x=>mine[x.ev]&&mine[x.ev].has(x.k));
+  const br=spBrMine((await env.DB.prepare('SELECT ev,js FROM sp_br').all()).results||[],t.uname,mine);
   return J({ok:1,kn:SP_CEN[t.uname],ev:SP_EV,schools,rows,res,br});
 }
 async function schoolApi(p,r,env){
