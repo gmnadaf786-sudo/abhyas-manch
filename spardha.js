@@ -249,7 +249,7 @@ function spPhC(fn){var us={};SPC.rows.forEach(function(r){us[r.udise]=1});us=Obj
 function spFormPrint(T){if(!T.length){alert('अजून एकही सांघिक खेळ संघ नोंदवलेला नाही.');return}var D=spDist();
  var body=T.map(function(t){var h='<div class="pg">'+spOffHd('खेळाडू यादी')+'<p><b>शाळा:</b> '+esc(t.s)+' &nbsp; <b>केंद्र:</b> '+esc(SPKN)+' &nbsp; <b>ता.:</b> '+D[1]+'</p><p><b>खेळ बाब:</b> '+esc(t.v.n)+' &nbsp; <b>गट:</b> '+spGat(t.v)+'</p><table><tr><th style="width:6%">अ.क्र.</th><th style="width:34%">खेळाडूचे नाव</th><th style="width:7%">इयत्ता</th><th style="width:18%">जन्म तारीख</th><th style="width:8%">ज.र.नं</th><th style="width:15%">फोटो</th><th style="width:12%">स्वाक्षरी</th></tr>';
   for(var i=0;i<Math.max(15,t.R.length);i++){var r=t.R[i]||{};h+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(r.n||'')+'</td><td class="c">'+(r.c||'')+'</td><td class="c">'+esc(spDob(r.b))+'</td><td class="c">'+esc(r.j||'')+'</td><td>'+spPhCell(r)+'</td><td></td></tr>'}
-  return h+'</table><p>क्रीडा मार्गदर्शक: ________________ &nbsp; व्यवस्थापक: ________________</p><p><b>खेळाडूच्या आधारकार्डची मूळ प्रत आवश्यक.</b></p><div class="ft"><span>क्रीडा शिक्षक स्वाक्षरी</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक (सही व शिक्का)</span></div></div>'}).join('');
+  return h+'</table><p>क्रीडा मार्गदर्शक: ________________ &nbsp; व्यवस्थापक: ________________</p><div class="ft"><span>क्रीडा शिक्षक स्वाक्षरी</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक (सही व शिक्का)</span></div></div>'}).join('');
  spWin('खेळाडू यादी',SPOCSS+body,'')}
 function spFormEv(v){return v.tm&&v.k==='S'}
 function spFormSch(){if(SPD||SPM){alert('आधी "सर्व नोंदणी Save करा" दाबा.');return}var by={};SP.st.forEach(function(s){by[s.p]=s});
@@ -290,7 +290,7 @@ function spArtGp(){var D=spDist(),P=[];SPC.ev.forEach(function(v){var G=Object.h
 // यादीतील ओळ
 function spStRow(no,r){r=r||{};return '<tr><td class="c">'+no+'</td><td>'+esc(r.n||'')+'</td><td class="c">'+(r.c||'')+'</td><td class="c">'+esc(spDob(r.b))+'</td><td class="c">'+esc(r.j||'')+'</td><td>'+spPhCell(r)+'</td><td></td></tr>'}
 var SPSTH='<tr><th style="width:6%">अ.क्र.</th><th style="width:34%">विद्यार्थी नाव</th><th style="width:7%">इयत्ता</th><th style="width:18%">जन्म तारीख</th><th style="width:8%">ज.र.नं</th><th style="width:15%">फोटो</th><th style="width:12%">स्वाक्षरी</th></tr>';
-var SPSFT='<p><b>विद्यार्थ्याच्या आधारकार्डची मूळ प्रत आवश्यक.</b></p><div class="ft"><span>शिक्षक स्वाक्षरी</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक (सही व शिक्का)</span></div></div>';
+var SPSFT='<div class="ft"><span>शिक्षक स्वाक्षरी</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक (सही व शिक्का)</span></div></div>';
 function spStHd(t,s){return '<div class="pg">'+spOffHd(t)+'<p><b>शाळा:</b> '+esc(s)+' &nbsp; <b>केंद्र:</b> '+esc(SPKN)+' &nbsp; <b>ता.:</b> '+spDist()[1]+'</p>'}
 // T = [{v,s,R}] : समूहगीत / समूहनृत्य / नाट्य
 function spArtTm(T){if(!T.length){alert('कला सामूहिक स्पर्धेत अजून नोंद नाही.');return}
