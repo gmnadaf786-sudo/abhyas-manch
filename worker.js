@@ -219,7 +219,15 @@ async function smWork(env,u){await tcEns(env);
   return {w,L}}
 let RBK=false;async function rbEns(env){if(RBK)return;await env.DB.prepare('CREATE TABLE IF NOT EXISTS sch_rbook(udise TEXT PRIMARY KEY,data TEXT,upd TEXT)').run();RBK=true}
 async function lvaEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS tch_leave(id INTEGER PRIMARY KEY AUTOINCREMENT, shalarth TEXT, only INTEGER DEFAULT 0, typ TEXT, fd TEXT, td TEXT, days REAL, reason TEXT, data TEXT, upd TEXT)"),env.DB.prepare('CREATE INDEX IF NOT EXISTS tch_leave_s ON tch_leave(shalarth)')])}
-async function lvEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_lv(id INTEGER PRIMARY KEY AUTOINCREMENT, udise TEXT, shalarth TEXT, tname TEXT, typ TEXT, fd TEXT, td TEXT, days INTEGER, rm TEXT, img TEXT, upd TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS kp_diary(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, dt TEXT, kind TEXT, place TEXT, udise TEXT, pn TEXT, rm TEXT, img TEXT, upd TEXT)")])}
+/* रजा मंजुरी प्रवाह: tch_leave.st = D(मसुदा) F(HM कडे) R(परत) A(मंजूर) X(रद्द). मंजूर रजा sch_lv मध्ये; रद्द झालेली sch_lv_cx मध्ये हलवली जाते */
+let LVOK=false;
+async function lvFlow(env){if(LVOK)return;await lvaEns(env);
+  for(const q of ['tch_leave ADD COLUMN udise TEXT','tch_leave ADD COLUMN tname TEXT',"tch_leave ADD COLUMN st TEXT DEFAULT 'D'",'tch_leave ADD COLUMN hrm TEXT','tch_leave ADD COLUMN hup TEXT','sch_lv ADD COLUMN app INTEGER'])try{await env.DB.prepare('ALTER TABLE '+q).run()}catch(e){}
+  await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_lv_cx(id INTEGER PRIMARY KEY, udise TEXT, shalarth TEXT, tname TEXT, typ TEXT, fd TEXT, td TEXT, days REAL, rm TEXT, img TEXT, app INTEGER, why TEXT, upd TEXT)"),env.DB.prepare('CREATE INDEX IF NOT EXISTS tch_leave_u ON tch_leave(udise,st)')]);LVOK=true}
+/* त्याच तारखांची मंजूर रजा आधीच आहे का? (एकाच दिवसाच्या दोन अर्ध्या रजा चालतात) */
+async function lvOver(env,sh,fd,td,days){const rs=(await env.DB.prepare('SELECT fd,td,days FROM sch_lv WHERE shalarth=? AND fd<=? AND td>=?').bind(sh,td,fd).all()).results;
+  if(!rs.length)return false;return !(fd===td&&days<=.5&&rs.length===1&&rs[0].fd===fd&&rs[0].td===td&&rs[0].days<=.5)}
+async function lvEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_lv(id INTEGER PRIMARY KEY AUTOINCREMENT, udise TEXT, shalarth TEXT, tname TEXT, typ TEXT, fd TEXT, td TEXT, days INTEGER, rm TEXT, img TEXT, upd TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS kp_diary(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, dt TEXT, kind TEXT, place TEXT, udise TEXT, pn TEXT, rm TEXT, img TEXT, upd TEXT)")]);await lvFlow(env)}
 let VSOK=false;
 async function vsEns(env){if(VSOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS kp_visit(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, udise TEXT, dt TEXT, tin TEXT, tout TEXT, vt TEXT, data TEXT, img TEXT, score INTEGER, grade TEXT, st TEXT, upd TEXT)").run();VSOK=true}
 let GEOK=false;
@@ -282,7 +290,7 @@ async function tPin(env,sh){await tCols(env);const pin=String(100000+(crypto.get
 async function tSetSh(env,old,nw){nw=String(nw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z0-9]{6,20}$/.test(nw))return {e:'sh'};if(nw===old)return {ok:1};
   if(await env.DB.prepare('SELECT id FROM teachers WHERE shalarth=?').bind(nw).first())return {e:'exists'};await slEnsure(env);await lvEns(env);await lvaEns(env);
   const st=[env.DB.prepare('UPDATE teachers SET shalarth=?,tmpid=0 WHERE shalarth=?').bind(nw,old)];
-  for(const tb of ['tch_info','tch_edit','tch_img','tax_in','tch_rec','sch_lv','tch_leave','fb'])st.push(env.DB.prepare('UPDATE '+tb+' SET shalarth=? WHERE shalarth=?').bind(nw,old));
+  for(const tb of ['tch_info','tch_edit','tch_img','tax_in','tch_rec','sch_lv','sch_lv_cx','tch_leave','fb'])st.push(env.DB.prepare('UPDATE '+tb+' SET shalarth=? WHERE shalarth=?').bind(nw,old));
   st.push(env.DB.prepare("UPDATE cfg SET v=? WHERE k LIKE 'hmt:%' AND v=?").bind(nw,old));
   for(const s of st){try{await s.run()}catch(e){}}await dcClr(env);return {ok:1,sh:nw}}
 /* UDISE+/सरल विद्यार्थी यादी आयात (शिक्षक / मुख्याध्यापक / KP) – एका शाळेसाठी */
@@ -643,8 +651,10 @@ async function offApi(p,r,env){
     if(p==='/api/o/lvimg'){const x=await env.DB.prepare('SELECT udise,img FROM sch_lv WHERE id=?').bind(parseInt(b.id)||0).first();if(!x||!ok.has(x.udise))return J({e:'nf'},404);return phGet(env,x.img,'lv/'+x.udise+'/',b.n)}
     const mon=/^\d{4}-(0[1-9]|1[0-2])$/.test(cl(b.mon,7))?cl(b.mon,7):'';
     const rs=(await env.DB.prepare('SELECT l.id,l.udise,l.shalarth sh,l.tname tn,l.typ,l.fd,l.td,l.days,l.rm,l.img,l.upd,s.name sc FROM sch_lv l LEFT JOIN schools s ON s.udise=l.udise WHERE l.udise '+SW+(mon?' AND l.fd<=? AND l.td>=?':'')+' ORDER BY l.fd DESC,l.id DESC LIMIT 3000').bind(...SA,...(mon?[mon+'-31',mon+'-01']:[])).all()).results;
-    const cm={};ss.forEach(x=>cm[x.udise]=x.code);
-    return J({ok:1,rows:rs.filter(x=>ok.has(x.udise)).map(x=>({id:x.id,u:x.udise,sc:x.sc||'',c:cm[x.udise],sh:x.sh,tn:x.tn,typ:x.typ,fd:x.fd,td:x.td,days:x.days,rm:x.rm,n:phN(x.img),upd:x.upd}))});
+    const cm={},nm={};ss.forEach(x=>{cm[x.udise]=x.code;nm[x.udise]=x.name||''});
+    /* HM मंजुरी प्रलंबित अर्ज फक्त केंद्रप्रमुखांना */
+    const pend=kp?(await env.DB.prepare("SELECT udise,tname tn,typ,fd,td,days,reason rm FROM tch_leave WHERE st='F' AND udise "+SW+(mon?' AND fd<=? AND td>=?':'')+' ORDER BY fd').bind(...SA,...(mon?[mon+'-31',mon+'-01']:[])).all()).results.filter(x=>ok.has(x.udise)).map(x=>({...x,c:cm[x.udise],sc:nm[x.udise]})):[];
+    return J({ok:1,pend,rows:rs.filter(x=>ok.has(x.udise)).map(x=>({id:x.id,u:x.udise,sc:x.sc||'',c:cm[x.udise],sh:x.sh,tn:x.tn,typ:x.typ,fd:x.fd,td:x.td,days:x.days,rm:x.rm,n:phN(x.img),upd:x.upd}))});
   }
   if(p==='/api/o/vpget'||p==='/api/o/vpsave'){
     // भेट नियोजन: KP आपल्या केंद्राचे गट (k='cfg') व महिन्याचे नियोजन (k='m:YYYY-MM') साठवतो
@@ -1243,23 +1253,40 @@ async function schoolApi(p,r,env){
     const rs=(await env.DB.prepare('SELECT kind,img,upd FROM sch_prop WHERE udise=?').bind(t.udise).all()).results||[];
     return J({ok:1,rows:rs.map(x=>({k:x.kind,n:phN(x.img),upd:x.upd}))});
   }
-  if(p==='/api/s/lv'||p==='/api/s/lvsave'||p==='/api/s/lvdel'||p==='/api/s/lvimg'){
+  if(p==='/api/s/lv'||p==='/api/s/lvsave'||p==='/api/s/lvdel'||p==='/api/s/lvact'||p==='/api/s/lvimg'){
     await lvEns(env);const pre='lv/'+t.udise+'/';
     if(p==='/api/s/lvimg'){const x=await env.DB.prepare('SELECT img FROM sch_lv WHERE id=? AND udise=?').bind(parseInt(b.id)||0,t.udise).first();return phGet(env,x&&x.img,pre,b.n)}
-    if(p==='/api/s/lvdel'){const id=parseInt(b.id)||0,x=await env.DB.prepare('SELECT img FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise).first();if(x){await phDel(env,x.img,pre);await env.DB.prepare('DELETE FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise).run()}return J({ok:1})}
+    if(p==='/api/s/lvdel'){ /* मंजूर रजा बदलत नाही; कारणासह रद्द होते व नोंद जपली जाते */
+      const id=parseInt(b.id)||0,why=cl(b.why,200);if(why.length<3)return J({e:'why'},400);
+      const x=await env.DB.prepare('SELECT * FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise).first();if(!x)return J({e:'nf'},404);const now=new Date().toISOString();
+      const st=[env.DB.prepare('INSERT INTO sch_lv_cx(udise,shalarth,tname,typ,fd,td,days,rm,img,app,why,upd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(x.udise,x.shalarth,x.tname,x.typ,x.fd,x.td,x.days,x.rm,x.img,x.app||null,why,now),env.DB.prepare('DELETE FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise)];
+      if(x.app)st.push(env.DB.prepare("UPDATE tch_leave SET st='X',hrm=?,hup=? WHERE id=?").bind(why,now,x.app));
+      await env.DB.batch(st);return J({ok:1})}
+    if(p==='/api/s/lvact'){
+      const x=await env.DB.prepare("SELECT * FROM tch_leave WHERE id=? AND udise=? AND st='F'").bind(parseInt(b.id)||0,t.udise).first();if(!x)return J({e:'nf'},404);const now=new Date().toISOString();
+      if(b.act==='ret'){const rm=cl(b.rm,200);if(rm.length<3)return J({e:'why'},400);await env.DB.prepare("UPDATE tch_leave SET st='R',hrm=?,hup=? WHERE id=? AND st='F'").bind(rm,now,x.id).run();return J({ok:1})}
+      if(b.act!=='ok')return J({e:'arg'},400);
+      if(await lvOver(env,x.shalarth,x.fd,x.td,x.days))return J({e:'dup'},409);
+      const u=await env.DB.prepare("UPDATE tch_leave SET st='A',hrm='',hup=? WHERE id=? AND st='F'").bind(now,x.id).run();if(!u.meta.changes)return J({e:'nf'},404);
+      await env.DB.prepare('INSERT INTO sch_lv(udise,shalarth,tname,typ,fd,td,days,rm,img,upd,app) VALUES(?,?,?,?,?,?,?,?,?,?,?)').bind(t.udise,x.shalarth,x.tname,x.typ,x.fd,x.td,x.days,x.reason,'[]',now,x.id).run();
+      return J({ok:1})}
     if(p==='/api/s/lvsave'){
+      const now=new Date().toISOString(),id=parseInt(b.id)||0;
+      if(id){ /* आधीच्या नोंदीत फक्त अर्जाचा फोटो जोडता/बदलता येतो */
+        const x=await env.DB.prepare('SELECT img FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise).first();if(!x)return J({e:'nf'},404);let old=[];try{old=JSON.parse(x.img||'[]')}catch(e){}
+        const ph=await phPut(env,b.imgs,pre+Date.now().toString(36)+'-',old);if(ph.e)return J({e:ph.e},400);
+        await env.DB.prepare('UPDATE sch_lv SET img=?,upd=? WHERE id=? AND udise=?').bind(JSON.stringify(ph.keys),now,id,t.udise).run();return J({ok:1})}
       const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(cl(v,10))?cl(v,10):'',fd=dt(b.fd),td=dt(b.td),typ=cl(b.typ,40),rm=cl(b.rm,300),sh=cl(b.sh,20).toUpperCase().replace(/\s/g,'');
       if(!fd||!td||td<fd||!typ)return J({e:'arg'},400);const tc=await env.DB.prepare('SELECT name FROM teachers WHERE shalarth=? AND udise=?').bind(sh,t.udise).first();if(!tc)return J({e:'teacher'},400);
-      const days=Math.min(400,Math.round((Date.parse(td)-Date.parse(fd))/864e5)+1);let id=parseInt(b.id)||0,old=[];
-      if(id){const x=await env.DB.prepare('SELECT img FROM sch_lv WHERE id=? AND udise=?').bind(id,t.udise).first();if(!x)return J({e:'nf'},404);try{old=JSON.parse(x.img||'[]')}catch(e){}}
-      else if((await env.DB.prepare('SELECT COUNT(*) c FROM sch_lv WHERE udise=?').bind(t.udise).first()).c>=1500)return J({e:'max'},400);
-      const ph=await phPut(env,b.imgs,pre+Date.now().toString(36)+'-',old);if(ph.e)return J({e:ph.e},400);const now=new Date().toISOString();
-      if(id)await env.DB.prepare('UPDATE sch_lv SET shalarth=?,tname=?,typ=?,fd=?,td=?,days=?,rm=?,img=?,upd=? WHERE id=? AND udise=?').bind(sh,tc.name,typ,fd,td,days,rm,JSON.stringify(ph.keys),now,id,t.udise).run();
-      else await env.DB.prepare('INSERT INTO sch_lv(udise,shalarth,tname,typ,fd,td,days,rm,img,upd) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(t.udise,sh,tc.name,typ,fd,td,days,rm,JSON.stringify(ph.keys),now).run();
+      const span=Math.min(400,Math.round((Date.parse(td)-Date.parse(fd))/864e5)+1),half=Math.round((+b.days||0)*2)/2,days=half>0&&half<=span?half:span;
+      if(await lvOver(env,sh,fd,td,days))return J({e:'dup'},409);
+      if((await env.DB.prepare('SELECT COUNT(*) c FROM sch_lv WHERE udise=?').bind(t.udise).first()).c>=1500)return J({e:'max'},400);
+      const ph=await phPut(env,b.imgs,pre+Date.now().toString(36)+'-',[]);if(ph.e)return J({e:ph.e},400);
+      await env.DB.prepare('INSERT INTO sch_lv(udise,shalarth,tname,typ,fd,td,days,rm,img,upd) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(t.udise,sh,tc.name,typ,fd,td,days,rm,JSON.stringify(ph.keys),now).run();
       return J({ok:1});
     }
-    const tl=(await env.DB.prepare('SELECT shalarth sh,name n FROM teachers WHERE udise=? ORDER BY name').bind(t.udise).all()).results,rs=(await env.DB.prepare('SELECT id,shalarth sh,tname tn,typ,fd,td,days,rm,img,upd FROM sch_lv WHERE udise=? ORDER BY fd DESC,id DESC LIMIT 400').bind(t.udise).all()).results;
-    return J({ok:1,teachers:tl,rows:rs.map(x=>({id:x.id,sh:x.sh,tn:x.tn,typ:x.typ,fd:x.fd,td:x.td,days:x.days,rm:x.rm,n:phN(x.img),upd:x.upd}))});
+    const [tl,rs,pend,cx]=await Promise.all([env.DB.prepare('SELECT shalarth sh,name n FROM teachers WHERE udise=? ORDER BY name').bind(t.udise).all(),env.DB.prepare('SELECT id,shalarth sh,tname tn,typ,fd,td,days,rm,img,upd FROM sch_lv WHERE udise=? ORDER BY fd DESC,id DESC LIMIT 400').bind(t.udise).all(),env.DB.prepare("SELECT id,tname tn,typ,fd,td,days,reason rm FROM tch_leave WHERE udise=? AND st='F' ORDER BY fd").bind(t.udise).all(),env.DB.prepare('SELECT tname tn,typ,fd,td,days,why FROM sch_lv_cx WHERE udise=? ORDER BY upd DESC LIMIT 50').bind(t.udise).all()]);
+    return J({ok:1,teachers:tl.results,pend:pend.results,cx:cx.results,rows:rs.results.map(x=>({id:x.id,sh:x.sh,tn:x.tn,typ:x.typ,fd:x.fd,td:x.td,days:x.days,rm:x.rm,n:phN(x.img),upd:x.upd}))});
   }
   if(p==='/api/s/dist'){
     const k=cl(b.kind,10);if(!SCH_DIST.includes(k))return J({e:'bad'},400);
@@ -2104,22 +2131,26 @@ async function ext(p,r,env){
     if(sub)await env.DB.prepare("UPDATE tch_rec SET status='Forwarded' WHERE shalarth=? AND status IN ('Draft','Returned')").bind(t.shalarth).run();
     return J({ok:1,status:st});
   }
-  if(p==='/api/t/lv'||p==='/api/t/lvsave'||p==='/api/t/lvdel'){
-    const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);await lvaEns(env);
-    if(p==='/api/t/lvdel'){await env.DB.prepare('DELETE FROM tch_leave WHERE id=? AND shalarth=?').bind(parseInt(b.id)||0,t.shalarth).run();return J({ok:1})}
+  if(p==='/api/t/lv'||p==='/api/t/lvsave'||p==='/api/t/lvdel'||p==='/api/t/lvsend'){
+    const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);await lvEns(env);
+    if(p==='/api/t/lvdel'){const q=await env.DB.prepare("DELETE FROM tch_leave WHERE id=? AND shalarth=? AND COALESCE(st,'D') IN ('D','R')").bind(parseInt(b.id)||0,t.shalarth).run();return q.meta.changes?J({ok:1}):J({e:'locked'},409)}
+    if(p==='/api/t/lvsend'){
+      const x=await env.DB.prepare('SELECT * FROM tch_leave WHERE id=? AND shalarth=?').bind(parseInt(b.id)||0,t.shalarth).first();if(!x||x.only)return J({e:'nf'},404);
+      if(!['D','R'].includes(x.st||'D'))return J({e:'locked'},409);if(!t.udise)return J({e:'school'},400);
+      if(await lvOver(env,t.shalarth,x.fd,x.td,x.days)||await env.DB.prepare("SELECT 1 x FROM tch_leave WHERE shalarth=? AND st='F' AND fd<=? AND td>=? AND id<>?").bind(t.shalarth,x.td,x.fd,x.id).first())return J({e:'dup'},409);
+      await env.DB.prepare("UPDATE tch_leave SET st='F',udise=?,tname=?,hrm='',hup=? WHERE id=?").bind(t.udise,t.name,new Date().toISOString(),x.id).run();return J({ok:1})}
     if(p==='/api/t/lvsave'){
       const dt=v=>dOk(cl(v,10))?cl(v,10):'',fd=dt(b.fd),td=dt(b.td),typ=cl(b.typ,40),reason=cl(b.reason,300),days=Math.round((+b.days||0)*2)/2;
       if(!fd||!td||td<fd||!typ||!(days>0)||days>(Date.parse(td)-Date.parse(fd))/864e5+1)return J({e:'arg'},400);
       const x={},src=b.data&&typeof b.data==='object'?b.data:{};for(const k of ['sub','name','post','school','pay','join','perm','to','ad'])x[k]=cl(src[k],150);x.letter=src.letter?1:0;
       const only=b.only?1:0,now=new Date().toISOString();let id=parseInt(b.id)||0;
-      if(id){const u=await env.DB.prepare('UPDATE tch_leave SET only=?,typ=?,fd=?,td=?,days=?,reason=?,data=?,upd=? WHERE id=? AND shalarth=?').bind(only,typ,fd,td,days,reason,JSON.stringify(x),now,id,t.shalarth).run();if(!u.meta.changes)return J({e:'nf'},404)}
+      if(id){const u=await env.DB.prepare("UPDATE tch_leave SET only=?,typ=?,fd=?,td=?,days=?,reason=?,data=?,upd=? WHERE id=? AND shalarth=? AND COALESCE(st,'D') IN ('D','R')").bind(only,typ,fd,td,days,reason,JSON.stringify(x),now,id,t.shalarth).run();if(!u.meta.changes)return J({e:'locked'},409)}
       else{if((await env.DB.prepare('SELECT COUNT(*) c FROM tch_leave WHERE shalarth=?').bind(t.shalarth).first()).c>=500)return J({e:'max'},400);
         id=(await env.DB.prepare('INSERT INTO tch_leave(shalarth,only,typ,fd,td,days,reason,data,upd) VALUES(?,?,?,?,?,?,?,?,?)').bind(t.shalarth,only,typ,fd,td,days,reason,JSON.stringify(x),now).run()).meta.last_row_id}
       return J({ok:1,id});
     }
-    await lvEns(env);
     const [apps,school,recs,info,ed]=await Promise.all([
-      env.DB.prepare('SELECT id,only,typ,fd,td,days,reason,data FROM tch_leave WHERE shalarth=? ORDER BY upd').bind(t.shalarth).all(),
+      env.DB.prepare('SELECT id,only,typ,fd,td,days,reason,data,st,hrm FROM tch_leave WHERE shalarth=? ORDER BY upd').bind(t.shalarth).all(),
       env.DB.prepare('SELECT typ,fd,td,days,rm FROM sch_lv WHERE shalarth=? ORDER BY fd').bind(t.shalarth).all(),
       env.DB.prepare("SELECT typ,fd,td,rm FROM tch_rec WHERE shalarth=? AND kind='L' ORDER BY fd").bind(t.shalarth).all(),
       env.DB.prepare('SELECT data FROM tch_info WHERE shalarth=?').bind(t.shalarth).first(),

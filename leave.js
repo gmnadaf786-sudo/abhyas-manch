@@ -7,11 +7,14 @@ function rjToday(){return new Date().toLocaleDateString('en-CA')}
 function rjYr(s){var y=+s.slice(0,4);return +s.slice(5,7)>=6?y:y-1}
 function rjWd(s){return s?['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][new Date(s+'T00:00:00').getDay()]:''}
 function rjSpan(a,b){return a&&b&&b>=a?Math.round((Date.parse(b)-Date.parse(a))/864e5)+1:0}
+/* "घेतलेली" म्हणजे: पूर्वीची नोंद किंवा मुख्याध्यापकांनी मंजूर केलेला अर्ज */
+function rjOk(r){return !!r.only||r.st==='A'}
+function rjPend(c){return RJ.apps.filter(function(r){return !rjOk(r)&&rjIsCL(r.typ)===c}).sort(function(a,b){return a.fd<b.fd?1:-1})}
 /* अर्ज/जुनी नोंद, सेवा नोंदी व शाळेची रजा नोंदवही एकत्र; एकच रजा दोनदा नको */
 function rjAll(skip){var seen={},out=[];
- [[RJ.apps,'app'],[RJ.school,'school'],[RJ.recs,'rec']].forEach(function(s){s[0].forEach(function(r){var k=r.fd+'|'+r.td+'|'+(rjIsCL(r.typ)?'c':'l');
+ [[RJ.apps.filter(rjOk),'app'],[RJ.school,'school'],[RJ.recs,'rec']].forEach(function(s){s[0].forEach(function(r){var k=r.fd+'|'+r.td+'|'+(rjIsCL(r.typ)?'c':'l');
   if(seen[k])return;seen[k]=1;if(s[1]==='app'&&r.id===skip)return;
-  out.push({id:r.id,src:s[1],only:r.only,typ:r.typ,fd:r.fd,td:r.td,days:+r.days||rjSpan(r.fd,r.td),rm:r.reason||r.rm||''})})});
+  out.push({id:r.id,src:s[1],only:r.only,st:r.st,hrm:r.hrm,typ:r.typ,fd:r.fd,td:r.td,days:+r.days||rjSpan(r.fd,r.td),rm:r.reason||r.rm||''})})});
  return out.sort(function(a,b){return a.fd<b.fd?-1:a.fd>b.fd?1:0})}
 function rjUsed(y,skip){return rjAll(skip).reduce(function(n,r){return n+(rjIsCL(r.typ)&&rjYr(r.fd)===y?r.days:0)},0)}
 
@@ -24,26 +27,30 @@ function rjHome(){RJK='';var y=rjYr(rjToday()),n=rjAll().filter(function(r){retu
  d.innerHTML='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📝 रजा अर्ज</h2>'+b('c','#fef3c7','🗓️ किरकोळ रजा','शिल्लक '+(RJCL-rjUsed(y))+' / '+RJCL+' · जून '+y+' ते मे '+(y+1))+b('l','#dbeafe','📁 दीर्घ मुदतीची रजा','अर्जित, वैद्यकीय, प्रसूती इ. · '+n+' नोंदी')+'</div>'}
 
 function rjList(k){RJK=k||RJK;if(!RJK)return rjHome();var c=RJK==='c',y=rjYr(rjToday()),u=rjUsed(y),all=rjAll().reverse();
- var row=function(r){var mine=r.src==='app';return '<div style="border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+E(r.typ)+'</b> · <b>'+r.days+'</b> दिवस<br>'+dm(r.fd)+(r.td!==r.fd?' ते '+dm(r.td):'')+(r.rm?'<br><small class="m">'+E(r.rm)+'</small>':'')
-  +(mine?'<div class="r" style="margin-top:6px">'+(r.only?'':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button><button class="g" onclick="rjForm('+r.id+')">✏ बदला</button>')+'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button></div>':'<br><small class="m">'+(r.src==='school'?'शाळेच्या रजा नोंदवहीतून':'माझी माहिती → रजा नोंदीतून')+'</small>')+'</div>'};
+ var row=function(r){var mine=r.src==='app',st=r.only?'':r.st||'D';return '<div style="border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+E(r.typ)+'</b> · <b>'+r.days+'</b> दिवस<br>'+dm(r.fd)+(r.td!==r.fd?' ते '+dm(r.td):'')+(r.rm?'<br><small class="m">'+E(r.rm)+'</small>':'')
+  +(mine?(st?'<br>'+rjSt(r):'')+'<div class="r" style="margin-top:6px">'+(r.only?'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button>'+(st==='D'||st==='R'?'<button class="g" onclick="rjForm('+r.id+')">✏ बदला</button><button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':''))+'</div>'+(st==='D'||st==='R'?'<button onclick="rjSend('+r.id+')">📤 मुख्याध्यापकांकडे पाठवा</button>':''):'<br><small class="m">'+(r.src==='school'?'🔒 मुख्याध्यापकांनी नोंदवलेली':'माझी माहिती → रजा नोंदीतून')+'</small>')+'</div>'};
  var L=all.filter(function(r){return rjIsCL(r.typ)===c&&(!c||rjYr(r.fd)===y)});
+ var W=rjPend(c),wait=W.reduce(function(n,r){return n+(r.st==='F'&&rjYr(r.fd)===y?+r.days:0)},0);
  var h='<button class="g" onclick="rjHome()">← मागे</button><div class="card"><h2>'+(c?'🗓️ किरकोळ रजा · जून '+y+' ते मे '+(y+1):'📁 दीर्घ मुदतीची रजा')+'</h2>';
- if(c)h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin-bottom:10px"><div><small>एकूण</small><br><b style="font-size:20px">'+RJCL+'</b></div><div><small>घेतलेली</small><br><b style="font-size:20px">'+u+'</b></div><div><small>शिल्लक</small><br><b style="font-size:20px;color:'+(RJCL-u>0?'#16a34a':'#dc2626')+'">'+(RJCL-u)+'</b></div></div>';
+ if(c)h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin-bottom:10px"><div><small>एकूण</small><br><b style="font-size:20px">'+RJCL+'</b></div><div><small>घेतलेली</small><br><b style="font-size:20px">'+u+'</b></div><div><small>शिल्लक</small><br><b style="font-size:20px;color:'+(RJCL-u>0?'#16a34a':'#dc2626')+'">'+(RJCL-u)+'</b></div></div>'+(wait?'<p class="m" style="text-align:center">मंजुरी प्रलंबित: '+wait+' दिवस</p>':'');
  h+='<button onclick="rjForm(0)">➕ नवीन रजा अर्ज</button><button class="g" onclick="rjForm(0,1)">पूर्वी घेतलेली रजा नोंदवा</button>';
  if(c)h+=rjYears().map(function(k){return '<button class="g" onclick="rjReg('+k+')">🖨️ किरकोळ रजेचा तक्ता '+k+'-'+(k+1)+'</button>'}).join('');
- d.innerHTML=h+'</div><div class="card"><h2>'+(c?'या वर्षीच्या नोंदी':'संपूर्ण सेवेच्या नोंदी')+'</h2>'+(L.length?L.map(row).join(''):'<p><small>नोंद नाही.</small></p>')+'</div>'}
+ d.innerHTML=h+'</div>'+(W.length?'<div class="card"><h2>अर्ज (अजून मंजूर नाहीत)</h2>'+W.map(function(a){return row({id:a.id,src:'app',only:0,st:a.st,hrm:a.hrm,typ:a.typ,fd:a.fd,td:a.td,days:a.days,rm:a.reason})}).join('')+'</div>':'')+'<div class="card"><h2>'+(c?'या वर्षीची घेतलेली रजा':'संपूर्ण सेवेतील घेतलेली रजा')+'</h2>'+(L.length?L.map(row).join(''):'<p><small>नोंद नाही.</small></p>')+'</div>'}
 
 /* तक्त्यासाठी वर्षे: चालू वर्ष + किरकोळ रजा नोंद असलेली आधीची वर्षे */
-function rjYears(){var o={};o[rjYr(rjToday())]=1;rjAll().forEach(function(r){if(rjIsCL(r.typ))o[rjYr(r.fd)]=1});return Object.keys(o).map(Number).sort().reverse()}
+function rjSt(r){var s=r.st||'D',n=r.hrm?' – '+E(r.hrm):'';return s==='F'?'<small>⏳ मुख्याध्यापकांकडे पाठवली 🔒</small>':s==='A'?'<small style="color:#16a34a">✅ '+(rjIsCL(r.typ)?'मंजूर':'शिफारस करून पुढे पाठवली')+' 🔒</small>':s==='R'?'<small class="er">↩ परत आली'+n+'</small>':s==='X'?'<small class="er">✖ रद्द'+n+'</small>':'<small class="m">📝 मसुदा (अजून पाठवलेली नाही)</small>'}
+function rjSend(id){if(!confirm('पाठवल्यानंतर या अर्जात बदल करता येणार नाही. पाठवायचा?'))return;post('/api/t/lvsend',{id:id}).then(function(j){if(!j.ok)alert(j.e==='dup'?'या तारखांची रजा आधीच पाठवलेली किंवा मंजूर आहे.':j.e==='school'?'तुमची शाळा (UDISE) नोंदलेली नाही.':'पाठवता आला नाही.');return rjReload()})}
+function rjReload(){return post('/api/t/lv',{}).then(function(k){RJ=k;rjList()})}
+function rjYears(){var o={};o[rjYr(rjToday())]=1;rjAll().concat(rjPend(true)).forEach(function(r){if(rjIsCL(r.typ))o[rjYr(r.fd)]=1});return Object.keys(o).map(Number).sort().reverse()}
 /* किरकोळ रजेचा तक्ता (A4 आडवा) – अर्ज व रजेहून परत आल्याचा रिपोर्ट */
-function rjReg(y){var L=rjAll().filter(function(r){return rjIsCL(r.typ)&&rjYr(r.fd)===y}),sum=0,T=rjToday();
+function rjReg(y){var L=rjAll().concat(rjPend(true).filter(function(a){return a.st!=='X'}).map(function(a){return {id:a.id,src:'app',typ:a.typ,fd:a.fd,td:a.td,days:+a.days,rm:a.reason,wait:1}})).filter(function(r){return rjIsCL(r.typ)&&rjYr(r.fd)===y}).sort(function(a,b){return a.fd<b.fd?-1:1}),sum=0,T=rjToday();
  var span=function(r){return dm(r.fd)+(r.td!==r.fd?'<br>ते<br>'+dm(r.td):'')};
  var adate=function(r){var a=r.src==='app'?RJ.apps.filter(function(q){return q.id===r.id})[0]:null,x={};try{x=JSON.parse(a&&a.data||'{}')}catch(e){}return x.ad?dm(x.ad):''};
  var td=function(v){return '<td>'+(v===0?0:v||'')+'</td>'};
  var rows='';for(var i=0;i<Math.max(8,L.length);i++){var r=L[i];
-  var done=r&&r.td<T;
+  var done=r&&!r.wait&&r.td<T;
   rows+='<tr>'+td(r?i+1:'')+td(r?adate(r):'')+td(r?E(r.rm):'')+td(r?span(r):'')+td(r?r.days:'')+td(r?sum:'')+td()+'<td style="padding:0"><div style="height:24px;border-bottom:1px solid #000"></div><div style="height:24px"></div></td>'+td()+td(done?span(r):'')+td(done?r.days:'')+td()+td()+td()+'</tr>';
-  if(r)sum+=r.days}
+  if(r&&!r.wait)sum+=r.days}
  var W=[3,8,11,8,4,7,7,11,8,8,4,7,7,7],dot=function(v){return '<b style="border-bottom:1px dotted #000;padding:0 6px">'+E(v||'\u2003\u2003\u2003\u2003')+'</b>'};
  var th=function(t,a){return '<th '+(a||'')+'>'+t+'</th>'};
  pv('<style>@page{size:A4 landscape;margin:7mm}#pv .rg table{table-layout:fixed;font-size:10px;line-height:1.35}#pv .rg th,#pv .rg td{text-align:center;vertical-align:middle;padding:2px;overflow-wrap:anywhere}#pv .rg td{height:48px}#pv .rg tr{page-break-inside:avoid}</style>'
@@ -95,7 +102,7 @@ function rjSave(only){var g=function(i){var e=document.getElementById(i);return 
  m.textContent='जतन होत आहे…';
  post('/api/t/lvsave',b).then(function(j){if(!j.ok){m.textContent='जतन झाले नाही.';return}
   return post('/api/t/lv',{}).then(function(k){RJ=k;rjList();if(!only)rjPrint(j.id)})}).catch(function(){m.textContent='इंटरनेट तपासा.'})}
-function rjDel(id){if(!confirm('ही रजा नोंद काढायची?'))return;post('/api/t/lvdel',{id:id}).then(function(){return post('/api/t/lv',{}).then(function(k){RJ=k;rjList()})})}
+function rjDel(id){if(!confirm('ही रजा नोंद काढायची?'))return;post('/api/t/lvdel',{id:id}).then(rjReload)}
 
 function rjPrint(id){var a=RJ.apps.filter(function(r){return r.id===id})[0];if(!a)return;var x={};try{x=JSON.parse(a.data||'{}')}catch(e){}
  var y=rjYr(a.fd),cl=rjIsCL(a.typ),line=function(s){return '<span style="border-bottom:1px dotted #000;padding:0 4px"><b>'+E(s||'')+'</b></span>'};
