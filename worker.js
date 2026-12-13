@@ -1315,7 +1315,10 @@ async function schoolApi(p,r,env){
     const pen=cl(b.pen,20),r=await env.DB.prepare('SELECT r.pen,r.cls,r.div,r.name,i.gender,i.cat,i.dob,i.father,i.mother,i.gr FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=? AND r.pen=?').bind(t.udise,pen).first();if(!r)return J({e:'nf'},404);
     await tcEns(env);const hm=await env.DB.prepare('SELECT t.name FROM cfg c JOIN teachers t ON t.shalarth=c.v WHERE c.k=?').bind('hmt:'+t.udise).first(),ct=await env.DB.prepare('SELECT t.name FROM tclasses c JOIN teachers t ON t.id=c.tid WHERE c.udise=? AND c.cls=? AND c.div=? AND c.ct=1 LIMIT 1').bind(t.udise,r.cls,r.div).first();
     let no=0;if(b.inc){const k='bon:'+t.udise+':'+cl(b.ay,9),o=await env.DB.prepare('SELECT v FROM cfg WHERE k=?').bind(k).first();no=(parseInt(o&&o.v)||0)+1;await cfgUp(env,k,String(no)).run()}
-    return J({ok:1,s:r,hm:hm?hm.name:'',ct:ct?ct.name:'',no});
+    /* PEN ला जोडलेला फोटो: आधी CCE/स्पर्धा नोंदीतील, नसल्यास विद्यार्थी माहिती फॉर्ममधील (फक्त याच शाळेचा) */
+    let ph='';try{const q=await env.DB.prepare("SELECT v FROM cce_doc WHERE udise=? AND kind='ph' AND k=? ORDER BY upd DESC LIMIT 1").bind(t.udise,pen).first();if(q){let v=q.v;try{v=JSON.parse(v)}catch(e){}if(typeof v==='string'&&v.startsWith('data:image/'))ph=v}}catch(e){}
+    if(!ph)try{await kyEns(env);const k=await env.DB.prepare('SELECT photo FROM stu_kyc WHERE pen=? AND udise=?').bind(pen,t.udise).first();if(k&&k.photo)ph=await kyImg(env,k.photo)||''}catch(e){}
+    return J({ok:1,s:r,ph,hm:hm?hm.name:'',ct:ct?ct.name:'',no});
   }
   if(p==='/api/s/schl'){ // इ. 4 थी व 7 वी: शिष्यवृत्ती नोंदणी माहिती (आधार मुखवटा)
     await kyEns(env);const rs=(await env.DB.prepare("SELECT r.pen,r.cls,r.div,r.name,r.med rmed,i.gender,i.dob idob,i.cat icat,i.father,i.mother,i.mobile imob,i.extra,k.a4,k.photo,k.aenr,k.mob,k.email,k.inc,k.dom,k.land,k.dis,k.wri,k.cat,k.med,k.dob FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen LEFT JOIN stu_kyc k ON k.pen=r.pen WHERE r.udise=? AND r.cls IN (4,7) ORDER BY r.cls,r.div,r.name").bind(t.udise).all()).results||[];
