@@ -140,8 +140,22 @@ function pdPick(rows,nm){if(!rows.length)return null;if(rows.length===1)return r
 async function pdMons(env,hid){const H=[].concat(hid).filter(Boolean);if(!H.length)return [];return (await env.DB.prepare('SELECT DISTINCT mon,ord FROM payd WHERE hid IN ('+H.map(()=>'?').join(',')+') ORDER BY ord DESC').bind(...H).all()).results||[]}
 async function pdSlip(env,hid,mon,nm){for(const h of [].concat(hid).filter(Boolean)){const rows=(await env.DB.prepare('SELECT ds,nm,v FROM payd WHERE hid=? AND mon=?').bind(h,mon).all()).results||[];const r=pdPick(rows,nm);if(!r)continue;let v=[];try{v=JSON.parse(r.v)}catch(e){}if(v&&!Array.isArray(v)&&Array.isArray(v.h))return {ds:r.ds||'',nm:r.nm||'',nw:1,p:v.h.map((l,i)=>[l,String(v.v[i]==null?0:v.v[i])])};if(v&&!Array.isArray(v)&&Array.isArray(v.v)){const a=v.v;return {ds:r.ds||'',nm:r.nm||'',nw:0,lb:v.lb||null,p:PYL.map((l,i)=>[l,String(a[i]==null?0:a[i])])}}return {ds:r.ds||'',nm:r.nm||'',nw:0,p:PYL.map((l,i)=>[l,String(v[i]==null?0:v[i])])}}return null}
 let CWOK=0;async function cwEns(env){if(CWOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS cwsn(pen TEXT PRIMARY KEY,udise TEXT,sch TEXT,blk TEXT,clu TEXT,name TEXT,g TEXT,cls TEXT,sec TEXT,imp TEXT)").run();try{await env.DB.prepare("CREATE INDEX IF NOT EXISTS cwsn_u ON cwsn(udise)").run()}catch(e){}CWOK=1}
-async function mdmEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS mdm(mon TEXT, udise TEXT, d TEXT, up TEXT, PRIMARY KEY(mon,udise))")])}
-function mdmUp(env,mon,u,a,now){const d=[];for(let i=0;i<18;i++){let v=parseFloat(a[i]);const sg=i===4||i===11;if(!isFinite(v)||(v<0&&!sg))v=0;if([1,2,8,9].includes(i)&&v>31)v=31;v=Math.round(Math.max(Math.min(v,1e6),sg?-1e6:0)*100)/100;d.push(v)}return env.DB.prepare('INSERT INTO mdm(mon,udise,d,up) VALUES(?,?,?,?) ON CONFLICT(mon,udise) DO UPDATE SET d=excluded.d,up=excluded.up').bind(mon,u,JSON.stringify(d),now)}
+let MDMOK=false;
+/* st: '' = जतन (उघडता येते), 'F' = पुढे पाठवले (बदल बंद), 'R' = केंद्रप्रमुखाने नाकारले */
+async function mdmEns(env){if(MDMOK)return;await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS mdm(mon TEXT, udise TEXT, d TEXT, up TEXT, PRIMARY KEY(mon,udise))"),env.DB.prepare("CREATE TABLE IF NOT EXISTS mdm_log(mon TEXT, udise TEXT, act TEXT, by TEXT, reason TEXT, d TEXT, at TEXT)")]);
+  for(const c of ["st TEXT DEFAULT ''",'sat TEXT','rr TEXT'])try{await env.DB.prepare('ALTER TABLE mdm ADD COLUMN '+c).run()}catch(e){}
+  MDMOK=true}
+async function mdmFwd(env,mon,u,by,up){
+  if(mon>=istDay().slice(0,7))return{e:'early'};
+  const x=await env.DB.prepare('SELECT d,up,st FROM mdm WHERE mon=? AND udise=?').bind(mon,u).first();
+  if(!x)return{e:'nf'};if(x.st==='F')return{e:'locked'};if(up&&x.up!==up)return{e:'changed'};
+  let d=[];try{d=JSON.parse(x.d)}catch(e){}
+  if(d[2]>d[1]||d[9]>d[8])return{e:'days'};
+  const now=new Date().toISOString();
+  await env.DB.batch([env.DB.prepare("UPDATE mdm SET st='F',sat=?,rr='' WHERE mon=? AND udise=?").bind(now,mon,u),
+    env.DB.prepare('INSERT INTO mdm_log(mon,udise,act,by,reason,d,at) VALUES(?,?,?,?,?,?,?)').bind(mon,u,'F',by,'',x.d,now)]);
+  return{ok:1,sat:now}}
+function mdmUp(env,mon,u,a,now){const d=[];for(let i=0;i<18;i++){let v=parseFloat(a[i]);const sg=i===4||i===11;if(!isFinite(v)||(v<0&&!sg))v=0;if([1,2,8,9].includes(i)&&v>31)v=31;v=Math.round(Math.max(Math.min(v,1e6),sg?-1e6:0)*100)/100;d.push(v)}return env.DB.prepare('INSERT INTO mdm(mon,udise,d,up) VALUES(?,?,?,?) ON CONFLICT(mon,udise) DO UPDATE SET d=excluded.d,up=excluded.up WHERE COALESCE(mdm.st,\'\')<>\'F\'').bind(mon,u,JSON.stringify(d),now)}
 async function mdmPrev(env,mon,ok){const [y,m]=mon.split('-').map(Number),pm=m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0'),P={};
   for(const x of (await env.DB.prepare('SELECT udise,d FROM mdm WHERE mon=?').bind(pm).all()).results){if(ok&&!ok.has(x.udise))continue;try{const d=JSON.parse(x.d);P[x.udise]={p1:d[0],p2:d[7],ck:d[14],c1:Math.round((d[4]+d[5]-d[6])*100)/100,c2:Math.round((d[11]+d[12]-d[13])*100)/100}}catch(e){}}return P}
 async function mdmAuto(env,mon,ok){const [y,m]=mon.split('-').map(Number),sy=m>=6?y:y-1,yr=sy+'-'+String((sy+1)%100).padStart(2,'0'),ix=(m-6+12)%12,A={};
@@ -624,18 +638,28 @@ async function offApi(p,r,env){
     const sh=cl(b.sh,20).toUpperCase(),t2=await env.DB.prepare("SELECT name FROM teachers WHERE shalarth=? AND udise=? AND status='ok'").bind(sh,u).first();if(!t2)return J({e:'nf'},404);
     await env.DB.batch([cfgUp(env,'hm:'+u,t2.name),cfgUp(env,'hmt:'+u,sh),cfgUp(env,'hmm:'+u,'1')]);
     return J({ok:1,name:t2.name})}
-  if(p==='/api/o/mdm'||p==='/api/o/mdmsave'){
+  if(p==='/api/o/mdm'||p==='/api/o/mdmsave'||p==='/api/o/mdmfwd'||p==='/api/o/mdmrej'){
     await mdmEns(env);
     const mon=cl(b.mon,7);if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(mon))return J({e:'mon'},400);
     if(p==='/api/o/mdmsave'){
       if(!kp)return J({e:'kp'},403);const st=[],now=new Date().toISOString();
-      for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,80)){const u=cl(x&&x.u,11);if(!ok.has(u)||!Array.isArray(x.d))continue;st.push(mdmUp(env,mon,u,x.d,now))}
+      const lk=new Set((await env.DB.prepare("SELECT udise FROM mdm WHERE mon=? AND st='F'").bind(mon).all()).results.map(x=>x.udise)),skip=[];
+      for(const x of (Array.isArray(b.rows)?b.rows:[]).slice(0,80)){const u=cl(x&&x.u,11);if(!ok.has(u)||!Array.isArray(x.d))continue;if(lk.has(u)){skip.push(u);continue}st.push(mdmUp(env,mon,u,x.d,now))}
       if(st.length)await env.DB.batch(st);
-      return J({ok:1,n:st.length});
+      return J({ok:1,n:st.length,skip,up:now});
     }
-    const rw=(await env.DB.prepare('SELECT udise,d,up FROM mdm WHERE mon=?').bind(mon).all()).results,rows={},up={};
-    rw.forEach(x=>{if(!ok.has(x.udise))return;try{rows[x.udise]=JSON.parse(x.d);up[x.udise]=x.up}catch(e){}});
-    const o={ok:1,mon,sch:ss.map(x=>({u:x.udise,nm:x.name||'',c:x.code})),rows,up};
+    if(p==='/api/o/mdmfwd'||p==='/api/o/mdmrej'){
+      if(!kp)return J({e:'kp'},403);const u=cl(b.su,11);if(!ok.has(u))return J({e:'nf'},404); /* b.u हा लॉगिन आयडी असतो, म्हणून शाळा su */
+      if(p==='/api/o/mdmfwd'){const q=await mdmFwd(env,mon,u,t.uname,cl(b.up,30));return J(q,q.ok?200:400)}
+      const why=cl(b.reason,200);if(why.length<2)return J({e:'reason'},400);
+      const x=await env.DB.prepare("SELECT d FROM mdm WHERE mon=? AND udise=? AND st='F'").bind(mon,u).first();if(!x)return J({e:'nf'},404);
+      await env.DB.batch([env.DB.prepare("UPDATE mdm SET st='R',rr=? WHERE mon=? AND udise=?").bind(why,mon,u),
+        env.DB.prepare('INSERT INTO mdm_log(mon,udise,act,by,reason,d,at) VALUES(?,?,?,?,?,?,?)').bind(mon,u,'R',t.uname,why,x.d,new Date().toISOString())]);
+      return J({ok:1});
+    }
+    const rw=(await env.DB.prepare('SELECT udise,d,up,st,sat,rr FROM mdm WHERE mon=?').bind(mon).all()).results,rows={},up={},sts={},sat={},rr={};
+    rw.forEach(x=>{if(!ok.has(x.udise))return;try{rows[x.udise]=JSON.parse(x.d);up[x.udise]=x.up;sts[x.udise]=x.st||'';sat[x.udise]=x.sat||'';rr[x.udise]=x.rr||''}catch(e){}});
+    const o={ok:1,mon,sch:ss.map(x=>({u:x.udise,nm:x.name||'',c:x.code})),rows,up,st:sts,sat,rr};
     if(kp){o.prev=await mdmPrev(env,mon,ok);o.auto=await mdmAuto(env,mon,ok)}
     return J(o);
   }
@@ -1230,11 +1254,12 @@ async function schoolApi(p,r,env){
     const x=await env.DB.prepare('SELECT lat,lng,acc,by,upd FROM sch_geo WHERE udise=?').bind(t.udise).first();
     return J({ok:1,g:x?{lat:x.lat,lng:x.lng,acc:x.acc,by:x.by,up:x.upd}:null});
   }
-  if(p==='/api/s/mdm'||p==='/api/s/mdmsave'){
+  if(p==='/api/s/mdm'||p==='/api/s/mdmsave'||p==='/api/s/mdmfwd'){
     await mdmEns(env);const mon=cl(b.mon,7);if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(mon))return J({e:'mon'},400);
-    if(p==='/api/s/mdmsave'){if(!Array.isArray(b.d))return J({e:'bad'},400);const now=new Date().toISOString();await mdmUp(env,mon,t.udise,b.d,now).run();return J({ok:1,up:now})}
-    const x=await env.DB.prepare('SELECT d,up FROM mdm WHERE mon=? AND udise=?').bind(mon,t.udise).first();let d=null;try{d=x?JSON.parse(x.d):null}catch(e){}
-    return J({ok:1,mon,d,up:x?x.up:'',prev:(await mdmPrev(env,mon,new Set([t.udise])))[t.udise]||null,auto:(await mdmAuto(env,mon,new Set([t.udise])))[t.udise]||null});
+    if(p==='/api/s/mdmsave'){if(!Array.isArray(b.d))return J({e:'bad'},400);const now=new Date().toISOString();const q=await mdmUp(env,mon,t.udise,b.d,now).run();if(q&&q.meta&&q.meta.changes===0)return J({e:'locked'},409);return J({ok:1,up:now})}
+    if(p==='/api/s/mdmfwd'){const q=await mdmFwd(env,mon,t.udise,'शाळा',cl(b.up,30));return J(q,q.ok?200:400)}
+    const x=await env.DB.prepare('SELECT d,up,st,sat,rr FROM mdm WHERE mon=? AND udise=?').bind(mon,t.udise).first();let d=null;try{d=x?JSON.parse(x.d):null}catch(e){}
+    return J({ok:1,mon,d,up:x?x.up:'',st:x?x.st||'':'',sat:x?x.sat||'':'',rr:x?x.rr||'':'',prev:(await mdmPrev(env,mon,new Set([t.udise])))[t.udise]||null,auto:(await mdmAuto(env,mon,new Set([t.udise])))[t.udise]||null});
   }
   if(p==='/api/s/prop'||p==='/api/s/propsave'||p==='/api/s/propdel'||p==='/api/s/propimg'){
     await env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_prop(udise TEXT, kind INTEGER, img TEXT, upd TEXT, PRIMARY KEY(udise,kind))").run();
@@ -1343,13 +1368,14 @@ async function schoolApi(p,r,env){
   if(p==='/api/s/rsdv'){const rs=(await env.DB.prepare('SELECT cls c,div d,COUNT(*) n FROM roster WHERE udise=? AND cls>=9 AND cls<=10 GROUP BY cls,div ORDER BY cls,div').bind(t.udise).all()).results||[];return J({ok:1,rows:rs})}
   if(p==='/api/s/dash'){ // शाळा मुख्य पान: आजचा आढावा (फक्त या शाळेचे, कमी वाचन)
     const u=t.udise,td=istD(),mon=td.slice(0,7),pm=(()=>{const d=new Date(td+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-1);return d.toISOString().slice(0,7)})(),q1=(s,...a)=>env.DB.prepare(s).bind(...a).first().catch(()=>null);
-    await Promise.all([tCols(env),tcEns(env)]).catch(()=>{});
-    const [pmT,md0,md1,fm,tc,st,rq]=await Promise.all([q1('SELECT 1 x FROM pm_daily WHERE udise=? AND date=?',u,td),q1('SELECT up FROM mdm WHERE mon=? AND udise=?',pm,u),q1('SELECT up FROM mdm WHERE mon=? AND udise=?',mon,u),
+    await Promise.all([tCols(env),tcEns(env),mdmEns(env)]).catch(()=>{});
+    const mrj=await q1("SELECT mon FROM mdm WHERE udise=? AND st='R' ORDER BY mon LIMIT 1",u);
+    const [pmT,md0,md1,fm,tc,st,rq]=await Promise.all([q1('SELECT 1 x FROM pm_daily WHERE udise=? AND date=?',u,td),q1('SELECT up,st FROM mdm WHERE mon=? AND udise=?',pm,u),q1('SELECT up FROM mdm WHERE mon=? AND udise=?',mon,u),
       q1('SELECT submitted s,(SELECT COUNT(*) FROM json_each(data)) n FROM sch_form WHERE udise=?',u),
       q1("SELECT COUNT(*) n,SUM(CASE WHEN conf=1 THEN 1 ELSE 0 END) c FROM teachers WHERE udise=? AND status='ok'",u),
       q1("SELECT COUNT(*) n,SUM(CASE WHEN i.gender='M' THEN 1 ELSE 0 END) m,SUM(CASE WHEN i.gender='F' THEN 1 ELSE 0 END) f FROM roster r LEFT JOIN sinfo i ON i.pen=r.pen WHERE r.udise=?",u),
       rqList(env,'s','s',u).catch(()=>[])]);
-    return J({ok:1,td,pmT:!!pmT,pmon:pm,md0:md0?md0.up||1:0,md1:md1?md1.up||1:0,fs:fm?fm.s||'':'',fn:fm?fm.n||0:0,tn:tc?tc.n||0:0,tcf:tc?tc.c||0:0,sn:st?st.n||0:0,sm:st?st.m||0:0,sf:st?st.f||0:0,rq:(rq||[]).filter(x=>!x.closed&&!x.mine).length});
+    return J({ok:1,td,pmT:!!pmT,pmon:pm,md0:md0?md0.up||1:0,mst0:md0?md0.st||'':'',mrj:mrj?mrj.mon:'',md1:md1?md1.up||1:0,fs:fm?fm.s||'':'',fn:fm?fm.n||0:0,tn:tc?tc.n||0:0,tcf:tc?tc.c||0:0,sn:st?st.n||0:0,sm:st?st.m||0:0,sf:st?st.f||0:0,rq:(rq||[]).filter(x=>!x.closed&&!x.mine).length});
   }
   if(p==='/api/s/reqs'||p==='/api/s/reqsub'){
     const nm=((await env.DB.prepare('SELECT name FROM schools WHERE udise=?').bind(t.udise).first())||{}).name||t.udise;

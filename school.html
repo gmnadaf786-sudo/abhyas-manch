@@ -8,7 +8,7 @@ button{background:var(--a);color:#fff;border:0;cursor:pointer}button.g{backgroun
 </head><body><main>
 <h1>🏫 अभ्यास मंच – शाळा लॉगिन</h1>
 <div id="x"></div></main>
-<script src="spardha.js?v=43"></script><script src="ntc.js?v=1"></script><script src="fm.js?v=1"></script><script src="pq.js?v=2"></script><script src="bk.js?v=8"></script><script src="rs.js?v=7"></script><script src="rs2.js?v=3"></script><script src="geo.js?v=7"></script><script src="mdm.js?v=10"></script><script src="reg.js?v=7"></script><script src="regbook.js?v=2"></script><script src="bootsox.js?v=25"></script><script src="suchana.js?v=5"></script><script src="schol.js?v=3"></script>
+<script src="spardha.js?v=43"></script><script src="ntc.js?v=1"></script><script src="fm.js?v=1"></script><script src="pq.js?v=2"></script><script src="bk.js?v=8"></script><script src="rs.js?v=7"></script><script src="rs2.js?v=3"></script><script src="geo.js?v=7"></script><script src="mdm.js?v=12"></script><script src="reg.js?v=7"></script><script src="regbook.js?v=2"></script><script src="bootsox.js?v=25"></script><script src="suchana.js?v=5"></script><script src="schol.js?v=3"></script>
 <script>
 var X=document.getElementById('x'),T='',SC='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -62,12 +62,13 @@ function sdLoad(){var e=document.getElementById('sdash');if(!e)return;e.innerHTM
  var row=function(i,t,v){return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--l)"><span style="width:22px">'+i+'</span><span style="flex:1">'+t+'</span><span>'+v+'</span></div>'};
  e.innerHTML='<div class="card"><h2 style="margin:0 0 4px">📊 आजचा आढावा</h2>'
   +row(j.pmT?ok:no,'आजची PM पोषण आहार नोंद',j.pmT?'झाली':'<span style="color:#dc2626">बाकी</span>')
-  +row(j.md0?ok:no,pmn+' चे मासिक पोषण आहार पत्रक',j.md0?'भरले':'<span style="color:#dc2626">बाकी</span>')
+  +row(j.md0&&j.mst0==='F'?ok:no,pmn+' चे मासिक पोषण आहार पत्रक',!j.md0?'<span style="color:#dc2626">बाकी</span>':j.mst0==='F'?'पाठवले':j.mst0==='R'?'<span style="color:#dc2626">KP ने नाकारले</span>':'<span style="color:#b45309">पाठवणे बाकी</span>')
+  +(j.mrj&&j.mrj!==j.pmon?row(no,'पोषण आहार पत्रक ('+j.mrj.split('-').reverse().join('/')+')','<span style="color:#dc2626">KP ने नाकारले</span>'):'')
   +row(j.fs?ok:no,'शाळा माहिती',j.fs?'सादर':(j.fn?'<span style="color:#b45309">अपूर्ण ('+j.fn+' रकाने)</span>':'<span style="color:#dc2626">भरली नाही</span>'))
   +row(j.rq?no:ok,'KP कडून मागवलेली माहिती',j.rq?'<span style="color:#dc2626">'+j.rq+' बाकी</span>':'काही बाकी नाही')
   +row('👩‍🏫','शिक्षक','<b>'+j.tn+'</b>'+(j.tn?' <small class="m">(ॲपमध्ये शाळा निश्चित '+j.tcf+')</small>':''))
   +row('🧑‍🎓','विद्यार्थी (पट)',(j.sn?'<small class="m">मुले '+j.sm+' · मुली '+j.sf+' · </small>':'')+'<b>'+j.sn+'</b>'+(j.sn?'':' <small style="color:#dc2626">यादी अपलोड करा</small>'))+'</div>';
- var bd=function(id,v){var x=document.getElementById(id);if(x&&v){x.textContent=v;x.style.display='inline'}};bd('bpm',j.pmT?'':'!');bd('brq',j.rq||'');bd('bfm',j.fs?'':'!');bd('bmd',j.md0?'':'!')}).catch(function(){e.innerHTML=''})}
+ var bd=function(id,v){var x=document.getElementById(id);if(x&&v){x.textContent=v;x.style.display='inline'}};bd('bpm',j.pmT?'':'!');bd('brq',j.rq||'');bd('bfm',j.fs?'':'!');bd('bmd',j.md0&&j.mst0==='F'&&!j.mrj?'':'!')}).catch(function(){e.innerHTML=''})}
 /* खालची पट्टी: मुख्य | शाळा | शिक्षक | विद्यार्थी */
 var SNA='H';
 function snav(a){SNA=a||SNA;var n=document.getElementById('snav');if(!n){n=document.createElement('div');n.id='snav';n.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--c,#fff);border-top:1px solid var(--l,#e5e7eb);display:flex;padding-bottom:env(safe-area-inset-bottom)';document.body.appendChild(n);document.body.style.paddingBottom='84px'}
