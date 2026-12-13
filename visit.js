@@ -33,7 +33,8 @@ var VZTQ=[
  ['t5','प्रत्यक्ष अध्यापन सुरू (वर्गात पाहिले)'],['t6','शैक्षणिक साहित्याचा वापर'],['t7','वह्या तपासणी / गृहपाठ नियमित'],['t8','आकारिक मूल्यमापन / CCE नोंदी अद्ययावत'],
  ['t9','वर्गाची हजेरी नोंद अद्ययावत'],['t10','उपचारात्मक / प्रगत विद्यार्थ्यांसाठी नियोजन'],['t11','अभ्यासक्रम प्रगती नियोजनानुसार'],
  ['t12','गणित पेटीचा वापर करत आहेत का?'],['t13','विज्ञान पेटीचा वापर करत आहेत का?'],['t14','इंग्रजी पेटीचा वापर करत आहेत का?'],['t15','भाषा पेटीचा वापर करत आहेत का?'],
- ['t16','VSK वर विद्यार्थी उपस्थिती रोज भरतात का?'],['t17','आतापर्यंतचे सर्व पेपर तपासले आहेत का?'],['t18','पालक भेट रजिस्टर ठेवले आहे का?']];
+ ['t16','VSK वर विद्यार्थी उपस्थिती रोज भरतात का?'],['t17','आतापर्यंतचे सर्व पेपर तपासले आहेत का?'],['t18','पालक भेट रजिस्टर ठेवले आहे का?'],
+ ['t19','मिशन शिष्यवृत्ती नियोजन नोंदवही आहे का?'],['t20','दररोज मुलांना मिशन स्कॉलरशिप झूम व्हिडिओ दाखविले जातात का?'],['t21','विद्यार्थी वजन / उंची / BMI नोंदी ठेवल्या आहेत का?']];
 var VZST=['🏫 शाळा / मुख्याध्यापक','👨‍🏫 शिक्षक व विद्यार्थी'];
 
 (function(){var s=document.createElement('style');s.textContent='.vzb{width:auto!important;margin:3px 4px 3px 0!important;padding:5px 10px!important;border-radius:8px!important;font-size:13px}.vzn button{width:auto;margin:0 4px 6px 0;padding:6px 10px;font-size:13px}.vzr{padding:8px 0;border-bottom:1px solid var(--l)}.vzt td,.vzt th{border:1px solid var(--l)}#vzb label,.vzc label{display:block;margin:8px 0 2px;color:var(--m);font-size:13px}#vzb textarea,.vzc textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--l);background:var(--c);color:var(--i);margin-bottom:8px}';document.head.appendChild(s)})();
