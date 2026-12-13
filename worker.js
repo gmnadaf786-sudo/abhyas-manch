@@ -2110,7 +2110,7 @@ async function ext(p,r,env){
     if(p==='/api/t/lvsave'){
       const dt=v=>dOk(cl(v,10))?cl(v,10):'',fd=dt(b.fd),td=dt(b.td),typ=cl(b.typ,40),reason=cl(b.reason,300),days=Math.round((+b.days||0)*2)/2;
       if(!fd||!td||td<fd||!typ||!(days>0)||days>(Date.parse(td)-Date.parse(fd))/864e5+1)return J({e:'arg'},400);
-      const x={},src=b.data&&typeof b.data==='object'?b.data:{};for(const k of ['sub','name','post','school','pay','join','perm','to'])x[k]=cl(src[k],150);x.letter=src.letter?1:0;
+      const x={},src=b.data&&typeof b.data==='object'?b.data:{};for(const k of ['sub','name','post','school','pay','join','perm','to','ad'])x[k]=cl(src[k],150);x.letter=src.letter?1:0;
       const only=b.only?1:0,now=new Date().toISOString();let id=parseInt(b.id)||0;
       if(id){const u=await env.DB.prepare('UPDATE tch_leave SET only=?,typ=?,fd=?,td=?,days=?,reason=?,data=?,upd=? WHERE id=? AND shalarth=?').bind(only,typ,fd,td,days,reason,JSON.stringify(x),now,id,t.shalarth).run();if(!u.meta.changes)return J({e:'nf'},404)}
       else{if((await env.DB.prepare('SELECT COUNT(*) c FROM tch_leave WHERE shalarth=?').bind(t.shalarth).first()).c>=500)return J({e:'max'},400);

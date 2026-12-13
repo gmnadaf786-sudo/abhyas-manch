@@ -23,8 +23,30 @@ function rjList(){var y=rjYr(rjToday()),u=rjUsed(y),all=rjAll().reverse();
   +(mine?'<div class="r" style="margin-top:6px">'+(r.only?'':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button><button class="g" onclick="rjForm('+r.id+')">✏ बदला</button>')+'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button></div>':'<br><small class="m">'+(r.src==='school'?'शाळेच्या रजा नोंदवहीतून':'माझी माहिती → रजा नोंदीतून')+'</small>')+'</div>'};
  var cl=all.filter(function(r){return rjIsCL(r.typ)&&rjYr(r.fd)===y}),lg=all.filter(function(r){return !rjIsCL(r.typ)});
  d.innerHTML='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📝 रजा अर्ज</h2><button onclick="rjForm(0)">➕ नवीन रजा अर्ज</button><button class="g" onclick="rjForm(0,1)">पूर्वी घेतलेली रजा नोंदवा</button></div>'
-  +'<div class="card"><h2>किरकोळ रजा · जून '+y+' ते मे '+(y+1)+'</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center"><div><small>एकूण</small><br><b style="font-size:20px">'+RJCL+'</b></div><div><small>घेतलेली</small><br><b style="font-size:20px">'+u+'</b></div><div><small>शिल्लक</small><br><b style="font-size:20px;color:'+(RJCL-u>0?'#16a34a':'#dc2626')+'">'+(RJCL-u)+'</b></div></div>'+cl.map(row).join('')+'</div>'
+  +'<div class="card"><h2>किरकोळ रजा · जून '+y+' ते मे '+(y+1)+'</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center"><div><small>एकूण</small><br><b style="font-size:20px">'+RJCL+'</b></div><div><small>घेतलेली</small><br><b style="font-size:20px">'+u+'</b></div><div><small>शिल्लक</small><br><b style="font-size:20px;color:'+(RJCL-u>0?'#16a34a':'#dc2626')+'">'+(RJCL-u)+'</b></div></div>'+rjYears().map(function(k){return '<button class="g" style="margin-top:8px" onclick="rjReg('+k+')">🖨️ किरकोळ रजेचा तक्ता '+k+'-'+(k+1)+'</button>'}).join('')+cl.map(row).join('')+'</div>'
   +'<div class="card"><h2>दीर्घ मुदतीच्या रजा (संपूर्ण सेवा)</h2>'+(lg.length?lg.map(row).join(''):'<p><small>नोंद नाही.</small></p>')+'</div>'}
+
+/* तक्त्यासाठी वर्षे: चालू वर्ष + किरकोळ रजा नोंद असलेली आधीची वर्षे */
+function rjYears(){var o={};o[rjYr(rjToday())]=1;rjAll().forEach(function(r){if(rjIsCL(r.typ))o[rjYr(r.fd)]=1});return Object.keys(o).map(Number).sort().reverse()}
+/* किरकोळ रजेचा तक्ता (A4 आडवा) – अर्ज व रजेहून परत आल्याचा रिपोर्ट */
+function rjReg(y){var L=rjAll().filter(function(r){return rjIsCL(r.typ)&&rjYr(r.fd)===y}),sum=0,T=rjToday();
+ var span=function(r){return dm(r.fd)+(r.td!==r.fd?'<br>ते<br>'+dm(r.td):'')};
+ var adate=function(r){var a=r.src==='app'?RJ.apps.filter(function(q){return q.id===r.id})[0]:null,x={};try{x=JSON.parse(a&&a.data||'{}')}catch(e){}return x.ad?dm(x.ad):''};
+ var td=function(v){return '<td>'+(v===0?0:v||'')+'</td>'};
+ var rows='';for(var i=0;i<Math.max(8,L.length);i++){var r=L[i];
+  var done=r&&r.td<T;
+  rows+='<tr>'+td(r?i+1:'')+td(r?adate(r):'')+td(r?E(r.rm):'')+td(r?span(r):'')+td(r?r.days:'')+td(r?sum:'')+td()+'<td style="padding:0"><div style="height:24px;border-bottom:1px solid #000"></div><div style="height:24px"></div></td>'+td()+td(done?span(r):'')+td(done?r.days:'')+td()+td()+td()+'</tr>';
+  if(r)sum+=r.days}
+ var W=[3,8,11,8,4,7,7,11,8,8,4,7,7,7],dot=function(v){return '<b style="border-bottom:1px dotted #000;padding:0 6px">'+E(v||'\u2003\u2003\u2003\u2003')+'</b>'};
+ var th=function(t,a){return '<th '+(a||'')+'>'+t+'</th>'};
+ pv('<style>@page{size:A4 landscape;margin:7mm}#pv .rg table{table-layout:fixed;font-size:10px;line-height:1.35}#pv .rg th,#pv .rg td{text-align:center;vertical-align:middle;padding:2px;overflow-wrap:anywhere}#pv .rg td{height:48px}#pv .rg tr{page-break-inside:avoid}</style>'
+  +'<div class="tc rg" style="font-size:13px;line-height:1.8"><div style="text-align:center;font-weight:700;font-size:15px">जिल्हा परिषद '+E(RJ.district||'सांगली')+' (शिक्षण विभाग प्राथमिक)<br>किरकोळ रजेचा तक्ता</div>'
+  +'<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><span>शाळेचे नाव - '+dot(RJ.sc)+'</span><span>केंद्र - '+dot(RJ.kendra)+'</span><span>तालुका - '+dot(RJ.taluka)+'</span><span>जिल्हा - '+dot(RJ.district)+'</span></div>'
+  +'<div>शिक्षकाचे नाव :- '+dot(RJ.name)+'</div><div style="text-align:center">यांचा किरकोळ रजेचा तक्ता सन '+y+'-'+(y+1)+' (जून ते मे)</div>'
+  +'<table><colgroup>'+W.map(function(w){return '<col style="width:'+w+'%">'}).join('')+'</colgroup>'
+  +'<tr>'+th('अ.क्र','rowspan="2"')+th('दिनांक','rowspan="2"')+th('रजेचे संक्षिप्त कारण','rowspan="2"')+th('किरकोळ रजेचा अर्ज','colspan="5"')+th('')+th('रजेहून परत आल्यावर रिपोर्ट करणे','colspan="5"')+'</tr>'
+  +'<tr>'+['कोणत्या तारखेपासून कोणत्या तारखेपर्यंत','किती दिवस','ता. १ जून पासून या अर्जापर्यंत भोगलेल्या किरकोळ रजेचे एकंदर दिवस','मागितलेल्या रजेस जोडून कोणत्या सणाची सुट्टी येते','रजा मागणारा व त्याच्या रजेच्या मुदतीत काम करणारा त्या दोघांच्या सह्या','विस्तार अधिकारी / केंद्रप्रमुख / मुख्याध्यापक सही','कोणत्या तारखेपासून कोणत्या तारखेपर्यंत रजा भोगली','किती दिवस रजा भोगली ते दिवस','रजेहून परत येऊन रुजू झाल्याची तारीख व वेळ','रजेहून हजर झाल्याची शिक्षकाची सही','विस्तार अधिकारी / केंद्रप्रमुख / मुख्याध्यापक सही'].map(function(t){return th(t)}).join('')+'</tr>'
+  +rows+'</table></div>')}
 
 function rjForm(id,only){RJE=id||0;var a=id?RJ.apps.filter(function(r){return r.id===id})[0]:null,x={};
  var last=RJ.apps.filter(function(r){return !r.only}).slice(-1)[0];
@@ -59,6 +81,7 @@ function rjSave(only){var g=function(i){var e=document.getElementById(i);return 
  if(!b.fd||!b.td||b.td<b.fd){m.textContent='रजेच्या तारखा बरोबर भरा.';return}
  if(!(b.days>0)||b.days>rjSpan(b.fd,b.td)){m.textContent='दिवसांची संख्या तारखांशी जुळत नाही.';return}
  if(!only){if(!b.reason){m.textContent='रजेचे कारण लिहा.';return}
+  var old=RJ.apps.filter(function(r){return r.id===RJE})[0],ox={};try{ox=JSON.parse(old&&old.data||'{}')}catch(e){}b.data.ad=ox.ad||rjToday();
   ['sub','name','post','school','pay','join','perm','to'].forEach(function(k){b.data[k]=g('rj_'+k)});b.data.letter=document.getElementById('rj_let').checked?1:0}
  if(rjIsCL(b.typ)){var left=RJCL-rjUsed(rjYr(b.fd),RJE);if(b.days>left&&!confirm('शिल्लक किरकोळ रजा फक्त '+left+' आहे. तरीही जतन करायचे?'))return}
  m.textContent='जतन होत आहे…';
