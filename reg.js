@@ -31,14 +31,28 @@ function lvDraw(){var h=rSchBack()+'<div class="card"><h2>📝 रजा नो�
  LR.forEach(function(r){h+='<div class="card">🔒 '+lvLine(r)+phBtns('/api/s/lvimg',r.id,r.n,'अर्ज')+'<div class="row" style="margin-top:6px"><button class="g" onclick="lvForm('+r.id+')">📷 अर्ज फोटो</button><button class="g" onclick="lvDel('+r.id+')">✖ रद्द करा</button></div></div>'});
  if((LV.cx||[]).length)h+='<details class="card"><summary><b>रद्द केलेल्या नोंदी ('+LV.cx.length+')</b></summary>'+LV.cx.map(function(r){return '<div style="border-top:1px solid #e2e8f0;padding:8px 0">'+lvLine(r)+'<br><small class="er">रद्द: '+esc(r.why)+'</small></div>'}).join('')+'</details>';
  X.innerHTML=h}
+/* रजा नोंद फॉर्मची शैली (फक्त .lvf च्या आत) */
+var LVCSS='<style>.lvf .hd{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}.lvf .hd b{font-size:19px}.lvf .hd small{display:block;color:#fff!important;opacity:1}'
+ +'.lvf .sec{background:var(--c,#fff);border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px}.lvf .tt{display:block;font-weight:700;margin:0 0 8px;color:#0f766e}'
+ +'.lvf select,.lvf input[type=date],.lvf input:not([type]){display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:10px;border:1.5px solid #cbd5e1;background:var(--c,#fff);color:inherit;margin:0}'
+ +'.lvf .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lvf .ch button{margin:0;padding:10px 6px;border-radius:10px;border:1.5px solid #cbd5e1;background:var(--c,#fff);color:inherit;font-size:14px}.lvf .ch button.on{background:#ccfbf1;border-color:#0f766e;color:#0f172a;font-weight:700}'
+ +'.lvf .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lvf .two label{margin:0 0 4px;display:block;font-size:13px}.lvf .tot{margin-top:10px;background:#fef3c7;color:#111;border-radius:10px;padding:10px;text-align:center}'
+ +'.lvf .half{display:flex;align-items:center;gap:8px;margin-top:8px}.lvf .half input{width:20px;height:20px;margin:0}.lvf .go{width:100%;padding:14px;font-size:17px;font-weight:700;border-radius:14px}</style>';
 function lvForm(id){var r=id?LV.rows.filter(function(x){return x.id===id})[0]:null;PH=[];
- var h='<button class="g" onclick="lvDraw()">← मागे</button><div class="card"><h2>'+(r?'अर्जाचा फोटो':'शिक्षकाची रजा नोंद')+'</h2>';
- if(r)h+='<p>'+lvLine(r)+'</p>';
- else h+='<label>शिक्षक</label><select id="lvt"><option value="">— निवडा —</option>'+LV.teachers.map(function(t){return '<option value="'+esc(t.sh)+'">'+esc(t.n)+'</option>'}).join('')+'</select><label>रजेचा प्रकार</label><select id="lvy">'+rOpt(LVT)+'</select><label>पासून</label><input type="date" id="lvf"><label>पर्यंत</label><input type="date" id="lvd"><label>दिवस (अर्धा दिवस असल्यास 0.5; अन्यथा रिकामे ठेवा)</label><input type="number" id="lvn" step="0.5" min="0.5"><label>कारण (ऐच्छिक)</label><input id="lvr" maxlength="300">';
- X.innerHTML=h+phForm(r?r.n:0,'रजा अर्ज / फॉर्म (फोटो किंवा PDF)',1)+'<div class="row"><button onclick="lvSave('+(id||0)+')">'+(r?'💾 फोटो जतन करा':'✅ जतन करा व मंजूर करा')+'</button></div><p id="lvm" class="m"></p></div>'}
+ var h=LVCSS+'<div class="lvf"><button class="g" onclick="lvDraw()">← मागे</button><div class="hd"><b>'+(r?'📷 अर्जाचा फोटो':'📝 शिक्षकाची रजा नोंद')+'</b><small>'+(r?'मंजूर नोंदीला अर्ज जोडा':'जतन केल्यावर रजा मंजूर होते')+'</small></div>';
+ if(r)h+='<div class="sec">'+lvLine(r)+'</div>';
+ else h+='<div class="sec"><span class="tt">👤 शिक्षक</span><select id="lvt"><option value="">— शिक्षक निवडा —</option>'+LV.teachers.map(function(t){return '<option value="'+esc(t.sh)+'">'+esc(t.n)+'</option>'}).join('')+'</select></div>'
+  +'<div class="sec"><span class="tt">🗂️ रजेचा प्रकार</span><input type="hidden" id="lvy"><div class="ch">'+['आकस्मिक/किरकोळ रजा'].concat(LVT.filter(function(t){return !lvCL(t)})).map(function(t){return '<button type="button" onclick="lvPick(this)">'+esc(t)+'</button>'}).join('')+'</div></div>'
+  +'<div class="sec"><span class="tt">📅 कालावधी</span><div class="two"><div><label>पासून</label><input type="date" id="lvf" onchange="lvDays()"></div><div><label>पर्यंत</label><input type="date" id="lvd" onchange="lvDays()"></div></div><label class="half" id="lvhw" style="display:none"><input type="checkbox" id="lvh" onchange="lvDays()"> अर्धा दिवस</label><input type="hidden" id="lvn"><div class="tot" id="lvtot">तारीख निवडा</div></div>'
+  +'<div class="sec"><span class="tt">✍️ कारण (ऐच्छिक)</span><input id="lvr" maxlength="300" placeholder="उदा. वैयक्तिक काम"></div>';
+ X.innerHTML=h+'<div class="sec"><span class="tt">📎 अर्जाचा फोटो / PDF</span>'+phForm(r?r.n:0,'रजा अर्ज / फॉर्म (फोटो किंवा PDF)',1)+'</div><button class="go" onclick="lvSave('+(id||0)+')">'+(r?'💾 फोटो जतन करा':'✅ जतन करा व मंजूर करा')+'</button><p id="lvm" class="m" style="text-align:center"></p></div>'}
+function lvPick(b){[].forEach.call(b.parentNode.children,function(x){x.className=x===b?'on':''});document.getElementById('lvy').value=b.textContent}
+function lvDays(){var g=function(i){return document.getElementById(i)},f=g('lvf').value,t=g('lvd');if(f&&(!t.value||t.value<f))t.value=f;
+ var n=f?Math.round((Date.parse(t.value)-Date.parse(f))/864e5)+1:0,one=n===1;g('lvhw').style.display=one?'flex':'none';if(!one)g('lvh').checked=false;
+ var half=g('lvh').checked;g('lvn').value=half?0.5:'';g('lvtot').innerHTML=f?'एकूण <b style="font-size:22px">'+(half?0.5:n)+'</b> दिवस':'तारीख निवडा'}
 function lvEr(e){return e==='dup'?'या तारखांची रजा आधीच नोंदलेली आहे.':rEr(e)}
 function lvSave(id){var m=document.getElementById('lvm'),b={id:id,imgs:PH};
- if(!id){var sh=document.getElementById('lvt').value,fd=document.getElementById('lvf').value,td=document.getElementById('lvd').value||fd;if(!sh){m.textContent='शिक्षक निवडा.';return}if(!fd){m.textContent='रजेची तारीख भरा.';return}if(td<fd){m.textContent='"पर्यंत" तारीख "पासून" पेक्षा मागे आहे.';return}
+ if(!id){var sh=document.getElementById('lvt').value,fd=document.getElementById('lvf').value,td=document.getElementById('lvd').value||fd;if(!sh){m.textContent='शिक्षक निवडा.';return}if(!document.getElementById('lvy').value){m.textContent='रजेचा प्रकार निवडा.';return}if(!fd){m.textContent='रजेची तारीख भरा.';return}if(td<fd){m.textContent='"पर्यंत" तारीख "पासून" पेक्षा मागे आहे.';return}
   if(!confirm('मंजूर केल्यानंतर या नोंदीत बदल करता येणार नाही. पुढे जायचे?'))return;
   b={id:0,sh:sh,typ:document.getElementById('lvy').value,fd:fd,td:td,days:+document.getElementById('lvn').value||0,rm:document.getElementById('lvr').value,imgs:PH}}
  m.textContent='जतन होत आहे…';api('/api/s/lvsave',b).then(function(j){if(!j.ok){m.innerHTML='<span class="er">'+lvEr(j.e)+'</span>';return}lvGo()})}
