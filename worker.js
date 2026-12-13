@@ -218,6 +218,7 @@ async function smWork(env,u){await tcEns(env);
   const w={hm:0,p15:0,p68:0},L=ts.map(t=>{const ty=String(t.ty||''),x=smK(ty,cs.filter(c=>c.tid===t.id).map(c=>c.cls));w[x[0]]++;return {n:t.n,ty,k:x[0],src:x[1]}});
   return {w,L}}
 let RBK=false;async function rbEns(env){if(RBK)return;await env.DB.prepare('CREATE TABLE IF NOT EXISTS sch_rbook(udise TEXT PRIMARY KEY,data TEXT,upd TEXT)').run();RBK=true}
+async function lvaEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS tch_leave(id INTEGER PRIMARY KEY AUTOINCREMENT, shalarth TEXT, only INTEGER DEFAULT 0, typ TEXT, fd TEXT, td TEXT, days REAL, reason TEXT, data TEXT, upd TEXT)"),env.DB.prepare('CREATE INDEX IF NOT EXISTS tch_leave_s ON tch_leave(shalarth)')])}
 async function lvEns(env){await env.DB.batch([env.DB.prepare("CREATE TABLE IF NOT EXISTS sch_lv(id INTEGER PRIMARY KEY AUTOINCREMENT, udise TEXT, shalarth TEXT, tname TEXT, typ TEXT, fd TEXT, td TEXT, days INTEGER, rm TEXT, img TEXT, upd TEXT)"),env.DB.prepare("CREATE TABLE IF NOT EXISTS kp_diary(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, dt TEXT, kind TEXT, place TEXT, udise TEXT, pn TEXT, rm TEXT, img TEXT, upd TEXT)")])}
 let VSOK=false;
 async function vsEns(env){if(VSOK)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS kp_visit(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, udise TEXT, dt TEXT, tin TEXT, tout TEXT, vt TEXT, data TEXT, img TEXT, score INTEGER, grade TEXT, st TEXT, upd TEXT)").run();VSOK=true}
@@ -279,9 +280,9 @@ async function tNew(env,u,b){await tCols(env);const name=cl(b.name,60),mob=cl(b.
 async function tPin(env,sh){await tCols(env);const pin=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000)),salt=rnd(8);await env.DB.prepare('UPDATE teachers SET salt=?,pw=?,chg=1,fails=0,token=NULL WHERE shalarth=?').bind(salt,await hashPin(pin,salt),sh).run();return pin}
 /* शालार्थ ID मिळाल्यावर तात्पुरता ID सर्व टेबलमध्ये बदलणे */
 async function tSetSh(env,old,nw){nw=String(nw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z0-9]{6,20}$/.test(nw))return {e:'sh'};if(nw===old)return {ok:1};
-  if(await env.DB.prepare('SELECT id FROM teachers WHERE shalarth=?').bind(nw).first())return {e:'exists'};await slEnsure(env);
+  if(await env.DB.prepare('SELECT id FROM teachers WHERE shalarth=?').bind(nw).first())return {e:'exists'};await slEnsure(env);await lvEns(env);await lvaEns(env);
   const st=[env.DB.prepare('UPDATE teachers SET shalarth=?,tmpid=0 WHERE shalarth=?').bind(nw,old)];
-  for(const tb of ['tch_info','tch_edit','tch_img','tax_in','tch_rec','sch_lv','fb'])st.push(env.DB.prepare('UPDATE '+tb+' SET shalarth=? WHERE shalarth=?').bind(nw,old));
+  for(const tb of ['tch_info','tch_edit','tch_img','tax_in','tch_rec','sch_lv','tch_leave','fb'])st.push(env.DB.prepare('UPDATE '+tb+' SET shalarth=? WHERE shalarth=?').bind(nw,old));
   st.push(env.DB.prepare("UPDATE cfg SET v=? WHERE k LIKE 'hmt:%' AND v=?").bind(nw,old));
   for(const s of st){try{await s.run()}catch(e){}}await dcClr(env);return {ok:1,sh:nw}}
 /* UDISE+/सरल विद्यार्थी यादी आयात (शिक्षक / मुख्याध्यापक / KP) – एका शाळेसाठी */
@@ -2102,6 +2103,29 @@ async function ext(p,r,env){
     await env.DB.prepare("INSERT INTO tch_edit(shalarth,data,status,remark,upd,sub) VALUES(?,?,?,?,?,?) ON CONFLICT(shalarth) DO UPDATE SET data=excluded.data,status=excluded.status,remark=CASE WHEN excluded.status='Forwarded' THEN '' ELSE tch_edit.remark END,upd=excluded.upd,sub=CASE WHEN excluded.status='Forwarded' THEN excluded.sub ELSE tch_edit.sub END").bind(t.shalarth,js,st,'',istDay(),sub?istDay():'').run();
     if(sub)await env.DB.prepare("UPDATE tch_rec SET status='Forwarded' WHERE shalarth=? AND status IN ('Draft','Returned')").bind(t.shalarth).run();
     return J({ok:1,status:st});
+  }
+  if(p==='/api/t/lv'||p==='/api/t/lvsave'||p==='/api/t/lvdel'){
+    const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);await lvaEns(env);
+    if(p==='/api/t/lvdel'){await env.DB.prepare('DELETE FROM tch_leave WHERE id=? AND shalarth=?').bind(parseInt(b.id)||0,t.shalarth).run();return J({ok:1})}
+    if(p==='/api/t/lvsave'){
+      const dt=v=>dOk(cl(v,10))?cl(v,10):'',fd=dt(b.fd),td=dt(b.td),typ=cl(b.typ,40),reason=cl(b.reason,300),days=Math.round((+b.days||0)*2)/2;
+      if(!fd||!td||td<fd||!typ||!(days>0)||days>(Date.parse(td)-Date.parse(fd))/864e5+1)return J({e:'arg'},400);
+      const x={},src=b.data&&typeof b.data==='object'?b.data:{};for(const k of ['sub','name','post','school','pay','join','perm','to'])x[k]=cl(src[k],150);x.letter=src.letter?1:0;
+      const only=b.only?1:0,now=new Date().toISOString();let id=parseInt(b.id)||0;
+      if(id){const u=await env.DB.prepare('UPDATE tch_leave SET only=?,typ=?,fd=?,td=?,days=?,reason=?,data=?,upd=? WHERE id=? AND shalarth=?').bind(only,typ,fd,td,days,reason,JSON.stringify(x),now,id,t.shalarth).run();if(!u.meta.changes)return J({e:'nf'},404)}
+      else{if((await env.DB.prepare('SELECT COUNT(*) c FROM tch_leave WHERE shalarth=?').bind(t.shalarth).first()).c>=500)return J({e:'max'},400);
+        id=(await env.DB.prepare('INSERT INTO tch_leave(shalarth,only,typ,fd,td,days,reason,data,upd) VALUES(?,?,?,?,?,?,?,?,?)').bind(t.shalarth,only,typ,fd,td,days,reason,JSON.stringify(x),now).run()).meta.last_row_id}
+      return J({ok:1,id});
+    }
+    await lvEns(env);
+    const [apps,school,recs,info,ed]=await Promise.all([
+      env.DB.prepare('SELECT id,only,typ,fd,td,days,reason,data FROM tch_leave WHERE shalarth=? ORDER BY upd').bind(t.shalarth).all(),
+      env.DB.prepare('SELECT typ,fd,td,days,rm FROM sch_lv WHERE shalarth=? ORDER BY fd').bind(t.shalarth).all(),
+      env.DB.prepare("SELECT typ,fd,td,rm FROM tch_rec WHERE shalarth=? AND kind='L' ORDER BY fd").bind(t.shalarth).all(),
+      env.DB.prepare('SELECT data FROM tch_info WHERE shalarth=?').bind(t.shalarth).first(),
+      env.DB.prepare('SELECT data FROM tch_edit WHERE shalarth=?').bind(t.shalarth).first()]);
+    let v={};for(const q of [info,ed])try{Object.assign(v,JSON.parse(q&&q.data||'{}'))}catch(e){}
+    return J({ok:1,apps:apps.results,school:school.results,recs:recs.results,name:v['मराठीत पूर्ण नाव']||t.name,post:v['शिक्षक प्रकार']||'',join:v['प्रथम नियुक्ती दिनांक']||'',kendra:v['केंद्राचे नाव']||t.kendra||'',taluka:t.taluka||'',district:t.district||'',sc:await scn(env,t)});
   }
   if(p==='/api/t/recs'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);

@@ -1,0 +1,93 @@
+/* रजा मागणी अर्ज (शिक्षक लॉगिन) – किरकोळ रजा: वर्षाला १२ (जून ते मे); इतर रजा: संपूर्ण सेवेच्या नोंदी. सर्व नावे rj ने सुरू होतात. */
+var RJ=null,RJE=0,RJCL=12;
+var RJT=['आकस्मिक/किरकोळ रजा','अर्जित रजा','वैद्यकीय रजा','अर्धवेतन रजा','परिवर्तित रजा','प्रसूती रजा','बाल संगोपन रजा','असाधारण रजा','इतर'];
+function rjIsCL(t){return /किरकोळ|आकस्मिक|\bCL\b/i.test(String(t||''))}
+function rjToday(){return new Date().toLocaleDateString('en-CA')}
+/* शैक्षणिक रजा वर्ष: १ जून ते ३१ मे */
+function rjYr(s){var y=+s.slice(0,4);return +s.slice(5,7)>=6?y:y-1}
+function rjWd(s){return s?['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][new Date(s+'T00:00:00').getDay()]:''}
+function rjSpan(a,b){return a&&b&&b>=a?Math.round((Date.parse(b)-Date.parse(a))/864e5)+1:0}
+/* अर्ज/जुनी नोंद, सेवा नोंदी व शाळेची रजा नोंदवही एकत्र; एकच रजा दोनदा नको */
+function rjAll(skip){var seen={},out=[];
+ [[RJ.apps,'app'],[RJ.school,'school'],[RJ.recs,'rec']].forEach(function(s){s[0].forEach(function(r){var k=r.fd+'|'+r.td+'|'+(rjIsCL(r.typ)?'c':'l');
+  if(seen[k])return;seen[k]=1;if(s[1]==='app'&&r.id===skip)return;
+  out.push({id:r.id,src:s[1],only:r.only,typ:r.typ,fd:r.fd,td:r.td,days:+r.days||rjSpan(r.fd,r.td),rm:r.reason||r.rm||''})})});
+ return out.sort(function(a,b){return a.fd<b.fd?-1:a.fd>b.fd?1:0})}
+function rjUsed(y,skip){return rjAll(skip).reduce(function(n,r){return n+(rjIsCL(r.typ)&&rjYr(r.fd)===y?r.days:0)},0)}
+
+function rj(){d.innerHTML='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📝 रजा अर्ज</h2><p>⏳ लोड होत आहे…</p></div>';
+ post('/api/t/lv',{}).then(function(j){if(!j.ok){d.innerHTML='<button class="g" onclick="home()">← मागे</button><p class="er">लोड झाले नाही.</p>';return}RJ=j;rjList()}).catch(function(){d.innerHTML='<button class="g" onclick="home()">← मागे</button><p class="er">इंटरनेट तपासा.</p>'})}
+
+function rjList(){var y=rjYr(rjToday()),u=rjUsed(y),all=rjAll().reverse();
+ var row=function(r){var mine=r.src==='app';return '<div style="border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+E(r.typ)+'</b> · <b>'+r.days+'</b> दिवस<br>'+dm(r.fd)+(r.td!==r.fd?' ते '+dm(r.td):'')+(r.rm?'<br><small class="m">'+E(r.rm)+'</small>':'')
+  +(mine?'<div class="r" style="margin-top:6px">'+(r.only?'':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button><button class="g" onclick="rjForm('+r.id+')">✏ बदला</button>')+'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button></div>':'<br><small class="m">'+(r.src==='school'?'शाळेच्या रजा नोंदवहीतून':'माझी माहिती → रजा नोंदीतून')+'</small>')+'</div>'};
+ var cl=all.filter(function(r){return rjIsCL(r.typ)&&rjYr(r.fd)===y}),lg=all.filter(function(r){return !rjIsCL(r.typ)});
+ d.innerHTML='<button class="g" onclick="home()">← मागे</button><div class="card"><h2>📝 रजा अर्ज</h2><button onclick="rjForm(0)">➕ नवीन रजा अर्ज</button><button class="g" onclick="rjForm(0,1)">पूर्वी घेतलेली रजा नोंदवा</button></div>'
+  +'<div class="card"><h2>किरकोळ रजा · जून '+y+' ते मे '+(y+1)+'</h2><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center"><div><small>एकूण</small><br><b style="font-size:20px">'+RJCL+'</b></div><div><small>घेतलेली</small><br><b style="font-size:20px">'+u+'</b></div><div><small>शिल्लक</small><br><b style="font-size:20px;color:'+(RJCL-u>0?'#16a34a':'#dc2626')+'">'+(RJCL-u)+'</b></div></div>'+cl.map(row).join('')+'</div>'
+  +'<div class="card"><h2>दीर्घ मुदतीच्या रजा (संपूर्ण सेवा)</h2>'+(lg.length?lg.map(row).join(''):'<p><small>नोंद नाही.</small></p>')+'</div>'}
+
+function rjForm(id,only){RJE=id||0;var a=id?RJ.apps.filter(function(r){return r.id===id})[0]:null,x={};
+ var last=RJ.apps.filter(function(r){return !r.only}).slice(-1)[0];
+ try{x=JSON.parse((a||last||{}).data||'{}')}catch(e){}
+ if(a)only=a.only;
+ var v=function(k,def){return E(x[k]!=null&&x[k]!==''?x[k]:def||'')};
+ var inp=function(i,l,val,type){return '<label>'+l+'</label><input id="'+i+'" type="'+(type||'text')+'" value="'+val+'">'};
+ var h='<button class="g" onclick="rjList()">← मागे</button><div class="card"><h2>'+(only?'पूर्वी घेतलेली रजा':'रजा मागणी अर्ज')+'</h2><label>रजेचा प्रकार</label><select id="rjy" onchange="rjCalc(0,1)">'+RJT.map(function(t){return '<option'+(a&&a.typ===t?' selected':'')+'>'+E(t)+'</option>'}).join('')+'</select>'
+  +inp('rjf','कधीपासून',a?a.fd:'','date')+inp('rjt','कधीपर्यंत',a?a.td:'','date')
+  +'<label>किती दिवस (अर्धा दिवस असल्यास 0.5)</label><input id="rjn" type="number" step="0.5" min="0.5" value="'+(a?a.days:'')+'"><p id="rji" class="m" style="margin:0 0 8px"></p>'
+  +'<label>रजेचे सविस्तर कारण</label><input id="rjr" value="'+E(a?a.reason:'')+'" maxlength="300">';
+ if(!only)h+=inp('rj_sub','वर्ग सांभाळणाऱ्या शिक्षकाचे नाव व पद',a?v('sub'):'')
+  +'<details'+(last?'':' open')+'><summary><b>माझा तपशील (एकदा तपासा)</b></summary>'
+  +inp('rj_name','शिक्षकाचे नाव',v('name',RJ.name))+inp('rj_post','हुद्दा',v('post',RJ.post||'उपशिक्षक'))+inp('rj_school','शाळा',v('school',RJ.sc))
+  +inp('rj_pay','पगार विभाग (केंद्र)',v('pay',RJ.kendra))+inp('rj_join','अखंड नेमणूक दिनांक',v('join',dm(RJ.join)))
+  +'<label>कायम / हंगामी</label><select id="rj_perm"><option>कायम</option><option'+(x.perm==='हंगामी'?' selected':'')+'>हंगामी</option></select>'
+  +inp('rj_to','अर्ज कोणाकडे (पंचायत समिती / तालुका)',v('to','पंचायत समिती '+(RJ.taluka||'जत')+', जि. '+(RJ.district||'सांगली')))+'</details>'
+  +'<label style="display:block;margin:8px 0"><input type="checkbox" id="rj_let" style="width:auto;margin:0 6px 0 0">मुख्याध्यापकांचे पत्रही छापा</label>';
+ d.innerHTML=h+'<p id="rjm" class="er"></p><button onclick="rjSave('+(only?1:0)+')">'+(only?'नोंद जतन करा':'जतन करा व अर्ज पाहा')+'</button></div>';
+ document.getElementById('rjf').onchange=document.getElementById('rjt').onchange=function(){rjCalc(1)};
+ var lt=document.getElementById('rj_let');if(lt)lt.checked=a?!!x.letter:!rjIsCL(RJT[0]);
+ rjCalc(0)}
+function rjCalc(days,typ){var f=document.getElementById('rjf'),t=document.getElementById('rjt'),n=document.getElementById('rjn'),y=document.getElementById('rjy').value;
+ if(f.value&&(!t.value||t.value<f.value))t.value=f.value;
+ if(days&&f.value)n.value=rjSpan(f.value,t.value);
+ var lt=document.getElementById('rj_let');if(typ&&lt)lt.checked=!rjIsCL(y);
+ var h=f.value?rjWd(f.value)+' ते '+rjWd(t.value):'';
+ if(rjIsCL(y)){var yr=rjYr(f.value||rjToday());h+=(h?' · ':'')+'शिल्लक किरकोळ रजा: '+(RJCL-rjUsed(yr,RJE))}
+ document.getElementById('rji').textContent=h}
+function rjSave(only){var g=function(i){var e=document.getElementById(i);return e?e.value.trim():''},m=document.getElementById('rjm');
+ var b={id:RJE,only:only,typ:g('rjy'),fd:g('rjf'),td:g('rjt'),days:+g('rjn'),reason:g('rjr'),data:{}};
+ if(!b.fd||!b.td||b.td<b.fd){m.textContent='रजेच्या तारखा बरोबर भरा.';return}
+ if(!(b.days>0)||b.days>rjSpan(b.fd,b.td)){m.textContent='दिवसांची संख्या तारखांशी जुळत नाही.';return}
+ if(!only){if(!b.reason){m.textContent='रजेचे कारण लिहा.';return}
+  ['sub','name','post','school','pay','join','perm','to'].forEach(function(k){b.data[k]=g('rj_'+k)});b.data.letter=document.getElementById('rj_let').checked?1:0}
+ if(rjIsCL(b.typ)){var left=RJCL-rjUsed(rjYr(b.fd),RJE);if(b.days>left&&!confirm('शिल्लक किरकोळ रजा फक्त '+left+' आहे. तरीही जतन करायचे?'))return}
+ m.textContent='जतन होत आहे…';
+ post('/api/t/lvsave',b).then(function(j){if(!j.ok){m.textContent='जतन झाले नाही.';return}
+  return post('/api/t/lv',{}).then(function(k){RJ=k;rjList();if(!only)rjPrint(j.id)})}).catch(function(){m.textContent='इंटरनेट तपासा.'})}
+function rjDel(id){if(!confirm('ही रजा नोंद काढायची?'))return;post('/api/t/lvdel',{id:id}).then(function(){rj()})}
+
+function rjPrint(id){var a=RJ.apps.filter(function(r){return r.id===id})[0];if(!a)return;var x={};try{x=JSON.parse(a.data||'{}')}catch(e){}
+ var y=rjYr(a.fd),cl=rjIsCL(a.typ),line=function(s){return '<span style="border-bottom:1px dotted #000;padding:0 4px"><b>'+E(s||'')+'</b></span>'};
+ var item=function(n,l,val){return '<tr><td style="border:0;width:38%">'+n+') '+l+'</td><td style="border:0;width:3%">:</td><td style="border:0;border-bottom:1px dotted #000"><b>'+E(val||'')+'</b></td></tr>'};
+ var tbl=function(rows){return '<table style="margin:4px 0 8px"><tr><th rowspan="2">रजेचा प्रकार</th><th colspan="2">कोठून</th><th colspan="2">कोठपर्यंत</th><th rowspan="2">किती दिवस</th><th rowspan="2">शेरा</th></tr><tr><th>तारीख</th><th>वार</th><th>तारीख</th><th>वार</th></tr>'
+  +rows.map(function(r){return r?'<tr><td>'+E(r.typ)+'</td><td>'+dm(r.fd)+'</td><td>'+rjWd(r.fd)+'</td><td>'+dm(r.td)+'</td><td>'+rjWd(r.td)+'</td><td style="text-align:center">'+r.days+'</td><td></td></tr>':'<tr>'+new Array(8).join('<td>&nbsp;</td>')+'</tr>'}).join('')+'</table>'};
+ /* यापूर्वीच्या रजा: किरकोळ साठी चालू वर्ष, इतरांसाठी संपूर्ण सेवा; अर्जावर शेवटच्या ६ */
+ var prev=rjAll(a.id).filter(function(r){return r.fd<a.fd&&rjIsCL(r.typ)===cl&&(!cl||rjYr(r.fd)===y)}),used=prev.reduce(function(n,r){return n+r.days},0);
+ var h='<div class="tc" style="font-size:13px;line-height:1.7"><h2 style="text-align:center;margin:0 0 6px;font-size:18px">रजा मागणी अर्ज</h2>'
+  +'<div>मा. गटशिक्षणाधिकारीसो,<br>'+E(x.to)+'.</div><div style="text-align:center;margin:6px 0"><b>विषय : '+E(a.typ)+' मंजूर होणेबाबत</b></div>'
+  +'<div>अर्जदार : '+line(x.name)+'</div><div style="margin:6px 0;text-indent:30px">मला खाली नमूद केलेल्या कारणासाठी रजेची आवश्यकता आहे तरी सदरची रजा मंजूर व्हावी, ही नम्र विनंती.</div>'
+  +'<table style="border:0">'+item(1,'शिक्षकाचे नाव',x.name)+item(2,'हुद्दा व शाळा',[x.post,x.school].filter(Boolean).join(', '))+item(3,'पगार विभाग',x.pay)+item(4,'अखंड नेमणूक',x.join)+item(5,'कायम / हंगामी',x.perm)+item(6,'रजेचा प्रकार',a.typ)+'</table>'
+  +'<div>७) यापूर्वीच्या रजेचा तपशील'+(cl?' (जून '+y+' पासून एकूण '+used+' दिवस)':'')+' :</div>'+tbl(prev.length?prev.slice(-6):[null])
+  +'<div>८) आता मागणी केलेल्या रजेचा तपशील :</div>'+tbl([a])
+  +'<div>९) रजेचे सविस्तर कारण : '+line(a.reason)+'</div>'
+  +'<div style="text-align:right;margin:18px 20px 6px 0">कळावे,<br>आपला विश्वासू,<br><br><br>('+E(x.name)+')</div>'
+  +'<div>१०) रजा काळातील वर्ग ताब्यात घेणाऱ्या शिक्षकाचे नाव व पद : '+line(x.sub)+'</div>'
+  +'<div style="margin-top:14px">मुख्याध्यापक अभिप्राय : ............................................................................</div>'
+  +'<div style="text-align:right;margin:40px 20px 0 0">मुख्याध्यापक<br>(सही व शिक्का)</div></div>';
+ if(x.letter)h+='<div class="tc" style="font-size:15px;line-height:2;page-break-before:always;padding-top:10px"><div style="text-align:right">दि. '+dm(rjToday())+'</div>'
+  +'<div>प्रति,<br>मा. गटशिक्षणाधिकारी (शि.वि.)<br>'+E(x.to)+'.<br>यांना,</div>'
+  +'<div style="margin:14px 0 6px 40px"><b>विषय :</b> '+E(x.name)+' यांची '+E(a.typ)+' मंजूर होणेबाबत.</div>'
+  +'<div style="margin:0 0 10px 40px"><b>रिपोर्ट :</b> मुख्याध्यापक, '+E(x.school)+'</div><div>महोदय,</div>'
+  +'<div style="text-indent:40px;text-align:justify">वरील विषयास अनुसरून, '+E(x.name)+' हे आमच्या शाळेत '+E(x.post)+' म्हणून कार्यरत असून त्यांनी दि. '+dm(a.fd)+' ते '+dm(a.td)+' पर्यंत ('+a.days+' दिवस) '+E(a.typ)+' मागितली आहे. कारण : '+E(a.reason)+'. त्यांचा रजा अर्ज पुढील कार्यवाहीसाठी सादर करीत आहे.</div>'
+  +'<div style="text-align:right;margin:60px 20px 0 0">आपला विश्वासू,<br><br><br>मुख्याध्यापक<br>(सही व शिक्का)</div></div>';
+ pv(h)}
