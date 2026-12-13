@@ -2181,7 +2181,7 @@ async function ext(p,r,env){
     const [apps,school,recs,info,ed]=await Promise.all([
       env.DB.prepare('SELECT id,only,typ,fd,td,days,reason,data,st,hrm FROM tch_leave WHERE shalarth=? ORDER BY upd').bind(t.shalarth).all(),
       env.DB.prepare('SELECT typ,fd,td,days,rm FROM sch_lv WHERE shalarth=? ORDER BY fd').bind(t.shalarth).all(),
-      env.DB.prepare("SELECT typ,fd,td,rm FROM tch_rec WHERE shalarth=? AND kind='L' ORDER BY fd").bind(t.shalarth).all(),
+      env.DB.prepare("SELECT id,status,typ,fd,td,rm FROM tch_rec WHERE shalarth=? AND kind='L' ORDER BY fd").bind(t.shalarth).all(),
       env.DB.prepare('SELECT data FROM tch_info WHERE shalarth=?').bind(t.shalarth).first(),
       env.DB.prepare('SELECT data FROM tch_edit WHERE shalarth=?').bind(t.shalarth).first()]);
     let v={};for(const q of [info,ed])try{Object.assign(v,JSON.parse(q&&q.data||'{}'))}catch(e){}

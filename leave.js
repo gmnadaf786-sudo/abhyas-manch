@@ -14,7 +14,7 @@ function rjPend(c){return RJ.apps.filter(function(r){return !rjOk(r)&&rjIsCL(r.t
 function rjAll(skip){var seen={},out=[];
  [[RJ.apps.filter(rjOk),'app'],[RJ.school,'school'],[RJ.recs,'rec']].forEach(function(s){s[0].forEach(function(r){var k=r.fd+'|'+r.td+'|'+(rjIsCL(r.typ)?'c':'l');
   if(seen[k])return;seen[k]=1;if(s[1]==='app'&&r.id===skip)return;
-  out.push({id:r.id,src:s[1],only:r.only,st:r.st,hrm:r.hrm,typ:r.typ,fd:r.fd,td:r.td,days:+r.days||rjSpan(r.fd,r.td),rm:r.reason||r.rm||''})})});
+  out.push({id:r.id,src:s[1],rs:r.status,only:r.only,st:r.st,hrm:r.hrm,typ:r.typ,fd:r.fd,td:r.td,days:+r.days||rjSpan(r.fd,r.td),rm:r.reason||r.rm||''})})});
  return out.sort(function(a,b){return a.fd<b.fd?-1:a.fd>b.fd?1:0})}
 function rjUsed(y,skip){return rjAll(skip).reduce(function(n,r){return n+(rjIsCL(r.typ)&&rjYr(r.fd)===y?r.days:0)},0)}
 
@@ -28,7 +28,7 @@ function rjHome(){RJK='';var y=rjYr(rjToday()),n=rjAll().filter(function(r){retu
 
 function rjList(k){RJK=k||RJK;if(!RJK)return rjHome();var c=RJK==='c',y=rjYr(rjToday()),u=rjUsed(y),all=rjAll().reverse();
  var row=function(r){var mine=r.src==='app',st=r.only?'':r.st||'D';return '<div style="border:1px solid var(--l);border-radius:10px;padding:8px 10px;margin:6px 0"><b>'+E(r.typ)+'</b> · <b>'+r.days+'</b> दिवस<br>'+dm(r.fd)+(r.td!==r.fd?' ते '+dm(r.td):'')+(r.rm?'<br><small class="m">'+E(r.rm)+'</small>':'')
-  +(mine?(st?'<br>'+rjSt(r):'')+'<div class="r" style="margin-top:6px">'+(r.only?'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button>'+(st==='D'||st==='R'?'<button class="g" onclick="rjForm('+r.id+')">✏ बदला</button><button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':''))+'</div>'+(st==='D'||st==='R'?'<button onclick="rjSend('+r.id+')">📤 मुख्याध्यापकांकडे पाठवा</button>':''):'<br><small class="m">'+(r.src==='school'?'🔒 मुख्याध्यापकांनी नोंदवलेली':'माझी माहिती → रजा नोंदीतून')+'</small>')+'</div>'};
+  +(mine?(st?'<br>'+rjSt(r):'')+'<div class="r" style="margin-top:6px">'+(r.only?'<button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':'<button class="g" onclick="rjPrint('+r.id+')">🖨️ अर्ज</button>'+(st==='D'||st==='R'?'<button class="g" onclick="rjForm('+r.id+')">✏ बदला</button><button class="g" onclick="rjDel('+r.id+')">🗑 काढा</button>':''))+'</div>'+(st==='D'||st==='R'?'<button onclick="rjSend('+r.id+')">📤 मुख्याध्यापकांकडे पाठवा</button>':''):'<br><small class="m">'+(r.src==='school'?'🔒 मुख्याध्यापकांनी नोंदवलेली':'पूर्वीची नोंद')+'</small>'+(r.src==='rec'&&(r.rs==='Draft'||r.rs==='Returned')?'<div class="r" style="margin-top:6px"><button class="g" onclick="rjRecDel('+r.id+')">🗑 काढा</button></div>':''))+'</div>'};
  var L=all.filter(function(r){return rjIsCL(r.typ)===c&&(!c||rjYr(r.fd)===y)});
  var W=rjPend(c),wait=W.reduce(function(n,r){return n+(r.st==='F'&&rjYr(r.fd)===y?+r.days:0)},0);
  var h='<button class="g" onclick="rjHome()">← मागे</button><div class="card"><h2>'+(c?'🗓️ किरकोळ रजा · जून '+y+' ते मे '+(y+1):'📁 दीर्घ मुदतीची रजा')+'</h2>';
@@ -108,6 +108,7 @@ function rjSave(only){var g=function(i){var e=document.getElementById(i);return 
  m.textContent='जतन होत आहे…';
  post('/api/t/lvsave',b).then(function(j){if(!j.ok){m.textContent='जतन झाले नाही.';return}
   return post('/api/t/lv',{}).then(function(k){RJ=k;rjList();if(!only)rjPrint(j.id)})}).catch(function(){m.textContent='इंटरनेट तपासा.'})}
+function rjRecDel(id){if(!confirm('ही जुनी रजा नोंद काढायची?'))return;post('/api/t/recdel',{id:id}).then(rjReload)}
 function rjDel(id){if(!confirm('ही रजा नोंद काढायची?'))return;post('/api/t/lvdel',{id:id}).then(rjReload)}
 
 function rjPrint(id){var a=RJ.apps.filter(function(r){return r.id===id})[0];if(!a)return;var x={};try{x=JSON.parse(a.data||'{}')}catch(e){}
