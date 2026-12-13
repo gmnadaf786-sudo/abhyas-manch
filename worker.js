@@ -2156,7 +2156,9 @@ async function ext(p,r,env){
       env.DB.prepare('SELECT data FROM tch_info WHERE shalarth=?').bind(t.shalarth).first(),
       env.DB.prepare('SELECT data FROM tch_edit WHERE shalarth=?').bind(t.shalarth).first()]);
     let v={};for(const q of [info,ed])try{Object.assign(v,JSON.parse(q&&q.data||'{}'))}catch(e){}
-    return J({ok:1,apps:apps.results,school:school.results,recs:recs.results,name:v['मराठीत पूर्ण नाव']||t.name,post:v['शिक्षक प्रकार']||'',join:v['प्रथम नियुक्ती दिनांक']||'',kendra:v['केंद्राचे नाव']||t.kendra||'',taluka:t.taluka||'',district:t.district||'',sc:await scn(env,t)});
+    /* वर्ग सांभाळणाऱ्या शिक्षकासाठी त्याच शाळेतील इतर शिक्षक */
+    const staff=t.udise?((await env.DB.prepare("SELECT tc.name n,i.data d FROM teachers tc LEFT JOIN tch_info i ON i.shalarth=tc.shalarth WHERE tc.udise=? AND tc.status='ok' AND tc.id<>? ORDER BY tc.name").bind(t.udise,t.id).all()).results||[]).map(x=>{let q={};try{q=JSON.parse(x.d||'{}')}catch(e){}return [q['मराठीत पूर्ण नाव']||x.n,q['शिक्षक प्रकार']||''].filter(Boolean).join(', ')}):[];
+    return J({ok:1,staff,apps:apps.results,school:school.results,recs:recs.results,name:v['मराठीत पूर्ण नाव']||t.name,post:v['शिक्षक प्रकार']||'',join:v['प्रथम नियुक्ती दिनांक']||'',kendra:v['केंद्राचे नाव']||t.kendra||'',taluka:t.taluka||'',district:t.district||'',sc:await scn(env,t)});
   }
   if(p==='/api/t/recs'){
     const b=await body(r),t=await teacher(env,b,true);if(!t)return J({e:'auth'},401);await slEnsure(env);

@@ -73,7 +73,7 @@ function rjForm(id,only){RJE=id||0;var a=id?RJ.apps.filter(function(r){return r.
   +inp('rjf','कधीपासून',a?a.fd:'','date')+inp('rjt','कधीपर्यंत',a?a.td:'','date')
   +'<label>किती दिवस (अर्धा दिवस असल्यास 0.5)</label><input id="rjn" type="number" step="0.5" min="0.5" value="'+(a?a.days:'')+'"><p id="rji" class="m" style="margin:0 0 8px"></p>'
   +'<label>रजेचे सविस्तर कारण</label><input id="rjr" value="'+E(a?a.reason:'')+'" maxlength="300">';
- if(!only)h+=inp('rj_sub','वर्ग सांभाळणाऱ्या शिक्षकाचे नाव व पद',a?v('sub'):'')
+ if(!only)h+=rjSubUi(a?x.sub||'':'')
   +'<details'+(last?'':' open')+'><summary><b>माझा तपशील (एकदा तपासा)</b></summary>'
   +inp('rj_name','शिक्षकाचे नाव',v('name',RJ.name))+inp('rj_post','हुद्दा',v('post',RJ.post||'उपशिक्षक'))+inp('rj_school','शाळा',v('school',RJ.sc))
   +inp('rj_pay','पगार विभाग (केंद्र)',v('pay',RJ.kendra))+inp('rj_join','अखंड नेमणूक दिनांक',v('join',dm(RJ.join)))
@@ -84,6 +84,12 @@ function rjForm(id,only){RJE=id||0;var a=id?RJ.apps.filter(function(r){return r.
  document.getElementById('rjf').onchange=document.getElementById('rjt').onchange=function(){rjCalc(1)};
  var lt=document.getElementById('rj_let');if(lt)lt.checked=a?!!x.letter:!cf;
  rjCalc(0)}
+/* वर्ग सांभाळणारे शिक्षक: शाळेतील यादी, नसल्यास हाताने नाव */
+function rjSubUi(cur){var L=RJ.staff||[],other=cur&&L.indexOf(cur)<0,show=!L.length||other;
+ return '<label>वर्ग सांभाळणाऱ्या शिक्षकाचे नाव व पद</label>'
+  +(L.length?'<select id="rj_pick" onchange="rjPick()"><option value="">— निवडा —</option>'+L.map(function(n){return '<option'+(n===cur?' selected':'')+'>'+E(n)+'</option>'}).join('')+'<option value="*"'+(other?' selected':'')+'>इतर (नाव लिहा)</option></select>':'')
+  +'<input id="rj_sub" placeholder="शिक्षकाचे नाव व पद" value="'+E(cur)+'"'+(show?'':' style="display:none"')+'>'}
+function rjPick(){var p=document.getElementById('rj_pick').value,i=document.getElementById('rj_sub');i.style.display=p==='*'?'':'none';i.value=p==='*'?'':p}
 function rjCalc(days,typ){var f=document.getElementById('rjf'),t=document.getElementById('rjt'),n=document.getElementById('rjn'),y=document.getElementById('rjy').value;
  if(f.value&&(!t.value||t.value<f.value))t.value=f.value;
  if(days&&f.value)n.value=rjSpan(f.value,t.value);
