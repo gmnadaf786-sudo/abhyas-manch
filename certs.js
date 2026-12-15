@@ -22,9 +22,11 @@ function spCertPage(o){o=o||{};var D=spDist(),sol=D[0]==='सोलापूर'
  +'<div class="c su">केंद्र - '+esc(SPKN)+' &nbsp;·&nbsp; ता. '+D[1]+', जि. '+D[0]+' &nbsp;·&nbsp; सन 2026-27</div>'
  +'<svg class="c" style="left:376px;top:236px" width="370" height="84" viewBox="0 0 370 84"><polygon points="0,22 62,22 62,70 0,70 22,46" fill="#1d2160" transform="translate(0 4)"/><polygon points="370,22 308,22 308,70 370,70 348,46" fill="#1d2160" transform="translate(0 4)"/><polygon points="40,10 330,10 330,66 40,66" fill="#2a2f7a" transform="translate(0 4)"/><rect x="46" y="17" width="278" height="46" fill="none" stroke="#e9c35a" stroke-width="1.5"/><polygon points="52,66 52,80 62,70" fill="#0f1240"/><polygon points="318,66 318,80 308,70" fill="#0f1240"/><text x="185" y="51" text-anchor="middle" font-family="CB,CM,sans-serif" font-weight="800" font-size="34" fill="#fff">प्रमाणपत्र</text></svg>'
  +'<div class="c bd"><div class="r" style="padding-left:70px;margin-bottom:16px">असे प्रमाणित करण्यात येते की,</div>'
- +'<div class="r"><span>कुमार / कुमारी</span>'+f(o.nm,26)+'<span style="padding-left:30px">इयत्ता</span><div class="bl" style="flex:0 0 170px">'+(o.cl?esc(o.cl):'')+'</div></div>'
+ +(o.tm?'<div class="r"><span>शाळा</span>'+f(o.sc,34)+'<span>च्या संघाने</span></div>'
+ +'<div class="r"><span>केंद्रस्तरीय कला व क्रीडा स्पर्धेत</span>'+f(o.ev,12)+'<span>या प्रकारात</span>'+f(o.gat,18)+'<span>गटात</span></div>'
+ :'<div class="r"><span>कुमार / कुमारी</span>'+f(o.nm,26)+'<span style="padding-left:30px">इयत्ता</span><div class="bl" style="flex:0 0 170px">'+(o.cl?esc(o.cl):'')+'</div></div>'
  +'<div class="r"><span>जिल्हा परिषद शाळा</span>'+f(o.sc,24)+'<span>ह्याने / हिने केंद्रस्तरीय कला व क्रीडा</span></div>'
- +'<div class="r"><span>स्पर्धेत</span>'+f(o.ev,14)+'<span>या कला व क्रीडा प्रकारात</span>'+f(o.gat,22)+'<span>गटात</span></div>'
+ +'<div class="r"><span>स्पर्धेत</span>'+f(o.ev,14)+'<span>या कला व क्रीडा प्रकारात</span>'+f(o.gat,22)+'<span>गटात</span></div>')
  +'<div class="r"><span>भाग घेऊन</span><div class="bl" style="flex:0 0 190px">'+(o.rk?SPCNM[o.rk]:'')+'</div><span>क्रमांक मिळविलेबद्दल</span></div></div>'
  +'<div class="c ab">✦ &nbsp;हार्दिक अभिनंदन!&nbsp; ✦</div>'
  +(N.g?[['sgS',90],['sgA',447],['sgK',803]].map(function(x){return SPCA[x[0]]?'<img class="c" src="'+SPCA[x[0]]+'" style="left:'+x[1]+'px;top:624px;width:230px;height:62px;object-fit:contain">':''}).join(''):'')+'<div class="sl" style="left:90px"></div><div class="sl" style="left:447px"></div><div class="sl" style="left:803px"></div>'
@@ -45,8 +47,7 @@ function spCertWin(L){if(!L.length){alert('प्रमाणपत्रे छ
 function spCertList(only){var m=spResMap(),out=[];
  SPC.ev.forEach(function(v){if(only&&v.id!==only)return;var tmp=[];spUnits(v).forEach(function(u){var r=m[v.id+'|'+u.k];if(!r||!(r.rk>0&&r.rk<=3))return;
   if(!v.tm)tmp.push({k:v.k,ev:v.n,gat:spCertGat(v),rk:r.rk,nm:u.t,cl:u.c,sc:u.s});
-  else{var P=SPC.rows.filter(function(x){return x.ev===v.id&&x.udise===u.k});if(!P.length)tmp.push({k:v.k,ev:v.n,gat:spCertGat(v),rk:r.rk,nm:'',cl:'',sc:u.s});
-   P.sort(function(a,b){return a.c-b.c||String(a.n).localeCompare(String(b.n),'mr')}).forEach(function(p){tmp.push({k:v.k,ev:v.n,gat:spCertGat(v),rk:r.rk,nm:p.n,cl:p.c,sc:u.s})})}});
+  else tmp.push({k:v.k,ev:v.n,gat:spCertGat(v),rk:r.rk,nm:'',cl:'',sc:u.s,tm:1})});
   tmp.sort(function(a,b){return a.rk-b.rk});out=out.concat(tmp)});return out}
 function spCertUi(){if(!SPC){spCen();return}SPBK='spCertUi';
  var L=SPC.ev.filter(function(v){return spCertList(v.id).length});
