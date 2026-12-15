@@ -2,7 +2,7 @@
 // चित्रे व फॉन्ट cert-assets.js मध्ये आहेत; ती फक्त प्रमाणपत्र छापताना लोड होतात.
 var SPCSG={'गिरगांव':{S:'श्री. दयानंद गिरगांवकर',A:'श्री. अशोक राठोड',K:'श्री. जी. एम. नदाफ',g:1}}; // केंद्रानुसार समिती अध्यक्षांची नावे
 var SPCNM=['','प्रथम','द्वितीय','तृतीय'];
-function spCertLoad(fn){if(window.SPCA){fn();return}var s=document.createElement('script');s.src='cert-assets.js?v=2';s.onload=fn;s.onerror=function(){alert('प्रमाणपत्राची चित्रे लोड झाली नाहीत. इंटरनेट तपासा.')};document.head.appendChild(s)}
+function spCertLoad(fn){if(window.SPCA){fn();return}var s=document.createElement('script');s.src='cert-assets.js?v=3';s.onload=fn;s.onerror=function(){alert('प्रमाणपत्राची चित्रे लोड झाली नाहीत. इंटरनेट तपासा.')};document.head.appendChild(s)}
 function spCertGat(v){return (v.gr==='P'?'इ. 3 री ते 5 वी':'इ. 6 वी ते 8 वी')+(v.g==='M'?' – मुले':v.g==='F'?' – मुली':'')}
 function spCertFit(t,n){t=String(t==null?'':t);return '<span style="font-size:'+(t.length>n?Math.max(17,Math.floor(27*n/t.length)):27)+'px">'+esc(t)+'</span>'}
 // एक प्रमाणपत्र. o = {nm,cl,sc,ev,gat,rk,k}; सर्व रिकामे असल्यास कोरे प्रमाणपत्र
