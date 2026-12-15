@@ -1,8 +1,8 @@
 // केंद्रस्तरीय कला व क्रीडा स्पर्धा – विजेत्यांची प्रमाणपत्रे (A4 आडवे)
 // चित्रे व फॉन्ट cert-assets.js मध्ये आहेत; ती फक्त प्रमाणपत्र छापताना लोड होतात.
-var SPCSG={'गिरगांव':{S:'श्री. दयानंद गिरगांवकर',A:'श्री. अशोक राठोड',K:'श्री. जी. एम. नदाफ'}}; // केंद्रानुसार समिती अध्यक्षांची नावे
+var SPCSG={'गिरगांव':{S:'श्री. दयानंद गिरगांवकर',A:'श्री. अशोक राठोड',K:'श्री. जी. एम. नदाफ',g:1}}; // केंद्रानुसार समिती अध्यक्षांची नावे
 var SPCNM=['','प्रथम','द्वितीय','तृतीय'];
-function spCertLoad(fn){if(window.SPCA){fn();return}var s=document.createElement('script');s.src='cert-assets.js?v=1';s.onload=fn;s.onerror=function(){alert('प्रमाणपत्राची चित्रे लोड झाली नाहीत. इंटरनेट तपासा.')};document.head.appendChild(s)}
+function spCertLoad(fn){if(window.SPCA){fn();return}var s=document.createElement('script');s.src='cert-assets.js?v=2';s.onload=fn;s.onerror=function(){alert('प्रमाणपत्राची चित्रे लोड झाली नाहीत. इंटरनेट तपासा.')};document.head.appendChild(s)}
 function spCertGat(v){return (v.gr==='P'?'इ. 3 री ते 5 वी':'इ. 6 वी ते 8 वी')+(v.g==='M'?' – मुले':v.g==='F'?' – मुली':'')}
 function spCertFit(t,n){t=String(t==null?'':t);return '<span style="font-size:'+(t.length>n?Math.max(17,Math.floor(27*n/t.length)):27)+'px">'+esc(t)+'</span>'}
 // एक प्रमाणपत्र. o = {nm,cl,sc,ev,gat,rk,k}; सर्व रिकामे असल्यास कोरे प्रमाणपत्र
@@ -27,7 +27,7 @@ function spCertPage(o){o=o||{};var D=spDist(),sol=D[0]==='सोलापूर'
  +'<div class="r"><span>स्पर्धेत</span>'+f(o.ev,14)+'<span>या कला व क्रीडा प्रकारात</span>'+f(o.gat,22)+'<span>गटात</span></div>'
  +'<div class="r"><span>भाग घेऊन</span><div class="bl" style="flex:0 0 190px">'+(o.rk?SPCNM[o.rk]:'')+'</div><span>क्रमांक मिळविलेबद्दल</span></div></div>'
  +'<div class="c ab">✦ &nbsp;हार्दिक अभिनंदन!&nbsp; ✦</div>'
- +'<div class="sl" style="left:90px"></div><div class="sl" style="left:447px"></div><div class="sl" style="left:803px"></div>'
+ +(N.g?[['sgS',90],['sgA',447],['sgK',803]].map(function(x){return SPCA[x[0]]?'<img class="c" src="'+SPCA[x[0]]+'" style="left:'+x[1]+'px;top:624px;width:230px;height:62px;object-fit:contain">':''}).join(''):'')+'<div class="sl" style="left:90px"></div><div class="sl" style="left:447px"></div><div class="sl" style="left:803px"></div>'
  +'<div class="c sg" style="left:90px">क्रीडा समिती, अध्यक्ष<br><i>'+esc(N.S||'')+'</i></div><div class="c sg" style="left:447px">कला समिती, अध्यक्ष<br><i>'+esc(N.A||'')+'</i></div><div class="c sg" style="left:803px">केंद्र प्रमुख<br><i>'+esc(N.K||'')+'</i></div></div>'}
 function spCertWin(L){if(!L.length){alert('प्रमाणपत्रे छापण्यासाठी काहीच नाही.');return}
  var css='@font-face{font-family:CM;font-weight:700;src:url('+SPCA.fm7+') format("woff2")}@font-face{font-family:CB;font-weight:800;src:url('+SPCA.fb8+') format("woff2")}'
