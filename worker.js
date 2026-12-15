@@ -1162,8 +1162,9 @@ async function spCentre(p,env,t,b){
   const done=(await env.DB.prepare('SELECT udise,ev FROM sp_ans UNION SELECT udise,ev FROM sp_entry').all()).results||[];
   const lk=await spLock(env,t.uname);
   for(const x of schools){const ap=new Set(spApp(pat.filter(r=>r.u===x.u)).map(v=>v.id));x.total=ap.size;const dn=new Set(done.filter(d=>d.udise===x.u).map(d=>d.ev));x.done=[...ap].filter(id=>dn.has(id)||lk.has(id)).length}
+  const xt=((await env.DB.prepare('SELECT a.ev,a.udise FROM sp_ans a JOIN sch_center k ON k.udise=a.udise AND k.code=? WHERE a.yes=1').bind(t.uname).all()).results||[]).filter(a=>{const v=SP_EV.find(y=>y.id===a.ev);return v&&v.tm&&!rows.some(r=>r.ev===a.ev&&r.udise===a.udise)}).map(a=>({ev:a.ev,udise:a.udise})); // संघ 'होय' पण खेळाडू यादी नाही
   const saveRes=async(v,items)=>{ // गुण/क्रमांक जतन
-    const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));
+    const ok=new Set(rows.filter(r=>r.ev===v.id).map(r=>v.tm?r.udise:r.pen));if(v.tm)xt.filter(x=>x.ev===v.id).forEach(x=>ok.add(x.udise));
     const ins=[];for(const it of items){const k=String(it&&it.k||'');if(!ok.has(k))continue;const rk=+it.rk,mk=String(it.mk==null?'':it.mk).trim().slice(0,40);if(!(rk>=1&&rk<=3)&&!mk)continue;ins.push(env.DB.prepare('INSERT INTO sp_res(ev,k,rk,mk) VALUES(?,?,?,?)').bind(v.id,k,rk>=1&&rk<=3?rk:0,mk))}
     await env.DB.batch([...[...ok].map(k=>env.DB.prepare('DELETE FROM sp_res WHERE ev=? AND k=?').bind(v.id,k)),...ins]);return ins.length};
   if(p==='/api/o/spph'){ // केंद्रातील एका शाळेच्या स्पर्धकांचेच फोटो
@@ -1186,9 +1187,10 @@ async function spCentre(p,env,t,b){
     if(Array.isArray(b.items))await saveRes(v,b.items);
     return J({ok:1})}
   const mine={};for(const x of rows){const v=SP_EV.find(y=>y.id===x.ev);if(v)(mine[x.ev]=mine[x.ev]||new Set()).add(v.tm?x.udise:x.pen)}
+  for(const x of xt)(mine[x.ev]=mine[x.ev]||new Set()).add(x.udise);
   const res=((await env.DB.prepare('SELECT ev,k,rk,mk FROM sp_res').all()).results||[]).filter(x=>mine[x.ev]&&mine[x.ev].has(x.k));
   const br=spBrMine((await env.DB.prepare('SELECT ev,js FROM sp_br').all()).results||[],t.uname,mine);
-  return J({ok:1,kn:SP_CEN[t.uname],ev:SP_EV,schools,rows,res,br});
+  return J({ok:1,kn:SP_CEN[t.uname],ev:SP_EV,schools,rows,xt,res,br});
 }
 async function schoolApi(p,r,env){
   if(!p.startsWith('/api/s/'))return null;
