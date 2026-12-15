@@ -1,6 +1,6 @@
 // केंद्रस्तरीय कला व क्रीडा स्पर्धा – विजेत्यांची प्रमाणपत्रे (A4 आडवे)
 // चित्रे व फॉन्ट cert-assets.js मध्ये आहेत; ती फक्त प्रमाणपत्र छापताना लोड होतात.
-var SPCSG={'गिरगांव':{S:'श्री. दयानंद गिरगांवकर',A:'श्री. अशोक राठोड'}}; // केंद्रानुसार समिती अध्यक्षांची नावे
+var SPCSG={'गिरगांव':{S:'श्री. दयानंद गिरगांवकर',A:'श्री. अशोक राठोड',K:'श्री. जी. एम. नदाफ'}}; // केंद्रानुसार समिती अध्यक्षांची नावे
 var SPCNM=['','प्रथम','द्वितीय','तृतीय'];
 function spCertLoad(fn){if(window.SPCA){fn();return}var s=document.createElement('script');s.src='cert-assets.js?v=2';s.onload=fn;s.onerror=function(){alert('प्रमाणपत्राची चित्रे लोड झाली नाहीत. इंटरनेट तपासा.')};document.head.appendChild(s)}
 function spCertGat(v){return (v.gr==='P'?'इ. 3 री ते 5 वी':'इ. 6 वी ते 8 वी')+(v.g==='M'?' – मुले':v.g==='F'?' – मुली':'')}
@@ -24,7 +24,7 @@ function spCertPage(o){o=o||{};var D=spDist(),sol=D[0]==='सोलापूर'
  +'<div class="r"><span>भाग घेऊन</span><div class="bl" style="flex:0 0 190px">'+(o.rk?SPCNM[o.rk]:'')+'</div><span>क्रमांक मिळविलेबद्दल</span></div></div>'
  +'<img class="c" src="'+SPCA.flower+'" style="left:395px;top:622px;width:60px"><img class="c" src="'+SPCA.abhinandan+'" style="left:468px;top:616px;width:200px"><img class="c" src="'+SPCA.sports+'" style="left:700px;top:620px;width:200px">'
  +'<div class="sl" style="left:75px"></div><div class="sl" style="left:420px"></div><div class="sl" style="left:775px"></div>'
- +'<div class="c sg" style="left:75px">क्रीडा समिती, अध्यक्ष<br><i>'+esc(N.S||'')+'</i></div><div class="c sg" style="left:420px">कला समिती, अध्यक्ष<br><i>'+esc(N.A||'')+'</i></div><div class="c sg" style="left:775px">केंद्र प्रमुख</div></div>'}
+ +'<div class="c sg" style="left:75px">क्रीडा समिती, अध्यक्ष<br><i>'+esc(N.S||'')+'</i></div><div class="c sg" style="left:420px">कला समिती, अध्यक्ष<br><i>'+esc(N.A||'')+'</i></div><div class="c sg" style="left:775px">केंद्र प्रमुख<br><i>'+esc(N.K||'')+'</i></div></div>'}
 function spCertWin(L){if(!L.length){alert('प्रमाणपत्रे छापण्यासाठी काहीच नाही.');return}
  var css='@font-face{font-family:CM;font-weight:700;src:url('+SPCA.fm7+') format("woff2")}@font-face{font-family:CB;font-weight:800;src:url('+SPCA.fb8+') format("woff2")}'
  +'*{box-sizing:border-box;margin:0;padding:0}html,body{background:#888}body{font-family:CM,"Noto Sans Devanagari","Nirmala UI",Mangal,sans-serif;font-weight:700;color:#2a2f7a}'
