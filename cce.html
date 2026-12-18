@@ -55,10 +55,10 @@ W[6]=sb(L56,M56,B.concat([['HINDI','हिंदी / हिंदी-मरा�
 W[7]=sb(L78,M78,B.concat([['HINDI','हिंदी / हिंदी-मराठी'],['SOC','समाजशास्त्र'],['SCI','विज्ञान']])).concat([['ART','कला',A1],['WORK','कार्यअनुभव',WK],PE]);W[8]=W[7].map(function(s){return s.slice()});
 (function(){var H={5:'हिंदी सुगमभारती',6:'हिंदी सुलभभारती',7:'हिंदी सुलभभारती',8:'हिंदी सुगमभारती'};for(var k in W){var c=+k;W[k]=W[k].map(function(s){s=s.slice();var n=s[0];if(n==='LANG')s[1]='बालभारती';else if(n==='ENG')s[1]='माय इंग्लिश बुक';else if(n==='PE')s[1]='शारीरिक शिक्षण व निरामयता';else if(n==='ART')s[1]='कला शिक्षण';else if(n==='WORK'&&c<=6)s[1]='कार्यशिक्षण';else if(n==='SCI')s[1]='सामान्य विज्ञान';else if(n==='SOC')s[1]='इतिहास व नागरिकशास्त्र / भूगोल';else if(n==='HINDI')s[1]=H[c];else if(n==='EVS1'||n==='EVS2'){var d=n==='EVS1'?'१':'२';s[1]=(c<5?'आपल्या सभोवतालचे जग':'परिसर अभ्यास')+' भाग '+d}return s})}W[2]=W[1];W[4]=W[3]})();
 /* कन्नड माध्यम इ. ३-५: परिसर अभ्यास भाग १+२ = एकच 'परिसर अभ्यास'; हिंदी = 'हिंदी - मराठी' */
-var W0={};[3,4,5].forEach(function(c){W0[c]=W[c].map(function(s){return s.slice()})});
+var W0={};[3,4,5,6,7,8].forEach(function(c){W0[c]=W[c].map(function(s){return s.slice()})});
 function kmed(stu,sm){var nk=(stu||[]).filter(function(x){return x.med==='kn'||/कन्नड|ಕನ್ನಡ|kannada/i.test(String(x.tongue||''))}).length;return /kn|कन्नड|kannada/i.test(String(sm||''))||((stu||[]).length>0&&nk*2>=stu.length)}
-function wApply(c,kn){if(!W0[c])return;var a=W0[c].map(function(s){return s.slice()});if(kn){a=a.filter(function(s){return s[0]!=='EVS2'}).map(function(s){if(s[0]==='EVS1')s[1]='परिसर अभ्यास';if(s[0]==='HINDI')s[1]='हिंदी - मराठी';return s})}W[c]=a;if(c===3)W[4]=a.map(function(s){return s.slice()})}
-function wMed(){if(CL>=3&&CL<=5){wApply(CL,kmed(STU,SMED));if(CL===4)wApply(4,kmed(STU,SMED))}}
+function wApply(c,kn){if(!W0[c])return;var a=W0[c].map(function(s){return s.slice()});if(c<=5)a=a.filter(function(s){return s[0]!=='EVS2'}).map(function(s){if(s[0]==='EVS1')s[1]='परिसर अभ्यास';return s});if(kn)a.forEach(function(s){if(s[0]==='HINDI')s[1]='हिंदी - मराठी'});W[c]=a;if(c===3)W[4]=a.map(function(s){return s.slice()})}
+function wMed(){if(CL>=3&&CL<=8){var k=kmed(STU,SMED);wApply(CL,k)}}
 var MON=['जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर','जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे'];
 function post(u,b){b.token=T;b.udise=UD;b.yr=YR;if(b.cls===undefined){b.cls=CL;b.div=DV}return fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(j&&j.my)MY=j.my;if(j&&j.info)INFO=j.info;return j})}
 var INFO={};
@@ -205,7 +205,7 @@ function hlBack(){if(HL&&HL.dirty&&!confirm('बदल सेव्ह केल
 var BANK=null,DC=null,SMED='';
 function needBank(cb,title){if(BANK)return cb();var nk=STU.filter(function(x){return x.med==='kn'||/कन्नड|ಕನ್ನಡ|kannada/i.test(String(x.tongue||''))}).length,md=(/kn|कन्नड|kannada/i.test(String(SMED))||(STU.length&&nk*2>=STU.length))?'kn':'mr';
  fetch('cce-notes/'+md+'-'+CL+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){BANK=bnkAdapt(j.s,md);cb()}).catch(function(){d.innerHTML=back(title)+'<div class="card er">नोंद-बँक मिळाली नाही. इंटरनेट तपासा.</div>'})}
-function bnkAdapt(S,md){if(md!=='kn'||CL<3||CL>5)return S;var o=[],m=null;S.forEach(function(b){if(/^परिसर अभ्यास भाग/.test(b.n)){if(!m){m=Object.assign({},b,{d:'परिसर अभ्यास',x:b.x.slice()});o.push(m)}else m.x=m.x.concat(b.x);return}if(b.n==='हिंदी'){b=Object.assign({},b,{d:'हिंदी - मराठी'})}o.push(b)});return o}
+function bnkAdapt(S,md){if(CL<3||CL>8)return S;var o=[],m=null;S.forEach(function(b){if(CL<=5&&/^परिसर अभ्यास भाग/.test(b.n)){if(!m){m=Object.assign({},b,{d:'परिसर अभ्यास',x:b.x.slice()});o.push(m)}else m.x=m.x.concat(b.x);return}if(md==='kn'&&b.n==='हिंदी'){b=Object.assign({},b,{d:'हिंदी - मराठी'})}o.push(b)});return o}
 function dcKey(t,i){return t+'|'+BANK[i].n}
 function dcSec(t,i){return get(CL,'desc',dcKey(t,i))||{}}
 function dcS(term,si){d.innerHTML=back('वर्णनात्मक नोंदी')+'<div class="card">लोड होत आहे…</div>';needStu(function(){needK('desc',function(){needBank(function(){
