@@ -312,7 +312,7 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
     await ensS(env);
     const CT0=0,CT=['GEN','SC','ST','VJA','NTB','NTC','NTD','OBC','SBC'];
     const nn=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9ऀ-ॿಀ-೿ ]/g,' ').split(/\s+/).filter(Boolean).sort().join(' ');
-    const rs=[],si=[],pd=[],tc=new Set();let n=0,sk=0,pn=0,skb=0,sko=0;const eg=[],os=[];
+    const rs=[],si=[],pd=[],tc=new Set();let n=0,sk=0,pn=0,skb=0,sko=0;const eg=[],os=[],ol=[];
     const FI=c=>c+"=CASE WHEN COALESCE(sinfo."+c+",'')='' THEN excluded."+c+" ELSE sinfo."+c+" END";
     const cache={};
     for(const x of (Array.isArray(rowsIn)?rowsIn:[]).slice(0,120)){const med=/kann/i.test(String(x.x&&x.x.medium||''))?'kn':/mara/i.test(String(x.x&&x.x.medium||''))?'mr':medDef;
@@ -334,8 +334,8 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
           tc.add(cls+'|'+dv);pn++;continue}
       }
       const old=await env.DB.prepare('SELECT udise FROM roster WHERE pen=?').bind(pen).first();
-      let mv=0;if(old&&old.udise!==U&&mvOk&&mvOk.has(old.udise)){mv=1;rs.push(env.DB.prepare('UPDATE roster SET udise=? WHERE pen=?').bind(U,pen))}
-      if(old&&old.udise!==U&&!mv){sk++;sko++;if(os.indexOf(old.udise)<0&&os.length<5)os.push(old.udise);continue}
+      let mv=0;if(old&&old.udise!==U&&mvOk&&mvOk.has(old.udise)){mv=1;rs.push(env.DB.prepare('UPDATE roster SET udise=?,med=? WHERE pen=?').bind(U,med,pen))}
+      if(old&&old.udise!==U&&!mv){sk++;sko++;if(os.indexOf(old.udise)<0&&os.length<5)os.push(old.udise);ol.push({pen:pen,name:name,u:old.udise});continue}
       const o=await env.DB.prepare('SELECT j FROM uimp_pend WHERE udise=? AND cls=? AND dv=? AND nn=?').bind(U,cls,dv,key).first();
       if(o){try{const q=JSON.parse(o.j);for(const k in q.core)if(!core[k])core[k]=q.core[k];ex=Object.assign({},q.ex,ex)}catch(e){}
         pd.push(env.DB.prepare('DELETE FROM uimp_pend WHERE udise=? AND cls=? AND dv=? AND nn=?').bind(U,cls,dv,key))}
@@ -348,7 +348,7 @@ async function uimpCore(env,U,rowsIn,medDef,tid,mvOk){
     if(si.length)await env.DB.batch(si);
     if(pd.length)await env.DB.batch(pd);
     if(tid&&tc.size===1)await env.DB.batch([...tc].map(k=>{const [c,d]=k.split('|');return env.DB.prepare('INSERT OR IGNORE INTO tclasses(tid,udise,cls,div) VALUES(?,?,?,?)').bind(tid,U,parseInt(c),d)}));
-    return {ok:1,n:n,pn:pn,sk:sk,skb:skb,sko:sko,eg:eg,os:os};
+    return {ok:1,n:n,pn:pn,sk:sk,skb:skb,sko:sko,eg:eg,os:os,ol:ol};
 }
 /* शाळेचे डीफॉल्ट माध्यम: फक्त कन्नड → kn, अन्यथा mr */
 async function schMed(env,u){try{await schCols(env);const x=await env.DB.prepare('SELECT med FROM schools WHERE udise=?').bind(u).first();const m=String(x&&x.med||'');return /कन्नड/.test(m)&&!/मराठी/.test(m)?'kn':'mr'}catch(e){return 'mr'}}
@@ -1459,7 +1459,11 @@ async function schoolApi(p,r,env){
     await env.DB.batch(st);return J({ok:1,n:i});
   }
   if(p==='/api/s/sname'){const nm=cl(b.name,120).replace(/\s+/g,' ').trim();if(nm.length<2)return J({e:'name'},400);await env.DB.prepare('INSERT INTO schools(udise,name) VALUES(?,?) ON CONFLICT(udise) DO UPDATE SET name=excluded.name').bind(t.udise,nm).run();await dcClr(env);return J({ok:1,name:nm})}
-  if(p==='/api/s/uimport'){const bu=String(b.udise||'').replace(/\D/g,'');if(bu&&bu!==t.udise)return J({ok:1,n:0,pn:0,sk:(Array.isArray(b.rows)?b.rows.length:0)});const x=await uimpCore(env,t.udise,b.rows,b.med==='kn'?'kn':b.med==='mr'?'mr':await schMed(env,t.udise),null);await dcClr(env);return J(x)}
+  if(p==='/api/s/uimport'){const bu=String(b.udise||'').replace(/\D/g,'');if(bu&&bu!==t.udise)return J({ok:1,n:0,pn:0,sk:(Array.isArray(b.rows)?b.rows.length:0)});/* दुसऱ्या शाळेतील विद्यार्थी: फक्त त्याच केंद्रातील, आणि शाळेने "होय" म्हटल्यावरच (b.move) हलवणे */
+    const kc=(await env.DB.prepare('SELECT udise FROM sch_center WHERE code=(SELECT code FROM sch_center WHERE udise=?)').bind(t.udise).all()).results||[],same=new Set(kc.map(q=>q.udise));
+    const x=await uimpCore(env,t.udise,b.rows,b.med==='kn'?'kn':b.med==='mr'?'mr':await schMed(env,t.udise),null,b.move?same:null);
+    const nms={};for(const q of x.ol){if(nms[q.u]===undefined){const s=await env.DB.prepare('SELECT name FROM schools WHERE udise=?').bind(q.u).first();nms[q.u]=s&&s.name||q.u}q.sn=nms[q.u];q.can=same.has(q.u)?1:0}
+    await dcClr(env);return J(x)}
   if(p==='/api/s/tadd'){const x=await tNew(env,t.udise,b);return J(x,x.ok?200:400)}
   if(p==='/api/s/tpin'){await tCols(env);const sh=cl(b.sh,20).toUpperCase();if(!await env.DB.prepare('SELECT id FROM teachers WHERE shalarth=? AND udise=?').bind(sh,t.udise).first())return J({e:'na'},403);return J({ok:1,id:sh,pin:await tPin(env,sh)})}
   if(p==='/api/s/tlist'){
